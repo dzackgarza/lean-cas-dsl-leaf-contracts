@@ -58,6 +58,24 @@ constructors, maps, operations at their declared domains, structural functor
 actions, exact registration addresses, and complete dependent input and result
 signatures. A new accepted declaration reaches authors through regeneration.
 
+The category-local mathematical API specifications state the required
+declarations and supported domains by category version. Generate their
+realized input and result signatures from the accepted mathematical
+declarations, retaining actual category/family parameters and selected
+objects. An element computation denotes a point of its actual carrier
+set. For example, gcd is the Sets morphism ℤ × ℤ → ℤ, and its application
+returns a point of the integer object. A functor action instead returns
+an object or morphism of its actual target category: cardinality returns
+a discrete cardinal object, and module annihilator returns a discrete
+ideal object at the selected ring. The contract's representations and
+native-language types encode these actual mathematical values. Bind an
+integer representation to its declared mathematical object, not to a
+standalone mathematical scalar type. Preserve actual morphism endpoints,
+complete dependent result fields, and the distinctions between
+mathematical values and invocation outcomes. Missing mathematical
+interfaces are established in lean-categories before their typed
+contract is generated.
+
 The public binding makes these interfaces implementable directly in existing
 CAS software. It supplies reusable codecs, dispatch to registered handlers,
 scoped native-value handles, invocation and release, and error replies. The
@@ -254,6 +272,6 @@ invariants. Contract development and the first real category versions proceed
 together; subsequent work follows actual categorical and contract dependencies,
 not a serial kernel-first task order.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-28
+**Version**: 3.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-29
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

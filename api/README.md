@@ -15,6 +15,30 @@ with the exporter below, repeat `--import` for every listed module, and select a
 separate `--output` path. Its recorded revisions identify the producer checkouts;
 this publication supplies declaration metadata and admission addresses only.
 
+## Mathematical types and representations
+
+The [category-local mathematical APIs](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+specify mathematical operations and the first supported category versions.
+The accepted Lean declarations supply the actual types, not a parallel
+collection of scalar or structured result types invented by the protocol.
+For a selected Sets morphism f:X→Y and point x:1→X, the mathematical
+answer is the point f∘x:1→Y. A native integer result may encode a point
+of ℤ, a point of ℕ, or other admitted mathematical data; the selected
+signature identifies the denotation. Matrix rank is a point of ℕ,
+whereas the rank functor of modules returns an object of Disc(Cardinal).
+Module annihilator returns an object of Disc(Ideal R), with its actual
+scalar ring R. A principal ideal's generator representation does not
+turn the ideal into an integer-valued result. Object and map actions
+of a functor preserve their actual target-category types; selected
+constructions retain their dependent objects, arrows, and parameters.
+
+Use the generated signatures to bind native CAS values and transport
+representations to their selected mathematical types. A handle or
+serialized representation keeps that type through subsequent calls.
+Register the actual accepted mathematical interfaces, and distinguish
+successful mathematical results from invocation failures and undecided
+propositions.
+
 [Computational wire examples](wire-examples.md) supplies complete request/reply
 framing and parameter order, scalar and matrix forms, infinite subsets and
 callables, structured projections, lift fields, malformed cases and ownership.
