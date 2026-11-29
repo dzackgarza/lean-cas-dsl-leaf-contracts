@@ -338,7 +338,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
 - The kernel's runtime contract and tasks are the source of the kernel-side behaviour; this
   repository does not implement kernel selection, admission or execution.
 - The catalogue exporter is `tools/export_api.py` with the adapters
-  `tools/export_declared_ports.lean` and the successor checked publication probe of this
+  `tools/export_declared_ports.lean` and the shared checked publication probe of this
   repository. Generate catalogue data from the pinned actual lean-categories environment; generate
   surface help from the real public language interface when available (research R10).
 - Reuse the Python SDK for the first Sage-backed leaf; the contract is language-neutral.

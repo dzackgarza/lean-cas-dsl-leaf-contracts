@@ -76,7 +76,7 @@ Each row names the files that change and the generator of each generated file.
 | FR-011 | `CasContract/Failure.lean` (add `internal`), `api/kernel-service.md` (failure table) | — |
 | FR-012 | `CasContract/Port.lean` (`Option Bool` decision packet), `python/cas_session.py` (decision packet helper), `api/python-sdk.md`, `api/kernel-service.md` | — |
 | FR-013 | `python/cas_session.py` (`invoke_routine`), `api/python-sdk.md` | — |
-| FR-014, FR-015 | `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the successor checked publication probe, `tools/export_api.py`, `api/README.md` | `api/declared-ports.json`, `api/extension-ports.json`: `just export-api KERNEL ADMISSION_PROBE` |
+| FR-014, FR-015 | `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the shared checked publication probe, `tools/export_api.py`, `api/README.md` | `api/declared-ports.json`, `api/extension-ports.json`: `just export-api` with the applicable `--import` and `--output`; add `--admission-probe PATH` in the compatible built workspace for actual checked ports |
 | FR-016, FR-024 | `python/cas_interfaces.py`, `api/python-sdk.md` | — (derives its view from the generated JSON at load time) |
 | FR-017, FR-018 | `api/manifest.md`, `api/wire-examples.md`; contract tests in `tests/contract/` | — |
 | FR-019 | `api/kernel-service.md`, `api/README.md`, `api/wire-examples.md` | — |
@@ -87,8 +87,8 @@ Each row names the files that change and the generator of each generated file.
 | FR-026 | `lean-toolchain`, `lake-manifest.json` on `main` | `lake-manifest.json`: `lake update lean_categories` |
 | FR-027 | applicable recovered protocol changes and `python/cas_interfaces.py` | — |
 | FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on the current development line | — |
-| FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: `just export-api KERNEL ADMISSION_PROBE` |
-| FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api KERNEL ADMISSION_PROBE` |
+| FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: generated from the actual successor public language declarations once those exist (T017), not from the declaration-only exporter |
+| FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api` with the actual accepted declaration/layout metadata and checked port publication when available |
 | Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | local logs/timing: each test run, not tracked |
 
 ## Contract tests

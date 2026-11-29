@@ -69,8 +69,12 @@ constructed expression; reuse its actual catalogue expression when exporting
 or resolving a category name, not an invented atom representing its spelling.
 
 Each generated categoryInterfaces entry publishes its structured expression,
-ordered dependent parameter declarations, existing typed member rows, and
-an array of supported interface versions. Each version has a natural number
+existing typed member rows with ordered dependent parameters in their
+signatures (the categoryFamilies and categoryConstructors records hold the
+corresponding family/constructor parameters), and an array of supported
+interface versions. The declaration-only publication has an empty version
+array at each owner and is independently generated from the accepted
+catalogue; no executable interface is inferred from those declarations. Each version has a natural number
 and the exact operation/input-form pairs supported by the version's admitted
 domain. These are derived from the corresponding version specification
 and accepted formal rows, not independent mathematical definitions or
