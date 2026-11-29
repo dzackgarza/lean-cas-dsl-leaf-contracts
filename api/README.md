@@ -1,6 +1,6 @@
 # Declared computational API
 
-`declared-ports.json` is generated documentation of the public declarations in the
+The checked-in `declared-ports.json` and `extension-ports.json` are historical, pre-version-interface exports. They are not the released successor category interfaces. The current generated reference is documentation of the public declarations in the
 `lean-categories` catalogue. It supplies concrete registration addresses and complete
 parameterized signatures alongside the generic wire protocol in
 [CasContract/Port.lean](../CasContract/Port.lean). It contains no backend implementation,
@@ -269,76 +269,38 @@ revisions to reproduce the final integration build. Additive mathematical
 extension snapshots use the same procedure and a separate output path.
 
 The reusable exporter is [tools/export_declared_ports.lean](../tools/export_declared_ports.lean).
-It imports only `LeanCategories.Catalogue`, reads the public registry and public
+It imports the catalogue and the common category-identity codec, reads the public registry and public
 declaration types/docstrings, and writes the path in `CAS_DECLARED_PORTS_OUTPUT`
 (default `declared-ports.json`). Run it with `lake env lean` in an environment with
 the current upstream catalogue already built. This documentation export does not
 run an implementation or acceptance suite.
 
-The companion [tools/export_admission_addresses.lean](../tools/export_admission_addresses.lean)
-is a read-only adapter run in the kernel environment, not a contract dependency. It
-asks the actual public `form?` and `operation?` lookups for all registered IDs and
-all directly derived application, lift, construction, cartesian-map and image addresses.
-Its output records which addresses exist, each form's complete `categoryExpression`, and
-its registered `category` ID when one exists. A derived category without its own named row
-has `category: null`; it retains the full expression rather than inventing a named category.
-Constructor-induced component addresses form an unbounded family over finite constructor
-paths, so they are specified by the public
-[component-address grammar](wire-examples.md#constructor-induced-components) and the exported
-`cells` and `cellConstructors`, rather than enumerated in the finite address arrays.
-The adapter does not run
-implementations, rank capabilities, choose routes or certify answers.
-Before publishing the snapshot, the Python exporter checks every concrete port
-published for lifts, constructions, cells and cartesian maps against those actual
-admission inventories. A missing operation, missing input form or lost category
-context rejects the export and preserves the previous snapshot.
+The successor kernel supplies the small Lean publication probe as part of its
+checked direct-call implementation. It calls
+`CasCatalogue.InterfacePort.publication` on the very same resolved port
+payloads passed to `Manifest.admit`, with the signature/layout projection of
+those payloads, and writes the resulting JSON at
+`CAS_ADMISSION_ADDRESSES_OUTPUT`. The probe must be a committed Lean source
+inside the selected kernel checkout. Do not derive computational support
+from a list of independently existing operation and input-form addresses.
+Do not run the archived kernel to manufacture this information.
 
-Regenerate the single reference with `just export-api /absolute/path/to/lean-cas-dsl`
-when that checkout's manifest and default package directories identify the built
-sources. For an explicitly selected source combination or toolchain, invoke the
-same exporter directly:
+Run the combined exporter on the built compatible source tuple:
 
 ```sh
-python3 tools/export_api.py /absolute/path/to/lean-cas-dsl \
-  --mathematics /absolute/path/to/lean-categories \
-  --packages /absolute/path/to/lake-packages.json \
-  --lake /absolute/path/to/toolchain/bin/lake \
-  --lean /absolute/path/to/toolchain/bin/lean
+just export-api /path/to/cas-dsl /path/to/cas-dsl/tools/export_interfaces.lean
 ```
 
-`--packages` accepts Lake's package override JSON (a `version` and `packages`
-array); use `type: "path"` entries with existing directories for locally selected
-sources. Relative package paths have Lake's usual kernel-directory base.
-`--mathematics` checks that the selected `lean_categories` directory is the stated
-checkout, preventing unrelated source from being used as provenance. The selected
-`cas_leaf_contracts` package must have the same commit as this exporter checkout.
-The executable options are optional; their defaults are `lake` and `lean`.
-
-For an additive mathematical extension, repeat `--import Fully.Qualified.Module`
-for its already built public catalogue modules. Both declaration and admission
-exports import the same modules. Use `--output /absolute/path/to/extension-api.json`
-to write a separate catalogue without changing this contract snapshot or either
-exporter source. The mathematical checkout must contain those committed modules,
-and the selected build must include them. The resulting provenance records the
-module list and both generated probe digests as well as the ordinary source
-revisions. New metadata does not add wire encodings or change the protocol.
-
-Before exporting, commit the source combination and build `CasCatalogue.Admission`
-and its dependencies with that same package selection and toolchain. The exporter
-requires clean source checkouts (the generated `api/declared-ports.json` is exempt),
-a kernel manifest, and all selected dependencies already present. A default Git
-package must already match its manifest revision; a different local selection needs
-a path override. The exporter does not build or check freshness of compiled
-artifacts, so rebuilding after any source change is a prerequisite.
-
-Both existing Lean exporters run through `lake env lean`, using temporary path
-entries for the selected directories so Lake cannot fetch or switch Git packages.
-The wrapper checks revisions, clean sources and input digests before publishing,
-and replaces the snapshot only after both fresh exports succeed with unchanged
-sources and configuration. A failed export leaves the previous snapshot intact.
-
-The declaration export loads Lean's server-data section (`-DElab.inServer=true`)
-so imported public declaration docstrings are included. Ordinary batch module
-imports omit that metadata; a null field must not silently stand in for the
-published description of a selected presentation. This does not change module
-visibility or the mathematical declarations selected for export.
+The kernel's probe is established with its first actual category interface;
+the path above is the planned location, not an assertion that the successor
+already contains a complete runtime. The command accepts `--admission-probe`
+when invoked directly as `python3 tools/export_api.py KERNEL`. The existing
+`--packages`, `--mathematics`, `--import` and `--output` options select
+the compatible already built sources and output. The declaration exporter
+retains structural CategoryExpr identities, actual owners, typed binders
+and structural flags. The wrapper combines the formal metadata and the
+versioned publication and rejects duplicate addresses. The operations and inputForms arrays are search projections of the admitted pairs, not a cross-product of supported calls. The SDK resolves an actual pair at the selected structural category and version. It never creates
+additional supported ports or uses the document as mathematical authority.
+Both probes run in the selected built Lean environment; unchanged source
+revisions and digests are checked and the output is atomically replaced
+only after both succeed. Historical snapshots are not relabelled.

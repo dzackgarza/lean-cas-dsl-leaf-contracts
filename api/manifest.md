@@ -8,7 +8,7 @@ The [JSON Schema](manifest.schema.json) describes the exact fields and their typ
 for editor validation. The contract parser also checks backend-name uniqueness
 and registration references across the complete document. Catalogue admission
 is the separate semantic check described below.
-For example:
+For example, the intended finite cardinality action on the registered Fin family (the full first version is published with the real finite leaf):
 
 ```json
 {
@@ -21,11 +21,11 @@ For example:
   ],
   "registrations": [
     {
-      "operation": "meth.cardinality",
+      "operation": "fun.sets.cardinality",
       "input": "obj.sets.fin",
       "backend": "example-engine",
       "preferredRoutes": [],
-      "category": {"kind": "atom", "id": "cat.sets"},
+      "category": {"kind": "construct", "id": "ctor.core", "args": [{"kind": "category", "value": {"kind": "atom", "id": "cat.sets"}}]},
       "version": 0
     }
   ]
@@ -83,8 +83,7 @@ registration rejects the complete manifest and admits none of its earlier
 registrations. A diagnostic names the invalid field or indexed row.
 
 The manifest parser checks the complete structure and backend references;
-catalogue admission then checks that each operation and form exists and that
-the operation accepts the form. The generated [declared API reference](README.md) publishes those
+Manifest.admit then checks each exact category/version/operation/input quadruple against the resolved checked Lean ports and validates the preferred routes in their actual contexts. An operation and a form existing independently is not sufficient. The generated [declared API reference](README.md) publishes those
 addresses. A syntactically valid registration may therefore still be rejected.
 An unrecognized address does not create a new operation or form.
 

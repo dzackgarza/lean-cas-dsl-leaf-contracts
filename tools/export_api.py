@@ -72,7 +72,6 @@ def package_selection(kernel: Path, packages: Path | None):
                     "manifest has no packagesDir; select existing directories "
                     "with --packages"
                 )
-            # Lake serializes quoted names, but uses their unquoted directory name.
             git_directory = kernel / packages_dir / name.removeprefix("«").removesuffix("»")
             if revision(git_directory) != entry["rev"]:
                 raise RuntimeError(
@@ -86,8 +85,6 @@ def package_selection(kernel: Path, packages: Path | None):
         if not directory.is_dir():
             raise RuntimeError(f"package is not a directory: {directory}")
         directories[name] = directory
-        # Path overrides prohibit Lake's implicit Git checkout/fetch behavior,
-        # including for ordinary invocations using a populated packagesDir.
         local_entries.append({
             key: value for key, value in entry.items()
             if key not in {"url", "rev", "inputRev", "subDir", "dir", "type"}
@@ -96,45 +93,46 @@ def package_selection(kernel: Path, packages: Path | None):
 
 
 def executable(value: str) -> str:
-    # Relative executable paths are relative to the caller, not the kernel cwd.
     return str(Path(value).resolve(strict=True)) if os.sep in value else value
 
 
 def validate_addresses(document: dict) -> None:
-    """Every published concrete computation must have its actual admitted addresses.
+    """Validate the versioned export, not a Cartesian product of catalogue names."""
+    if document.get("categoryInterfaceVersion") != 1:
+        raise ValueError("missing category-interface format version")
+    seen = set()
+    interfaces = document["categoryInterfaces"]
+    for interface in interfaces:
+        expression = interface["expression"]
+        if not isinstance(expression, dict):
+            raise ValueError("a category identity must be structural")
+        category = json.dumps(expression, sort_keys=True)
+        for version in interface["versions"]:
+            number = version["version"]
+            if type(number) is not int or number < 0:
+                raise ValueError("invalid category version")
+            for port in version["ports"]:
+                key = (category, number, port["operation"], port["input"])
+                if key in seen:
+                    raise ValueError(f"duplicate published port: {key}")
+                seen.add(key)
+                signature = port["signature"]
+                if not isinstance(signature, dict) or not signature:
+                    raise ValueError(f"missing checked port signature: {key}")
+    if not seen:
+        raise ValueError("the first computational interface has no published ports")
+    document["operations"] = [{"operation": name} for name in sorted({key[2] for key in seen})]
+    document["inputForms"] = [{"input": name} for name in sorted({key[3] for key in seen})]
+    document["genericEntries"] = [entry for entry in document["entries"] if not entry["owners"]]
+    for interface in interfaces:
+        expression = interface["expression"]
+        interface["entries"] = [
+            entry for entry in document["entries"]
+            if any(owner["expression"] == expression for owner in entry["owners"])
+        ]
 
-    Declaration metadata and the read-only admission export are independent inputs.
-    Formal lifts with no computation have no ports to check. Constructor-path
-    component families are described by their grammar, not a finite enumeration.
-    """
-    operations = {row["operation"] for row in document["operations"]}
-    forms = {row["input"] for row in document["inputForms"]}
-    ports = []
-    for row in document.get("lifts", []):
-        ports.extend(row["ports"])
-        if row.get("factor") is not None:
-            ports.append(row["factor"])
-    for kind in ("constructions", "functors", "edgeActions"):
-        for row in document.get(kind, []):
-            ports.extend({"operation": row[key], "input": row["input"]}
-                         for key in ("objectOperation", "mapOperation"))
-    ports.extend(document.get("cells", []))
-    ports.extend(row["cartesian"] for row in document.get("functors", [])
-                 if row.get("cartesian") is not None)
-    for port in ports:
-        for key, inventory in (("operation", operations), ("input", forms)):
-            if port[key] not in inventory:
-                raise RuntimeError(
-                    f"published {key} address is absent from admission export: {port[key]}"
-                )
-    for form in document["inputForms"]:
-        if not form.get("categoryExpression") or form.get("category") == "":
-            raise RuntimeError(
-                f"input form lost its complete category context: {form['input']}"
-            )
 
-
-def main(kernel: Path, *, mathematics: Path | None = None,
+def main(kernel: Path, *, admission_probe: Path, mathematics: Path | None = None,
          packages: Path | None = None, lake: str = "lake", lean: str = "lean",
          additional_imports: tuple[str, ...] = (), output: Path | None = None) -> None:
     contract = Path(__file__).resolve().parent.parent
@@ -144,7 +142,9 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", module) is None:
             raise ValueError(f"invalid additional dotted module name: {module}")
     declarations = contract / "tools/export_declared_ports.lean"
-    addresses = contract / "tools/export_admission_addresses.lean"
+    addresses = admission_probe.resolve(strict=True)
+    if not addresses.is_relative_to(kernel) or addresses.suffix != ".lean":
+        raise ValueError("the admission probe must be a Lean source in the selected kernel")
     selected, configuration, local_entries = package_selection(kernel, packages)
     selected_mathematics = selected["lean_categories"]
     if mathematics is not None and mathematics != selected_mathematics:
@@ -163,7 +163,7 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         )
     source_digests = {
         path: digest(path) for path in
-        [declarations, addresses, kernel / "CasCatalogue/Admission.lean"]
+        [declarations, addresses]
     }
     with tempfile.TemporaryDirectory(prefix="cas-declared-api-") as directory:
         scratch = Path(directory)
@@ -190,9 +190,6 @@ def main(kernel: Path, *, mathematics: Path | None = None,
             "protocolRevision": sources[protocol],
             "exporterSha256": source_digests[declarations],
         }
-        # Docstrings are stored in Lean's server-data section. Load that public
-        # metadata while keeping ordinary module visibility; default batch imports
-        # otherwise silently replace every imported docstring with null.
         subprocess.run([*command, "-DElab.inServer=true", str(declaration_probe)], cwd=kernel,
                        env={**os.environ,
                             "CAS_DECLARED_PORTS_MATH_REVISION": provenance["mathematicsRevision"],
@@ -203,11 +200,15 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         result = json.loads((scratch / "declarations.json").read_text())
         if result["provenance"] != provenance:
             raise RuntimeError("declaration export did not preserve the selected provenance")
-        result.update(json.loads((scratch / "addresses.json").read_text()))
+        admission = json.loads((scratch / "addresses.json").read_text())
+        if set(admission) != {"categoryInterfaceVersion", "categoryInterfaces"}:
+            raise ValueError("expected only the checked category-interface publication")
+        result.update(admission)
         validate_addresses(result)
         result["provenance"].update({
             "kernelRevision": sources[kernel],
-            "admissionSourceSha256": source_digests[kernel / "CasCatalogue/Admission.lean"],
+            "admissionSource": str(addresses.relative_to(kernel)),
+            "admissionSourceSha256": source_digests[addresses],
             "addressExporterSha256": source_digests[addresses],
         })
         if additional_imports:
@@ -224,7 +225,6 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         for path, expected in sources.items():
             if source_revision(path, target) != expected:
                 raise RuntimeError(f"source revision changed during export: {path}; rerun export")
-        # Publish only complete fresh output; failures leave the prior snapshot intact.
         target.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent,
                                          prefix=".declared-ports-", delete=False) as output:
@@ -241,6 +241,8 @@ def main(kernel: Path, *, mathematics: Path | None = None,
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kernel", type=Path, help="existing, already built kernel checkout")
+    parser.add_argument("--admission-probe", required=True, type=Path,
+                        help="kernel-owned Lean export of its actual checked interface ports")
     parser.add_argument("--mathematics", type=Path,
                         help="existing checkout matching the selected lean_categories package")
     parser.add_argument("--packages", type=Path, help="external Lake package override JSON file")
@@ -253,6 +255,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         main(args.kernel.resolve(strict=True),
+             admission_probe=args.admission_probe.resolve(strict=True),
              mathematics=args.mathematics.resolve(strict=True) if args.mathematics else None,
              packages=args.packages.resolve(strict=True) if args.packages else None,
              lake=executable(args.lake), lean=executable(args.lean),

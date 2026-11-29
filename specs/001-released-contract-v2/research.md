@@ -75,32 +75,50 @@ uses the stratum names.
 
 ## R8. Category-indexed interface
 
-**Category-version encoding decision**: extend each flat registration with `category` (the
-structural CategoryExpr identity specified in the data model) and `version` (the nonnegative integer of its published
-supported domain). Keep operation/input/backend addresses and route designations unchanged.
-An engine can realize several categories and domains, so neither backend version nor operation
-identity alone identifies the supported category interface. Grouping registrations in new nested
-manifest objects would replace the existing addressing and decoding for no added mathematical
-information. Keep the explicit category/version metadata and check it against the generated
-interface, without a dispatch rank or backend-directed semantics. This is the intended pre-freeze
-schema change: the published snapshot does not yet contain `categoryInterfaces`, and its existing
-codec does not accept these fields. Update the owner schema, Lean codec,
-bindings, manifests, generated interface and negative admission tests together.
+**Decision.** Keep the flat manifest registration and encode the actual
+CategoryExpr with its constructor/family arguments. Registration includes the
+computational version number. A receiver of surface notation may differ from
+the owner of the actual callable: for example meth.cardinality resolves to the
+action of fun.sets.cardinality, whose source is Core(Sets). Do not register the
+receiver method as a second computation.
 
-The local exporter actually groups by CategoryExpr.syntacticEq and publishes reprStr expression;
-a flat kind/id key was insufficient for parameterized and constructed categories. Encode that
-actual inductive syntax structurally as specified in the data model. Do not change its equality
-criterion or define another category model.
+A formal catalogue is not by itself a versioned computational interface.
+Enumerating existing operation and form names independently admits a cross
+product, including mathematically invalid pairs and unsupported domains.
+A version annotation on a category alone also cannot distinguish finite
+extent cardinality from unrestricted cardinality on arbitrary sets. The
+category specification determines the intended domains; the mathematical
+owner supplies the actual restrictions and comparisons. For instance, a
+finite symbolic subset supplies its actual Finset Symbols point and its
+finite extent with the inclusion into Symbols, whereas Symbols itself is
+infinite. The cardinality port at Core(Sets) applies to that finite extent.
 
-**Decision**: keep the grouping design of the local worktree: the generated key `categoryInterfaces`
-(`categoryInterfaceVersion: 1`) groups complete rows by declared owner; polymorphic families
-stay in `genericEntries`; `categoryConstructors` stays separate. `cas_interfaces.load_interfaces`
-derives category, constructor, call and result helpers from that JSON at load time. No second
-code generator exists.
-**Source**: kernel T028 and FR-025; constitution RC3; the existing unpublished work of the local
-worktree (`api/README.md` diff, `python/cas_interfaces.py`).
-**Reason**: a load-time view of the generated file follows every regeneration with no step
-between them.
+**Implementation.** The generic Lean resolver retains the checked operation
+family, input restriction and dependent result/layout, adding its category,
+version and exact operation/input addresses to that same record.
+CasContract.InterfacePort is the common typed wrapper. Manifest.admit checks
+all registrations against the exact quadruple and returns the resolved
+payloads atomically. The existing mathematical route resolver checks any
+explicit preferred route in that context. The successor exports the same
+checked ports using InterfacePort.publication; the declaration exporter
+supplies the actual structural owners and full mathematical signatures.
+The old archive-only address-enumeration probe is retired. The existing
+export-api command runs the successor's checked publication probe, with the
+existing pinned source provenance and atomic output replacement. No parallel
+version registry, guessed address cross product, JSON authority, or
+backend-provided domain test is introduced.
+
+The generated categoryInterfaces array groups resolved ports by the
+structural category expression and version. Each port has its exact
+operation, input and checked signature. The formal entry metadata includes
+all accepted mathematics at the corresponding owner, including operations
+not yet computationally realized. A version is published only with its
+complete specified computational domain; a later supported version retains
+earlier ports, and registration versions do not rank overlapping providers.
+The load-time SDK view consumes the same structured expression and port
+rows. The historical snapshots remain historical; regeneration and the
+first real checked Lean/leaf call are part of T019, not evidence that the
+plan itself already implements the product.
 
 ## R9. Structural flag
 
@@ -160,7 +178,7 @@ scans; CI runs it after `just setup`.
 modules `CasContract/Port.lean`, `Registration.lean` and `Failure.lean` import only Lean core
 (`Lean.Data.Json`, `Lean.Exception`) and each other; `AxiomAudit.lean` imports `CasContract` and
 Lean core. The package's `require lean_categories` (`lakefile.lean`) serves only the exporter
-adapters `tools/export_declared_ports.lean` and `tools/export_admission_addresses.lean`, which
+the declaration exporter `tools/export_declared_ports.lean` and successor-owned checked publication probe, which
 import `LeanCategories.Catalogue` and must run against the actual pinned mathematical environment (R10). So `lake build
 CasContract` and `lake build cas-peer` compile no Mathlib module; Lake still resolves
 `lean_categories` and its Mathlib in the workspace manifest.

@@ -144,7 +144,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `registrations`. A backend has `name`, `command` and `args`; a registration has `operation`,
   `input`, `backend`, `preferredRoutes`, `category` and `version`. `category` is the structurally encoded category-interface template specified in the data model (the actual CategoryExpr, not a printed Lean expression or an unqualified kind/id pair);
   `version` is a nonnegative integer identifying the published supported domain for that category.
-  Check the category/version against the generated interface and exact operation/input port,
+  Check the category/version and exact operation/input port against the same resolved typed Lean data used to generate the interface,
   not against a backend version or arbitrary backend preference. Every field is required; an unknown field is
   malformed. A preferred route has `name`, `receiver` and a nonempty `route` of structural edge
   labels; a route that is not a surviving route rejects the registration; conflicting admitted
@@ -300,7 +300,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
 ### Key Entities
 
 - **Manifest**: backends and registrations of one leaf package, with preferred routes.
-- **Registration**: a category/version implementation’s exact `(operation, input, backend)` port and declared route designations.
+- **Registration**: the exact `(category, version, operation, input, backend)` port and declared route designations.
 - **Category interface**: the generated view of one category (FR-014).
 - **Frame**: one length-prefixed JSON value on the leaf's standard streams.
 - **Scope**: the kernel-issued slots of one invocation or resume.
@@ -338,7 +338,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
 - The kernel's runtime contract and tasks are the source of the kernel-side behaviour; this
   repository does not implement kernel selection, admission or execution.
 - The catalogue exporter is `tools/export_api.py` with the adapters
-  `tools/export_declared_ports.lean` and `tools/export_admission_addresses.lean` of this
+  `tools/export_declared_ports.lean` and the successor checked publication probe of this
   repository. Generate catalogue data from the pinned actual lean-categories environment; generate
   surface help from the real public language interface when available (research R10).
 - Reuse the Python SDK for the first Sage-backed leaf; the contract is language-neutral.

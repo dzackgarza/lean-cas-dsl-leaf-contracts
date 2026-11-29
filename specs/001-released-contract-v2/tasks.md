@@ -80,7 +80,7 @@ Use the current shared compatible tuple and publish the tested release before de
   accepted; an extra field is malformed. **Consumer**: kernel T017. **After**: T003.
 - [ ] T005 [US1] [US3] Manifest (FR-004; D2; issue #1). Make `backends`, `registrations`, `args`,
   `preferredRoutes`, `category` and `version` required; implement the typed category-version
-  metadata and validate each exact port against its published domain (FR-004), reject every unknown field, keep the nonempty-route rule, and
+  metadata and admit each exact quadruple with Manifest.admit on the checked port payloads, using the existing route resolver (FR-004), reject every unknown field, keep the nonempty-route rule, and
   keep all-or-none admission of a manifest. Add the manifest of User Story 3, two registrations of
   one operation at one input form with different backends.
   **Files**: `CasContract/Registration.lean`, `api/manifest.md`, `api/manifest.schema.json`,
@@ -186,16 +186,16 @@ Use the current shared compatible tuple and publish the tested release before de
 ## Phase 4: User Story 1 — the generated category interface
 
 - [ ] T014 [US1] Exporter: category view and structural flag (FR-014, FR-015; D12, D13; research
-  R8, R9). Complete `categoryInterfaces` with object and morphism constructors, operations at
+  R8, R9). Use InterfacePort.publication on exactly the checked ports admitted by Manifest.admit; do not enumerate independent operation/form sets. Complete `categoryInterfaces` with object and morphism constructors, operations at
   their domains, immediate functor actions and dependencies; write `structural` on each functor
   row and functor action; generate the category-version domains and typed registration addresses
   from the pinned accepted declarations and selected public interfaces; commit generated output.
-  **Files**: `tools/export_declared_ports.lean`, `tools/export_admission_addresses.lean`,
+  **Files**: `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the successor checked publication probe,
   `tools/export_api.py`, `api/README.md`; generated `api/declared-ports.json`,
   `api/extension-ports.json`.
   **Check**: `jq` over `api/declared-ports.json`: every row of `functors` has a boolean
   `structural` equal to its lean-categories row at the pinned revision (SC-005), and the `cat.sets`
-  entry of `categoryInterfaces` holds `obj.sets.fin`, `mor.sets.fin_rev` and `mor.sets.equality`.
+  entry exposes its actual catalogue members; the first released version exposes only its exact specified domain. The Core(Sets) entry owns the cardinality functor action. Check exported port keys against the actual admission relation, including wrong version, wrong owner and mismatched operation/form negatives.
   **Acceptance**: the provenance of the generated files names the locked revisions.
   **Consumer**: kernel T028; computational milestone order (kernel plan). **After**: T013.
 - [ ] T021 [US1] Value forms of category data (FR-025; D17; research R17; issue #14). Declare in
@@ -234,7 +234,7 @@ Use the current shared compatible tuple and publish the tested release before de
   descriptors and the method functor (FR-017); a map request carries both image endpoints
   (FR-018); loading the interface builds no category entry before the first query (FR-024; timing
   record). **Consumer**: kernel T028, kernel T042, kernel T061, kernel T322, the kernel category
-  tasks. **After**: T014 and the applicable subset of T021.
+  tasks. **After**: T014 and the applicable subset of T021. Resolve calls using the actual structural expression, selected version and exact operation/input pair in its ports array; independent operations/inputForms projections are documentation/search aids only. Update the load-time SDK accordingly, including tests for wrong version and cross-pair rejection. Do not key expressions by reprStr or treat different versions as implementation priorities.
 - [ ] T016 [US1] Author guidance (FR-021; D16). Index in `api/README.md` every document, generated
   file, SDK module and setup command that a leaf author needs; state in `README.md` and
   `AGENTS.md` the category implementation as the unit, registrations as ports, the leaf's control

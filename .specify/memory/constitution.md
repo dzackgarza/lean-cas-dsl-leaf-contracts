@@ -34,9 +34,18 @@ catalogue of lean-categories; this repository reads that catalogue and declares 
 
 ### RC2. A registration is a claim, and a registration is a port
 
-A registration `(operation, input, backend)` claims that a backend implements an already
+A registration `(category, version, operation, input, backend)` claims that a backend implements an already
 accepted operation at an admitted input form. Admission checks conformance; it does not
 certify correctness (`AGENTS.md`, "Registration is a computational claim"; K:C2).
+
+The category version records an implemented computational domain, not a
+mathematical type, an alternative declaration or a dispatch priority.
+Annotate the actual checked port at its existing source/owner, including
+the exact input restriction and dependent result. Admission and the generated
+reference are projections of the same resolved Lean port data. The manifest,
+its wire values and the exported documentation cannot establish mathematical
+admission. If a form is broader than the supported domain, first expose its
+actual checked restriction; a version label cannot narrow an arbitrary form.
 
 A registration is an invocation port. Registering ports alone does not deliver a category
 implementation. The unit of public responsibility is the category implementation: the

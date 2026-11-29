@@ -21,9 +21,7 @@ particular runtime fibre or an engine type. Encode the actual
 `CasCatalogue.CategoryExpr` and its arguments, using the identifiers already
 published by lean-categories. The old proposed flat pair (kind,id) is
 insufficient for constructor applications, refinements and family fibres.
-The exporter currently groups by CategoryExpr.syntacticEq; keep exactly
-that distinction in a structural JSON encoding rather than use reprStr as
-a semantic address.
+Admission and export group the checked port data by CategoryExpr.syntacticEq, using its structural JSON encoding rather than reprStr as a semantic address.
 
 The closed grammar is the following (each object has exactly the listed
 fields; identifiers are nonempty registered strings; arrays are ordered).
@@ -84,7 +82,19 @@ version actually supplies that domain. Version is not an execution preference,
 cannot introduce a second semantic route and cannot make an unsupported
 argument valid.
 
-The initial finite category release supplies at least the Sets and Cardinals
+The exact publication projection is CasContract.InterfacePort.publication:
+an object with categoryInterfaceVersion = 1 and categoryInterfaces, an array
+of objects with expression and versions. Each version has version and ports;
+each port has operation, input and signature. Signature is the description
+of the already resolved typed callable, including the actual ordered
+dependent parameters, domain restriction, result and codec layouts. It is
+projected from the same payload that Manifest.admit returns, not separately
+maintained or interpreted by the kernel. The metadata exporter attaches
+entries at the actual structural owner (with role). The catalogue metadata
+and the computational ports are distinct: a declaration is not evidence of
+a released port. The kernel does not read generated JSON for admission.
+
+The initial finite category release supplies at least the Sets, Core(Sets) and Cardinals
 version domains actually exercised by the direct Lean computation. Add the
 other category entries when their own formal interfaces and actual supported
 domains exist. Do not claim the release exports every planned category until

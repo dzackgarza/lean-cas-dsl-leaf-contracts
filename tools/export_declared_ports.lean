@@ -1,4 +1,6 @@
 module
+import CasContract.CategoryIdentity
+meta import CasContract.CategoryIdentity
 import LeanCategories.Catalogue
 meta import LeanCategories.Catalogue
 import LeanCategories.Catalogue.Registry.Computation
@@ -10,8 +12,20 @@ set_option pp.fullNames true
 run_cmd do
   let result : Json ← liftTermElabM do
     let state ← semanticState
-    -- Explicit lift choices may use a non-structural functor. Reading its
-    -- declared source does not add it to automatic semantic resolution.
+    let rowKind : SemanticEntry → String
+      | .category _ => "category" | .categoryFamily _ => "categoryFamily"
+      | .classifier _ => "classifier" | .functor _ => "functor"
+      | .opaque _ => "opaque" | .fibration _ => "fibration"
+      | .constructor _ => "constructor" | .presentation _ => "presentation"
+      | .construction _ => "construction" | .method _ => "method"
+      | .property _ => "property" | .lift _ => "lift" | .cell _ => "cell"
+      | .limit _ => "limit" | .adjunction _ => "adjunction" | .object _ => "object"
+      | .literal _ => "literal" | .numeral _ => "numeral" | .graphLiteral _ => "graphLiteral"
+      | .morphism _ => "morphism" | .operation _ => "operation" | .inclusion _ => "inclusion"
+      | .powerObject _ => "powerObject" | .subsetLiteral _ => "subsetLiteral"
+      | .binder _ => "binder"
+
+
     let rec sourceOf? : EdgeRef → Option CategoryExpr
       | .functor id => (state.functor? id).map (·.source)
       | .classifierForget id => (state.structuralEdge? (.classifierForget id)).map (·.source)
@@ -20,15 +34,75 @@ run_cmd do
           guard constructor.functorialAction.isSome
           return .construct id #[.category (← sourceOf? inner)]
     let declarations ← IO.mkRef (#[] : Array Name)
+    let categoryOf (id : CategoryId) : TermElabM CategoryExpr := do
+      let #[row] := state.categories.filter (·.id == id)
+        | throwError "category interface has no unique category {id.raw}"
+      return row.expression
+    let objectCategory (id : ObjectId) : TermElabM CategoryExpr := do
+      let #[row] := state.objects.filter (·.id == id)
+        | throwError "category interface has no unique object {id.raw}"
+      categoryOf row.category
+    let functorCategories (id : FunctorId) : TermElabM (Array (CategoryExpr × String)) := do
+      let #[row] := state.functors.filter (·.id == id)
+        | throwError "category interface has no unique functor {id.raw}"
+      return #[(row.source, "source"), (row.target, "target")]
+
+
+    let rowOwners : SemanticEntry → TermElabM (Array (CategoryExpr × String))
+      | .category row => pure #[(row.expression, "category")]
+      | .opaque row => pure #[(.opaque row.id, "category")]
+      | .categoryFamily row => pure #[(.familyTotal row.id, "total")]
+      | .classifier row => pure #[(row.host, "host"), (.classifierTotal row.id, "total")]
+      | .functor row => pure #[(row.source, "source"), (row.target, "target")]
+      | .fibration row => functorCategories row.projection
+      | .constructor _ => pure #[]
+      | .presentation row => do
+          return #[(← objectCategory row.source, "source"),
+            (← objectCategory row.target, "target")]
+      | .construction row => pure #[(row.target, "target")]
+      | .method row => pure #[(row.owner, "owner")]
+      | .property row => do
+          if let some receiver := row.receiver then return #[(receiver, "receiver")]
+          let #[classifier] := state.classifiers.filter (·.id == row.classifier)
+            | throwError "property {row.id.raw} has no unique classifier"
+          return #[(classifier.host, "receiver")]
+      | .lift row => pure <| (sourceOf? row.edge).toArray.map (·, "source")
+      | .cell row => pure #[(row.source, "source"), (row.target, "target")]
+      | .limit row => do return #[(← categoryOf row.category, "owner")]
+      | .adjunction row => functorCategories row.left
+      | .object row => do return #[(← categoryOf row.category, "owner")]
+      | .literal row => do return #[(← categoryOf row.category, "owner")]
+      | .numeral row => do
+          match row.over with
+          | some id => return #[(← categoryOf id, "owner")]
+          | none => return #[]
+      | .graphLiteral row => do return #[(← categoryOf row.category, "owner")]
+      | .morphism row => do return #[(← categoryOf row.category, "owner")]
+      | .operation row => do return #[(← categoryOf row.category, "owner")]
+      | .inclusion row => do return #[(← categoryOf row.category, "owner")]
+      | .powerObject row => do
+          return #[(← objectCategory row.object, "owner"),
+            (← objectCategory row.omega, "truthValues")]
+      | .subsetLiteral row => do
+          let #[power] := state.powerObjects.filter (·.id == row.powerObject)
+            | throwError "subset literal {row.id.raw} has no unique power object"
+          return #[(← objectCategory power.object, "owner")]
+      | .binder row => do return #[(← categoryOf row.category, "owner")]
     let describe (name : Name) : TermElabM Json := do
       declarations.modify (·.push name)
       let info ← getConstInfo name
-      let resultType ← forallTelescope info.type fun params result => do
+      let (parameters, resultType) ← forallTelescope info.type fun params result => do
+        let parameters ← params.mapIdxM fun index parameter => do
+          let binder ← parameter.fvarId!.getDecl
+          return Json.mkObj [("index", toJson index), ("name", toJson binder.userName.toString),
+            ("type", toJson (← ppExpr binder.type).pretty), ("binder", toJson (reprStr binder.binderInfo)),
+            ("explicit", toJson binder.binderInfo.isExplicit), ("proof", toJson (← isProp binder.type))]
         let result ← whnf result
         let closed ← mkForallFVars params result
         declarations.modify (· ++ closed.getUsedConstants)
-        return (← ppExpr closed).pretty
-      return Json.mkObj [("declaration", toJson name.toString),
+        return (parameters, (← ppExpr closed).pretty)
+      return Json.mkObj [("declaration", toJson name.toString), ("parameters", .arr parameters),
+        ("universeParameters", toJson (info.levelParams.map Name.toString)),
         ("type", toJson (← ppExpr info.type).pretty),
         ("resultType", toJson resultType),
         ("documentation", toJson (← findDocString? (← getEnv) name))]
@@ -110,13 +184,16 @@ run_cmd do
               #[presentation.argument, presentation.identification])
         | _ => #[]
       let signatures ← names.mapM describe
-      entries := entries.push (Json.mkObj [("id", toJson row.stableId),
+      let owners ← rowOwners row
+      entries := entries.push (Json.mkObj [("id", toJson row.stableId), ("kind", toJson (rowKind row)),
+        ("owners", .arr (owners.map fun (expression, role) =>
+          Json.mkObj [("expression", CategoryIdentity.encode expression), ("role", toJson role)])),
         ("registeredMetadata", toJson (reprStr row)),
         ("declarations", Json.arr signatures)])
     let mut categories : Array Json := #[]
     for row in state.categories do
       categories := categories.push (Json.mkObj [("id", toJson row.id.raw),
-        ("expression", toJson (reprStr row.expression)),
+        ("expression", CategoryIdentity.encode row.expression),
         ("signature", ← describe row.declaration), ("realization", ← describe row.realization)])
     let mut categoryFamilies : Array Json := #[]
     for row in state.categoryFamilies do
@@ -170,8 +247,8 @@ run_cmd do
             ("wire", toJson "api/wire-examples.md#family-reindexing-and-cartesian-arrows")])
         | _ => pure Json.null
       functors := functors.push (Json.mkObj [("id", toJson row.id.raw),
-        ("source", toJson (reprStr row.source)), ("target", toJson (reprStr row.target)),
-        ("expression", toJson (reprStr row.expression)),
+        ("source", CategoryIdentity.encode row.source), ("target", CategoryIdentity.encode row.target),
+        ("expression", toJson (reprStr row.expression)), ("structural", toJson row.structural),
         ("signature", ← describe row.declaration), ("cartesian", cartesian),
         ("input", toJson s!"{row.id.raw}#input"),
         ("objectOperation", toJson row.id.raw),
@@ -193,7 +270,7 @@ run_cmd do
         declarations.modify (· ++ type.getUsedConstants)
         return (← ppExpr type).pretty
       cells := cells.push (Json.mkObj [("id", toJson row.id.raw),
-        ("source", toJson (reprStr row.source)), ("target", toJson (reprStr row.target)),
+        ("source", CategoryIdentity.encode row.source), ("target", CategoryIdentity.encode row.target),
         ("left", toJson (reprStr row.left)), ("right", toJson (reprStr row.right)),
         ("invertible", toJson row.invertible), ("signature", ← describe row.declaration),
         ("operation", toJson s!"{row.id.raw}#component"),
@@ -226,7 +303,7 @@ run_cmd do
     for row in state.constructions do
       let (objectActionType, mapActionType) ← actionTypes row.id.raw row.declaration
       constructions := constructions.push (Json.mkObj [("id", toJson row.id.raw),
-        ("name", toJson row.name), ("target", toJson (reprStr row.target)),
+        ("name", toJson row.name), ("target", CategoryIdentity.encode row.target),
         ("signature", ← describe row.declaration),
         ("input", toJson s!"{row.id.raw}#input"),
         ("objectOperation", toJson row.id.raw),
