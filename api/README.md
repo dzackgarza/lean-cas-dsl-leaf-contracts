@@ -1,6 +1,10 @@
 # Declared computational API
 
-The checked-in `declared-ports.json` and `extension-ports.json` are historical, pre-version-interface exports. They are not the released successor category interfaces. The current generated reference is documentation of the public declarations in the
+The checked-in `declared-ports.json` and `extension-ports.json` document
+actual public formal declarations at their structural owners. Check their
+provenance publicationKind: a declaration-only snapshot does not certify
+any supported computational version or released runtime. The reference is
+generated from the
 `lean-categories` catalogue. It supplies concrete registration addresses and complete
 parameterized signatures alongside the generic wire protocol in
 [CasContract/Port.lean](../CasContract/Port.lean). It contains no backend implementation,
@@ -13,7 +17,8 @@ orders, two-element subsets, integer square bounds, cyclic quotients and scalar/
 extensions. To reproduce it, use the already built source revisions in its provenance
 with the exporter below, repeat `--import` for every listed module, and select a
 separate `--output` path. Its recorded revisions identify the producer checkouts;
-this publication supplies declaration metadata and admission addresses only.
+this publication supplies actual declaration metadata. Only a checked-port
+publication supplies admitted versioned computational addresses.
 
 ## Mathematical types and representations
 
@@ -275,32 +280,45 @@ declaration types/docstrings, and writes the path in `CAS_DECLARED_PORTS_OUTPUT`
 the current upstream catalogue already built. This documentation export does not
 run an implementation or acceptance suite.
 
-The successor kernel supplies the small Lean publication probe as part of its
-checked direct-call implementation. It calls
-`CasCatalogue.InterfacePort.publication` on the very same resolved port
-payloads passed to `Manifest.admit`, with the signature/layout projection of
-those payloads, and writes the resulting JSON at
-`CAS_ADMISSION_ADDRESSES_OUTPUT`. The probe must be a committed Lean source
-inside the selected kernel checkout. Do not derive computational support
-from a list of independently existing operation and input-form addresses.
-Do not run the archived kernel to manufacture this information.
-
-Run the combined exporter on the built compatible source tuple:
+The declaration export is independent of the successor kernel. From the
+built contract checkout, run:
 
 ```sh
-just export-api /path/to/cas-dsl /path/to/cas-dsl/tools/export_interfaces.lean
+just export-api
 ```
 
-The kernel's probe is established with its first actual category interface;
-the path above is the planned location, not an assertion that the successor
-already contains a complete runtime. The command accepts `--admission-probe`
-when invoked directly as `python3 tools/export_api.py KERNEL`. The existing
-`--packages`, `--mathematics`, `--import` and `--output` options select
-the compatible already built sources and output. The declaration exporter
-retains structural CategoryExpr identities, actual owners, typed binders
-and structural flags. The wrapper combines the formal metadata and the
-versioned publication and rejects duplicate addresses. The operations and inputForms arrays are search projections of the admitted pairs, not a cross-product of supported calls. The SDK resolves an actual pair at the selected structural category and version. It never creates
-additional supported ports or uses the document as mathematical authority.
-Both probes run in the selected built Lean environment; unchanged source
-revisions and digests are checked and the output is atomically replaced
-only after both succeed. Historical snapshots are not relabelled.
+The default workspace is this contract. Select the compatible, already
+built mathematical checkout and its dependencies with the existing
+`--packages` override option when needed. An extension snapshot uses
+`--import` for each of its actual catalogue modules and a separate
+`--output`. Every actual structural owner has its formal entries in
+`categoryInterfaces`, irrespective of whether its computational versions
+have been established. In a declaration-only publication, `versions` is
+empty; this is a reference to accepted mathematical declarations, not
+a claim that an executable interface or backend has been released.
+
+Establish the first concrete typed port descriptions at the contract
+boundary from the actual accepted formal declarations and their
+selected restrictions and complete dependent result layouts. The contract
+does not define mathematical meanings or select a backend. The first
+checked Lean client consumes those same typed records; the full surface
+kernel is not a prerequisite. A committed publication probe may run in
+the contract workspace (for shared port descriptions) or in the compatible
+consumer workspace:
+
+```sh
+just export-api /path/to/built/workspace --admission-probe /path/to/built/workspace/tools/export_interfaces.lean
+```
+
+The optional probe calls CasCatalogue.InterfacePort.publication on the
+same resolved port descriptions consumed by Manifest.admit, and writes
+the JSON at CAS_ADMISSION_ADDRESSES_OUTPUT. The path above is illustrative:
+it must name an actual committed probe. This checked publication supplies
+the exact category/version/operation/input relation and typed signatures.
+The operations and inputForms arrays are search projections of the
+admitted pairs, never a cross-product or an independent authority.
+Unknown versions, inputs and operations are not supplied by a formal
+declaration alone. Both publication modes record the selected workspace,
+mathematics, protocol and dependency revisions, actual toolchain and
+exporter digest; the output is atomically replaced only after the
+selected exports succeed with unchanged sources.

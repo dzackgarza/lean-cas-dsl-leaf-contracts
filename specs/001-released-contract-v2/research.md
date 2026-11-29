@@ -103,22 +103,28 @@ explicit preferred route in that context. The successor exports the same
 checked ports using InterfacePort.publication; the declaration exporter
 supplies the actual structural owners and full mathematical signatures.
 The old archive-only address-enumeration probe is retired. The existing
-export-api command runs the successor's checked publication probe, with the
-existing pinned source provenance and atomic output replacement. No parallel
+export-api command independently publishes the accepted formal declarations
+from the built contract checkout. The first concrete port descriptions
+are established at the shared contract boundary and used by the direct
+Lean client; a committed probe of the same descriptions supplies the
+optional checked-port publication. No built surface kernel is required.
+Both modes retain pinned source provenance and atomic output replacement. No parallel
 version registry, guessed address cross product, JSON authority, or
 backend-provided domain test is introduced.
 
-The generated categoryInterfaces array groups resolved ports by the
-structural category expression and version. Each port has its exact
+The generated categoryInterfaces array groups every accepted formal
+entry at its structural owner, and, when supplied, the shared checked
+ports by the structural category expression and version. A declaration-only
+snapshot has empty versions, not guessed support. Each port has its exact
 operation, input and checked signature. The formal entry metadata includes
 all accepted mathematics at the corresponding owner, including operations
 not yet computationally realized. A version is published only with its
 complete specified computational domain; a later supported version retains
 earlier ports, and registration versions do not rank overlapping providers.
 The load-time SDK view consumes the same structured expression and port
-rows. The historical snapshots remain historical; regeneration and the
-first real checked Lean/leaf call are part of T019, not evidence that the
-plan itself already implements the product.
+rows. Regenerate the declaration snapshot during interface specification.
+The actual checked-port publication and the first real Lean/leaf call
+are required for T019, not prerequisites to publishing declarations.
 
 ## R9. Structural flag
 
@@ -174,16 +180,13 @@ scans; CI runs it after `just setup`.
 
 ## R15. `CasContract` builds without Mathlib
 
-**Decision**: the protocol library, the peer `cas-peer` and the SDK need no Mathlib build. The
-modules `CasContract/Port.lean`, `Registration.lean` and `Failure.lean` import only Lean core
-(`Lean.Data.Json`, `Lean.Exception`) and each other; `AxiomAudit.lean` imports `CasContract` and
-Lean core. The package's `require lean_categories` (`lakefile.lean`) serves only the exporter
-the declaration exporter `tools/export_declared_ports.lean` and successor-owned checked publication probe, which
-import `LeanCategories.Catalogue` and must run against the actual pinned mathematical environment (R10). So `lake build
-CasContract` and `lake build cas-peer` compile no Mathlib module; Lake still resolves
-`lean_categories` and its Mathlib in the workspace manifest.
-**Source**: the imports of those files and `lakefile.lean` on `main` and on
-`integration/kernel-v1-20261106`, read on 2026-11-25.
+**Decision:** framing and byte transport remain Lean-core mechanisms; the
+manifest's structural category identity uses the actual catalogue syntax
+through CasContract.CategoryIdentity and Registration. Therefore the typed
+contract imports the pinned formal catalogue syntax, not an independent
+category model. Build the compatible formal dependency before generating
+the public declarations or checking the typed codec. The language-neutral
+wire implementation does not need to embed Lean or Mathlib in a backend.
 
 ## R16. The kernel has its own protocol peers
 
@@ -219,8 +222,8 @@ toolchain that the image records. Mathlib reaches the workspace through `require
 ... @ "main"`, whose lakefile requires `mathlib` at `master`; `lake update lean_categories` moves
 `lake-manifest.json` to the Mathlib revision that lean-categories `main` locks, which follows the
 image (lean-categories #142, closed 2026-11-13). The lakefile gets no direct `require mathlib`:
-`CasContract` imports Lean core only (R15), and the exporter adapters import Mathlib through
-lean-categories.
+the typed category codec imports the formal catalogue syntax (R15), and
+the declaration exporter imports the actual catalogue through lean-categories.
 **Source**: issue #12 and its comment of 2026-11-12 (`import Mathlib` elaborates in the image;
 the manifest of `521bc14` names `5d0d3c0c77`, not the head); commits `521bc14` and `ef3771d` (the
 manifest follows the lean-categories lock); kernel issue #90 (the Lean repositories of the

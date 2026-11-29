@@ -15,5 +15,5 @@ test-ci:
 _lean-axiom-audit:
     @lake build AxiomAudit
 
-export-api kernel admission_probe:
-    @python3 tools/export_api.py "{{kernel}}" --admission-probe "{{admission_probe}}"
+export-api *args:
+    @python3 tools/export_api.py {{args}}

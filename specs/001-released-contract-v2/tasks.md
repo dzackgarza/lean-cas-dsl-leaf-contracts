@@ -186,11 +186,11 @@ Use the current shared compatible tuple and publish the tested release before de
 ## Phase 4: User Story 1 — the generated category interface
 
 - [ ] T014 [US1] Exporter: category view and structural flag (FR-014, FR-015; D12, D13; research
-  R8, R9). Use InterfacePort.publication on exactly the checked ports admitted by Manifest.admit; do not enumerate independent operation/form sets. Complete `categoryInterfaces` with object and morphism constructors, operations at
+  R8, R9). Publish the actual typed catalogue at its structural owners directly from the built contract checkout, without requiring a successor kernel. Establish shared concrete port descriptions and use InterfacePort.publication on exactly the checked ports admitted by Manifest.admit for the checked publication; do not enumerate independent operation/form sets. Complete `categoryInterfaces` with object and morphism constructors, operations at
   their domains, immediate functor actions and dependencies; write `structural` on each functor
   row and functor action; generate the category-version domains and typed registration addresses
   from the pinned accepted declarations and selected public interfaces; commit generated output.
-  **Files**: `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the successor checked publication probe,
+  **Files**: `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the shared checked publication probe,
   `tools/export_api.py`, `api/README.md`; generated `api/declared-ports.json`,
   `api/extension-ports.json`.
   **Check**: `jq` over `api/declared-ports.json`: every row of `functors` has a boolean
