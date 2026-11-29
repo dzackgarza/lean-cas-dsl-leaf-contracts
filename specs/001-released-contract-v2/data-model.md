@@ -11,8 +11,86 @@ fields, their validation and their states.
 | Manifest | `backends`, `registrations` | No other field |
 | Backend | `name`, `command`, `args` | `name` unique; `args` strings |
 | Registration | `operation`, `input`, `backend`, `preferredRoutes`, `category`, `version` | Exact port admitted at the declared category/version; `backend` declared |
-| Category identity | `kind`, `id` (strings) | Typed category identity of the planned generated view; version is a nonnegative integer of a published domain |
+| Category identity | Structural category expression below | Exact identity of the generated interface template; version is a nonnegative integer of a published supported domain |
 | Preferred route | `name`, `receiver`, `route` | `route` nonempty; a surviving route of `name` on `receiver` |
+
+### Structural category interface identity
+
+The manifest category field identifies a published interface *template*, not a
+particular runtime fibre or an engine type. Encode the actual
+`CasCatalogue.CategoryExpr` and its arguments, using the identifiers already
+published by lean-categories. The old proposed flat pair (kind,id) is
+insufficient for constructor applications, refinements and family fibres.
+The exporter currently groups by CategoryExpr.syntacticEq; keep exactly
+that distinction in a structural JSON encoding rather than use reprStr as
+a semantic address.
+
+The closed grammar is the following (each object has exactly the listed
+fields; identifiers are nonempty registered strings; arrays are ordered).
+
+| CategoryExpr constructor | Object fields |
+| --- | --- |
+| atom | {"kind":"atom","id":CategoryId} |
+| opaque | {"kind":"opaque","id":CategoryId} |
+| construct | {"kind":"construct","id":ConstructorId,"args":[ConstructorArg,...]} |
+| familyApp | {"kind":"familyApp","id":CategoryFamilyId,"args":[ParameterExpr,...]} |
+| familyTotal | {"kind":"familyTotal","id":CategoryFamilyId} |
+| classifierTotal | {"kind":"classifierTotal","id":ClassifierId} |
+| refine | {"kind":"refine","base":CategoryExpr,"id":ClassifierId} |
+
+| ConstructorArg | Object fields |
+| --- | --- |
+| category | {"kind":"category","value":CategoryExpr} |
+| object | {"kind":"object","id":ParameterId} |
+| functor | {"kind":"functor","id":FunctorId} |
+
+| ParameterExpr | Object fields |
+| --- | --- |
+| variable | {"kind":"variable","id":ParameterId} |
+| apply | {"kind":"apply","id":ParameterOperationId,"args":[ParameterExpr]} |
+| apply2 | {"kind":"apply2","id":ParameterOperationId,"args":[ParameterExpr,ParameterExpr]} |
+| apply3 | {"kind":"apply3","id":ParameterOperationId,"args":[ParameterExpr,ParameterExpr,ParameterExpr]} |
+
+These constructors mirror the actual mutually inductive types in
+[Catalogue/Syntax.lean](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Catalogue/Syntax.lean).
+Their identifiers, argument sorts, arity and dependencies are validated against
+the actual pinned formal declarations. The decoder may reject malformed
+structural syntax without a catalogue; membership in a published interface is
+a separate semantic admission. A record whose only evidence is a printed Lean
+expression cannot supply an interface identity. Pretty-printing remains an
+optional documentation field, never an admission key. A family application
+with parameter variables is the template; actual runtime parameter points
+and maps are already in the operation-specific argument packet and are not
+duplicated in the manifest.
+
+For instance the published named Sets interface has identity
+{"kind":"atom","id":"cat.sets"}; the constructor Core(Sets) has a construct
+record containing that exact category argument at its actual published
+constructor id. The existing category schema may also give a name to a
+constructed expression; reuse its actual catalogue expression when exporting
+or resolving a category name, not an invented atom representing its spelling.
+
+Each generated categoryInterfaces entry publishes its structured expression,
+ordered dependent parameter declarations, existing typed member rows, and
+an array of supported interface versions. Each version has a natural number
+and the exact operation/input-form pairs supported by the version's admitted
+domain. These are derived from the corresponding version specification
+and accepted formal rows, not independent mathematical definitions or
+invented operation IDs. A new version may extend the domain without altering
+an existing operation's interpretation. The admission step checks that the
+manifest category, version, operation and input together are a published
+combination. A family-wide input form is admissible only if the published
+version actually supplies that domain. Version is not an execution preference,
+cannot introduce a second semantic route and cannot make an unsupported
+argument valid.
+
+The initial finite category release supplies at least the Sets and Cardinals
+version domains actually exercised by the direct Lean computation. Add the
+other category entries when their own formal interfaces and actual supported
+domains exist. Do not claim the release exports every planned category until
+those interfaces exist. The source for the planned versions is the actual
+category-local specification, not the exporter guessing a version from the
+number of registered ports.
 
 ## Generated category interface (`api/declared-ports.json`, key `categoryInterfaces`)
 
@@ -21,7 +99,7 @@ content below.
 
 | Content | Meaning |
 | --- | --- |
-| Identity | Typed `(kind, id)` of the category or derived expression, its parameters and selected interface version/domain |
+| Identity | Structural category expression, ordered parameter declarations and the selected interface version/domain |
 | Object constructors | Object constructors with complete dependent signatures |
 | Morphism constructors | Morphism constructors with endpoints |
 | Operations | Operations at their actual domains, with input forms and result layouts |

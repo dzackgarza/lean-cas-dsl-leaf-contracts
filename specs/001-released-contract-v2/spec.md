@@ -142,7 +142,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   operation-specific grammar. *T017.*
 - **FR-004 — Manifest.** `leaves.json` MUST have exactly the root arrays `backends` and
   `registrations`. A backend has `name`, `command` and `args`; a registration has `operation`,
-  `input`, `backend`, `preferredRoutes`, `category` and `version`. `category` is the typed category-interface identity specified in the data model (an object with exactly string fields `kind` and `id`);
+  `input`, `backend`, `preferredRoutes`, `category` and `version`. `category` is the structurally encoded category-interface template specified in the data model (the actual CategoryExpr, not a printed Lean expression or an unqualified kind/id pair);
   `version` is a nonnegative integer identifying the published supported domain for that category.
   Check the category/version against the generated interface and exact operation/input port,
   not against a backend version or arbitrary backend preference. Every field is required; an unknown field is

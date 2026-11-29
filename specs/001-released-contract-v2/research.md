@@ -76,7 +76,7 @@ uses the stratum names.
 ## R8. Category-indexed interface
 
 **Category-version encoding decision**: extend each flat registration with `category` (the
-`kind`/`id` identity in the existing category-interface design) and `version` (the nonnegative integer of its published
+structural CategoryExpr identity specified in the data model) and `version` (the nonnegative integer of its published
 supported domain). Keep operation/input/backend addresses and route designations unchanged.
 An engine can realize several categories and domains, so neither backend version nor operation
 identity alone identifies the supported category interface. Grouping registrations in new nested
@@ -87,7 +87,12 @@ schema change: the published snapshot does not yet contain `categoryInterfaces`,
 codec does not accept these fields. Update the owner schema, Lean codec,
 bindings, manifests, generated interface and negative admission tests together.
 
-**Decision**: keep the design of the local worktree: the generated key `categoryInterfaces`
+The local exporter actually groups by CategoryExpr.syntacticEq and publishes reprStr expression;
+a flat kind/id key was insufficient for parameterized and constructed categories. Encode that
+actual inductive syntax structurally as specified in the data model. Do not change its equality
+criterion or define another category model.
+
+**Decision**: keep the grouping design of the local worktree: the generated key `categoryInterfaces`
 (`categoryInterfaceVersion: 1`) groups complete rows by declared owner; polymorphic families
 stay in `genericEntries`; `categoryConstructors` stays separate. `cas_interfaces.load_interfaces`
 derives category, constructor, call and result helpers from that JSON at load time. No second
