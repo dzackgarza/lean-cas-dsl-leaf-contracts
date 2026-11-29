@@ -3,14 +3,16 @@
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC20); the
-[kernel constitution][KC] v5.0.0; the kernel's [runtime contract][KR], which is the
-kernel-side design of this contract and governs where an `api/` document disagrees.
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC20), the current
+[kernel constitution][KC] and [execution contract][KR]. The archived kernel is historical evidence,
+not a consumer to implement or a source of current task dependencies. Older C-number and T-number
+references in retained protocol requirements below refer to historical provenance, not current gates.
 
-**Input**: everything that the kernel tasks T017, T018, T020, T021, T022, T023, T027, T028,
-T042, T061, T100, T101, T113, T185, T302 and T322 of lean-cas-dsl require of this repository, and what a leaf author needs
-for the computational milestones (the kernel category tasks, one for each category version), released as `v2.0.0` at kernel F and on
-`main` as `v2.0.1` at kernel T105; and the build of `main` in the research image (issue #12).
+**Input**: the actual mathematical interfaces and category-version domains selected by cas-dsl,
+starting with the finite Sets/Cardinals workload (kernel T001–T004 and its selected dependencies).
+The contract, first real leaf and initial direct Lean client are developed together. Freeze and
+release the common contract before extending the DSL or building a general kernel. Complete every
+specified protocol facility and the ten value forms of issue #14 at the domains that demand them.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -62,7 +64,7 @@ deferred programs, suspension, discard and outcome mapping of the kernel (kernel
 T027) against the published contract. The check uses the protocol peer of this repository or an
 empty manifest, and no computed mathematical value (kernel C22).
 
-**Why this priority**: kernel readiness F requires every advertised generic feature to work;
+**Why this priority**: every advertised generic feature must work;
 negotiation alone proves none of them (runtime contract §3).
 
 **Independent Test**: the kernel's transport starts `peer/protocol_peer.py` with a scenario file,
@@ -140,7 +142,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
   operation-specific grammar. *T017.*
 - **FR-004 — Manifest.** `leaves.json` MUST have exactly the root arrays `backends` and
   `registrations`. A backend has `name`, `command` and `args`; a registration has `operation`,
-  `input`, `backend` and `preferredRoutes`. Every field is required; an unknown field is
+  `input`, `backend`, `preferredRoutes`, `category` and `version`. `category` is the typed category-interface identity specified in the data model (an object with exactly string fields `kind` and `id`);
+  `version` is a nonnegative integer identifying the published supported domain for that category.
+  Check the category/version against the generated interface and exact operation/input port,
+  not against a backend version or arbitrary backend preference. Every field is required; an unknown field is
   malformed. A preferred route has `name`, `receiver` and a nonempty `route` of structural edge
   labels; a route that is not a surviving route rejects the registration; conflicting admitted
   preferences are not ranked (constitution RC6). A manifest is admitted all or none: one invalid
@@ -207,7 +212,9 @@ both admitted; a manifest with both registrations is admitted and the selection 
   immediate functor object and morphism actions, and for each the complete ordered dependent
   parameters, permitted choices, selected structures, comparisons, callable and lazy fields,
   result layout and subsequent uses. Constructors of categories stay in a separate list. The
-  generated files are never edited by hand. *T028, T101.*
+  generated files are never edited by hand. Publish the selected category/family interface version,
+  parameters, supported input domains and exact registration addresses; versioning must not alter
+  mathematical meaning. *Kernel T001–T004.*
 - **FR-015 — Structural flag.** Each functor row of the generated catalogue MUST carry
   `structural` as a first-class boolean field, read from the lean-categories row, beside its
   source and target. The flag is not only inside `registeredMetadata`. *T028; computational
@@ -236,11 +243,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
   file and SDK module that a leaf author needs, with the setup command of the SDK environment.
   No published file names kernel internals, the acceptance corpus or expected answers. *T028,
   the kernel category tasks.*
-- **FR-022 — Releases.** At kernel F the integration branch commit with regenerated catalogue
-  MUST be tagged `v2.0.0`, which the kernel branch pins and leaf work consumes. At kernel T105 the
-  protocol-2 material MUST be merged into `main`, build on the toolchain and Mathlib of `main`,
-  have its catalogue regenerated from that locked state, and be tagged `v2.0.1`, which kernel
-  `main` pins. *T028 (at F), the kernel category tasks, T105.*
+- **FR-022 — Releases.** Complete and release the common typed protocol with the first actual
+  finite Sets/Cardinals computation through the direct checked Lean client. The release locks the
+  matching lean-categories revision, generated interface, codecs and usable native binding, and is
+  published and pinned by the consumer. Exercise actual construction, cardinality, retained-value
+  continuation, empty manifest, malformed reply, process failure and close/restart, alongside the
+  contract tests for the advertised protocol facilities. No surface parser or full catalogue is
+  a prerequisite. Extend category interfaces on that contract as their actual domains demand;
+  release incompatible changes explicitly rather than silently changing the wire grammar.
 - **FR-023 — SDK logging.** The SDK MUST log to standard error each received and sent frame (by
   request ID, `op` and status), each handler start and end, and each export, suspension, resume and
   disposal (constitution RC17).
@@ -274,24 +284,23 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `lake build` passes, and `import Mathlib` elaborates through `lake env lean`. Mathlib reaches the
   workspace through the `lean_categories` requirement at `main`, whose lakefile requires `mathlib`
   at `master` (research R18). When a new image moves Mathlib, `main` moves with it. *Issue #12;
-  kernel T105, which pins `main` of this repository.*
-- **FR-027 — Published locks.** Every revision of this repository that a lean-cas-dsl branch locks
-  MUST exist on GitHub (constitution RC10). *Kernel T017.*
-- **FR-028 — Governing documents on both branches.** The constitution, `AGENTS.md`, `README.md`,
-  `CONTRIBUTING.md`, `.specify/` and `specs/` MUST be the same on `main` and on
-  `integration/kernel-v1-20261106`, apart from the lines that the protocol-2 material of the
-  branch requires in `AGENTS.md` and `README.md` (plan, "Source location"). *Every task of the
-  integration branch.*
-- **FR-029 — Language interface and help.** The exporter MUST write `api/language-interface.json`
-  and `api/language-help.md` from the kernel command `#cas_export_interface`, with the data-only
-  and preferred-route interfaces, and `api/kernel-service.md` and `api/README.md` MUST link them.
-  Neither file names a path outside the public catalogue and contract (constitution RC3, RC9;
-  research R10). *Kernel T101.*
-
+  cas-dsl T001–T003.*
+- **FR-027 — Published locks.** Every revision of this repository that cas-dsl consumes MUST be
+  published, compatible with the shared Lean/Mathlib tuple, and pinned in the consumer.
+- **FR-028 — Authoritative work.** Recover applicable existing implementation material from the
+  historical integration branch and local work into the current development line; preserve valid
+  code and resolve conflicting requirements against the current constitution. Do not maintain the
+  archived kernel branch as a parallel delivery target.
+- **FR-029 — Language interface and help.** Publish the public language interface and help
+  (`api/language-interface.json`, `api/language-help.md`), including data-only and preferred-route
+  interfaces, generated from the accepted catalogue and actual cas-dsl public language interface.
+  Link them from `api/kernel-service.md` and `api/README.md`. No private kernel paths or acceptance
+  answers are published. The surface-language-dependent export follows the first direct-runtime
+  release; it does not gate the first real computation.
 ### Key Entities
 
 - **Manifest**: backends and registrations of one leaf package, with preferred routes.
-- **Registration**: the triple `(operation, input, backend)`; an invocation port.
+- **Registration**: a category/version implementation’s exact `(operation, input, backend)` port and declared route designations.
 - **Category interface**: the generated view of one category (FR-014).
 - **Frame**: one length-prefixed JSON value on the leaf's standard streams.
 - **Scope**: the kernel-issued slots of one invocation or resume.
@@ -310,15 +319,16 @@ both admitted; a manifest with both registrations is admitted and the selection 
 - **SC-001**: Tier 1 contract tests run in under five minutes on the research container after the
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
 - **SC-002**: Every tier 1 run writes one log under `tests/logs/` and one timing record per test
-  to `tests/timing/records.jsonl`, with run, revision, environment and input.
+  to `tests/timing/records.jsonl`, with run, revision, environment and input. Raw logs and timing
+  files stay outside Git; use retained summaries only when they inform actual work.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no
   `api/` document contains a rule of FR-019.
 - **SC-005**: For each functor row of `api/declared-ports.json`, the field `structural` exists and
   equals the lean-categories row at the pinned revision.
-- **SC-006**: The kernel branch's lake manifest names the `v2.0.0` commit, kernel `main` names the
-  `v2.0.1` commit, and both commits exist on GitHub.
+- **SC-006**: The published release and pinned cas-dsl manifest agree and the direct Lean client
+  and actual first real leaf pass FR-022 on that shared tuple.
 - **SC-007**: In a container made from the research image, `lake build` and `lake env lean` with
   `import Mathlib` pass on `main`, and `lake-manifest.json` of `main` names the Mathlib revision
   that the image records.
@@ -329,9 +339,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
   repository does not implement kernel selection, admission or execution.
 - The catalogue exporter is `tools/export_api.py` with the adapters
   `tools/export_declared_ports.lean` and `tools/export_admission_addresses.lean` of this
-  repository; the language interface comes from the kernel's `CasTools/InterfaceExport.lean`
-  (research R10). Both run in a built kernel environment; their output is committed here.
-- The SDK language is Python; no other language SDK is part of this release (kernel T028).
+  repository. Generate catalogue data from the pinned actual lean-categories environment; generate
+  surface help from the real public language interface when available (research R10).
+- Reuse the Python SDK for the first Sage-backed leaf; the contract is language-neutral.
+  Other leaf engines use their suitable bindings; no mandatory provider language or host runtime.
 
-[KC]: https://github.com/dzackgarza/lean-cas-dsl/blob/main/.specify/memory/constitution.md
-[KR]: https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/001-categorical-research-language/contracts/computational-runtime.md
+[KC]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md
+[KR]: https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/execution.md

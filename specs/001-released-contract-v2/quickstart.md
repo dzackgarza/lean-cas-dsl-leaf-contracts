@@ -16,7 +16,7 @@ just test         # uv run --frozen pytest tests/contract
 ```
 
 Expected: every test in the [plan's contract-test table](plan.md#contract-tests) passes; one new
-file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`.
+file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These diagnostic files are local, not committed.
 
 ## User Story 1: a category implementation from this repository
 
@@ -42,3 +42,7 @@ lake exe cas-peer manifest tests/scenarios/two-providers.json
 ```
 
 Expected: both registrations are admitted by the decoder; the file has no priority field.
+
+The protocol peers establish framing and admission only. For release, run FR-022 with the actual
+cas-dsl direct Lean client and real finite Sets/Cardinals leaf at their owners. No surface parser
+is needed for that release.

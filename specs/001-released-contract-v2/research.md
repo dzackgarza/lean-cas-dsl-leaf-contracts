@@ -8,13 +8,13 @@ the untracked `python/cas_interfaces.py`); lean-cas-dsl `main` and its feature
 
 ## R1. Where the work lands
 
-**Decision**: tasks T003–T018 and T021 commit on `integration/kernel-v1-20261106` (Lean `v4.33.0`); T019
-releases `v2.0.0` there at kernel F; T020 merges into `main` with the kernel port of #90 and
-releases `v2.0.1` from `main`.
-**Source**: kernel `AGENTS.md`, "Source location"; kernel T352 (the #90 port) and T105.
-**Reason**: the consuming kernel tasks run on the kernel branch, which builds on Lean `v4.33.0`
-and requires this package through Lake. A `main` revision on the research-image toolchain does
-not build there.
+**Decision**: recover the useful protocol-2 material from `a0417b0`, the historical integration
+branch and local changes at the current contract owner, using one shared compatible Lean/Mathlib
+tuple. The old branch/release ordering was selected to serve the old kernel's pins; that consumer
+is now archived. There is no reason to port or complete that kernel before releasing this contract.
+**Source**: current [cas-dsl constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md)
+and its execution contract; RC10. The current direct Lean client and first real leaf are joint
+consumers of the initial freeze.
 
 ## R2. One protocol
 
@@ -75,6 +75,18 @@ uses the stratum names.
 
 ## R8. Category-indexed interface
 
+**Category-version encoding decision**: extend each flat registration with `category` (the
+`kind`/`id` identity in the existing category-interface design) and `version` (the nonnegative integer of its published
+supported domain). Keep operation/input/backend addresses and route designations unchanged.
+An engine can realize several categories and domains, so neither backend version nor operation
+identity alone identifies the supported category interface. Grouping registrations in new nested
+manifest objects would replace the existing addressing and decoding for no added mathematical
+information. Keep the explicit category/version metadata and check it against the generated
+interface, without a dispatch rank or backend-directed semantics. This is the intended pre-freeze
+schema change: the published snapshot does not yet contain `categoryInterfaces`, and its existing
+codec does not accept these fields. Update the owner schema, Lean codec,
+bindings, manifests, generated interface and negative admission tests together.
+
 **Decision**: keep the design of the local worktree: the generated key `categoryInterfaces`
 (`categoryInterfaceVersion: 1`) groups complete rows by declared owner; polymorphic families
 stay in `genericEntries`; `categoryConstructors` stays separate. `cas_interfaces.load_interfaces`
@@ -92,19 +104,16 @@ key `functors` and on each immediate functor action of a category interface, rea
 field `structural` of the lean-categories functor row.
 **Source**: research record "scaffolding" (field at `LeanCategories/Catalogue/Registry/Entry.lean:519`;
 exported only inside `registeredMetadata` by `tools/export_declared_ports.lean:103-115`); kernel
-plan, "Computational milestones" (order by structural functors).
+plan, "Computational milestones" (historical evidence; not a total implementation order).
 
-## R10. T101 language interface and help
+## R10. Language interface and help
 
-**Decision**: `tools/export_api.py` also runs the kernel command `#cas_export_interface` of
-`CasTools/InterfaceExport.lean` and writes its outputs to `api/language-interface.json` and
-`api/language-help.md`; `api/kernel-service.md` links them.
-**Source**: kernel T101 (publish the generated language interface and help through
-`CasTools/InterfaceExport.lean` and `api/kernel-service.md`); the command
-`#cas_export_interface JSON help HELP` (`CasTools/InterfaceExport.lean:13-18` on the kernel
-branch), which writes one JSON file and one help file at the paths that its caller names;
-constitution RC3 (a generated file is committed unchanged, so it is a file of its own that
-`api/kernel-service.md` links, not text inside that hand-written document).
+**Decision**: preserve the public interface/help exports of the previous plan, but generate them
+from the actual successor surface-language interface when that exists. The old command
+`#cas_export_interface` in `CasTools/InterfaceExport.lean` was an archived implementation choice,
+not a prerequisite for exporting typed category data. Export that data directly from the pinned
+accepted mathematical catalogue. Keep the public-only generated documentation and actual
+preferred-route interface. Do not invent a parser or reconstitute the old kernel to run an exporter.
 
 ## R11. Protocol peer
 
@@ -120,20 +129,19 @@ kernel engineers use it for kernel T017–T023 and T027. Scenario values are opa
 `uv run --frozen pytest tests/contract`. `tests/conftest.py` writes one log per run to
 `tests/logs/<UTC timestamp>-<short revision>.log` and appends one JSON line per test to
 `tests/timing/records.jsonl` with `run`, `revision`, `environment` (Python, Lean, host),
-`input` (test and scenario), and `setup_s`, `call_s`, `teardown_s`. Both are committed.
+`input` (test and scenario), and `setup_s`, `call_s`, `teardown_s`. Both are local diagnostics, not tracked artifacts. Retain useful summaries of observed costs only.
 **Source**: constitution RC17, RC18; kernel FR-043.
 
 ## R13. Release
 
-**Decision**: `v2.0.0` is the integration-branch commit of T019 after its regeneration;
-`pyproject.toml` version `2.0.0`. `v2.0.1` is the `main` commit of T020; it changes pins and
-generated provenance, not the protocol.
-**Source**: constitution RC10 (a release is cut on the branch whose toolchain its consumer
-builds on; the delivery release is on `main`); kernel T028 ("the release that leaf work consumes
-... at F") and plan, "Computational milestones" (the contract is released at F); kernel T105 (the
-delivery tuple on the image toolchain, with #90); kernel `AGENTS.md`, "Source location" (the
-kernel branch builds on Lean `v4.33.0` until T352); protocol major version 2 (runtime contract
-§3, `cas-computation/2`). The patch number of `v2.0.1` records that the protocol is unchanged.
+**Decision**: freeze the common typed protocol at the actual first finite Sets/Cardinals computation
+through the real Lean client and native leaf. Reuse the existing length-framed stdio protocol and
+Lean process handles; do not introduce a separate host or duplicate SDK. Test the advertised common
+protocol facilities, lifecycle and actual continuation before publishing and pinning the release.
+Later compatible category-domain additions do not require a new transport; incompatible changes
+require an explicit release. The old forced `v2.0.0` at kernel F / `v2.0.1` after T352 sequence is
+superseded. A tag alone does not establish a freeze.
+**Source**: RC10 and current cas-dsl execution contract; user-directed contract-first development.
 
 ## R14. Where tier 1 runs
 
@@ -148,7 +156,7 @@ modules `CasContract/Port.lean`, `Registration.lean` and `Failure.lean` import o
 (`Lean.Data.Json`, `Lean.Exception`) and each other; `AxiomAudit.lean` imports `CasContract` and
 Lean core. The package's `require lean_categories` (`lakefile.lean`) serves only the exporter
 adapters `tools/export_declared_ports.lean` and `tools/export_admission_addresses.lean`, which
-import `LeanCategories.Catalogue` and run in a built kernel environment (R10). So `lake build
+import `LeanCategories.Catalogue` and must run against the actual pinned mathematical environment (R10). So `lake build
 CasContract` and `lake build cas-peer` compile no Mathlib module; Lake still resolves
 `lean_categories` and its Mathlib in the workspace manifest.
 **Source**: the imports of those files and `lakefile.lean` on `main` and on
@@ -176,8 +184,8 @@ native constructor packets, as the `Option Bool` packet of R6 does. Every other 
 registered morphism or inclusion row applied to registered points. Four kinds use an upstream
 declaration that has its issue and its task, which the workstream of T021 finishes first in
 lean-categories, as a formalization author: subsets (#191, lean-categories 001 T013),
-binders (#190, T027), product legs (#187, T031) and element operations (#193, T005). No form needs
-a lean-categories declaration without an issue.
+binders (#190, T027), product legs (#187, T031) and element operations (#193, T005). The requirement is the actual accepted declaration for each demanded domain, not the existence
+of an issue. All ten forms remain due; only their actual dependencies precede a category workload.
 **Source**: issue #14 (evidence with the lean-categories rows at `3bc32d03`); constitution RC1,
 RC3, RC8; kernel spec FR-125; lean-cas-dsl-leaves `DEFECTS.md`, last three sections.
 

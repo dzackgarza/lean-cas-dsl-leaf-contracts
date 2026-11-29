@@ -10,7 +10,8 @@ fields, their validation and their states.
 | --- | --- | --- |
 | Manifest | `backends`, `registrations` | No other field |
 | Backend | `name`, `command`, `args` | `name` unique; `args` strings |
-| Registration | `operation`, `input`, `backend`, `preferredRoutes` | Addresses admitted by the catalogue; `backend` declared |
+| Registration | `operation`, `input`, `backend`, `preferredRoutes`, `category`, `version` | Exact port admitted at the declared category/version; `backend` declared |
+| Category identity | `kind`, `id` (strings) | Typed category identity of the planned generated view; version is a nonnegative integer of a published domain |
 | Preferred route | `name`, `receiver`, `route` | `route` nonempty; a surviving route of `name` on `receiver` |
 
 ## Generated category interface (`api/declared-ports.json`, key `categoryInterfaces`)
@@ -20,7 +21,7 @@ content below.
 
 | Content | Meaning |
 | --- | --- |
-| Identity | Typed `(kind, id)` of the category or derived expression |
+| Identity | Typed `(kind, id)` of the category or derived expression, its parameters and selected interface version/domain |
 | Object constructors | Object constructors with complete dependent signatures |
 | Morphism constructors | Morphism constructors with endpoints |
 | Operations | Operations at their actual domains, with input forms and result layouts |
@@ -50,7 +51,7 @@ never reissued in its process.
 
 The seven strata of FR-011. The outcome `unknown` of a decision is not a stratum (FR-012).
 
-## Test records
+## Local test records (not committed)
 
 | Record | Fields | Location |
 | --- | --- | --- |

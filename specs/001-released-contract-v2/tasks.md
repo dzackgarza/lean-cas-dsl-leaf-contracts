@@ -6,47 +6,29 @@
 
 ## Execution order
 
-The unchecked tasks are executed in the order of this file. The first unchecked task is the
-active task. `After` names the inputs that a task needs: tasks of this file, kernel tasks
-("kernel T0nn", and "kernel F" for the kernel readiness milestone) and lean-categories tasks by
-feature, ID and issue. `Consumer` names the lean-cas-dsl task that uses the result. The
-execution-order rule of the kernel task list governs these inputs (kernel constitution C16, C21):
-the workstream that needs an input does its task first, in the role that the task names, and
-returns. A task of this file that the kernel or a leaf needs is done by that workstream in the
-contract role of this repository. A task is done when its check passes; the check follows the
-check-route rule of lean-cas-dsl `CONTRIBUTING.md` (SPEC004).
+Task IDs are stable, not a total order. Follow the actual dependencies of the first selected
+category interfaces and the advertised protocol. Work with the current cas-dsl T001–T004 and the
+actual mathematical and computational owners. The contract and the initial checked direct Lean
+client and real leaf develop together. Neither a completed generic kernel nor the surface DSL
+nor advanced category data forms are prerequisites to the first real finite computation.
+Historical consumer identifiers in individual tasks below refer to the archived workload
+requirements, not active dependencies. All original substantive protocol checks remain due.
 
-Tasks T003–T018 and T021 are committed on `integration/kernel-v1-20261106` ([plan, source
-location](plan.md#source-location)). Each frame task changes the Lean codec, the SDK, the public
-document, both protocol peers and the contract test of that frame in one change; a codec without
-its test is not complete (constitution RC13). The contract tests run after `just setup`.
-
-Format: `- [ ] ID [P?] [Story] description`. **Files**, **Check**, **Acceptance**, **Consumer**
-and **After** follow each task.
+Each frame task changes the Lean codec, the native binding, public documentation and applicable
+real-process tests together. Run contract tests after `just setup`; preserve existing valid code.
+Use the current shared compatible tuple and publish the tested release before dependent work.
 
 ## Phase 1: Setup
 
-- [ ] T001 Publish the protocol-2 state that the kernel branch locks (FR-027). In the checkout
-  `~/.local/share/docker/volumes/sage-repos/_data/v1-integration-20261106/lean-cas-dsl-leaf-contracts`
-  (head `a0417b0`), read the diff of its 14 modified paths and the untracked
-  `python/cas_interfaces.py` against this plan; commit them on `integration/kernel-v1-20261106`
-  with a body that names what each path does; trash `.tmp/` (copies of the same paths and
-  bytecode) after its files are compared with the committed paths; push the branch.
-  **Files**: the 14 paths listed by `git status` there, `python/cas_interfaces.py`.
-  **Check**: `git merge-base --is-ancestor a0417b0 "$(git ls-remote origin
-  refs/heads/integration/kernel-v1-20261106 | cut -f1)"` succeeds and `git status --short` in the
-  checkout prints nothing.
-  **Acceptance**: GitHub resolves `a0417b0`. **Consumer**: kernel T017 (its lock exists).
-  **After**: none.
-- [ ] T002 Carry the governing documents and this feature to the integration branch (FR-028):
-  apply the commits of `main` that add `.specify/`, `.claude/skills/speckit-*`, the constitution,
-  `CONTRIBUTING.md`, the edits of `AGENTS.md` and `README.md`, and `specs/001-released-contract-v2/`.
-  **Files**: those paths.
-  **Check**: `git diff main integration/kernel-v1-20261106 -- .specify/memory AGENTS.md
-  CONTRIBUTING.md specs` shows only lines that the branch's protocol-2 material requires in
-  `AGENTS.md` and `README.md`.
-  **Acceptance**: the governing documents are the same on both branches. **Consumer**: every
-  later task. **After**: T001.
+- [ ] T001 Recover the applicable protocol-2 implementation at `a0417b0`, the historical
+  integration branch and any outstanding local work. Compare actual code with the current
+  contract and preserve valid changes. Do not reset or discard another workstream's modifications.
+  **Acceptance**: applicable work is available in a published revision; any superseded mechanism
+  is replaced against the actual contract, not carried forward merely because it existed.
+- [ ] T002 Reconcile recovered implementation, constitution, public spec and current plan on the
+  current contract development line (FR-028). **After**: T001. **Acceptance**: no old-kernel
+  dependency or conflicting protocol semantics remains operative; genuine existing checks remain.
+
 - [ ] T022 Move `main` to the Mathlib revision and the toolchain that the research image records
   (FR-026; research R18; issue #12). On `main`, set `lean-toolchain` to the toolchain of the image
   and run `lake update lean_categories`; repair in this repository each module that the new
@@ -55,8 +37,7 @@ and **After** follow each task.
   **Check**: in a container made from the image, `lake build` passes and `lake env lean` elaborates
   a file whose only line is `import Mathlib` (SC-007).
   **Acceptance**: `lake-manifest.json` names the Mathlib revision that the image records.
-  **Consumer**: the checkout check of the image (dzackgarza/sage#13); kernel T105, which pins
-  `main`. **After**: none.
+  **Consumer**: shared research image and cas-dsl T001–T003. **After**: none.
 
 ## Phase 2: Foundational
 
@@ -80,7 +61,7 @@ and **After** follow each task.
   `tests/leaves/immediate.py` and a test in which `cas-peer` drives `peer/protocol_peer.py`
   through its scenario.
   **Acceptance**: the run writes one log and one timing record per test and finishes in under five
-  minutes (SC-001, SC-002). **Consumer**: kernel T017 (protocol peer for its checks).
+  minutes (SC-001, SC-002); raw logs and timings stay outside Git. **Consumer**: kernel T017 (protocol peer for its checks).
   **After**: T002.
 
 ## Phase 3: User Story 2 and User Story 1 — the protocol frames
@@ -97,8 +78,9 @@ and **After** follow each task.
   **Acceptance**: the tests show a complete negotiation; a `ready` frame without `suspend-resume/2`
   gives `unavailable` with `incompatible_protocol` and no request; an extra feature string is
   accepted; an extra field is malformed. **Consumer**: kernel T017. **After**: T003.
-- [ ] T005 [US1] [US3] Manifest (FR-004; D2; issue #1). Make `backends`, `registrations`, `args`
-  and `preferredRoutes` required, reject every unknown field, keep the nonempty-route rule, and
+- [ ] T005 [US1] [US3] Manifest (FR-004; D2; issue #1). Make `backends`, `registrations`, `args`,
+  `preferredRoutes`, `category` and `version` required; implement the typed category-version
+  metadata and validate each exact port against its published domain (FR-004), reject every unknown field, keep the nonempty-route rule, and
   keep all-or-none admission of a manifest. Add the manifest of User Story 3, two registrations of
   one operation at one input form with different backends.
   **Files**: `CasContract/Registration.lean`, `api/manifest.md`, `api/manifest.schema.json`,
@@ -109,7 +91,7 @@ and **After** follow each task.
   `tests/scenarios/two-providers.json` with both registrations and no order between them; it
   rejects a field `priority`, a missing `registrations`, an empty `route`, and a manifest whose
   second registration is invalid, naming the field or row and admitting none of its registrations
-  (issue #1). **Consumer**: kernel T017, kernel T028. **After**: T004.
+  (issue #1); missing, unknown or inconsistent category/version also rejects all rows. **Consumer**: kernel T017, kernel T028. **After**: T004.
 - [ ] T006 [US2] Exact references and graph controls (FR-005). Complete the decoders of
   `inputRef`, `resultRef`, `scopeRef`, `$cas.project` and `$cas.apply` and the SDK `Proxy` and
   gateway checks.
@@ -206,8 +188,8 @@ and **After** follow each task.
 - [ ] T014 [US1] Exporter: category view and structural flag (FR-014, FR-015; D12, D13; research
   R8, R9). Complete `categoryInterfaces` with object and morphism constructors, operations at
   their domains, immediate functor actions and dependencies; write `structural` on each functor
-  row and functor action; regenerate with `just export-api` against the built kernel branch and
-  commit the unchanged output.
+  row and functor action; generate the category-version domains and typed registration addresses
+  from the pinned accepted declarations and selected public interfaces; commit generated output.
   **Files**: `tools/export_declared_ports.lean`, `tools/export_admission_addresses.lean`,
   `tools/export_api.py`, `api/README.md`; generated `api/declared-ports.json`,
   `api/extension-ports.json`.
@@ -237,7 +219,8 @@ and **After** follow each task.
   **Consumer**: kernel T028, kernel T185; the rows of the lean-cas-dsl-leaves category specs whose
   plans name contract T021 (column "Inputs before it"). **After**: T014; lean-categories
   `specs/001-catalogue-inputs-for-the-cas` T005 (#193), T013 (#191), T027 (#190) and T031 (#187),
-  done first in lean-categories as a formalization author.
+  completed at the mathematical owner for each demanded form. Do not wait for all ten forms
+  before releasing the first finite interface; all ten remain required for issue #14.
 - [ ] T015 [US1] SDK category helpers (FR-016, FR-024; D12). Complete `cas_interfaces.load_interfaces`
   with category, constructor, call and result access, explicit dependent descriptors and a
   category index built on first query; write `tests/leaves/sets_category.py`, an implementation of
@@ -251,7 +234,7 @@ and **After** follow each task.
   descriptors and the method functor (FR-017); a map request carries both image endpoints
   (FR-018); loading the interface builds no category entry before the first query (FR-024; timing
   record). **Consumer**: kernel T028, kernel T042, kernel T061, kernel T322, the kernel category
-  tasks. **After**: T021.
+  tasks. **After**: T014 and the applicable subset of T021.
 - [ ] T016 [US1] Author guidance (FR-021; D16). Index in `api/README.md` every document, generated
   file, SDK module and setup command that a leaf author needs; state in `README.md` and
   `AGENTS.md` the category implementation as the unit, registrations as ports, the leaf's control
@@ -262,84 +245,33 @@ and **After** follow each task.
   `api/` that it reads, `grep` finds its link in `api/README.md`.
   **Acceptance**: a public-only author finds every needed file from `api/README.md`.
   **Consumer**: kernel T028, the kernel category tasks. **After**: T015.
-- [ ] T017 [US1] Language interface and help (FR-029; research R10). Extend `tools/export_api.py`
-  to run `#cas_export_interface` of the kernel and write `api/language-interface.json` and
-  `api/language-help.md`, including data-only and preferred-route interfaces; link them from
-  `api/kernel-service.md` and `api/README.md`.
-  **Files**: `tools/export_api.py`, `api/kernel-service.md`, `api/README.md`; generated
-  `api/language-interface.json`, `api/language-help.md`.
-  **Check**: one `just export-api KERNEL` run against the kernel branch with kernel T101 produces
-  both files, and `grep -n -E '[A-Za-z]+/[A-Za-z]+\.lean|tests/acceptance|/home/|/repos/'
-  api/language-interface.json api/language-help.md` prints nothing.
-  **Acceptance**: the two files hold no path outside the public catalogue and contract.
-  **Consumer**: T018, T019 (the release at kernel F). **After**: T016; kernel T101.
-- [ ] T018 [US1] Public-only run (SC-003). In a fresh clone of the integration branch at the T017
-  commit, on a host path with no lean-cas-dsl checkout, run the quickstart.
-  **Files**: `specs/001-released-contract-v2/quickstart.md` when a command differs.
-  **Check**: every command of the quickstart passes in that clone.
-  **Acceptance**: the run log and timing records are committed. **Consumer**: the kernel category
-  tasks. **After**: T017.
+- [ ] T017 [US1] Publish generated public language interface and help (FR-029; R10), including
+  data-only and preferred-route interfaces. Reuse actual cas-dsl surface-language declarations
+  when available, not a dependency on the archived command. Link the generated files from the
+  public API docs. **Acceptance**: both files describe the actual public interface and contain
+  no private paths or acceptance answers. **After**: T016 and actual surface interface.
+- [ ] T018 [US1] Public-only run (SC-003). Run the category quickstart in a fresh checkout with no
+  kernel source. **Check**: every applicable quickstart command passes with the released native
+  binding and generated interface. **After**: T016 and the applicable initial forms of T021.
+  Peer tests establish the protocol, not mathematical correctness.
 
 ## Phase 5: Releases
 
-- [ ] T019 Release `v2.0.0` at kernel F (FR-022; research R13). Run `just export-api` against the
-  built kernel branch at F, commit the unchanged output, set `pyproject.toml` version `2.0.0`, run
-  tier 1, tag `v2.0.0`, push the branch and tag, and set the lock of this repository in the
-  `lake-manifest.json` of the lean-cas-dsl kernel branch to the tagged commit.
-  **Files**: generated `api/*.json`, `api/language-help.md`, `pyproject.toml`, `uv.lock`; the
-  `lake-manifest.json` of the lean-cas-dsl kernel branch.
-  **Check**: `git ls-remote --tags origin v2.0.0` names the tagged commit, and
-  `jq -r '.packages[] | select(.name == "cas_leaf_contracts") | .rev'` over the kernel branch's
-  `lake-manifest.json` prints the same commit (SC-006, first part).
-  **Acceptance**: `just test` passes on the tagged commit. **Consumer**: the kernel category tasks
-  and lean-cas-dsl-leaves 001 T003 (the release at kernel F).
-  **After**: T018; kernel F, which holds kernel T100 and T101.
-- [ ] T020 Merge into `main` and release `v2.0.1` (FR-022). Merge the integration branch into
-  `main`; keep `lean-toolchain` and the lean-categories requirement of `main`; run `lake update`;
-  build every module and `cas-peer`; run tier 1; run `just export-api` against the kernel ported
-  by #90 and commit the unchanged output; tag `v2.0.1`; push; close pull request #11 with a comment
-  that names the merge commit.
-  **Files**: `lean-toolchain`, `lakefile.lean`, `lake-manifest.json`, generated `api/*.json`,
-  `api/language-help.md`.
-  **Check**: `just test` passes on `main`, and `git ls-remote --tags origin v2.0.1` names a commit
-  of `main` (SC-006, the existence of the second commit).
-  **Acceptance**: the `v2.0.1` commit holds the regenerated output of the ported kernel.
-  **Consumer**: kernel T105, which pins `v2.0.1` in kernel `main` (SC-006, second part).
-  **After**: T019; kernel T352 (the port of #90).
+- [ ] T019 Freeze and publish the first actual typed contract (FR-022, SC-006). Use the compatible
+  shared tuple and the real first Sets/Cardinals leaf with cas-dsl's initial direct checked Lean
+  client. Execute every FR-022 acceptance case and all advertised common protocol tests. Generate
+  the interface from the pinned actual declarations; tag and publish the tested revision and pin it
+  in the consumer. **After**: T001–T016, T018, T022, the demanded initial forms of T021 and the real
+  first category/client work (concurrent with cas-dsl T002–T004).
+- [ ] T020 Complete the remaining demanded forms and publish compatible contract revisions as
+  needed; run all required tests on the shared tuple. **After**: T019 and each actual mathematical
+  dependency of T021; complete T017 when the public DSL is available. No automatic patch release.
 
-## Dependencies
+## Dependencies and consumers
 
-| Task | After |
-| --- | --- |
-| T001 | — |
-| T002 | T001 |
-| T022 | — |
-| T003 | T002 |
-| T004–T013 | each the previous task |
-| T014 | T013 |
-| T021 | T014; lean-categories `001-catalogue-inputs-for-the-cas` T005, T013, T027, T031 |
-| T015 | T021 |
-| T016 | T015 |
-| T017 | T016; kernel T101 |
-| T018 | T017 |
-| T019 | T018; kernel F |
-| T020 | T019; kernel T352 |
-
-## Kernel consumers
-
-| Kernel task | Tasks here |
-| --- | --- |
-| T017 | T001, T003, T004, T005 |
-| T018 | T006 |
-| T020 | T007 |
-| T021 | T007 |
-| T022 | T009 |
-| T023 | T010 |
-| T027 | T008 |
-| T028 | T005, T013, T014, T021, T015, T016 |
-| T042, T061, T322 | T013, T015 |
-| T100 | T012 |
-| the category tasks (V1 and V2) | T015, T016, T018, T019 |
-| T105 | T022, T020 |
-| T302, T113 | T011 |
-| T185 | T013, T021 |
+T003–T013 implement the common advertised protocol, with the actual local dependencies in their
+rows. T014–T016 supply the first generated interface and native binding. T021 is governed by its
+actual typed domains, not an unconditional prerequisite for all earlier interfaces. T018 tests
+public-only authorship. T019 is the joint contract/first category release, not a kernel-first
+readiness gate. All historical consumer requirements remain due at the actual category versions
+and cas-dsl mechanisms that use them.

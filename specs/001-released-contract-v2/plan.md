@@ -6,24 +6,21 @@
 
 ## Summary
 
-Release `cas-computation/2` with its SDK and a generated category-indexed interface. The
-protocol-2 material exists on `integration/kernel-v1-20261106` (revision `a0417b0`) and in an
-unpublished local worktree. This plan publishes it, completes every frame and rule that the
-kernel tasks consume, adds the generated category view with structural flags, removes legacy
-and route rules from the public documents, adds contract tests with a real leaf process and a
-real protocol peer, releases `v2.0.0` at kernel F, and merges the result into `main` as
-`v2.0.1` at kernel T105.
+Complete the existing `cas-computation/2` contract, generated typed category interfaces and
+usable native binding. Recover valid protocol-2 work from `a0417b0` and the historical
+integration branch without importing obsolete kernel architecture. Develop the real finite
+Sets/Cardinals leaf and direct checked Lean client concurrently with the contract. Freeze the
+common interface on that real computation, then extend supported domains using actual
+mathematical dependencies. Preserve every advertised protocol facility and issue #14.
 
 ## Technical Context
 
 **Language/Version**: Lean 4 (`CasContract`, `peer/Driver.lean`); Python 3.12 or later (SDK).
-**Toolchain pins**: the integration branch builds on Lean `v4.33.0` and the Mathlib of the
-kernel branch; `main` builds on the toolchain of the research image (`lean-toolchain` at
-`ef3771d`: `leanprover/lean4:v4.36.0-rc2`, lean-categories main lock), and follows the image
-(FR-026).
+**Toolchain pins**: one compatible tuple recorded by the research image and pinned accepted
+lean-categories revision (FR-026).
 **Primary Dependencies**: lean-categories (catalogue rows read by the exporter); `pydantic`
 (SDK frame models, locked in `uv.lock`); `pytest` (contract tests, dev dependency).
-**Storage**: committed files only: generated `api/*.json`, `tests/logs/`, `tests/timing/`.
+**Storage**: commit generated public `api/*.json`; retain raw logs and timing records outside Git.
 **Testing**: `just test` (tier 1, `uv run --frozen pytest tests/contract`), after
 `just setup` (`uv sync --frozen`, `lake build cas-peer`).
 **Target Platform**: Linux in the research container (constitution RC16).
@@ -52,25 +49,16 @@ revision.
 | RC17–RC18 | `tests/conftest.py` writes logs and timing records; FR-023 adds SDK logs. |
 | RC20 | FR-024 defers the category index. |
 
-Gate result: pass. No violation needs a justification.
+These are intended design obligations, not a claim that the implementation has passed them.
 
 ## Source location
 
-The kernel branch `integration/kernel-v1-20261106` of lean-cas-dsl builds on Lean `v4.33.0` and
-locks this repository at `a0417b0` of the branch of the same name. The kernel tasks that consume
-this feature (T017–T023, T027, T028, T042, T061, T100, T101, T113, T302, T322) run on that kernel branch before its port
-to the research image (kernel issue #90, completed at kernel T352). Source: kernel `AGENTS.md`,
-"Source location"; kernel `tasks.md`, T105.
-
-Decision: the contract work of tasks T003–T018 and T021 is committed on
-`integration/kernel-v1-20261106` of this repository, which the kernel branch consumes. The
-governing documents (constitution, `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `specs/`) are
-the same on both branches; an edit to one is committed on both. Task T019 releases `v2.0.0` on
-that branch at kernel F, after kernel T100 and T101, as the release of the publication of kernel
-T028, for the leaf work of the computational milestones, the kernel category tasks. Task T020 merges
-the branch into `main` on the toolchain of `main` with the kernel port of #90 (kernel T352) and
-releases `v2.0.1` on `main`, the delivery release. Source: the kernel rule that both kernel branches carry the same governing
-documents; the delivery-inputs policy (latest main at delivery).
+Use the current contract repository and the successor `cas-dsl`. The old integration branch
+is a source of implementation material, not a mandatory delivery line. Recover its applicable
+work at T001–T002, resolving conflicts on the current shared compatible Lean/Mathlib tuple (T022).
+Generate typed category data from actual accepted lean-categories declarations, independently
+of the existence of a surface parser. Coordinate T019 with cas-dsl T002–T004 and the actual first
+leaf, not with any archived kernel readiness milestone.
 
 ## Requirement map
 
@@ -94,14 +82,14 @@ Each row names the files that change and the generator of each generated file.
 | FR-019 | `api/kernel-service.md`, `api/README.md`, `api/wire-examples.md` | — |
 | FR-020 | `peer/Driver.lean`, `lakefile.lean` (executable `cas-peer`), `peer/protocol_peer.py`, `peer/leaves.json`, `peer/README.md` | — |
 | FR-021 | `api/README.md`, `README.md` | — |
-| FR-022 | `lean-toolchain`, `lake-manifest.json`, `lakefile.lean`, `pyproject.toml`, `uv.lock` | `lake-manifest.json`: `lake update` at the merge only |
+| FR-022 | `lean-toolchain`, `lake-manifest.json`, `lakefile.lean`, `pyproject.toml`, `uv.lock` | `lake-manifest.json`: `lake update` for the compatible tuple |
 | FR-023 | `python/cas_session.py` (logger to standard error) | — |
 | FR-026 | `lean-toolchain`, `lake-manifest.json` on `main` | `lake-manifest.json`: `lake update lean_categories` |
-| FR-027 | the 14 paths of the local worktree and `python/cas_interfaces.py`, on `integration/kernel-v1-20261106` | — |
-| FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on `integration/kernel-v1-20261106` | — |
+| FR-027 | applicable recovered protocol changes and `python/cas_interfaces.py` | — |
+| FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on the current development line | — |
 | FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: `just export-api KERNEL` |
 | FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api KERNEL` |
-| Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | `tests/logs/*.log`, `tests/timing/records.jsonl`: each test run |
+| Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | local logs/timing: each test run, not tracked |
 
 ## Contract tests
 
@@ -129,8 +117,8 @@ outcomes that it expects. Neither peer computes mathematics; scenario values are
 
 ## Disagreements with the kernel-side design
 
-The kernel constitution and the kernel runtime contract govern. Each row names the edit and the
-task that makes it.
+These are historical findings against the archived implementation. The current constitutions
+and execution contract govern the fixes; historical task references identify provenance only.
 
 | ID | This repository now | Kernel-side design | Edit | Task |
 | --- | --- | --- | --- | --- |
@@ -146,7 +134,7 @@ task that makes it.
 | D10 | An undefined "producer receipt" that establishes execution (`api/kernel-service.md:110-111`; `api/wire-examples.md:1388`) | Receipts are kernel-internal records (runtime §2) | Replace by "the kernel's retained occurrence of the executed action" | T013 |
 | D11 | Restated catalogue mathematics pinned to two lean-categories revisions (`api/wire-examples.md:949`, `:1007`) | The interface is generated (kernel C23) | Replace with links to generated rows | T013 |
 | D12 | The unit is the port (`README.md:19`; `AGENTS.md:89`); no category view on either published branch | Generated category-indexed interface (kernel C23, T028) | Publish the category view and its SDK helpers | T014, T015 |
-| D13 | `structural` only inside `entries[*].registeredMetadata` (research record, scaffolding) | Structural flag needed to order the milestones (kernel plan) | Export `structural` as a field of each functor row | T014 |
+| D13 | `structural` only inside `entries[*].registeredMetadata` (research record, scaffolding) | Structural flag retains the declared mathematical distinction; it does not determine a serial work order | Export `structural` as a field of each functor row | T014 |
 | D14 | No decision reply grammar for predicates | Kernel T302 gives a predicate or property reply three values, with `unknown` an outcome of its own, and T113 decides equality by a published predicate (kernel C6, C13); the kernel admits a property reply as an `Option Bool` packet | State the `Option Bool` packet for every decision reply (FR-012) | T011 |
 | D15 | The kernel branch pins `a0417b0`, which GitHub does not have | A consumer pin must exist (RC10) | Publish the branch | T001 |
 | D16 | Ownership table: `lean-cas-dsl-leaves` depends on "nothing" (`AGENTS.md`, table) | A leaf's software dependency on the SDK is actual (kernel C23) | Table row: depends on this contract | T016 |
@@ -154,15 +142,16 @@ task that makes it.
 
 ## Merge and release
 
-1. T001 publishes `a0417b0` and the local worktree changes on the integration branch; T022
-   moves `main` to the Mathlib revision and toolchain of the research image (FR-026).
-2. T003–T018 and T021 land on the integration branch; the kernel branch consumes each revision.
-3. T019, at kernel F: `just export-api` against the built kernel branch, the unchanged output
-   committed, `pyproject.toml` version `2.0.0`, tag `v2.0.0`. The kernel branch pins it.
-4. T020, after kernel T352 and before kernel T105: merge into `main`; `lean-toolchain` and
-   lean-categories take the values of `main`; `lake update` regenerates `lake-manifest.json`;
-   every module builds; tier 1 passes; `just export-api` against the ported kernel; tag `v2.0.1`.
-   Pull request #11 is the record of this merge. Kernel T105 pins `v2.0.1` in kernel `main`.
+1. Recover existing protocol-2 changes (T001–T002), establish the shared tuple (T022), and
+   complete and exercise the advertised frames (T003–T013).
+2. Generate the initial accepted category interfaces and versioned domains (T014); provide the
+   first usable binding and public-only author path (T015–T016, T018). Add the forms of T021
+   when their actual domains are needed, including any needed for the first finite workload.
+3. With the actual first finite Sets/Cardinals leaf and direct Lean client, execute FR-022.
+   Publish the tested release (T019), pin it in cas-dsl, and use that contract for further work.
+4. Extend the actual selected domains, complete all ten forms of T021, publish public DSL help
+   (T017), and test/publish compatible revisions as needed (T020). No mandatory second branch,
+   artificial patch release, or archived-kernel dependency.
 
 ## Project Structure
 
@@ -189,7 +178,7 @@ api/{README,manifest,kernel-service,python-sdk,wire-examples}.md
 api/{manifest,deferred}.schema.json, api/{declared,extension}-ports.json
 tools/{export_api.py,export_declared_ports.lean,export_admission_addresses.lean}
 peer/{Driver.lean,protocol_peer.py,leaves.json,README.md}
-tests/{conftest.py,contract/,leaves/,scenarios/,logs/,timing/}
+tests/{conftest.py,contract/,leaves/,scenarios/}
 ```
 
 **Structure Decision**: one library repository. `peer/` is published for kernel engineers;
@@ -197,4 +186,4 @@ tests/{conftest.py,contract/,leaves/,scenarios/,logs/,timing/}
 
 ## Complexity Tracking
 
-No constitution violation needs a justification.
+Use the existing transport and native bindings; do not build a second host or protocol.
