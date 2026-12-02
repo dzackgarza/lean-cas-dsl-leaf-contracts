@@ -1,13 +1,17 @@
 
+[private]
 default:
     @just --list
 
+[private]
 test-commit:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-commit
 
+[private]
 test-push:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-push
 
+[private]
 test-ci:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
 
@@ -15,10 +19,12 @@ test-ci:
 _lean-axiom-audit:
     @lake build AxiomAudit
 
+[private]
 export-api *args:
     @python3 tools/export_api.py {{args}}
 
 [doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
 setup-openmath-os:
     #!/usr/bin/env bash
     set -euo pipefail
