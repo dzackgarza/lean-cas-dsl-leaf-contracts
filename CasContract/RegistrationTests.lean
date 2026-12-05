@@ -61,4 +61,57 @@ private def expressions : Array CategoryExpr := #[
       (replacement.toList.map fun v => (key, v)))
     let bad := Json.mkObj ((root.toList.filter (·.1 != "registrations")) ++
       [("registrations", .arr #[rows[0]!, changed])])
-    require (!(Manifest.parse bad).isOk) s!"accepted malformed second registration: {bad.compress}"
+    let .error reason := Manifest.parse bad
+      | throw (IO.userError s!"accepted malformed second registration: {bad.compress}")
+    require (reason.startsWith "registrations[1]: ")
+      s!"the decoder did not name the malformed second registration: {reason}"
+  let rejection (bad : Json) : IO String := do
+    let .error reason := Manifest.parse bad
+      | throw (IO.userError s!"accepted malformed manifest: {bad.compress}")
+    return reason
+  let rootWithout (key : String) : List (String × Json) := root.toList.filter (·.1 != key)
+  let rowWithout (key : String) : List (String × Json) := fields.toList.filter (·.1 != key)
+  let withRow (row : Json) : Json := Json.mkObj (rootWithout "registrations" ++
+    [("registrations", .arr #[rows[0]!, row])])
+  let unexpectedRoot ← rejection (Json.mkObj (root.toList ++ [("priority", toJson (1 : Nat))]))
+  require (unexpectedRoot.endsWith "`priority`")
+    s!"the decoder did not name the unknown root field: {unexpectedRoot}"
+  let missingRoot ← rejection (Json.mkObj (rootWithout "registrations"))
+  require (missingRoot.endsWith "`registrations`")
+    s!"the decoder did not name the missing root field: {missingRoot}"
+  let unexpectedRow ← rejection (withRow (Json.mkObj (fields.toList ++
+    [("priority", toJson (1 : Nat))])))
+  require (unexpectedRow.startsWith "registrations[1]: " && unexpectedRow.endsWith "`priority`")
+    s!"the decoder did not name the unknown field of the second registration: {unexpectedRow}"
+  let missingRow ← rejection (withRow (Json.mkObj (rowWithout "preferredRoutes")))
+  require (missingRow.startsWith "registrations[1]: " &&
+    missingRow.endsWith "`preferredRoutes`")
+    s!"the decoder did not name the missing field of the second registration: {missingRow}"
+  let emptyRouteJson : Json := Json.mkObj [("name", toJson "cardinality"),
+    ("receiver", toJson "cat.sets"), ("route", .arr #[])]
+  let emptyRoute ← rejection (withRow (Json.mkObj (rowWithout "preferredRoutes" ++
+    [("preferredRoutes", .arr #[emptyRouteJson])])))
+  require (emptyRoute.startsWith "registrations[1]: preferredRoutes[0]: " &&
+    emptyRoute.endsWith "the field `route` must be nonempty")
+    s!"the decoder did not reject the empty route of the second registration: {emptyRoute}"
+  let backendJson (name command : String) : Json :=
+    Json.mkObj [("name", toJson name), ("command", toJson command), ("args", .arr #[])]
+  let duplicated ← parseJson (Json.mkObj [("backends", .arr #[backendJson "peer" "python3",
+    backendJson "peer" "second"]), ("registrations", .arr #[])]).compress
+  let .error duplicateReason := Manifest.parse duplicated
+    | throw (IO.userError "accepted a duplicate backend name")
+  require (duplicateReason.startsWith "backends[1]: ")
+    s!"the decoder did not name the duplicate backend: {duplicateReason}"
+  let threeBackends : Array Json := #[backendJson "peer" "python3",
+    backendJson "second" "second", backendJson "peer" "third"]
+  let repeated ← parseJson (Json.mkObj [("backends", .arr threeBackends),
+    ("registrations", .arr #[])]).compress
+  let .error repeatedReason := Manifest.parse repeated
+    | throw (IO.userError "accepted a duplicate backend name")
+  require (repeatedReason.startsWith "backends[2]: ")
+    s!"the decoder did not name the third backend: {repeatedReason}"
+  let badCategoryRow := Json.mkObj (rowWithout "category" ++ [("category", toJson "cat.sets")])
+  let firstBad ← rejection (Json.mkObj (rootWithout "registrations" ++
+    [("registrations", .arr #[badCategoryRow, rows[0]!])]))
+  require (firstBad.startsWith "registrations[0]: ")
+    s!"the decoder did not name the first registration: {firstBad}"
