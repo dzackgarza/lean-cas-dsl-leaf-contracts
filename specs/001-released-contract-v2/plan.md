@@ -83,8 +83,8 @@ Each row names the files that change and the generator of each generated file.
 | FR-021 | `api/README.md`, `README.md` | — |
 | FR-022 | `lean-toolchain`, `lake-manifest.json`, `lakefile.lean`, `pyproject.toml`, `uv.lock` | `lake-manifest.json`: `lake update` for the compatible tuple |
 | FR-023 | `python/cas_session.py` (logger to standard error) | — |
-| FR-026 | `lean-toolchain`, `lake-manifest.json` on `main` | `lake-manifest.json`: `lake update lean_categories` |
-| FR-027 | applicable recovered protocol changes and `python/cas_interfaces.py` | — |
+| FR-026 | `lean-toolchain`, `lake-manifest.json` on `main`, `.github/workflows/ci.yml` for SC-007 | `lake-manifest.json`: `lake update lean_categories` |
+| FR-027 | T019 and T020 publish the compatible tested contract; cas-dsl pins each consumed revision | cas-dsl `lake-manifest.json` |
 | FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on the current development line | — |
 | FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: generated from the actual successor public language declarations once those exist (T017), not from the declaration-only exporter |
 | FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api` with the actual accepted declaration/layout metadata and checked port publication when available |

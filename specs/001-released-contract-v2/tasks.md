@@ -33,7 +33,8 @@ Use the current shared compatible tuple and publish the tested release before de
   (FR-026; research R18; issue #12). On `main`, set `lean-toolchain` to the toolchain of the image
   and run `lake update lean_categories`; repair in this repository each module that the new
   Mathlib breaks, with its statement unchanged; close #12 with a comment that names the commit.
-  **Files**: `lean-toolchain`, `lake-manifest.json`, the modules that the update breaks.
+  **Files**: `lean-toolchain`, `lake-manifest.json`, `.github/workflows/ci.yml`, the modules that
+  the update breaks.
   **Check**: in a container made from the image, `lake build` passes and `lake env lean` elaborates
   a file whose only line is `import Mathlib` (SC-007).
   **Acceptance**: `lake-manifest.json` names the Mathlib revision that the image records.
@@ -259,10 +260,13 @@ Use the current shared compatible tuple and publish the tested release before de
   shared tuple and the real first Sets/Cardinals leaf with cas-dsl's initial direct checked Lean
   client. Execute every FR-022 acceptance case and all advertised common protocol tests. Generate
   the interface from the pinned actual declarations; tag and publish the tested revision and pin it
-  in the consumer. **After**: T001–T016, T018, T022, the demanded initial forms of T021 and the real
+  in the consumer (FR-027). Recheck SC-007 on the release tuple if the image or lock changed
+  since the last successful SC-007 run. **After**: T001–T016, T018, T022, the demanded initial forms of T021 and the real
   first category/client work (concurrent with cas-dsl T002–T004).
 - [ ] T020 Complete the remaining demanded forms and publish compatible contract revisions as
-  needed; run all required tests on the shared tuple. **After**: T019 and each actual mathematical
+  needed; run all required tests on the shared tuple, recheck SC-007 whenever the image or lock
+  changes, and pin the tested published revision in each consuming cas-dsl revision (FR-027).
+  **After**: T019 and each actual mathematical
   dependency of T021; complete T017 when the public DSL is available. No automatic patch release.
 
 ## Dependencies and consumers
