@@ -246,6 +246,12 @@ outside Git and compact durable measurements where they support actual fixes.
 Do not build telemetry, archival integrity or logging machinery in place of
 contract delivery.
 
+### RC18. Timing
+
+Measure actual setup, computation and nested work when diagnosing performance.
+Use the measured environment, input and revision; keep compact comparable
+results. Raw run logs and timing JSONL do not belong in the repository.
+
 ### RC19. Timing triage
 
 Optimize the actual dominant cost; preserve fast focused feedback and the
@@ -281,6 +287,6 @@ invariants. Contract development and the first real category versions proceed
 together; subsequent work follows actual categorical and contract dependencies,
 not a serial kernel-first task order.
 
-**Version**: 4.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
+**Version**: 4.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

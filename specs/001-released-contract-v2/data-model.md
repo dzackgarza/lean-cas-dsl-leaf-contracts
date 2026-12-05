@@ -148,3 +148,4 @@ The seven strata of FR-011. The outcome `unknown` of a decision is not a stratum
 | Record | Fields | Location |
 | --- | --- | --- |
 | Run log | every frame and SDK log line of the run | `tests/logs/<timestamp>-<rev>.log` |
+| Timing record | `run`, `revision`, `environment`, `input`, `setup_s`, `call_s`, `teardown_s` | `tests/timing/records.jsonl` |

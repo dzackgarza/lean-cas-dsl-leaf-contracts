@@ -51,17 +51,17 @@ Use the current shared compatible tuple and publish the tested release before de
   the first difference; `cas-peer manifest PATH` decodes a manifest. Write `peer/protocol_peer.py`
   and `peer/leaves.json`: an SDK leaf whose replies come from the scenario file given as its
   argument. Write `tests/leaves/immediate.py`, an SDK leaf that negotiates and answers one
-  immediate request. Write `tests/conftest.py`, which writes `tests/logs/<UTC>-<rev>.log`
-  (research R12).
+  immediate request. Write `tests/conftest.py`, which writes `tests/logs/<UTC>-<rev>.log` and
+  appends one record per test to `tests/timing/records.jsonl` (research R12).
   **Files**: `pyproject.toml`, `uv.lock`, `justfile`, `.github/workflows/ci.yml`,
   `lakefile.lean`, `peer/Driver.lean`, `peer/protocol_peer.py`, `peer/leaves.json`,
   `peer/README.md`, `tests/conftest.py`, `tests/leaves/immediate.py`, `tests/contract/test_peer.py`,
-  `tests/logs/`.
+  `tests/logs/`, `tests/timing/records.jsonl`.
   **Check**: `just setup && just test` runs a test that negotiates between `cas-peer` and
   `tests/leaves/immediate.py` and a test in which `cas-peer` drives `peer/protocol_peer.py`
   through its scenario.
-  **Acceptance**: the run writes one log and finishes in under five minutes (SC-001, SC-002); raw
-  logs stay outside Git. **Consumer**: kernel T017 (protocol peer for its checks).
+  **Acceptance**: the run writes one log and one timing record per test and finishes in under five
+  minutes (SC-001, SC-002); raw logs and timings stay outside Git. **Consumer**: kernel T017 (protocol peer for its checks).
   **After**: T002.
 
 ## Phase 3: User Story 2 and User Story 1 — the protocol frames

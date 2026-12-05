@@ -316,8 +316,9 @@ both admitted; a manifest with both registrations is admitted and the selection 
 
 - **SC-001**: Tier 1 contract tests run in under five minutes on the research container after the
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
-- **SC-002**: Every tier 1 run writes one log under `tests/logs/`. Raw logs stay outside Git; use
-  retained summaries only when they inform actual work.
+- **SC-002**: Every tier 1 run writes one log under `tests/logs/` and one timing record per test
+  to `tests/timing/records.jsonl`, with run, revision, environment and input. Raw logs and timing
+  files stay outside Git; use retained summaries only when they inform actual work.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no
