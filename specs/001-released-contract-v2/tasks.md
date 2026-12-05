@@ -29,7 +29,7 @@ Use the current shared compatible tuple and publish the tested release before de
   current contract development line (FR-028). **After**: T001. **Acceptance**: no old-kernel
   dependency or conflicting protocol semantics remains operative; genuine existing checks remain.
 
-- [ ] T022 Move `main` to the Mathlib revision and the toolchain that the research image records
+- [X] T022 Move `main` to the Mathlib revision and the toolchain that the research image records
   (FR-026; research R18; issue #12). On `main`, set `lean-toolchain` to the toolchain of the image
   and run `lake update lean_categories`; repair in this repository each module that the new
   Mathlib breaks, with its statement unchanged; close #12 with a comment that names the commit.
