@@ -102,12 +102,23 @@ def test_registration_requires_declared_backend(run_peer, root, tmp_path):
 
 
 def test_bad_second_registration_admits_nothing(run_peer, root):
-    result = run_peer("manifest", root / "tests/scenarios/manifest-malformed-second.json")
+    result = run_peer("manifest", root / "tests/scenarios/manifest-invalid-second.json")
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[1]" in summary["message"]
+
+
+def test_malformed_document_is_not_semantic(run_peer, tmp_path):
+    path = tmp_path / "truncated.json"
+    path.write_text('{"backends": [', encoding="utf-8")
+    result = run_peer("manifest", path)
     assert result.returncode != 0, result.stdout + result.stderr
     summary = json.loads(result.stdout)
     assert summary["status"] == "error" and summary["stratum"] == "malformed"
     assert summary["registrations"] == []
-    assert "input" in summary["message"] or "registrations[1]" in summary["message"]
+
 
 @pytest.mark.parametrize(("field", "value"), [
     ("category", "cat.sets"),
