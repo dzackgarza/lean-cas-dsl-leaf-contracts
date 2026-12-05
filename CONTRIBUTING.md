@@ -48,10 +48,9 @@ leaf computes.
 directly, or replaces the framed connection with an in-memory stub. Replacement: the test starts
 the leaf process and the protocol peer and exchanges length-framed JSON over their pipes.
 
-**TST002 — Measure actual work (RC17, RC18).** Defective: logging and timing
-records become prerequisites to mathematical or contract delivery. Replacement:
-keep useful raw logs outside Git and compact evidence-backed measurements of
-actual costs.
+**TST002 — Measure actual work (RC17).** Defective: logging records become
+prerequisites to mathematical or contract delivery. Replacement: keep useful raw
+logs outside Git and compact evidence-backed measurements of actual costs.
 
 ## Documents (DOC)
 

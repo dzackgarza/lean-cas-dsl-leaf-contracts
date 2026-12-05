@@ -20,7 +20,7 @@ mathematical dependencies. Preserve every advertised protocol facility and issue
 lean-categories revision (FR-026).
 **Primary Dependencies**: lean-categories (catalogue rows read by the exporter); `pydantic`
 (SDK frame models, locked in `uv.lock`); `pytest` (contract tests, dev dependency).
-**Storage**: commit generated public `api/*.json`; retain raw logs and timing records outside Git.
+**Storage**: commit generated public `api/*.json`; retain raw logs outside Git.
 **Testing**: `just test` (tier 1, `uv run --frozen pytest tests/contract`), after
 `just setup` (`uv sync --frozen`, `lake build cas-peer`).
 **Target Platform**: Linux in the research container (constitution RC16).
@@ -46,8 +46,7 @@ revision.
 | RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the latest Mathlib of the image. |
 | RC12–RC13 | Contract tests run real processes over real pipes; no mock. |
 | RC14 | `CONTRIBUTING.md` holds the lessons of the disagreements below. |
-| RC17–RC18 | `tests/conftest.py` writes logs and timing records; FR-023 adds SDK logs. |
-| RC20 | FR-024 defers the category index. |
+| RC17 | `tests/conftest.py` writes logs; FR-023 adds SDK logs. |
 
 These are intended design obligations, not a claim that the implementation has passed them.
 
@@ -77,7 +76,7 @@ Each row names the files that change and the generator of each generated file.
 | FR-012 | `CasContract/Port.lean` (`Option Bool` decision packet), `python/cas_session.py` (decision packet helper), `api/python-sdk.md`, `api/kernel-service.md` | — |
 | FR-013 | `python/cas_session.py` (`invoke_routine`), `api/python-sdk.md` | — |
 | FR-014, FR-015 | `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the shared checked publication probe, `tools/export_api.py`, `api/README.md` | `api/declared-ports.json`, `api/extension-ports.json`: `just export-api` with the applicable `--import` and `--output`; add `--admission-probe PATH` in the compatible built workspace for actual checked ports |
-| FR-016, FR-024 | `python/cas_interfaces.py`, `api/python-sdk.md` | — (derives its view from the generated JSON at load time) |
+| FR-016 | `python/cas_interfaces.py`, `api/python-sdk.md` | — (derives its view from the generated JSON at load time) |
 | FR-017, FR-018 | `api/manifest.md`, `api/wire-examples.md`; contract tests in `tests/contract/` | — |
 | FR-019 | `api/kernel-service.md`, `api/README.md`, `api/wire-examples.md` | — |
 | FR-020 | `peer/Driver.lean`, `lakefile.lean` (executable `cas-peer`), `peer/protocol_peer.py`, `peer/leaves.json`, `peer/README.md` | — |
@@ -89,7 +88,7 @@ Each row names the files that change and the generator of each generated file.
 | FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on the current development line | — |
 | FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: generated from the actual successor public language declarations once those exist (T017), not from the declaration-only exporter |
 | FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api` with the actual accepted declaration/layout metadata and checked port publication when available |
-| Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | local logs/timing: each test run, not tracked |
+| Tests (RC12–RC17) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | local logs: each test run, not tracked |
 
 ## Contract tests
 

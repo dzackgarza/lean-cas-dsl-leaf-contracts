@@ -152,14 +152,12 @@ scenario with the codecs of `CasContract.Port`; it tests the SDK and the example
 kernel engineers use it for kernel T017–T023 and T027. Scenario values are opaque JSON.
 **Source**: kernel C22 ("a protocol peer or an empty set of registrations"); constitution RC13.
 
-## R12. Test harness, logs and timing
+## R12. Test harness and logs
 
 **Decision**: `pytest` as a dev dependency in `pyproject.toml`, run by
 `uv run --frozen pytest tests/contract`. `tests/conftest.py` writes one log per run to
-`tests/logs/<UTC timestamp>-<short revision>.log` and appends one JSON line per test to
-`tests/timing/records.jsonl` with `run`, `revision`, `environment` (Python, Lean, host),
-`input` (test and scenario), and `setup_s`, `call_s`, `teardown_s`. Both are local diagnostics, not tracked artifacts. Retain useful summaries of observed costs only.
-**Source**: constitution RC17, RC18; kernel FR-043.
+`tests/logs/<UTC timestamp>-<short revision>.log`. The log is a local diagnostic, not a tracked artifact.
+**Source**: constitution RC17; kernel FR-043.
 
 ## R13. Release
 

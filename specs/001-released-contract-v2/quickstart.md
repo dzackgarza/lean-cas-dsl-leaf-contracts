@@ -16,7 +16,7 @@ just test         # uv run --frozen pytest tests/contract
 ```
 
 Expected: every test in the [plan's contract-test table](plan.md#contract-tests) passes; one new
-file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These diagnostic files are local, not committed.
+file under `tests/logs/`. This diagnostic file is local, not committed.
 
 ## User Story 1: a category implementation from this repository
 

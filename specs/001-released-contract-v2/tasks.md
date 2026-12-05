@@ -51,17 +51,17 @@ Use the current shared compatible tuple and publish the tested release before de
   the first difference; `cas-peer manifest PATH` decodes a manifest. Write `peer/protocol_peer.py`
   and `peer/leaves.json`: an SDK leaf whose replies come from the scenario file given as its
   argument. Write `tests/leaves/immediate.py`, an SDK leaf that negotiates and answers one
-  immediate request. Write `tests/conftest.py`, which writes `tests/logs/<UTC>-<rev>.log` and
-  appends one record per test to `tests/timing/records.jsonl` (research R12).
+  immediate request. Write `tests/conftest.py`, which writes `tests/logs/<UTC>-<rev>.log`
+  (research R12).
   **Files**: `pyproject.toml`, `uv.lock`, `justfile`, `.github/workflows/ci.yml`,
   `lakefile.lean`, `peer/Driver.lean`, `peer/protocol_peer.py`, `peer/leaves.json`,
   `peer/README.md`, `tests/conftest.py`, `tests/leaves/immediate.py`, `tests/contract/test_peer.py`,
-  `tests/logs/`, `tests/timing/records.jsonl`.
+  `tests/logs/`.
   **Check**: `just setup && just test` runs a test that negotiates between `cas-peer` and
   `tests/leaves/immediate.py` and a test in which `cas-peer` drives `peer/protocol_peer.py`
   through its scenario.
-  **Acceptance**: the run writes one log and one timing record per test and finishes in under five
-  minutes (SC-001, SC-002); raw logs and timings stay outside Git. **Consumer**: kernel T017 (protocol peer for its checks).
+  **Acceptance**: the run writes one log and finishes in under five minutes (SC-001, SC-002); raw
+  logs stay outside Git. **Consumer**: kernel T017 (protocol peer for its checks).
   **After**: T002.
 
 ## Phase 3: User Story 2 and User Story 1 — the protocol frames
@@ -221,19 +221,17 @@ Use the current shared compatible tuple and publish the tested release before de
   `specs/001-catalogue-inputs-for-the-cas` T005 (#193), T013 (#191), T027 (#190) and T031 (#187),
   completed at the mathematical owner for each demanded form. Do not wait for all ten forms
   before releasing the first finite interface; all ten remain required for issue #14.
-- [ ] T015 [US1] SDK category helpers (FR-016, FR-024; D12). Complete `cas_interfaces.load_interfaces`
-  with category, constructor, call and result access, explicit dependent descriptors and a
-  category index built on first query; write `tests/leaves/sets_category.py`, an implementation of
-  `cat.sets` operations that builds every request and reply with these helpers and returns opaque
-  scenario data.
+- [ ] T015 [US1] SDK category helpers (FR-016; D12). Complete `cas_interfaces.load_interfaces`
+  with category, constructor, call and result access, and explicit dependent descriptors; write
+  `tests/leaves/sets_category.py`, an implementation of `cat.sets` operations that builds every
+  request and reply with these helpers and returns opaque scenario data.
   **Files**: `python/cas_interfaces.py`, `api/python-sdk.md`, `tests/contract/test_interfaces.py`,
   `tests/leaves/sets_category.py`, `tests/scenarios/sets-category.json`.
   **Check**: `uv run --frozen pytest tests/contract/test_interfaces.py` and the User Story 1
   command of the [quickstart](quickstart.md).
   **Acceptance**: a method request at a category inside a route carries the receiver, the residual
   descriptors and the method functor (FR-017); a map request carries both image endpoints
-  (FR-018); loading the interface builds no category entry before the first query (FR-024; timing
-  record). **Consumer**: kernel T028, kernel T042, kernel T061, kernel T322, the kernel category
+  (FR-018). **Consumer**: kernel T028, kernel T042, kernel T061, kernel T322, the kernel category
   tasks. **After**: T014 and the applicable subset of T021. Resolve calls using the actual structural expression, selected version and exact operation/input pair in its ports array; independent operations/inputForms projections are documentation/search aids only. Update the load-time SDK accordingly, including tests for wrong version and cross-pair rejection. Do not key expressions by reprStr or treat different versions as implementation priorities.
 - [ ] T016 [US1] Author guidance (FR-021; D16). Index in `api/README.md` every document, generated
   file, SDK module and setup command that a leaf author needs; state in `README.md` and

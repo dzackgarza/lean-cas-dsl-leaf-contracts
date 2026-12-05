@@ -12,7 +12,7 @@ are supplied by the leaves. The contract owner releases the manifest, invocation
 and data protocol, failure strata, generated interfaces and typed language
 bindings. A leaf is written against that public contract and the accepted
 mathematical declarations, not kernel source or independent acceptance tests.
-Article identifiers RC1–RC20 remain stable. References to the archived kernel's
+Article identifiers remain stable. References to the archived kernel's
 C-numbered articles record historical source requirements; the current kernel
 constitution governs their interpretation.
 
@@ -246,23 +246,11 @@ outside Git and compact durable measurements where they support actual fixes.
 Do not build telemetry, archival integrity or logging machinery in place of
 contract delivery.
 
-### RC18. Timing
-
-Measure actual setup, computation and nested work when diagnosing performance.
-Use the measured environment, input and revision; keep compact comparable
-results. Raw run logs and timing JSONL do not belong in the repository.
-
 ### RC19. Timing triage
 
 Optimize the actual dominant cost; preserve fast focused feedback and the
 independent mathematical acceptance. Measurements do not become a prerequisite
 to unrelated implementation work.
-
-### RC20. Construction cost
-
-Constructing an SDK object (a proxy, a session, a loaded category interface) is close to
-instant. Expensive work, such as indexing the generated catalogue, is deferred until it is
-queried. Internal setup does not dominate a leaf's computational cost.
 
 ## Ownership and Inputs
 
@@ -293,6 +281,6 @@ invariants. Contract development and the first real category versions proceed
 together; subsequent work follows actual categorical and contract dependencies,
 not a serial kernel-first task order.
 
-**Version**: 3.2.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-29
+**Version**: 4.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

@@ -3,7 +3,7 @@
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC20), the current
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC19), the current
 [kernel constitution][KC] and [execution contract][KR]. The archived kernel is historical evidence,
 not a consumer to implement or a source of current task dependencies. Older C-number and T-number
 references in retained protocol requirements below refer to historical provenance, not current gates.
@@ -254,8 +254,6 @@ both admitted; a manifest with both registrations is admitted and the selection 
 - **FR-023 — SDK logging.** The SDK MUST log to standard error each received and sent frame (by
   request ID, `op` and status), each handler start and end, and each export, suspension, resume and
   disposal (constitution RC17).
-- **FR-024 — Construction cost.** Creating a session, a proxy or a loaded interface MUST do no
-  per-row work; the category index is built on first query (constitution RC20).
 - **FR-025 — Value forms of category data.** The contract MUST declare, in the `api/` documents
   and the generated interface, the complete form, the validators (layout, dependent roles, scope
   and owner, and no condition that needs a computation), one worked example and one malformed
@@ -318,9 +316,8 @@ both admitted; a manifest with both registrations is admitted and the selection 
 
 - **SC-001**: Tier 1 contract tests run in under five minutes on the research container after the
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
-- **SC-002**: Every tier 1 run writes one log under `tests/logs/` and one timing record per test
-  to `tests/timing/records.jsonl`, with run, revision, environment and input. Raw logs and timing
-  files stay outside Git; use retained summaries only when they inform actual work.
+- **SC-002**: Every tier 1 run writes one log under `tests/logs/`. Raw logs stay outside Git; use
+  retained summaries only when they inform actual work.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no
