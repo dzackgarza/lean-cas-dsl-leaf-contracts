@@ -48,28 +48,38 @@ jobs:
             --workdir /workspace "$RESEARCH_IMAGE" /bin/bash -euc '
               git config --global --add safe.directory /workspace
               cat /opt/lean-image.json
-              project="$(jq -er .project /opt/lean-image.json)"
-              revision="$(jq -er .revision /opt/lean-image.json)"
-              toolchain="$(jq -er .toolchain /opt/lean-image.json)"
+              image_field() {
+                python3 -c "import json, sys; print(json.load(open(\"/opt/lean-image.json\"))[sys.argv[1]])" "$1"
+              }
+              mathlib_revision() {
+                python3 -c "import json; print(next(p[\"rev\"] for p in json.load(open(\"lake-manifest.json\"))[\"packages\"] if p[\"name\"] == \"mathlib\"))"
+              }
+              normalize_lock() {
+                python3 -c "import json; d=json.load(open(\"lake-manifest.json\")); d[\"packages\"].sort(key=lambda p: p[\"name\"]); print(json.dumps(d, sort_keys=True, indent=2))"
+              }
+              project="$(image_field project)"
+              revision="$(image_field revision)"
+              toolchain="$(image_field toolchain)"
               test "$(cat lean-toolchain)" = "$toolchain"
               test "$(git -C "$project" rev-parse HEAD)" = "$revision"
-              test "$(jq -er ".packages[] | select(.name == \"mathlib\") | .rev" lake-manifest.json)" = "$revision"
+              test "$(mathlib_revision)" = "$revision"
               mkdir -p .lake/packages
               ln -s "$project" .lake/packages/mathlib
-              for package in $(jq -r ".packages[] | select(.type == \"git\") | .name" "$project/lake-manifest.json"); do
+              packages="$(python3 -c "import json, sys; print(*[p[\"name\"] for p in json.load(open(sys.argv[1]))[\"packages\"] if p[\"type\"] == \"git\"])" "$project/lake-manifest.json")"
+              for package in $packages; do
                 ln -s "$project/.lake/packages/$package" ".lake/packages/$package"
               done
               if [ "$RESOLVE_LOCK" = true ]; then
-                jq -S ".packages |= sort_by(.name)" lake-manifest.json > /tmp/candidate-lock.json
+                normalize_lock > /tmp/candidate-lock.json
                 lake update lean_categories
-                jq -S ".packages |= sort_by(.name)" lake-manifest.json > /tmp/resolved-lock.json
+                normalize_lock > /tmp/resolved-lock.json
                 diff -u /tmp/candidate-lock.json /tmp/resolved-lock.json
                 test "$(cat lean-toolchain)" = "$toolchain"
               fi
               just test-ci
               test "$(realpath .lake/packages/mathlib)" = "$(realpath "$project")"
               test "$(git -C "$project" rev-parse HEAD)" = "$revision"
-              test "$(jq -er ".packages[] | select(.name == \"mathlib\") | .rev" lake-manifest.json)" = "$revision"
+              test "$(mathlib_revision)" = "$revision"
               printf "import Mathlib\n" > /tmp/ResearchImageImport.lean
               lake env lean /tmp/ResearchImageImport.lean
               echo "SC-007: build and import passed on $RESEARCH_IMAGE, Mathlib $revision, $toolchain"
