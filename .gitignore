@@ -1,2 +1,6 @@
 .lake/
 __pycache__/
+tests/logs/
+tests/timing/
+tests/__pycache__/
+tests/contract/__pycache__/

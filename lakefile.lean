@@ -18,3 +18,6 @@ lean_lib CasContract where
     ⟨`maxSynthPendingDepth, (3 : Nat)⟩]
 
 lean_lib AxiomAudit
+
+lean_exe «cas-peer» where
+  root := `peer.Driver

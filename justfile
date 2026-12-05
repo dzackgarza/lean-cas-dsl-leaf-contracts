@@ -15,6 +15,19 @@ test-push:
 test-ci:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
 
+[doc("Prepare the contract's focused test loop: the Python dev environment and the peer.")]
+setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv sync --frozen
+    lake build cas-peer
+
+[doc("Run the tier-1 contract tests through the real peer.")]
+test:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run --frozen --no-sync pytest tests/contract
+
 [private]
 _lean-axiom-audit:
     @lake build AxiomAudit

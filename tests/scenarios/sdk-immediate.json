@@ -1,0 +1,25 @@
+{
+  "negotiation": null,
+  "steps": [
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 0,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "opaque SDK input ℤ😀"
+        },
+        "scope_id": "scope-0-ℤ😀"
+      },
+      "reply": {
+        "request_id": 0,
+        "status": "ok",
+        "value": {
+          "text": "opaque SDK input ℤ😀"
+        },
+        "exports": []
+      }
+    }
+  ]
+}
