@@ -134,7 +134,8 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `export-capture-frames/2`. Extra feature strings are ignored; extra fields are malformed. The
   kernel sends `{"op":"hello","protocol":2,"contract":"cas-computation/2"}` and the leaf
   acknowledges with the same fields and `"status":"ok"`. Before the acknowledgement only
-  negotiation and shutdown occur. A missing or incompatible negotiation is `unavailable` with
+  negotiation or shutdown may occur. Shutdown closes the leaf's input stream and reaps the
+  process; it is not an additional framed message. A missing or incompatible negotiation is `unavailable` with
   reason `incompatible_protocol`. No v1 frame, field or downgrade exists. *T017.*
 - **FR-003 — Requests.** An ordinary request MUST have exactly `protocol`, `request_id`, `op`,
   `input`, `args` and `scope_id`. Request IDs are nonnegative, increase on a connection and are
@@ -146,8 +147,9 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `version` is a nonnegative integer identifying the published supported domain for that category.
   Check the category/version and exact operation/input port against the same resolved typed Lean data used to generate the interface,
   not against a backend version or arbitrary backend preference. Every field is required; an unknown field is
-  malformed. A preferred route has `name`, `receiver` and a nonempty `route` of structural edge
-  labels; a route that is not a surviving route rejects the registration; conflicting admitted
+  malformed. An empty `preferredRoutes` array declares no preference. Each preferred route has
+  `name`, `receiver` and a nonempty `route` of structural edge labels; a route that is not a
+  surviving route rejects the registration; conflicting admitted
   preferences are not ranked (constitution RC6). A manifest is admitted all or none: one invalid
   registration rejects the manifest, the decoder names that registration, and no registration of
   the manifest is admitted (issue #1). *T017, T028.*

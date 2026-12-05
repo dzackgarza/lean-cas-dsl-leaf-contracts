@@ -246,9 +246,12 @@ Use the current shared compatible tuple and publish the tested release before de
   **Consumer**: kernel T028, the kernel category tasks. **After**: T015.
 - [ ] T017 [US1] Publish generated public language interface and help (FR-029; R10), including
   data-only and preferred-route interfaces. Reuse actual cas-dsl surface-language declarations
-  when available, not a dependency on the archived command. Link the generated files from the
-  public API docs. **Acceptance**: both files describe the actual public interface and contain
-  no private paths or acceptance answers. **After**: T016 and actual surface interface.
+  when available, not a dependency on the archived command. Generate
+  `api/language-interface.json` and `api/language-help.md` and link both from
+  `api/kernel-service.md` and `api/README.md`. **Acceptance**: regenerate both files from the
+  actual surface declarations; both describe the actual public interface, all four links
+  resolve, and neither contains private paths or acceptance answers.
+  **After**: T016 and actual surface interface.
 - [ ] T018 [US1] Public-only run (SC-003). Run the category quickstart in a fresh checkout with no
   kernel source. **Check**: every applicable quickstart command passes with the released native
   binding and generated interface. **After**: T016 and the applicable initial forms of T021.
