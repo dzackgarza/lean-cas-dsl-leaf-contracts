@@ -4,7 +4,7 @@ Every authorized repository assignment, including research, review, diagnosis, b
 
 > **Planning migration — Spec Kit and itree**
 >
-> Select the work-unit issue with itree. Use Spec Kit to plan and execute the work.
+> Select the next eligible unchecked task in the owning Spec Kit feature, respecting its prerequisites; locate the owning issue with itree. The separately authorized planner maintains the governing artifacts. The execution worker implements only the assigned task from the approved plan. In the protocol-2 feature, T002's constitution, public-specification and plan reconciliation belongs to planning after T001; any remaining implementation follows the approved reconciled plan. Keep T002 open until its full original acceptance is verified.
 > The issue body and comments hold the current plan, tasks, progress and evidence.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
