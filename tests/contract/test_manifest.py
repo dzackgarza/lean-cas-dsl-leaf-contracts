@@ -110,6 +110,33 @@ def test_bad_second_registration_admits_nothing(run_peer, root):
     assert "registrations[1]" in summary["message"]
 
 
+def test_valid_first_registration_admits_independently(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-first-only.json")
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok"
+    assert len(summary["registrations"]) == 1
+    assert summary["registrations"][0]["declaration"].endswith("setsCardinality")
+    assert summary["registrations"][0]["inputDeclaration"].endswith("fin")
+
+
+def test_preferred_route_that_survives_admits(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-route.json")
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok" and len(summary["registrations"]) == 1
+
+
+def test_preferred_route_that_does_not_survive_rejects(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-route-dead.json")
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[0]" in summary["message"]
+    assert "no surviving binding" in summary["message"]
+
+
 def test_malformed_document_is_not_semantic(run_peer, tmp_path):
     path = tmp_path / "truncated.json"
     path.write_text('{"backends": [', encoding="utf-8")

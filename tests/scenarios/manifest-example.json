@@ -11,13 +11,22 @@
   ],
   "registrations": [
     {
-      "operation": "meth.cardinality",
+      "operation": "fun.sets.cardinality",
       "input": "obj.sets.fin",
       "backend": "peer",
       "preferredRoutes": [],
       "category": {
-        "kind": "atom",
-        "id": "cat.sets"
+        "kind": "construct",
+        "id": "ctor.core",
+        "args": [
+          {
+            "kind": "category",
+            "value": {
+              "kind": "atom",
+              "id": "cat.sets"
+            }
+          }
+        ]
       },
       "version": 0
     }

@@ -1,5 +1,6 @@
 import CasContract.Port
 import CasContract.Failure
+import CasContract.Publication
 
 open Lean CasCatalogue CasCatalogue.Backend
 
@@ -91,8 +92,19 @@ def main (arguments : List String) : IO UInt32 := do
     let result ← match arguments with
       | ["manifest", path] => do
         let document ← readDocument path
-        discard <| decoded (Manifest.parse document)
-        pure <| Json.mkObj [("status", toJson "ok"), ("manifest", document)]
+        let manifest ← decoded (Manifest.parse document)
+        match Manifest.admit manifest publishedPorts publicationRoute with
+        | .error reason =>
+          IO.println <| (Json.mkObj [("status", toJson "error"), ("stratum", toJson "invalid"),
+            ("message", toJson reason), ("registrations", Json.arr #[])]).compress
+          return 1
+        | .ok admitted =>
+          pure <| Json.mkObj [("status", toJson "ok"), ("manifest", document),
+            ("registrations", .arr (admitted.map fun pair => Json.mkObj [
+              ("operation", toJson pair.1.operation), ("input", toJson pair.1.input),
+              ("backend", toJson pair.1.backend),
+              ("declaration", toJson pair.2.payload.1.toString),
+              ("inputDeclaration", toJson pair.2.payload.2.toString)]))]
       | "run" :: scenario :: "--" :: command :: args => runScenario scenario command args
       | _ => throw <| IO.userError "usage: cas-peer manifest PATH | cas-peer run SCENARIO -- LEAF_COMMAND ..."
     IO.println result.compress
