@@ -37,6 +37,12 @@ end
 
 def q {α : Type} [Repr α] (value : α) : String := (repr value).pretty
 
+def edgeRef : EdgeRef → String
+  | .functor id => "(.functor ⟨" ++ q id.raw ++ "⟩)"
+  | .classifierForget id => "(.classifierForget ⟨" ++ q id.raw ++ "⟩)"
+  | .constructMap constructor inner =>
+    "(.constructMap ⟨" ++ q constructor.raw ++ "⟩ " ++ edgeRef inner ++ ")"
+
 def label : EdgeRef → String
   | .functor id => id.raw
   | .classifierForget id => id.raw
@@ -57,67 +63,110 @@ run_cmd do
       | throwError "the catalogue has no registered obj.sets.integers form"
     let shapeName := match method.shape with
       | .object => "object" | .isoInvariant => "isoInvariant"
-    let categoryId (e : CategoryExpr) : String :=
-      match (CategoryIdentity.encode e).getObjValAs? String "id" with
-      | .ok id => id | .error _ => ""
-    let port (form : ObjectEntry) (version : Nat) (note : String) : String :=
+    let port (form : ObjectEntry) (version : Nat) : String :=
       "  ⟨" ++ PublicationSource.expression method.owner ++ ", " ++ toString version ++ ", " ++
         PublicationSource.q method.name ++ ", " ++ PublicationSource.q form.id.raw ++ ", " ++
-        "{ surface := " ++ PublicationSource.q method.name ++ ", " ++
-        "methodId := " ++ PublicationSource.q method.id.raw ++ ", " ++
+        "{ methodId := " ++ PublicationSource.q method.id.raw ++ ", " ++
+        "surface := " ++ PublicationSource.q method.name ++ ", " ++
         "shape := " ++ PublicationSource.q shapeName ++ ", " ++
-        "callable := " ++ PublicationSource.q functor.declaration.toString ++ ".toName, " ++
-        "realization := " ++ PublicationSource.q functor.realization.toString ++ ".toName, " ++
-        "domain := " ++ PublicationSource.q (categoryId functor.source) ++ ", " ++
-        "result := " ++ PublicationSource.q (categoryId functor.target) ++ ", " ++
-        "inputForm := " ++ PublicationSource.q form.id.raw ++ ", " ++
-        "inputCallable := " ++ PublicationSource.q form.declaration.toString ++ ".toName, " ++
-        "sourceNote := " ++ PublicationSource.q note ++ " }⟩"
-    let ports : Array String := #[
-      port fin 1 "specs/001-sets/spec.md:120-144 version 1 finite universal objects",
-      port integers 2 "specs/001-sets/spec.md:120-144 version 2 named countable carriers"]
+        "owner := " ++ PublicationSource.expression method.owner ++ ", " ++
+        "functorId := " ++ PublicationSource.q method.functor.raw ++ ", " ++
+        "functor := ⟨" ++ PublicationSource.expression functor.source ++ ", " ++
+          PublicationSource.expression functor.target ++ ", " ++
+          PublicationSource.q functor.declaration.toString ++ ".toName, " ++
+          PublicationSource.q functor.realization.toString ++ ".toName⟩, " ++
+        "inputId := " ++ PublicationSource.q form.id.raw ++ ", " ++
+        "inputExpression := " ++ PublicationSource.expression (.atom form.category) ++ ", " ++
+        "inputDeclaration := " ++ PublicationSource.q form.declaration.toString ++ ".toName }⟩"
+    let ports : Array String := #[port fin 1, port integers 2]
     let mut edges : Array String := #[]
     for row in state.categories do
       for edge in state.edgesFrom row.expression do
-        edges := edges.push <| "  (" ++ PublicationSource.q (categoryId edge.source) ++ ", " ++
-          PublicationSource.q (PublicationSource.label edge.ref) ++ ", " ++
-          PublicationSource.q (categoryId edge.target) ++ ")"
+        edges := edges.push <| "  (" ++ PublicationSource.expression edge.source ++ ", " ++
+          PublicationSource.edgeRef edge.ref ++ ", " ++
+          PublicationSource.expression edge.target ++ ")"
+    let mut rows : Array String := #[]
+    for row in state.categories do
+      rows := rows.push <| "  (" ++ PublicationSource.q row.id.raw ++ ", " ++
+        PublicationSource.expression row.expression ++ ")"
     let mut bindings : Array String := #[]
     for operation in state.operations do
       bindings := bindings.push <| "  (" ++ PublicationSource.q operation.category.raw ++ ", " ++
         PublicationSource.q operation.name ++ ")"
     let body :=
-      "module\n\npublic import CasContract.Interface\n\npublic section\n\nopen Lean\n\n" ++
+      "module\n\npublic import CasContract.Interface\n" ++
+      "public import LeanCategories.Catalogue\n\npublic section\n\nopen Lean\n\n" ++
       "namespace CasCatalogue\n\n" ++
-      "structure PortPayload where\n  surface : String\n  methodId : String\n  shape : String\n" ++
-      "  callable : Name\n  realization : Name\n  domain : String\n  result : String\n" ++
-      "  inputForm : String\n  inputCallable : Name\n  sourceNote : String\n" ++
-      "  deriving Repr, DecidableEq\n\n" ++
+      "structure FunctorAction where\n  source : CategoryExpr\n  target : CategoryExpr\n" ++
+      "  declaration : Name\n  realization : Name\n  deriving Repr\n\n" ++
+      "structure PortPayload where\n  methodId : String\n  surface : String\n  shape : String\n" ++
+      "  owner : CategoryExpr\n  functorId : String\n  functor : FunctorAction\n" ++
+      "  inputId : String\n  inputExpression : CategoryExpr\n  inputDeclaration : Name\n" ++
+      "  deriving Repr\n\n" ++
       "def publishedPorts : Array (InterfacePort PortPayload) := #[\n" ++
       ",\n".intercalate ports.toList ++ "]\n\n" ++
-      "def structuralEdges : Array (String × String × String) := #[\n" ++
+      "def structuralEdges : Array (CategoryExpr × EdgeRef × CategoryExpr) := #[\n" ++
       ",\n".intercalate edges.toList ++ "]\n\n" ++
-      "def operationBindings : Array (String × String) := #[\n" ++
+      "def operationBindings : Array (CategoryExpr × String) := #[\n" ++
       ",\n".intercalate bindings.toList ++ "]\n\n" ++
-      "def binds (category name : String) : Bool :=\n" ++
-      "  operationBindings.any fun entry => entry.1 == category && entry.2 == name\n\n" ++
-      "def walk : String → List String → Option (List String × String)\n" ++
-      "  | current, [] => some ([], current)\n" ++
-      "  | current, label :: rest =>\n" ++
-      "    match structuralEdges.find? (fun edge => edge.1 == current && edge.2.1 == label) with\n" ++
-      "    | none => none\n" ++
-      "    | some edge =>\n" ++
-      "      match walk edge.2.2 rest with\n" ++
-      "      | none => none\n" ++
-      "      | some (sources, target) => some (current :: sources, target)\n\n" ++
-      "def survives (receiver : String) (labels : Array String) (name : String) : Bool :=\n" ++
-      "  match walk receiver labels.toList with\n" ++
+      "def edgeLabel : EdgeRef → String\n" ++
+      "  | .functor id => id.raw\n" ++
+      "  | .classifierForget id => id.raw\n" ++
+      "  | .constructMap constructor _ => constructor.raw\n\n" ++
+      "structure CategoryRow where\n  id : String\n  expression : CategoryExpr\n" ++
+      "  deriving Repr\n\n" ++
+      "def categoryRows : Array CategoryRow := #[
+" ++
+      ",\n".intercalate rows.toList ++ "]\n\n" ++
+      "def ownerId? (owner : CategoryExpr) : Option String :=\n" ++
+      "  match categoryRows.filter (fun row => row.expression.syntacticEq owner) with\n" ++
+      "  | #[row] => some row.id\n" ++
+      "  | _ => none\n\n" ++
+      "def binds (owner : CategoryExpr) (name : String) : Bool :=\n" ++
+      "  match ownerId? owner with\n" ++
       "  | none => false\n" ++
-      "  | some (sources, target) =>\n" ++
-      "    binds target name && !sources.any fun category => binds category name\n\n" ++
-      "def publicationRoute (_port : InterfacePort PortPayload)\n" ++
+      "  | some id => operationBindings.any fun entry => entry.1 == id && entry.2 == name\n\n" ++
+      "def edgeFrom? (current : CategoryExpr) (ref : EdgeRef) : Option CategoryExpr :=\n" ++
+      "  (structuralEdges.find? fun edge => edge.1.syntacticEq current && edge.2.1 == ref).map (·.2.2)\n\n" ++
+      "def routeTarget? (source : CategoryExpr) (refs : Array EdgeRef) : Option CategoryExpr :=\n" ++
+      "  refs.foldlM (fun current ref => edgeFrom? current ref) source\n\n" ++
+      "def survivingRoute (name : String) (source : CategoryExpr)\n" ++
+      "    (refs : Array EdgeRef) : Bool :=\n" ++
+      "  match routeTarget? source refs with\n" ++
+      "  | none => false\n" ++
+      "  | some reached =>\n" ++
+      "    binds reached name &&\n" ++
+      "      (List.range refs.size).all fun i =>\n" ++
+      "        match routeTarget? source (refs.extract 0 i) with\n" ++
+      "        | none => true\n" ++
+      "        | some earlier => !binds earlier name\n\n" ++
+      "def decodeReceiver : String → Option CategoryExpr\n" ++
+      "  | \"cat.sets\" => some (.atom ⟨\"cat.sets\"⟩)\n" ++
+      "  | \"cat.groups\" => some (.atom ⟨\"cat.groups\"⟩)\n" ++
+      "  | \"cat.rings\" => some (.atom ⟨\"cat.rings\"⟩)\n" ++
+      "  | \"cat.monoids\" => some (.atom ⟨\"cat.monoids\"⟩)\n" ++
+      "  | \"cat.semirings\" => some (.atom ⟨\"cat.semirings\"⟩)\n" ++
+      "  | \"cat.magmas\" => some (.atom ⟨\"cat.magmas\"⟩)\n" ++
+      "  | \"cat.commutative_rings\" => some (.atom ⟨\"cat.commutative_rings\"⟩)\n" ++
+      "  | \"cat.commutative_monoids\" => some (.atom ⟨\"cat.commutative_monoids\"⟩)\n" ++
+      "  | \"cat.division_rings\" => some (.atom ⟨\"cat.division_rings\"⟩)\n" ++
+      "  | _ => none\n\n" ++
+      "def decodeEdge (receiver : CategoryExpr) (label : String) : Option EdgeRef :=\n" ++
+      "  (structuralEdges.filterMap fun edge =>\n" ++
+      "    if edge.1.syntacticEq receiver && edgeLabel edge.2.1 == label\n" ++
+      "    then some edge.2.1 else none)[0]?\n\n" ++
+      "def publicationRoute (port : InterfacePort PortPayload)\n" ++
       "    (route : PreferredRoute) : Except String Unit := do\n" ++
-      "  unless survives route.receiver route.route route.name do\n" ++
+      "  let some receiver := decodeReceiver route.receiver\n" ++
+      "    | throw s!\"unknown receiver identifier {route.receiver}\"\n" ++
+      "  unless port.payload.owner.syntacticEq port.category do\n" ++
+      "    throw s!\"the published port disagrees with its own owner\"\n" ++
+      "  let mut refs : Array EdgeRef := #[]\n" ++
+      "  for label in route.route do\n" ++
+      "    let some ref := decodeEdge receiver label\n" ++
+      "      | throw s!\"no edge labelled {label} from {route.receiver}\"\n" ++
+      "    refs := refs.push ref\n" ++
+      "  unless survivingRoute route.name receiver refs do\n" ++
       "    throw s!\"no surviving binding of {route.name} on {route.receiver} along {route.route}\"\n\n" ++
       "end CasCatalogue\n"
     return body

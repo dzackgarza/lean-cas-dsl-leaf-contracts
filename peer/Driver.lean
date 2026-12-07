@@ -106,12 +106,13 @@ def main (arguments : List String) : IO UInt32 := do
               ("surface", toJson pair.2.payload.surface),
               ("method", toJson pair.2.payload.methodId),
               ("shape", toJson pair.2.payload.shape),
-              ("callable", toJson pair.2.payload.callable.toString),
-              ("realization", toJson pair.2.payload.realization.toString),
-              ("domain", toJson pair.2.payload.domain),
-              ("result", toJson pair.2.payload.result),
-              ("inputForm", toJson pair.2.payload.inputForm),
-              ("inputCallable", toJson pair.2.payload.inputCallable.toString)]))]
+              ("callable", toJson pair.2.payload.functor.declaration.toString),
+              ("realization", toJson pair.2.payload.functor.realization.toString),
+              ("domain", toJson (CategoryIdentity.encode pair.2.payload.functor.source).compress),
+              ("result", toJson (CategoryIdentity.encode pair.2.payload.functor.target).compress),
+              ("inputForm", toJson pair.2.payload.inputId),
+              ("inputDomain", toJson (CategoryIdentity.encode pair.2.payload.inputExpression).compress),
+              ("inputCallable", toJson pair.2.payload.inputDeclaration.toString)]))]
       | "run" :: scenario :: "--" :: command :: args => runScenario scenario command args
       | _ => throw <| IO.userError "usage: cas-peer manifest PATH | cas-peer run SCENARIO -- LEAF_COMMAND ..."
     IO.println result.compress

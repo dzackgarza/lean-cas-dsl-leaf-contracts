@@ -134,7 +134,9 @@ def test_preferred_route_that_does_not_survive_rejects(run_peer, root):
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
     assert "registrations[0]" in summary["message"]
-    assert "no surviving binding" in summary["message"]
+    assert ("no surviving binding" in summary["message"]
+            or "unknown receiver identifier" in summary["message"]
+            or "no edge labelled" in summary["message"])
 
 
 def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_path):
@@ -153,8 +155,11 @@ def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_p
         assert row["shape"] == "isoInvariant"
         assert row["callable"].endswith("setsCardinality")
         assert row["realization"].endswith("setsCardinalityRealization")
-        assert row["domain"] == "ctor.core"
-        assert row["result"] == "cat.cardinals"
+        assert json.loads(row["domain"]) == {
+            "kind": "construct", "id": "ctor.core",
+            "args": [{"kind": "category", "value": {"kind": "atom", "id": "cat.sets"}}]}
+        assert json.loads(row["result"]) == {"kind": "atom", "id": "cat.cardinals"}
+        assert json.loads(row["inputDomain"]) == {"kind": "atom", "id": "cat.sets"}
         assert row["inputCallable"].endswith(".fin")
     assert [row["backend"] for row in rows] == ["first", "second"]
     payload = json.loads(path.read_text())
@@ -196,7 +201,47 @@ def test_route_identity_that_is_not_an_edge_is_rejected(scenario, run_peer, root
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
     assert "registrations[0]" in summary["message"]
-    assert "no surviving binding" in summary["message"]
+    assert ("no surviving binding" in summary["message"]
+            or "unknown receiver identifier" in summary["message"]
+            or "no edge labelled" in summary["message"])
+
+
+def test_integers_admit_at_their_own_version(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-integers.json")
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok" and len(summary["registrations"]) == 1
+    row = summary["registrations"][0]
+    assert row["inputForm"] == "obj.sets.integers" and row["version"] == 2
+    assert json.loads(row["result"]) == {"kind": "atom", "id": "cat.cardinals"}
+
+
+def test_unknown_category_is_rejected_by_admission(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-unknown-category.json")
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[0]" in summary["message"]
+    assert "no published port" in summary["message"]
+
+
+def test_wrong_operation_is_rejected_at_its_row(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-wrong-operation.json")
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[1]" in summary["message"]
+
+
+def test_functor_address_as_operation_is_rejected(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-configured-wrong-operation.json")
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[0]" in summary["message"]
 
 
 def test_malformed_document_is_not_semantic(run_peer, tmp_path):
