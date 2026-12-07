@@ -95,10 +95,32 @@ Use the current shared compatible tuple and publish the tested release before de
   versions are `obj.sets.fin@1` and `obj.sets.integers@2`; a preferred route resolves its
   receiver identifier to the registered category expression and each ordered label to a typed
   `EdgeRef` before `isFirstOperationBindingRoute`.
-  **Files**: `CasContract/Registration.lean`, `api/manifest.md`, `api/manifest.schema.json`,
+  **Work surfaces**: `cas-peer manifest PATH` in `peer/Driver.lean` decodes the document and then
+  calls the shared typed `Manifest.admit` (`CasContract/Interface.lean`) with the checked port
+  supplier and the real route resolver; a command that stops at `Manifest.parse` and echoes the
+  input does not satisfy this task. The typed admission returns the resolved payloads, and the
+  command prints those, keeping the `invalid` (reached semantic) and `malformed` (document/wire)
+  strata distinct with `registrations: []` on rejection.
+  The local typed control in `CasContract/InterfaceTests.lean` carries the actual resolved
+  functor-action payload together with its checked input object, and the category-local ports
+  `obj.sets.fin@1` and `obj.sets.integers@2`; a `Name × Name` payload or an `obj.sets.fin` row at
+  version 0 is replaced, not retained.
+  **Proof obligations**: independent admission of the valid first row; every competing-provider
+  pair admitted in either input order without ranking; the schema-valid semantically invalid
+  second row rejected at its exact index with no admitted prefix; a surviving preferred route and
+  a shadowed one — `·` on `cat.groups` along `fun.groups.monoid` survives, while the same name on
+  `cat.rings` along `fun.rings.multiplicative_monoid` is rejected because `cat.rings` binds `·`
+  directly; and malformed, unknown or non-serving typed route identities (unknown functor,
+  classifier or constructor, a label that is not an edge of the current expression, an unknown
+  receiver identifier) rejected rather than only an empty route. Keep the existing schema,
+  category, version and backend negatives.
+  **Files**: `peer/Driver.lean`, `CasContract/Interface.lean`,
+  `CasContract/InterfaceTests.lean`, the checked port supplier generated per `research.md` R8,
+  `CasContract/Registration.lean`, `api/manifest.md`, `api/manifest.schema.json`,
   `tests/contract/test_manifest.py`, `tests/scenarios/manifest-*.json`,
   `tests/scenarios/two-providers.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_manifest.py`.
+  **Check**: `uv run --frozen pytest tests/contract/test_manifest.py`, plus the typed control
+  `lake env lean CasContract/InterfaceTests.lean` after `lake build cas-peer`.
   **Acceptance**: `cas-peer manifest` accepts the example of `api/manifest.md` and
   `tests/scenarios/two-providers.json` with both registrations and no order between them; it
   rejects a field `priority`, a missing `registrations`, an empty `route`, and a manifest whose
