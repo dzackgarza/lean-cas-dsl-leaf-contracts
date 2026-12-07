@@ -21,12 +21,12 @@ For example, the intended finite cardinality action on the registered Fin family
   ],
   "registrations": [
     {
-      "operation": "fun.sets.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "example-engine",
       "preferredRoutes": [],
-      "category": {"kind": "construct", "id": "ctor.core", "args": [{"kind": "category", "value": {"kind": "atom", "id": "cat.sets"}}]},
-      "version": 0
+      "category": {"kind": "atom", "id": "cat.sets"},
+      "version": 1
     }
   ]
 }

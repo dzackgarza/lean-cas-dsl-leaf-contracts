@@ -19,44 +19,26 @@
   ],
   "registrations": [
     {
-      "operation": "fun.sets.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "first",
       "preferredRoutes": [],
       "category": {
-        "kind": "construct",
-        "id": "ctor.core",
-        "args": [
-          {
-            "kind": "category",
-            "value": {
-              "kind": "atom",
-              "id": "cat.sets"
-            }
-          }
-        ]
+        "kind": "atom",
+        "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     },
     {
-      "operation": "fun.sets.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "second",
       "preferredRoutes": [],
       "category": {
-        "kind": "construct",
-        "id": "ctor.core",
-        "args": [
-          {
-            "kind": "category",
-            "value": {
-              "kind": "atom",
-              "id": "cat.sets"
-            }
-          }
-        ]
+        "kind": "atom",
+        "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     }
   ]
 }

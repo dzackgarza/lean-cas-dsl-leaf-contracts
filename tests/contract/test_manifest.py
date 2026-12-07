@@ -116,8 +116,8 @@ def test_valid_first_registration_admits_independently(run_peer, root):
     summary = json.loads(result.stdout)
     assert summary["status"] == "ok"
     assert len(summary["registrations"]) == 1
-    assert summary["registrations"][0]["declaration"].endswith("setsCardinality")
-    assert summary["registrations"][0]["inputDeclaration"].endswith("fin")
+    assert summary["registrations"][0]["callable"].endswith("setsCardinality")
+    assert summary["registrations"][0]["inputCallable"].endswith(".fin")
 
 
 def test_preferred_route_that_survives_admits(run_peer, root):
@@ -135,6 +135,53 @@ def test_preferred_route_that_does_not_survive_rejects(run_peer, root):
     assert summary["registrations"] == []
     assert "registrations[0]" in summary["message"]
     assert "no surviving binding" in summary["message"]
+
+
+def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_path):
+    path = root / "tests/scenarios/two-providers.json"
+    forward = json.loads(run_peer("manifest", path).stdout)
+    assert forward["status"] == "ok"
+    rows = forward["registrations"]
+    assert len(rows) == 2
+    assert {row["backend"] for row in rows} == {"first", "second"}
+    for row in rows:
+        assert row["operation"] == "cardinality"
+        assert row["input"] == "obj.sets.fin"
+        assert row["version"] == 1
+        assert row["surface"] == "cardinality"
+        assert row["method"] == "meth.cardinality"
+        assert row["shape"] == "isoInvariant"
+        assert row["callable"].endswith("setsCardinality")
+        assert row["realization"].endswith("setsCardinalityRealization")
+        assert row["domain"] == "ctor.core"
+        assert row["result"] == "cat.cardinals"
+        assert row["inputCallable"].endswith(".fin")
+    assert [row["backend"] for row in rows] == ["first", "second"]
+    payload = json.loads(path.read_text())
+    payload["registrations"].reverse()
+    reversed_path = tmp_path / "two-providers-reversed.json"
+    reversed_path.write_text(json.dumps(payload), encoding="utf-8")
+    reversed_rows = json.loads(run_peer("manifest", reversed_path).stdout)["registrations"]
+    assert [row["backend"] for row in reversed_rows] == ["second", "first"]
+    assert {row["backend"]: row for row in rows} == {row["backend"]: row for row in reversed_rows}
+
+
+@pytest.mark.parametrize(
+    ("scenario", "fragment"),
+    [
+        ("manifest-unsupported-version.json", "version 5"),
+        ("manifest-inconsistent-category.json", "version 2"),
+        ("manifest-mismatched-address.json", "obj.sets.integers"),
+    ],
+)
+def test_semantic_address_negatives_reject_the_second_row(scenario, fragment, run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios" / scenario)
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[1]" in summary["message"]
+    assert fragment in summary["message"]
 
 
 def test_malformed_document_is_not_semantic(run_peer, tmp_path):

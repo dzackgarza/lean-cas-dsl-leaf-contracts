@@ -19,32 +19,23 @@
   ],
   "registrations": [
     {
-      "operation": "fun.sets.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "first",
       "preferredRoutes": [
         {
-          "name": "fun.sets.cardinality",
-          "receiver": "cat.sets",
+          "name": "\u00b7",
+          "receiver": "cat.rings",
           "route": [
-            "ctor.slice"
+            "fun.rings.multiplicative_monoid"
           ]
         }
       ],
       "category": {
-        "kind": "construct",
-        "id": "ctor.core",
-        "args": [
-          {
-            "kind": "category",
-            "value": {
-              "kind": "atom",
-              "id": "cat.sets"
-            }
-          }
-        ]
+        "kind": "atom",
+        "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     }
   ]
 }
