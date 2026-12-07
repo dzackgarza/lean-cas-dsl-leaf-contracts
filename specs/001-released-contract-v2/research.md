@@ -160,17 +160,41 @@ declaration-only `api/declared-ports.json` publishes empty `versions` arrays for
 interface and cannot be the version source. A version literal in a test is not evidence of the
 published domain: the test follows the decision, not the reverse.
 
-**Routes.** A preferred route's `name` is a surface operation name, and each route resolves
-independently through the catalogue's existing relation: map the route labels to structural edges
-with `SemanticState.routeEdges?` (`LeanCategories/Catalogue/Registry/Semantic.lean:1781-1789`),
-then require `SemanticState.isFirstOperationBindingRoute surfaceName route`
-(`Semantic.lean:1800-1806`), which needs a nonempty `operationBindings` entry at the route target
-(`Semantic.lean:207-213`) and no entry at any proper prefix. `fun.sets.cardinality` is an
-operation address, not a route name: there is no `cardinality` operation binding, so a route named
-`cardinality` can never survive. The separating evidence is the catalogue's own test relation
-(`Registry/OperationBindingTests.lean:24-47`): `·` on `cat.groups` along `fun.groups.monoid`
-survives, while `cat.rings` already binds `·` (`op.rings.mul`), so no rings→monoids route is a
-first binding. A generated table of functor names is not this relation.
+**Routes.** A preferred route is registration data: `PreferredRoute` carries `name`, `receiver`
+and `route` as strings (`CasContract/Registration.lean:18-22`), and its decoder only checks the
+JSON types and a nonempty route (`Registration.lean:78-86`). Semantic route checking therefore
+begins with an explicit conversion decision at the public boundary, not with a string comparison:
+
+1. `receiver` is the identifier of a registered named category. It resolves to that entry's exact
+   `CategoryExpr` (`NamedCategoryEntry`, `Entry.lean:482-493`); an unknown identifier rejects the
+   registration.
+2. every ordered `route` label decodes to an `EdgeRef` (`Entry.lean:43-49`), retaining all three
+   forms: `functor id` for a registered functor, `classifierForget id` for a registered classifier,
+   and `constructMap ctor inner` for a registered constructor applied to a recursively decoded
+   inner label. Every identity must exist in the semantic state (`functor?`, `classifier?`,
+   `constructor?`); an unknown or malformed identity rejects.
+3. each decoded step must name an actual structural edge leaving the current expression
+   (`SemanticState.edgesFrom`); otherwise the registration rejects. The walk supplies the route
+   target and the ordered `StructuralEdge`s.
+4. `SemanticState.isFirstOperationBindingRoute` (`Semantic.lean:1800-1806`) then checks the
+   resulting `Route`; it applies `routeEdges?` (`Semantic.lean:1781-1789`) itself to revalidate the
+   steps, and requires a nonempty `operationBindings` entry at the target (`Semantic.lean:207-213`)
+   with none at any proper prefix. No second resolver, no label-string comparison and no
+   conversion role for `routeEdges?` is introduced.
+
+`fun.sets.cardinality` is an operation address, not a route name: there is no `cardinality`
+operation binding, so a route named `cardinality` can never survive. The separating examples are:
+
+- positive: `fun.groups.monoid` is `FunctorId.groupsMonoid` (`Ports.lean:48`), with
+  `GroupsMonoidExpr : FunctorExpr Groups Monoids` (`Ports.lean:62`), the callable
+  `groupsMonoid : Groups ⟶ Monoids` (`Ports.lean:78`) and the structural registration
+  `{ source := Groups, target := Monoids, structural := true }` (`Ports.lean:145-149`). The target
+  binds `·` as `op.monoids.mul` (`MonoidOperations.lean:84-86`), and a group inherits the monoid
+  operations through that forgetful functor (`MonoidOperations.lean:27`).
+- shadow negative: `cat.rings` binds `·` directly, and every rings→monoids route is rejected while
+  that binding stands (`OperationBindingTests.lean:29-36`).
+
+A generated table of functor names is not this relation.
 
 **Boundary.** T005 stays contract-local: it adds no `Symbols@0` prerequisite, does not assert
 cas-dsl's publication atomicity, and does not claim consumer acceptance. Its target and
