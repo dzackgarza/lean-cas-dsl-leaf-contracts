@@ -126,6 +126,56 @@ rows. Regenerate the declaration snapshot during interface specification.
 The actual checked-port publication and the first real Lean/leaf call
 are required for T019, not prerequisites to publishing declarations.
 
+### T005 typed supplier: exact derivation and version domains
+
+The port supplier is generated from the pinned catalogue, but its typed payload and its version
+domain each have exactly one owner, and neither is a literal supplied by a test or a produced
+table.
+
+**Payload.** The cardinality presentation is a method, not an operation. `meth.cardinality` is a
+`MethodEntry` (`LeanCategories/Catalogue/Registry/Entry.lean:62-71`) with `name := "cardinality"`,
+`owner := Foundation.Sets`, `functor := FunctorId.setsCardinality` and `shape := .isoInvariant`
+(`LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:154-156`). Its functor is
+`fun.sets.cardinality` (`Cardinality.lean:41`), registered with source `Constructed.CoreSets` and
+target `Foundation.Cardinality.Cardinals`, declaration
+`CasCatalogue.Foundation.Cardinality.setsCardinality` and its realization
+(`Cardinality.lean:143-148`). The actual callable is
+`setsCardinality : coreSetsCategory ⥤ cardinalsCategory`, i.e. `Core(Sets) ⥤ Disc(Card)`
+(`Cardinality.lean:82-83`). The port payload is that resolved functor action together with the
+checked input object (`ObjectEntry`, `Entry.lean:172-224`), not a pair of declaration names.
+`OperationEntry` (`Entry.lean:366-379`) is one typed source among several: `MethodEntry`,
+`FunctorEntry` (`Entry.lean:518-533`) and `ObjectEntry` are equally typed, and no `cardinality`
+`OperationEntry` is to be added to the catalogue or synthesized in this repository.
+
+**Versions.** Each input form's supported domain is read from its category-local specification,
+not from the exporter and not from a test literal. For the initial finite release, `obj.sets.fin`
+is supported at Sets version 1 and `obj.sets.integers` at Sets version 2, per
+`dzackgarza/lean-cas-dsl-leaves@d6917c52` `specs/001-sets/spec.md`: the `@0` and `@1` rows at
+lines 42 and 55 with the Version 1 section at 134-138 ("Extend version 0 to `Fin(n)` ..."), and
+the `@2` row at line 68 with the Version 2 section at 140-144. The same specification states the
+port boundary at lines 122 and 124: `Fin(n)`, the terminal and truth objects and the power-object
+classifiers are formal prerequisites at `@0`; cardinality belongs to Core(Sets) and its input is
+the actual finite extent presentation, and no unrestricted cardinality port is claimed. The
+declaration-only `api/declared-ports.json` publishes empty `versions` arrays for every category
+interface and cannot be the version source. A version literal in a test is not evidence of the
+published domain: the test follows the decision, not the reverse.
+
+**Routes.** A preferred route's `name` is a surface operation name, and each route resolves
+independently through the catalogue's existing relation: map the route labels to structural edges
+with `SemanticState.routeEdges?` (`LeanCategories/Catalogue/Registry/Semantic.lean:1781-1789`),
+then require `SemanticState.isFirstOperationBindingRoute surfaceName route`
+(`Semantic.lean:1800-1806`), which needs a nonempty `operationBindings` entry at the route target
+(`Semantic.lean:207-213`) and no entry at any proper prefix. `fun.sets.cardinality` is an
+operation address, not a route name: there is no `cardinality` operation binding, so a route named
+`cardinality` can never survive. The separating evidence is the catalogue's own test relation
+(`Registry/OperationBindingTests.lean:24-47`): `·` on `cat.groups` along `fun.groups.monoid`
+survives, while `cat.rings` already binds `·` (`op.rings.mul`), so no rings→monoids route is a
+first binding. A generated table of functor names is not this relation.
+
+**Boundary.** T005 stays contract-local: it adds no `Symbols@0` prerequisite, does not assert
+cas-dsl's publication atomicity, and does not claim consumer acceptance. Its target and
+acceptance (the public `cas-peer manifest` cases of tasks.md T005) are unchanged.
+
 ## R9. Structural flag
 
 **Decision**: `tools/export_declared_ports.lean` writes `structural` (boolean) on each row of the
