@@ -184,6 +184,21 @@ def test_semantic_address_negatives_reject_the_second_row(scenario, fragment, ru
     assert fragment in summary["message"]
 
 
+@pytest.mark.parametrize("scenario", [
+    "manifest-route-unknown-receiver.json",
+    "manifest-route-unknown-label.json",
+    "manifest-route-unknown-constructor.json",
+])
+def test_route_identity_that_is_not_an_edge_is_rejected(scenario, run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios" / scenario)
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert "registrations[0]" in summary["message"]
+    assert "no surviving binding" in summary["message"]
+
+
 def test_malformed_document_is_not_semantic(run_peer, tmp_path):
     path = tmp_path / "truncated.json"
     path.write_text('{"backends": [', encoding="utf-8")
