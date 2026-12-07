@@ -84,6 +84,17 @@ Use the current shared compatible tuple and publish the tested release before de
   metadata and admit each exact quadruple with Manifest.admit on the checked port payloads, using the existing route resolver (FR-004), reject every unknown field, keep the nonempty-route rule, and
   keep all-or-none admission of a manifest. Add the manifest of User Story 3, two registrations of
   one operation at one input form with different backends.
+  **Canonical fields** (data model, lines 12-15): `Backend.name` is unique and each
+  `Registration.backend` names a declared backend (`data-model.md:12-13`); a registration's
+  `operation`, `input`, `category` and `version` are one exact port admitted at the declared
+  category/version, where the version is a nonnegative integer of a published supported domain
+  (`data-model.md:13-14`); `PreferredRoute.route` is nonempty and a surviving route of `name` on
+  `receiver` (`data-model.md:15`). **Source decisions**: `research.md` R8, "T005 typed supplier"
+  — the payload is `meth.cardinality` resolved through
+  `fun.sets.cardinality : Core(Sets) ⥤ Disc(Card)` with its checked input object; the supported
+  versions are `obj.sets.fin@1` and `obj.sets.integers@2`; a preferred route resolves its
+  receiver identifier to the registered category expression and each ordered label to a typed
+  `EdgeRef` before `isFirstOperationBindingRoute`.
   **Files**: `CasContract/Registration.lean`, `api/manifest.md`, `api/manifest.schema.json`,
   `tests/contract/test_manifest.py`, `tests/scenarios/manifest-*.json`,
   `tests/scenarios/two-providers.json`.
