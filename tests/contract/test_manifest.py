@@ -3,6 +3,8 @@ import re
 
 import pytest
 
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
+
 
 def rejected_manifest(payload, fragment, run_peer, tmp_path):
     path = tmp_path / "manifest.json"
@@ -242,6 +244,18 @@ def test_functor_address_as_operation_is_rejected(run_peer, root):
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
     assert "registrations[0]" in summary["message"]
+
+
+def test_published_domains_come_from_the_pinned_source():
+    import hashlib
+    source = ROOT / "tools/domain/001-sets.spec.md"
+    assert hashlib.sha256(source.read_bytes()).hexdigest() ==         "e4cf27f9a12620ce0162b27f384347a4a034fb60e5d5641168a2e22a75b20c8a"
+    text = source.read_text(encoding="utf-8")
+    version_one = text.split("## Version 1", 1)[1].split("## Version 2", 1)[0]
+    version_two = text.split("## Version 2", 1)[1].split("## Version 3", 1)[0]
+    assert "Fin(n)" in version_one
+    assert "integers" in version_two
+    assert "obj.sets.integers_mod" not in version_two
 
 
 def test_malformed_document_is_not_semantic(run_peer, tmp_path):

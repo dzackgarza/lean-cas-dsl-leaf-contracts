@@ -1,6 +1,8 @@
 module
 import CasContract.Interface
 meta import CasContract.Interface
+import CasContract.DomainVersions
+meta import CasContract.DomainVersions
 import LeanCategories.Catalogue
 meta import LeanCategories.Catalogue
 import LeanCategories.Catalogue.Semantics.Foundation.Objects
@@ -57,10 +59,16 @@ run_cmd do
       | throwError "the catalogue registers no meth.cardinality"
     let some functor := state.functor? method.functor
       | throwError "the cardinality method names no registered functor"
-    let some fin := state.objects.find? (·.id.raw == "obj.sets.fin")
-      | throwError "the catalogue has no registered obj.sets.fin form"
-    let some integers := state.objects.find? (·.id.raw == "obj.sets.integers")
-      | throwError "the catalogue has no registered obj.sets.integers form"
+    let published (form : String) : TermElabM (ObjectEntry × Nat) := do
+      let some entry := state.objects.find? (·.id.raw == form)
+        | throwError "the catalogue has no registered {form} form"
+      let some domain := domainEntries.find? (·.form == form)
+        | throwError "the pinned category-local source publishes no domain for {form}"
+      unless domain.declaration.toString == entry.declaration.toString do
+        throwError "the pinned domain for {form} names a different declaration"
+      return (entry, domain.version)
+    let (fin, finVersion) ← published "obj.sets.fin"
+    let (integers, integersVersion) ← published "obj.sets.integers"
     let shapeName := match method.shape with
       | .object => "object" | .isoInvariant => "isoInvariant"
     let port (form : ObjectEntry) (version : Nat) : String :=
@@ -78,7 +86,7 @@ run_cmd do
         "inputId := " ++ PublicationSource.q form.id.raw ++ ", " ++
         "inputExpression := " ++ PublicationSource.expression (.atom form.category) ++ ", " ++
         "inputDeclaration := " ++ PublicationSource.q form.declaration.toString ++ ".toName }⟩"
-    let ports : Array String := #[port fin 1, port integers 2]
+    let ports : Array String := #[port fin finVersion, port integers integersVersion]
     let mut edges : Array String := #[]
     for row in state.categories do
       for edge in state.edgesFrom row.expression do
