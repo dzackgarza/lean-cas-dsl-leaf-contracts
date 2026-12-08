@@ -25,9 +25,9 @@
       "preferredRoutes": [
         {
           "name": "\u00b7",
-          "receiver": "cat.sets",
+          "receiver": "cat.rings",
           "route": [
-            "fun.groups.monoid"
+            "fun.rings.additive_group"
           ]
         }
       ],

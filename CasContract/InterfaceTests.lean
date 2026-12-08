@@ -23,7 +23,8 @@ run_cmd do
   let .ok admitted := Manifest.admit manifest ports validateRoute
     | throwError "valid competing registrations were not both admitted"
   unless admitted.size == 2 && admitted.all (fun pair =>
-    pair.2.payload.input.id.raw == "obj.sets.fin" && pair.1.version == 1) do
+    pair.2.payload.input.id.raw == "obj.finite_sets.fin" && pair.1.version == 1 &&
+      pair.2.payload.restriction.isSome && pair.2.payload.resultLiteral.isSome) do
     throwError "admission lost the selected payload or ranked backends"
   let rejectedRow (result : Except String
       (Array (Registration × InterfacePort PortPayload)))
@@ -38,7 +39,7 @@ run_cmd do
   unless first.1.backend == "one" &&
       first.2.payload.functor.declaration.toString ==
         "CasCatalogue.Foundation.Cardinality.setsCardinality" &&
-      first.2.payload.input.id.raw == "obj.sets.fin" && first.1.version == 1 do
+      first.2.payload.input.id.raw == "obj.finite_sets.fin" && first.1.version == 1 do
     throwError "independent admission changed the registration or its payload"
   let .ok reversed := Manifest.admit
       { manifest with registrations := manifest.registrations.reverse } ports validateRoute
@@ -114,7 +115,14 @@ run_cmd do
       ("result", toJson (CategoryIdentity.encode payload.functor.target).compress),
       ("inputForm", toJson payload.input.id.raw),
       ("inputCallable", toJson payload.input.declaration.toString),
-      ("domainClass", toJson payload.domainClass)]
+      ("refinedBy", toJson (match payload.restriction with
+        | some r => r.refinedBy | none => "")),
+      ("refinementRoute", toJson (match payload.restriction with
+        | some r => r.route.toList | none => ([] : List String))),
+      ("identification", toJson (match payload.restriction with
+        | some r => r.identification.toString | none => "")),
+      ("resultLiteral", toJson (match payload.resultLiteral with
+        | some name => name.toString | none => ""))]
   let .ok exported := InterfacePort.categoryInterfaces ports describe
     | throwError "valid interface did not export"
   let .ok #[category] := exported.getArr? | throwError "category grouping failed"

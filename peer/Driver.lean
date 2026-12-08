@@ -115,10 +115,17 @@ unsafe def main (arguments : List String) : IO UInt32 := do
               ("realization", toJson functor.realization.toString),
               ("domain", toJson (CategoryIdentity.encode functor.source).compress),
               ("result", toJson (CategoryIdentity.encode functor.target).compress),
-              ("inputForm", toJson pair.2.payload.input.id.raw),
+              ("inputForm", toJson pair.1.input),
               ("inputDeclaration", toJson pair.2.payload.input.declaration.toString),
               ("inputCategory", toJson pair.2.payload.input.category.raw),
-              ("domainClass", toJson pair.2.payload.domainClass)]
+              ("refinedBy", toJson (match pair.2.payload.restriction with
+                | some r => r.refinedBy | none => "")),
+              ("refinementRoute", toJson (match pair.2.payload.restriction with
+                | some r => r.route.toList | none => ([] : List String))),
+              ("identification", toJson (match pair.2.payload.restriction with
+                | some r => r.identification.toString | none => "")),
+              ("resultLiteral", toJson (match pair.2.payload.resultLiteral with
+                | some name => name.toString | none => ""))]
           pure <| Json.mkObj [("status", toJson "ok"), ("manifest", document),
             ("registrations", .arr rows)]
       | "run" :: scenario :: "--" :: command :: args => runScenario scenario command args

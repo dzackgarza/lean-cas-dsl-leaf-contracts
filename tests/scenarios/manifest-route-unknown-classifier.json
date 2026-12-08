@@ -25,9 +25,9 @@
       "preferredRoutes": [
         {
           "name": "\u00b7",
-          "receiver": "clf.not_a_classifier",
+          "receiver": "cat.semigroups",
           "route": [
-            "clf.sets.binary_operation"
+            "forget[clf.does_not_exist]"
           ]
         }
       ],
