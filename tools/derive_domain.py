@@ -69,7 +69,16 @@ def main() -> int:
             raise SystemExit(
                 f"Version {version} does not extend {keyword} as {form} requires"
             )
-        rows.append((form, declaration, version))
+        heading = body[0].strip().splitlines()[0] if body[0].strip() else ""
+        if "countable" in heading:
+            domain_class = "countable"
+        elif "finite" in heading:
+            domain_class = "finite"
+        else:
+            raise SystemExit(
+                f"Version {version} heading does not class {form}: {heading!r}"
+            )
+        rows.append((form, declaration, version, domain_class))
     lines = [
         "module",
         "",
@@ -86,14 +95,16 @@ def main() -> int:
         "  form : String",
         "  declaration : Name",
         "  version : Nat",
+        "  domainClass : String",
         "  deriving Repr, DecidableEq",
         "",
         f"/-- The pinned source is {REVISION}:specs/001-sets/spec.md,",
         f"    SHA-256 {DIGEST}, read by `tools/derive_domain.py`. -/",
         "def domainEntries : Array DomainEntry := #[",
         ",\n".join(
-            f'  {{ form := "{form}", declaration := "{declaration}".toName, version := {version} }}'
-            for form, declaration, version in rows
+            f'  {{ form := "{form}", declaration := "{declaration}".toName, '
+            f'version := {version}, domainClass := "{domain_class}" }}'
+            for form, declaration, version, domain_class in rows
         ),
         "]",
         "",
@@ -101,7 +112,8 @@ def main() -> int:
         "",
     ]
     TARGET.write_text("\n".join(lines))
-    print(f"wrote {TARGET.relative_to(ROOT)}: " + ", ".join(f"{f}@{v}" for f, _, v in rows))
+    print(f"wrote {TARGET.relative_to(ROOT)}: "
+          + ", ".join(f"{f}@{v} {c}" for f, _, v, c in rows))
     return 0
 
 

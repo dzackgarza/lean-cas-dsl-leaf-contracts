@@ -119,7 +119,7 @@ def test_valid_first_registration_admits_independently(run_peer, root):
     assert summary["status"] == "ok"
     assert len(summary["registrations"]) == 1
     assert summary["registrations"][0]["callable"].endswith("setsCardinality")
-    assert summary["registrations"][0]["inputCallable"].endswith(".fin")
+    assert summary["registrations"][0]["inputDeclaration"].endswith(".fin")
 
 
 def test_preferred_route_that_survives_admits(run_peer, root):
@@ -136,9 +136,10 @@ def test_preferred_route_that_does_not_survive_rejects(run_peer, root):
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
     assert "registrations[0]" in summary["message"]
+    assert summary["message"].startswith("registrations[0]: ")
     assert ("no surviving binding" in summary["message"]
             or "unknown receiver identifier" in summary["message"]
-            or "no edge labelled" in summary["message"])
+            or "no registered structural edge labelled" in summary["message"])
 
 
 def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_path):
@@ -161,8 +162,9 @@ def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_p
             "kind": "construct", "id": "ctor.core",
             "args": [{"kind": "category", "value": {"kind": "atom", "id": "cat.sets"}}]}
         assert json.loads(row["result"]) == {"kind": "atom", "id": "cat.cardinals"}
-        assert json.loads(row["inputDomain"]) == {"kind": "atom", "id": "cat.sets"}
-        assert row["inputCallable"].endswith(".fin")
+        assert row["inputCategory"] == "cat.sets"
+        assert row["domainClass"] == "finite"
+        assert row["inputDeclaration"].endswith(".fin")
     assert [row["backend"] for row in rows] == ["first", "second"]
     payload = json.loads(path.read_text())
     payload["registrations"].reverse()
@@ -203,9 +205,10 @@ def test_route_identity_that_is_not_an_edge_is_rejected(scenario, run_peer, root
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
     assert "registrations[0]" in summary["message"]
+    assert summary["message"].startswith("registrations[0]: ")
     assert ("no surviving binding" in summary["message"]
             or "unknown receiver identifier" in summary["message"]
-            or "no edge labelled" in summary["message"])
+            or "no registered structural edge labelled" in summary["message"])
 
 
 def test_integers_admit_at_their_own_version(run_peer, root):
@@ -215,6 +218,7 @@ def test_integers_admit_at_their_own_version(run_peer, root):
     assert summary["status"] == "ok" and len(summary["registrations"]) == 1
     row = summary["registrations"][0]
     assert row["inputForm"] == "obj.sets.integers" and row["version"] == 2
+    assert row["domainClass"] == "countable"
     assert json.loads(row["result"]) == {"kind": "atom", "id": "cat.cardinals"}
 
 
@@ -256,6 +260,37 @@ def test_published_domains_come_from_the_pinned_source():
     assert "Fin(n)" in version_one
     assert "integers" in version_two
     assert "obj.sets.integers_mod" not in version_two
+
+
+@pytest.mark.parametrize(("scenario", "fragment"), [
+    ("manifest-route-unknown-classifier.json", "unknown receiver identifier"),
+    ("manifest-route-wrong-source.json", "no registered structural edge labelled"),
+    ("manifest-route-known-but-not-binding.json", "no registered structural edge labelled"),
+])
+def test_typed_route_identity_diagnostics(scenario, fragment, run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios" / scenario)
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert summary["message"].startswith("registrations[0]: ")
+    assert fragment in summary["message"]
+
+
+def test_multi_edge_surviving_route_admits(run_peer, root, tmp_path):
+    payload = json.loads((root / "tests/scenarios/manifest-first-only.json").read_text())
+    payload["registrations"][0]["preferredRoutes"] = [
+        {"name": "·", "receiver": "cat.commutative_rings",
+         "route": ["fun.commutative_rings.multiplicative_commutative_monoid",
+                   "fun.commutative_monoids.monoid"]}
+    ]
+    path = tmp_path / "multi-edge.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    result = run_peer("manifest", path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok" and len(summary["registrations"]) == 1
+    assert summary["registrations"][0]["surface"] == "cardinality"
 
 
 def test_malformed_document_is_not_semantic(run_peer, tmp_path):

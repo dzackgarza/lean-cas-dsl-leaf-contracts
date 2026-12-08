@@ -15,10 +15,9 @@ test-push:
 test-ci:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
 
-[doc("Regenerate the published ports and the category-local version domains.")]
-generate-publication:
+[doc("Regenerate the category-local version domains from the pinned source.")]
+generate-domains:
     python3 tools/derive_domain.py
-    lake env lean tools/generate_publication.lean
 
 [doc("Prepare the contract's focused test loop: the Python dev environment and the peer.")]
 setup:

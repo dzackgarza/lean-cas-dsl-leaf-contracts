@@ -21,3 +21,4 @@ lean_lib AxiomAudit
 
 lean_exe «cas-peer» where
   root := `peer.Driver
+  supportInterpreter := true

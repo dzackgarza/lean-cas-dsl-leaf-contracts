@@ -2,27 +2,28 @@ module
 
 import CasContract.Interface
 meta import CasContract.Interface
-import CasContract.Publication
-meta import CasContract.Publication
+import CasContract.Supplier
+meta import CasContract.Supplier
 open Lean CasCatalogue
 
 
 run_cmd do
-  let ports := publishedPorts
+  let state ← runtimeState
+  let ports ← IO.ofExcept (publishedPorts state)
   let finPort := ports.find? (·.input == "obj.sets.fin")
   let some port := finPort
     | throwError "the published supplier carries no obj.sets.fin port"
   let registration : Registration :=
     { category := port.category, version := port.version, operation := port.operation,
       input := port.input, backend := "one", preferredRoutes := #[] }
-  let validateRoute := publicationRoute
+  let validateRoute := publicationRoute state
   let manifest : Manifest := {
     backends := #[⟨"one", "first", #[]⟩, ⟨"two", "second", #[]⟩]
     registrations := #[registration, { registration with backend := "two" }] }
   let .ok admitted := Manifest.admit manifest ports validateRoute
     | throwError "valid competing registrations were not both admitted"
   unless admitted.size == 2 && admitted.all (fun pair =>
-    pair.2.payload.inputId == "obj.sets.fin" && pair.1.version == 1) do
+    pair.2.payload.input.id.raw == "obj.sets.fin" && pair.1.version == 1) do
     throwError "admission lost the selected payload or ranked backends"
   let rejectedRow (result : Except String
       (Array (Registration × InterfacePort PortPayload)))
@@ -37,7 +38,7 @@ run_cmd do
   unless first.1.backend == "one" &&
       first.2.payload.functor.declaration.toString ==
         "CasCatalogue.Foundation.Cardinality.setsCardinality" &&
-      first.2.payload.inputId == "obj.sets.fin" && first.1.version == 1 do
+      first.2.payload.input.id.raw == "obj.sets.fin" && first.1.version == 1 do
     throwError "independent admission changed the registration or its payload"
   let .ok reversed := Manifest.admit
       { manifest with registrations := manifest.registrations.reverse } ports validateRoute
@@ -103,14 +104,17 @@ run_cmd do
     | throwError "the decoder rejected a schema-valid manifest before semantic admission"
   rejectedRow (Manifest.admit misdeclaredFirst ports validateRoute) 0 "first misdeclared"
   let describe (payload : PortPayload) : Json :=
-    Json.mkObj [("surface", toJson payload.surface), ("method", toJson payload.methodId),
-      ("shape", toJson payload.shape),
+    Json.mkObj [("surface", toJson payload.method.name),
+      ("method", toJson payload.method.id.raw),
+      ("shape", toJson (match payload.method.shape with
+        | .object => "object" | .isoInvariant => "isoInvariant")),
       ("callable", toJson payload.functor.declaration.toString),
       ("realization", toJson payload.functor.realization.toString),
       ("domain", toJson (CategoryIdentity.encode payload.functor.source).compress),
       ("result", toJson (CategoryIdentity.encode payload.functor.target).compress),
-      ("inputForm", toJson payload.inputId),
-      ("inputCallable", toJson payload.inputDeclaration.toString)]
+      ("inputForm", toJson payload.input.id.raw),
+      ("inputCallable", toJson payload.input.declaration.toString),
+      ("domainClass", toJson payload.domainClass)]
   let .ok exported := InterfacePort.categoryInterfaces ports describe
     | throwError "valid interface did not export"
   let .ok #[category] := exported.getArr? | throwError "category grouping failed"

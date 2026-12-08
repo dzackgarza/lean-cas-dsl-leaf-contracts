@@ -9,7 +9,7 @@ unsafe def main : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
   Lean.enableInitializersExecution
   let catalogue : Name := `LeanCategories.Catalogue
-  let env ← Lean.importModules #[{ module := catalogue }] {} 0 #[] true
+  let env ← Lean.importModules #[{ module := catalogue }] {} 0 #[] true (loadExts := true)
   let rows : Array (Nat × Nat) := env.header.moduleData.flatMap fun data =>
     data.entries.filterMap fun entry =>
       match entry.1 with
