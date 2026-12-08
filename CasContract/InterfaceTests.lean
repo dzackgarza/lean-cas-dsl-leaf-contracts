@@ -127,8 +127,12 @@ run_cmd do
   for port in ports do
     let some version := versions.find? (fun row => row.getObjValAs? Nat "version" == .ok port.version)
       | throwError "missing selected version"
-    let .ok #[entry] := version.getObjValAs? (Array Json) "ports"
-      | throwError "export created additional operation/input pairs"
+    let .ok entries := version.getObjValAs? (Array Json) "ports"
+      | throwError "export lost the version's ports"
+    let some entry := entries.find? fun row =>
+        row.getObjValAs? String "operation" == .ok port.operation &&
+          row.getObjValAs? String "input" == .ok port.input
+      | throwError "the exported version does not carry the published port"
     let .ok signature := entry.getObjVal? "signature" | throwError "missing signature"
     unless entry.getObjValAs? String "operation" == .ok port.operation &&
       entry.getObjValAs? String "input" == .ok port.input &&
