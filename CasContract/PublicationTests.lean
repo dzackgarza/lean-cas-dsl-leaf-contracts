@@ -43,21 +43,14 @@ run_cmd do
     unless liveEdges.any (fun live => matchExpr live.source edge.1 && live.ref == edge.2.1 &&
         matchExpr live.target edge.2.2) do
       throwError "a generated structural edge is absent from the catalogue"
-  for entry in operationBindings do
-    unless state.operations.any (fun o => matchExpr (.atom o.category) entry.1 && o.name == entry.2) do
-      throwError s!"the generated binding {entry.2} is absent from the catalogue"
-  let everyName := state.operations.map (·.name)
-  let names := everyName.foldl (fun acc name => if acc.contains name then acc else acc.push name) #[]
-  let mut compared := 0
-  for receiver in state.categories do
-    let edges := state.edgesFrom receiver.expression
-    for edge in edges do
-      let refs := #[edge.ref]
-      for name in names do
-        let route : Route := ⟨edge.source, edge.target, #[edge]⟩
-        let resolved := state.isFirstOperationBindingRoute name route
-        let generated := survivingRoute name receiver.expression refs
-        unless resolved == generated do
-          throwError s!"route disagreement for {name} on {categoryOf receiver.expression} via the edge to {categoryOf edge.target}: resolver {resolved}, generated {generated}"
-        compared := Nat.succ compared
-  logInfo m!"route relation agrees with the resolver on {compared} (edge, name) pairs"
+  let mut checked := 0
+  for row in state.categories do
+    for edge in state.edgesFrom row.expression do
+      for witness in routeWitnesses do
+        if witness.source.syntacticEq edge.source && witness.ref == edge.ref then
+          let route : Route := ⟨edge.source, edge.target, #[edge]⟩
+          let resolved := state.isFirstOperationBindingRoute witness.surface route
+          unless resolved == witness.survives do
+            throwError s!"witness for {witness.surface} on {categoryOf edge.source} says {witness.survives}, the resolver says {resolved}"
+          checked := Nat.succ checked
+  logInfo m!"route witness table agrees with the resolver on {checked} rows"

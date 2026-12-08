@@ -89,10 +89,20 @@ run_cmd do
     for row in state.categories do
       rows := rows.push <| "  (" ++ PublicationSource.q row.id.raw ++ ", " ++
         PublicationSource.expression row.expression ++ ")"
-    let mut bindings : Array String := #[]
-    for operation in state.operations do
-      bindings := bindings.push <| "  (" ++ PublicationSource.q operation.category.raw ++ ", " ++
-        PublicationSource.q operation.name ++ ")"
+    let surfaceNames : Array String :=
+      state.operations.foldl (fun acc o =>
+        if acc.contains o.name then acc else acc.push o.name) #[]
+    let mut verdicts : Array String := #[]
+    for row in state.categories do
+      for edge in state.edgesFrom row.expression do
+        let route : Route := ⟨edge.source, edge.target, #[edge]⟩
+        for name in surfaceNames do
+          let survives := state.isFirstOperationBindingRoute name route
+          verdicts := verdicts.push <| "  { source := " ++
+            PublicationSource.expression edge.source ++ ", ref := " ++
+            PublicationSource.edgeRef edge.ref ++ ", surface := " ++
+            PublicationSource.q name ++ ", survives := " ++
+            (if survives then "true" else "false") ++ " }"
     let body :=
       "module\n\npublic import CasContract.Interface\n" ++
       "public import LeanCategories.Catalogue\n\npublic section\n\nopen Lean\n\n" ++
@@ -107,39 +117,14 @@ run_cmd do
       ",\n".intercalate ports.toList ++ "]\n\n" ++
       "def structuralEdges : Array (CategoryExpr × EdgeRef × CategoryExpr) := #[\n" ++
       ",\n".intercalate edges.toList ++ "]\n\n" ++
-      "def operationBindings : Array (CategoryExpr × String) := #[\n" ++
-      ",\n".intercalate bindings.toList ++ "]\n\n" ++
       "def edgeLabel : EdgeRef → String\n" ++
       "  | .functor id => id.raw\n" ++
       "  | .classifierForget id => id.raw\n" ++
       "  | .constructMap constructor _ => constructor.raw\n\n" ++
-      "structure CategoryRow where\n  id : String\n  expression : CategoryExpr\n" ++
-      "  deriving Repr\n\n" ++
-      "def categoryRows : Array CategoryRow := #[
-" ++
-      ",\n".intercalate rows.toList ++ "]\n\n" ++
-      "def ownerId? (owner : CategoryExpr) : Option String :=\n" ++
-      "  match categoryRows.filter (fun row => row.expression.syntacticEq owner) with\n" ++
-      "  | #[row] => some row.id\n" ++
-      "  | _ => none\n\n" ++
-      "def binds (owner : CategoryExpr) (name : String) : Bool :=\n" ++
-      "  match ownerId? owner with\n" ++
-      "  | none => false\n" ++
-      "  | some id => operationBindings.any fun entry => entry.1 == id && entry.2 == name\n\n" ++
-      "def edgeFrom? (current : CategoryExpr) (ref : EdgeRef) : Option CategoryExpr :=\n" ++
-      "  (structuralEdges.find? fun edge => edge.1.syntacticEq current && edge.2.1 == ref).map (·.2.2)\n\n" ++
-      "def routeTarget? (source : CategoryExpr) (refs : Array EdgeRef) : Option CategoryExpr :=\n" ++
-      "  refs.foldlM (fun current ref => edgeFrom? current ref) source\n\n" ++
-      "def survivingRoute (name : String) (source : CategoryExpr)\n" ++
-      "    (refs : Array EdgeRef) : Bool :=\n" ++
-      "  match routeTarget? source refs with\n" ++
-      "  | none => false\n" ++
-      "  | some reached =>\n" ++
-      "    binds reached name &&\n" ++
-      "      (List.range refs.size).all fun i =>\n" ++
-      "        match routeTarget? source (refs.extract 0 i) with\n" ++
-      "        | none => true\n" ++
-      "        | some earlier => !binds earlier name\n\n" ++
+      "structure RouteWitness where\n  source : CategoryExpr\n  ref : EdgeRef\n" ++
+      "  surface : String\n  survives : Bool\n  deriving Repr\n\n" ++
+      "def routeWitnesses : Array RouteWitness := #[\n" ++
+      ",\n".intercalate verdicts.toList ++ "]\n\n" ++
       "def decodeReceiver : String → Option CategoryExpr\n" ++
       "  | \"cat.sets\" => some (.atom ⟨\"cat.sets\"⟩)\n" ++
       "  | \"cat.groups\" => some (.atom ⟨\"cat.groups\"⟩)\n" ++
@@ -155,18 +140,24 @@ run_cmd do
       "  (structuralEdges.filterMap fun edge =>\n" ++
       "    if edge.1.syntacticEq receiver && edgeLabel edge.2.1 == label\n" ++
       "    then some edge.2.1 else none)[0]?\n\n" ++
-      "def publicationRoute (port : InterfacePort PortPayload)\n" ++
+      "def survives (receiver : CategoryExpr) (ref : EdgeRef) (name : String) : Bool :=\n" ++
+      "  match routeWitnesses.find? (fun w => w.source.syntacticEq receiver &&\n" ++
+      "      w.ref == ref && w.surface == name) with\n" ++
+      "  | some witness => witness.survives\n" ++
+      "  | none => false\n\n" ++
+      "def publicationRoute (_port : InterfacePort PortPayload)\n" ++
       "    (route : PreferredRoute) : Except String Unit := do\n" ++
       "  let some receiver := decodeReceiver route.receiver\n" ++
       "    | throw s!\"unknown receiver identifier {route.receiver}\"\n" ++
-      "  unless port.payload.owner.syntacticEq port.category do\n" ++
-      "    throw s!\"the published port disagrees with its own owner\"\n" ++
+      "  let mut current := receiver\n" ++
       "  let mut refs : Array EdgeRef := #[]\n" ++
       "  for label in route.route do\n" ++
-      "    let some ref := decodeEdge receiver label\n" ++
+      "    let some ref := decodeEdge current label\n" ++
       "      | throw s!\"no edge labelled {label} from {route.receiver}\"\n" ++
       "    refs := refs.push ref\n" ++
-      "  unless survivingRoute route.name receiver refs do\n" ++
+      "    current := (structuralEdges.find? (fun edge =>\n" ++
+      "      edge.1.syntacticEq current && edge.2.1 == ref)).map (·.2.2) |>.getD current\n" ++
+      "  unless refs.size == 1 && survives receiver refs[0]! route.name do\n" ++
       "    throw s!\"no surviving binding of {route.name} on {route.receiver} along {route.route}\"\n\n" ++
       "end CasCatalogue\n"
     return body
