@@ -31,14 +31,14 @@
     },
     {
       "operation": "cardinality",
-      "input": "obj.sets.fin",
+      "input": "obj.sets.integers",
       "backend": "second",
       "preferredRoutes": [],
       "category": {
         "kind": "atom",
         "id": "cat.sets"
       },
-      "version": 2
+      "version": 1
     }
   ]
 }

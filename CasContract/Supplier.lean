@@ -57,15 +57,11 @@ def publishedPorts (state : SemanticState) : Except String (Array (InterfacePort
 def receiver? (state : SemanticState) (identifier : String) : Option CategoryExpr :=
   (state.categories.find? (·.id.raw == identifier)).map (·.expression)
 
-/-- Resolve one declared label to the registered structural edge leaving `current`. -/
-def edgeLabel : EdgeRef → String
-  | .functor id => id.raw
-  | .classifierForget id => id.raw
-  | .constructMap constructor _ => constructor.raw
-
+/-- Resolve one declared label to the registered structural edge leaving `current`, using the
+    registry's own spelling of each typed edge identity: `id`, `forget[id]` and `ctor(inner)`. -/
 def step? (state : SemanticState) (current : CategoryExpr) (label : String) :
     Option StructuralEdge :=
-  (state.edgesFrom current).find? fun edge => edgeLabel edge.ref == label
+  (state.edgesFrom current).find? fun edge => edge.ref.label == label
 
 /-- Admit a preferred route by the registered surviving-binding relation on the full route. -/
 def publicationRoute (state : SemanticState) : InterfacePort PortPayload → PreferredRoute →

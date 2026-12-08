@@ -109,7 +109,7 @@ def test_bad_second_registration_admits_nothing(run_peer, root):
     summary = json.loads(result.stdout)
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
-    assert "registrations[1]" in summary["message"]
+    assert summary["message"].startswith("registrations[1]: ")
 
 
 def test_valid_first_registration_admits_independently(run_peer, root):
@@ -179,7 +179,7 @@ def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_p
     ("scenario", "fragment"),
     [
         ("manifest-unsupported-version.json", "version 5"),
-        ("manifest-inconsistent-category.json", "version 2"),
+        ("manifest-inconsistent-category.json", "version 1"),
         ("manifest-mismatched-address.json", "obj.sets.integers"),
     ],
 )
@@ -189,7 +189,99 @@ def test_semantic_address_negatives_reject_the_second_row(scenario, fragment, ru
     summary = json.loads(result.stdout)
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
-    assert "registrations[1]" in summary["message"]
+    assert summary["message"].startswith("registrations[1]: ")
+    assert fragment in summary["message"]
+
+
+@pytest.mark.parametrize(("scenario", "fragment"), [
+    ("manifest-route-unknown-receiver.json", "registrations[0]: unknown receiver identifier"),
+    ("manifest-route-unknown-classifier.json", "registrations[0]: unknown receiver identifier"),
+    ("manifest-route-unknown-label.json", "registrations[0]: no registered structural edge labelled"),
+    ("manifest-route-unknown-constructor.json", "registrations[0]: no registered structural edge labelled"),
+    ("manifest-route-wrong-source.json", "registrations[0]: no registered structural edge labelled"),
+    ("manifest-route-known-but-not-binding.json", "registrations[0]: no registered structural edge labelled"),
+    ("manifest-route-classifier-bare.json", "registrations[0]: no registered structural edge labelled"),
+    ("manifest-route-constructor-bare.json", "registrations[0]: no registered structural edge labelled"),
+])
+def test_route_identity_is_resolved_at_its_own_stage(scenario, fragment, run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios" / scenario)
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert summary["message"].startswith(fragment)
+
+
+@pytest.mark.parametrize(("scenario", "fragment"), [
+    ("manifest-route-constructor-canonical.json", "registrations[0]: no surviving binding"),
+    ("manifest-route-dead.json", "registrations[0]: no surviving binding"),
+])
+def test_canonical_typed_identity_reaches_the_relation(scenario, fragment, run_peer, root):
+    """A canonical typed label resolves to a real edge, so rejection comes from the relation."""
+    result = run_peer("manifest", root / "tests/scenarios" / scenario)
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["stratum"] == "invalid" and summary["registrations"] == []
+    assert summary["message"].startswith(fragment)
+
+
+def test_canonical_classifier_edge_survives(run_peer, root):
+    """`forget[clf.magmas.associative]` is a surviving binding of `·` on cat.semigroups."""
+    result = run_peer("manifest", root / "tests/scenarios/manifest-route-classifier-canonical.json")
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok" and len(summary["registrations"]) == 1
+    assert summary["registrations"][0]["surface"] == "cardinality"
+
+
+def test_two_providers_admit_both_payloads_in_either_order(run_peer, root, tmp_path):
+    path = root / "tests/scenarios/two-providers.json"
+    forward = json.loads(run_peer("manifest", path).stdout)
+    assert forward["status"] == "ok"
+    rows = forward["registrations"]
+    assert len(rows) == 2
+    assert {row["backend"] for row in rows} == {"first", "second"}
+    for row in rows:
+        assert row["operation"] == "cardinality"
+        assert row["input"] == "obj.sets.fin"
+        assert row["version"] == 1
+        assert row["surface"] == "cardinality"
+        assert row["method"] == "meth.cardinality"
+        assert row["shape"] == "isoInvariant"
+        assert row["callable"].endswith("setsCardinality")
+        assert row["realization"].endswith("setsCardinalityRealization")
+        assert json.loads(row["domain"]) == {
+            "kind": "construct", "id": "ctor.core",
+            "args": [{"kind": "category", "value": {"kind": "atom", "id": "cat.sets"}}]}
+        assert json.loads(row["result"]) == {"kind": "atom", "id": "cat.cardinals"}
+        assert row["inputCategory"] == "cat.sets"
+        assert row["domainClass"] == "finite"
+        assert row["inputDeclaration"].endswith(".fin")
+    assert [row["backend"] for row in rows] == ["first", "second"]
+    payload = json.loads(path.read_text())
+    payload["registrations"].reverse()
+    reversed_path = tmp_path / "two-providers-reversed.json"
+    reversed_path.write_text(json.dumps(payload), encoding="utf-8")
+    reversed_rows = json.loads(run_peer("manifest", reversed_path).stdout)["registrations"]
+    assert [row["backend"] for row in reversed_rows] == ["second", "first"]
+    assert {row["backend"]: row for row in rows} == {row["backend"]: row for row in reversed_rows}
+
+
+@pytest.mark.parametrize(
+    ("scenario", "fragment"),
+    [
+        ("manifest-unsupported-version.json", "version 5"),
+        ("manifest-inconsistent-category.json", "version 1"),
+        ("manifest-mismatched-address.json", "obj.sets.integers"),
+    ],
+)
+def test_semantic_address_negatives_reject_the_second_row(scenario, fragment, run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios" / scenario)
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "error" and summary["stratum"] == "invalid"
+    assert summary["registrations"] == []
+    assert summary["message"].startswith("registrations[1]: ")
     assert fragment in summary["message"]
 
 
@@ -222,6 +314,25 @@ def test_integers_admit_at_their_own_version(run_peer, root):
     assert json.loads(row["result"]) == {"kind": "atom", "id": "cat.cardinals"}
 
 
+def test_retained_version_admits_at_the_later_version(run_peer, root):
+    """A version extends every earlier one: fin stays supported at version 2."""
+    result = run_peer("manifest", root / "tests/scenarios/manifest-fin-at-2.json")
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["status"] == "ok" and len(summary["registrations"]) == 1
+    assert summary["registrations"][0]["inputForm"] == "obj.sets.fin"
+    assert summary["registrations"][0]["version"] == 2
+    assert summary["registrations"][0]["domainClass"] == "countable"
+
+
+def test_version_before_introduction_is_rejected(run_peer, root):
+    result = run_peer("manifest", root / "tests/scenarios/manifest-inconsistent-category.json")
+    assert result.returncode != 0, result.stdout + result.stderr
+    summary = json.loads(result.stdout)
+    assert summary["stratum"] == "invalid" and summary["registrations"] == []
+    assert summary["message"].startswith("registrations[1]: ")
+
+
 def test_unknown_category_is_rejected_by_admission(run_peer, root):
     result = run_peer("manifest", root / "tests/scenarios/manifest-unknown-category.json")
     assert result.returncode != 0, result.stdout + result.stderr
@@ -238,7 +349,7 @@ def test_wrong_operation_is_rejected_at_its_row(run_peer, root):
     summary = json.loads(result.stdout)
     assert summary["status"] == "error" and summary["stratum"] == "invalid"
     assert summary["registrations"] == []
-    assert "registrations[1]" in summary["message"]
+    assert summary["message"].startswith("registrations[1]: ")
 
 
 def test_functor_address_as_operation_is_rejected(run_peer, root):

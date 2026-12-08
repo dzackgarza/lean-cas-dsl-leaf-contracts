@@ -18,6 +18,10 @@ SOURCE = ROOT / "tools/domain/001-sets.spec.md"
 TARGET = ROOT / "CasContract/DomainVersions.lean"
 DIGEST = "e4cf27f9a12620ce0162b27f384347a4a034fb60e5d5641168a2e22a75b20c8a"
 REVISION = "dzackgarza/lean-cas-dsl-leaves@d6917c522bec6891d055cbc07401836c00b7af5b"
+# The initial finite release publishes every version through this one
+# (`data-model.md`, "The initial finite category release ... version domains").
+PUBLISHED_THROUGH = 2
+
 FORMS = (
     ("obj.sets.fin", "CasCatalogue.Foundation.Objects.fin", "Fin(n)"),
     ("obj.sets.integers", "CasCatalogue.Foundation.Objects.integers", "integers"),
@@ -78,7 +82,22 @@ def main() -> int:
             raise SystemExit(
                 f"Version {version} heading does not class {form}: {heading!r}"
             )
-        rows.append((form, declaration, version, domain_class))
+        # A version extends every earlier one, so an accepted form stays supported at each later
+        # version of the initial finite release; the class of each port is that version's class.
+        for later in range(version, PUBLISHED_THROUGH + 1):
+            body_later = [text for number, text in versioned if number == later]
+            if not body_later:
+                raise SystemExit(f"the specification has no Version {later} section")
+            heading = body_later[0].strip().splitlines()[0] if body_later[0].strip() else ""
+            if "countable" in heading:
+                later_class = "countable"
+            elif "finite" in heading:
+                later_class = "finite"
+            else:
+                raise SystemExit(
+                    f"Version {later} heading does not class {form}: {heading!r}"
+                )
+            rows.append((form, declaration, later, later_class))
     lines = [
         "module",
         "",
