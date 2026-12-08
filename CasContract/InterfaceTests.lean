@@ -22,7 +22,7 @@ run_cmd do
   let .ok admitted := Manifest.admit manifest ports validateRoute
     | throwError "valid competing registrations were not both admitted"
   unless admitted.size == 2 && admitted.all (fun pair =>
-    pair.2.payload.inputForm == "obj.sets.fin" && pair.1.version == 1) do
+    pair.2.payload.inputId == "obj.sets.fin" && pair.1.version == 1) do
     throwError "admission lost the selected payload or ranked backends"
   let rejectedRow (result : Except String
       (Array (Registration × InterfacePort PortPayload)))
@@ -35,9 +35,9 @@ run_cmd do
       ports validateRoute
     | throwError "the valid first registration did not admit independently"
   unless first.1.backend == "one" &&
-      first.2.payload.callable.toString ==
+      first.2.payload.functor.declaration.toString ==
         "CasCatalogue.Foundation.Cardinality.setsCardinality" &&
-      first.2.payload.domain == "ctor.core" && first.2.payload.result == "cat.cardinals" do
+      first.2.payload.inputId == "obj.sets.fin" && first.1.version == 1 do
     throwError "independent admission changed the registration or its payload"
   let .ok reversed := Manifest.admit
       { manifest with registrations := manifest.registrations.reverse } ports validateRoute
@@ -104,11 +104,13 @@ run_cmd do
   rejectedRow (Manifest.admit misdeclaredFirst ports validateRoute) 0 "first misdeclared"
   let describe (payload : PortPayload) : Json :=
     Json.mkObj [("surface", toJson payload.surface), ("method", toJson payload.methodId),
-      ("shape", toJson payload.shape), ("callable", toJson payload.callable.toString),
-      ("realization", toJson payload.realization.toString),
-      ("domain", toJson payload.domain), ("result", toJson payload.result),
-      ("inputForm", toJson payload.inputForm),
-      ("inputCallable", toJson payload.inputCallable.toString)]
+      ("shape", toJson payload.shape),
+      ("callable", toJson payload.functor.declaration.toString),
+      ("realization", toJson payload.functor.realization.toString),
+      ("domain", toJson (CategoryIdentity.encode payload.functor.source).compress),
+      ("result", toJson (CategoryIdentity.encode payload.functor.target).compress),
+      ("inputForm", toJson payload.inputId),
+      ("inputCallable", toJson payload.inputDeclaration.toString)]
   let .ok exported := InterfacePort.categoryInterfaces ports describe
     | throwError "valid interface did not export"
   let .ok #[category] := exported.getArr? | throwError "category grouping failed"
