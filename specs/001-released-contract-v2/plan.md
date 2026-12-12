@@ -1,4 +1,11 @@
-# Implementation Plan: Released contract, protocol 2
+# Implementation Plan: Core contract, protocol 3 migration
+
+[Core transport feature 002](../002-core-functorial-transport/plan.md)
+owns the exact core-first child schedule at these implementation owners.
+The first real interface must demonstrate source-public-API inputs to target
+constructors, including arrow action and composition. Sets cardinality alone
+does not establish that mechanism. All downstream mathematical expansion
+waits for cas-dsl T172; all existing advertised protocol obligations remain.
 
 **Branch**: see "Source location" | **Date**: 2026-11-25 | **Spec**: [spec.md](spec.md)
 **Input**: [spec.md](spec.md); [research.md](research.md); [data-model.md](data-model.md);
@@ -6,7 +13,7 @@
 
 ## Summary
 
-Complete the existing `cas-computation/2` contract, generated typed category interfaces and
+Migrate the existing contract to sole `cas-computation/3`, preserving generated typed category interfaces and
 usable native binding. Recover valid protocol-2 work from `a0417b0` and the historical
 integration branch without importing obsolete kernel architecture. Develop the real finite
 Sets/Cardinals leaf and direct checked Lean client concurrently with the contract. Freeze the
@@ -20,7 +27,11 @@ mathematical dependencies. Preserve every advertised protocol facility and issue
 lean-categories revision (FR-026).
 **Primary Dependencies**: lean-categories (catalogue rows read by the exporter); `pydantic`
 (SDK frame models, locked in `uv.lock`); `pytest` (contract tests, dev dependency).
-**Storage**: commit generated public `api/*.json`; retain raw logs and timing records outside Git.
+**Storage**: commit generated public `api/*.json`; retain raw transport logs and local
+diagnostic captures outside Git. Under the sole [feedback specification](../000-feedback-loop/spec.md),
+T003 consumes QC T009's selected-core recorder/publication release before the
+first actual checks. Normalized history is published in `records/timing/`;
+T035 retains full-profile followthrough. Ignored captures alone are insufficient.
 **Testing**: `just test` (tier 1, `uv run --frozen pytest tests/contract`), after
 `just setup` (`uv sync --frozen`, `lake build cas-peer`).
 **Target Platform**: Linux in the research container (constitution RC16).
@@ -46,7 +57,7 @@ revision.
 | RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the latest Mathlib of the image. |
 | RC12–RC13 | Contract tests run real processes over real pipes; no mock. |
 | RC14 | `CONTRIBUTING.md` holds the lessons of the disagreements below. |
-| RC17–RC18 | `tests/conftest.py` writes logs and timing records; FR-023 adds SDK logs. |
+| RC17–RC19 | The sole feedback specification governs T003's day-one QC T009 adoption and T035's full-profile followthrough; FR-023 retains separate raw SDK diagnostics. |
 
 These are intended design obligations, not a claim that the implementation has passed them.
 
@@ -55,9 +66,11 @@ These are intended design obligations, not a claim that the implementation has p
 Use the current contract repository and the successor `cas-dsl`. The old integration branch
 is a source of implementation material, not a mandatory delivery line. Recover its applicable
 work at T001–T002, resolving conflicts on the current shared compatible Lean/Mathlib tuple (T022).
-Generate typed category data from actual accepted lean-categories declarations, independently
-of the existence of a surface parser. Coordinate T019 with cas-dsl T002–T004 and the actual first
-leaf, not with any archived kernel readiness milestone.
+Generate typed category data from actual accepted lean-categories declarations
+before a surface parser is needed for candidate calls. Coordinate T019 and
+feature002 T006 with cas-dsl T160–T171 and the actual native witness: public help
+follows T168, then the complete frozen extension/representation trials precede
+publication. Cas-dsl T172 checks and pins that compatible tuple.
 
 ## Requirement map
 
@@ -88,7 +101,7 @@ Each row names the files that change and the generator of each generated file.
 | FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on the current development line | — |
 | FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: generated from the actual successor public language declarations once those exist (T017), not from the declaration-only exporter |
 | FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api` with the actual accepted declaration/layout metadata and checked port publication when available |
-| Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | local logs/timing: each test run, not tracked |
+| Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | raw local captures: each test run, not tracked; T003 publishes shared normalized core history, T035 completes full-profile followthrough |
 
 ## Contract tests
 
@@ -122,7 +135,7 @@ and execution contract govern the fixes; historical task references identify pro
 
 | ID | This repository now | Kernel-side design | Edit | Task |
 | --- | --- | --- | --- | --- |
-| D1 | `main`: v1 `serve(..., protocol=1)` and a `ready` frame with `adapter_version`, `capabilities` (`python/cas_port.py:821-831`); `Ready`, `readyOf` in `CasContract/Port.lean` on both branches | Protocol 2 only, no downgrade (runtime §3) | Delete `Ready`, `readyOf`, the `capabilities` field and every v1 frame; keep `ReadyV2`, `negotiateV2` | T004 |
+| D1 | `main`: v1 `serve(..., protocol=1)` and a `ready` frame with `adapter_version`, `capabilities` (`python/cas_port.py:821-831`); `Ready`, `readyOf` in `CasContract/Port.lean` on both branches | Protocol 3 only in the planned core release, no downgrade (RC8/RC10) | Delete `Ready`, `readyOf`, the `capabilities` field and every v1 frame; migrate the existing `ReadyV2`/`negotiateV2` owners to the sole protocol-3 negotiation; reject v2 instead of preserving a fallback | T004 |
 | D2 | Manifest extra fields "are ignored"; `backends`, `registrations`, `preferredRoutes` default to `[]` (`api/manifest.md:34-44`; branch diff) | Unknown fields are malformed (runtime §8); RC8 no defaults | Reject unknown and missing fields in `registrationOf` and the schema | T005 |
 | D3 | Legacy recipe framing and raw receiver data (`api/kernel-service.md:119`, `:127-131`; `api/README.md:198-199`; `api/wire-examples.md:497-499`, `:1380-1381`, `:1424`) | No legacy form, no v1 (runtime §3) | Delete the forms, their decoders and examples | T013 |
 | D4 | Six strata, no `internal` (`CasContract/Failure.lean:42-48`); failure table names "Computational gap", "Reject the computational request" (`api/kernel-service.md:218-224`) | Seven strata including `internal` (runtime §8) | Add `internal` (material of pull request #6); rewrite the table with stratum names | T008 |
@@ -147,10 +160,13 @@ and execution contract govern the fixes; historical task references identify pro
 2. Generate the initial accepted category interfaces and versioned domains (T014); provide the
    first usable binding and public-only author path (T015–T016, T018). Add the forms of T021
    when their actual domains are needed, including any needed for the first finite workload.
-3. With the actual first finite Sets/Cardinals leaf and direct Lean client, execute FR-022.
-   Publish the tested release (T019), pin it in cas-dsl, and use that contract for further work.
-4. Extend the actual selected domains, complete all ten forms of T021, publish public DSL help
-   (T017), and test/publish compatible revisions as needed (T020). No mandatory second branch,
+3. With the actual first finite Sets/Cardinals leaf, constructor-bearing finite/pointed
+   witness of feature 002 and direct Lean client, execute FR-022 and the core composition checks.
+   After cas-dsl T168, generate the actual public language interface/help (T017).
+   Publish the tested core release (T019 and feature002 T006), pin it in cas-dsl,
+   and use that contract for further work.
+4. After cas-dsl T172, extend the actual selected domains, complete all ten forms of T021,
+   and test/publish compatible revisions as needed (T020). No mandatory second branch,
    artificial patch release, or archived-kernel dependency.
 
 ## Project Structure
@@ -188,3 +204,33 @@ tests/{conftest.py,contract/,leaves/,scenarios/}
 ## Complexity Tracking
 
 Use the existing transport and native bindings; do not build a second host or protocol.
+
+## Downstream value-form decomposition
+
+Existing T021 retains the full acceptance of issue14's ten data kinds.
+Owner-local T023–T034 divide its independently deliverable scalar, degree,
+differential, matrix, subset, binder, product, point and map/application forms.
+Their actual formal constructor/map/release children and native version
+consumers are linked in [tasks.md](tasks.md#phase-6-complete-downstream-value-form-children).
+All these full downstream children wait for cas-dsl T172. Core feature002
+T001/T007 supplies the initial signatures and complete generic binding;
+T002/T003 establish the real finite constructor/point/map conformance after
+leaves089 T001–T003. That feature's
+T006 publication never waits for these broader domains. Each completed child
+publishes its compatible revision under T020's existing release policy;
+T021/T020 aggregate closure does not block an independently complete form.
+
+## Shared feedback owner
+
+The sole [feedback specification](../000-feedback-loop/spec.md) governs all
+local runs. Existing T003 consumes [QC T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)'s actual complete
+selected-core recorder/publication release, with AI T001 and QC
+T001/T002/T003/T006/T008 prerequisites, before the first actual core checks.
+Its normal workflow publication retains setup/build/fixture/construction/nested
+events and source/input/environment context from day one. Raw diagnostic
+captures remain separate. No producer depends on future consumer code.
+
+T035 retains the complete AI T002–T003 / QC T010 all-profile handoff through
+the same recorder and local boundaries. This independent engineering follows
+its actual dependencies alongside the core, neither waiting for T172 nor
+blocking core002 T006 or T172. Cas-dsl T056 consumes its complete result.

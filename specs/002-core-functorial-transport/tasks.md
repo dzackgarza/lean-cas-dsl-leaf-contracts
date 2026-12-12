@@ -1,0 +1,353 @@
+# Tasks: core public-API composition
+
+**Implementation owner:** a separately commissioned implementer in
+lean-cas-dsl-leaf-contracts. These unchecked tasks require code, real boundary
+checks and committed integration; writing this plan does not complete them.
+Use the existing implementation owners in [plan.md](plan.md).
+
+Before any unit's first actual setup/build/check, consume AI000 T001 and
+QC000 T009's published selected-core recorder/publication tuple under the sole
+[feedback specification](../000-feedback-loop/spec.md). The separate AI/QC
+implementers supply it from existing native fixtures, independently of these
+tasks. existing contract001 T003 integrates the same route while the first real port/harness
+is developed; its full consumer acceptance is not a prerequisite to preparing
+that port. No first-run constituent observation may be deferred. Full-profile
+followthrough remains with its existing later owner.
+
+### Unit 1: T001
+
+Paths: CasContract/Interface.lean, CasContract/Registration.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_exact_object_reference_publication`.
+
+Generate and admit the exact ObjectId primitive family for Pointed.mk and the parameterized S/P constructors with dependent input/result types. Check that wrong owner, interface version, operation/input pairing and dependent endpoint reject. Preserve the distinct exact meth.cardinality and fun.sets.cardinality references despite their shared Lean declaration head; no reverse-name lookup or extra registry may determine their addresses.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T001 [US1] Generate the finite-source, finite extent/count, selected finite
+  isomorphism (both inverse conditions), finite-cardinal constructor and
+  isomorphism-cardinality action signatures, together with singleton/coproduct,
+  pointed constructor, underlying-object/map and parameterized product primitive signatures from lean-categories
+  010 T001–T008 and T011. Extend the checked publication and admission relation
+  together in `CasContract/Interface.lean` and `tools/export_declared_ports.lean`.
+  Consume formal T001's new `.object ObjectId` reference through its existing
+  `ObjectEntry` owner and checked T011 export. Generate actual primitive
+  addresses and dependent argument/result layouts for `Pointed.mk`, S(X,Y)
+  and P(X,Y) there. Do not relabel object families as `OperationEntry`
+  morphism families or `ConstructionEntry` functor families to fit an old
+  exporter. The admission relation must recognize these same generated
+  object-constructor signatures, not a parallel signature table.
+  In particular Pointed.mk takes X:FinSet and the public global point x:1→X;
+  its selected-point accessor returns that same typed arrow. Free pointing
+  supplies inr(X,1), equivalently inr(X,1)∘star for star=id_1. The distinct
+  singleton element unitElt is used only by public application.
+  Any element-taking realization consumes the formally published
+  global-element equivalence h↦app(h,unitElt), with its public inverse and
+  both inverse laws; no private conversion changes the argument type.
+  **Acceptance:** every public constructor argument has its actual dependent
+  type and a public producer; wrong owner/version/operation-input pairs reject;
+  no independent handwritten transport registry is introduced. **After:** the
+  checked formal 010 T001–T008/T011 declarations and the compatible
+  existing contract source (001 T001–T002 preserve/reconcile that source). **Consumer:**
+  cas-dsl T161–T163; leaves 089 T001–T003.
+  The sum interface names S(X,Y), inl/inr(X,Y), copair(X,Y,Z,a,b) and the
+  derived S.map at exact endpoints; the product interface names P(X,Y),
+  fst/snd(X,Y), pair(Z,X,Y,a,b) and P.map. Obtain a map's source/target by
+  public API before applying these parameterized constructions. Neither
+  F(X) nor an arbitrary pointed carrier is treated as a saved sum/product cone.
+  Include the fixed K↓FinSet public object-arrow, morphism and projection
+  signatures of formal T007/T008 for cas-dsl C14. Its q and commuting map are
+  actual mathematical arrows, not a saved constructor packet.
+  The separating control uses K=S(1,1), its public points i0/i1, X=S(K,1),
+  q=inl(K,1), z=inr(K,1), and e=[q,q∘i0] through the same singleton, sum
+  and copairing APIs. It introduces no fixture-only address or hidden
+  enumeration primitive.
+  Initial closure also includes the already generic parameterized arrow
+  category's domain and square-component accessors, or checked bodies
+  grounded in initial primitives. The later FinPointed source instance is
+  absent from the initial public pin; T010 must not introduce a hidden new
+  native accessor after the baseline freezes.
+  Consume the checked upstream `CheckedComputationDerivation` closure through
+  the common kernel, with its ordered public prerequisites and complete
+  object/map family types. Generate native ports only for genuine primitives;
+  a named declaration alone does not supply an executable dependent call body.
+  The common consumer derives closure from ordered prerequisite slots and
+  registered public call heads after transparent helper expansion, rejecting
+  remaining private/unregistered computational leaves before invocation.
+  Preserve law-bearing functor/cone types and selected objects/maps; the
+  prerequisite prefix is not assumed to enumerate every computational call.
+  Preserve formal T001/T011's exact tagged `ComputationRef` identity through
+  checked export and admission. A method and its attached functor may share
+  one Lean declaration head; never collapse their distinct reference IDs or
+  infer an address by reversing that head. Use the exact typed slot/publication
+  identity or an upstream identity/comparison fixed by the existing typed
+  publication, never a sole current Name match. Adding an alias cannot
+  reinterpret an addressed call. An unresolved alias is
+  rejected by the common consumer before invocation, without a second table.
+  This task publishes the exact checked signatures and primitive reference
+  layouts. The common evaluator's actual body-closure execution is tested at
+  T005 after that evaluator exists, not as a prerequisite of its own inputs.
+
+### Unit 2: T007
+
+Paths: CasContract/Port.lean, CasContract/Failure.lean, CasContract/Interface.lean, CasContract/Registration.lean, python/cas_port.py, python/cas_session.py, python/cas_interfaces.py, peer/Driver.lean, peer/protocol_peer.py, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/**, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_v3_generic_binding_contract`.
+
+Run the existing real peer processes over the generated exact v3 invocation, returned-callable/reference, result, discard and failure forms. Assert preservation of declared frame fields and scoped ownership, reject v1/v2 and canonical removed forms before dispatch, and check atomic failure with a later fresh request. The peers may carry opaque payloads for these protocol assertions. This exact check establishes the generic binding; it does not assert a finite constructor, function value or mathematical equation from an echoed/scenario-fed reply.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T007 [US1] Implement the complete generic sole-v3 binding needed by the initial
+  finite witness, using T001's genuine generated primitive signatures. Own
+  the Lean/Python codec, negotiation, ordinary invocation, scoped reference,
+  callable, result/export/discard and atomic-failure implementation specified
+  in T002/T003 below, including the exact old-form removals and generated wire
+  directions. Preserve genuine public higher-order parameters and current
+  deferred services at their actual signatures; no residual derivation program
+  crosses the wire. **After:** T001 and cas-dsl T161's fixed independent
+  source revision. The binding implementer receives no protected source
+  contents or answers. **Acceptance:** the existing actual peer processes
+  round-trip each required generated argument/result/reference form, reject
+  incompatible versions and canonical obsolete requests, and preserve their
+  declared frame, scope and failure behavior. Tests may use the peers' inert
+  payloads to establish these protocol properties, but must make no native
+  mathematical conformance claim from an echo or scenario-fed response.
+  This task supplies a complete usable public binding; real constructor and
+  returned-map correctness remain the full distinct T002/T003 obligations.
+  **Consumer:** leaves089 T001–T003, then local T002/T003 and cas-dsl T162.
+
+### Unit 3: T002
+
+Paths: CasContract/Port.lean, CasContract/Interface.lean, CasContract/Registration.lean, python/cas_port.py, python/cas_session.py, python/cas_interfaces.py, peer/Driver.lean, peer/protocol_peer.py, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/**, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_real_v3_constructor_admission`.
+
+Use the real initial native leaf to pass the public S(X,1) object and global point inr(X,1):1→S(X,1) to the generated Pointed.mk signature in a framed v3 request. Read its public result fields, reject the point with a wrong source or target and reject v1/v2 before computation. Canonical old raw-receiver, residual method/action/component/lift requests must reject before native dispatch even when their old fields and identities are otherwise valid.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T002 [US1] Establish real native conformance of generated calls consuming only
+  the actual declared public
+  arguments. Reconcile 001 FR-017 and T015's method-call path in
+  `python/cas_interfaces.py`, `python/cas_port.py`, `CasContract/Port.lean`
+  and public examples: remove `ConstructionInvocation.decodeMethod`,
+  `method_invocation` and the corresponding source-composite residual-route
+  execution path; replace the method envelope with ordinary primitive
+  `op`/`input`/`args` invocation at its generated dependent signature. Remove
+  the recursive derived-action native surface as well: `ConstructionInvocation.decodeAction`
+  and the native-dispatch uses of `checkActionIdentity`, `actionAddress`,
+  `actionIdentity` and `descriptorActionIdentity` in `CasContract/Port.lean`;
+  Python `action_address`, `action_identity`, `_action_identity`,
+  `_descriptor_action_identity`, `action_invocation` and
+  `action_map_invocation` must not construct or admit a residual transport call.
+  Reconcile constructor-path `ConstructedCellComponent` encode/decode,
+  `component_address(..., constructors)` and `constructed_cell_component`
+  on the same basis: retain inert formal identities if used by their actual
+  owner, but remove automatic recursive native address/admission and path
+  execution. Preserve genuine independently declared primitive components
+  and public category/functor parameters at their actual types. Regenerate
+  `tools/export_declared_ports.lean`'s `cellConstructors` directions while
+  preserving the mathematical comparison/action signatures. The audited
+  exporter has no `edgeActions` producer; remove the documentation's promised
+  automatic inventory rather than inventing an implementation to delete.
+  Derived actions and components execute through checked upstream bodies into
+  genuine primitive calls; new exact component families must be published at
+  their mathematical owner, not inferred from a constructor path.
+  Reconcile every operation/input inventory and whole-callable example,
+  including cartesian actions, direct constructions and cells: descriptive
+  formal metadata does not automatically admit a primitive port. Resolve
+  structured projections and comparisons in the common consumer, then pass
+  actual public maps/images to native calls. A cone's apex or leg comes from
+  its public field API even when the object was constructed independently;
+  the projected value does not carry creation history or unrelated leg owners.
+  Preserve admitted ordinary symbolic mathematical values, genuine public
+  higher-order arguments, leaf-to-kernel deferred requests and suspension.
+  Current service references resolve at their actual dependent types before
+  a native primitive consumes an argument; no unresolved plan supplies an
+  image or a missing public source argument.
+  Remove any placeholder object-constructor address: the Lean/Python generated
+  binding must invoke the genuine `ObjectId` primitive addresses and layouts
+  published by T001, with their dependent carrier/point/endpoint inputs.
+  No checked derivation program crosses this wire. Remove
+  the raw-receiver allowance instead of retaining an optional fallback.
+  Migrate the existing Lean/Python negotiation owners, including
+  `python/cas_session.py`, `peer/Driver.lean` and `peer/protocol_peer.py`,
+  to sole `cas-computation/3`, using integer `3` in each existing protocol
+  field and the new ready/hello/ack string. Reject v1/v2 before computation
+  as `unavailable`/`incompatible_protocol`; preserve unchanged facility
+  grammars and names. Remove the metadata-absent lift recipe fallback
+  that reconstructs `functorAction(action, object)` and the omitted-parameter
+  compatibility branches in `LiftImages.decode`, `LiftInput.decode`,
+  `lift_images` and `lift_input`, including completed `LiftFactorInput` /
+  `lift_factor_input` contexts whose actual source/comparison image fields
+  are required alongside the seven ordered arguments. Reconcile
+  `Backend.ConstructionField`/`construction_field` with a projection of an
+  actual admitted construction object through its public API; an independently
+  constructed cone must work without its creation arguments or producer receipt.
+  Keep the complete actual arrow and its image
+  endpoints where their declared type requires them. Repeated parameterized
+  sum/product calls preserve the checked selected endpoints using the formal
+  public comparisons; no handle identity or remembered injection supplies them.
+  **Acceptance:** a real
+  framed constructor call accepts public API outputs with correct dependencies;
+  it rejects mismatched endpoints and needs no original constructor recipe or
+  parent payload; actual mixed-v2/v3 negotiation rejects, and no residual-method
+  or raw-receiver request is admitted. **After:** T001, the complete generic
+  binding T007, and completed leaves089 T001–T003 at the tested candidate
+  revision. T007 owns the generic implementation changes described above;
+  this task must exercise and, where necessary, repair that implementation
+  against the real native primitives. This child supplies the exact 001 T004 negotiation/request,
+  T005 finite-port admission and T015 generated-call clauses listed in the plan;
+  it does not wait for all unrelated category interfaces.
+  **Consumer:** cas-dsl T162, T165.
+  Invoke the exact generated primitive reference selected by the checked body;
+  do not choose between method/functor aliases by declaration name, equal
+  signature, registration priority or which native implementation is installed.
+  Check that formal010 T008/T011's initial exact-slot reference retains its
+  selected primitive address at this boundary. The common evaluator's actual
+  unaddressed shared-head rejection is the later T005 integration control,
+  after that evaluator exists; it is not a prerequisite to this binding.
+  Direct constructor conformance here assembles inputs through ordinary
+  public primitive calls. T005 retains the full checked composite-action and
+  component execution acceptance after the public baseline.
+  The actual source pair is `.method ⟨"meth.cardinality"⟩` and
+  `.functor FunctorId.setsCardinality` (`fun.sets.cardinality`), whose common
+  Lean head is `CasCatalogue.Foundation.Cardinality.setsCardinality`.
+  Preserve the explicitly addressed whole lawful Functor slot; the same
+  unaddressed constant cannot select a reference by name or type.
+
+### Unit 4: T003
+
+Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_port.py, python/cas_session.py, :(glob)tests/contract/**, :(glob)tests/leaves/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_returned_maps_and_scope_atomicity`.
+
+With the real initial leaf, obtain sum injections and a copairing, then invoke them in a separate request and check both copair equations at their actual endpoints; do the dual product check. Distinct selected points remain distinct. A foreign or expired scoped reference must fail before native access; a failed request exports no partial handle/result and a later fresh valid request still succeeds.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T003 [US1] Establish real returned-map and lifetime conformance of the reusable
+  access, callable invocation and result/lifetime handling implemented by
+  T007 for the finite witness. Return and
+  later invoke actual injections, projections, copairings, pairings and
+  underlying maps at their selected endpoints. **Acceptance:** real peers use
+  a returned map in a later request; independent selected points on one carrier
+  remain distinct; invalid foreign or expired scopes reject; failure publishes
+  no incomplete result. No handle lookup infers a category or missing operation.
+  **After:** T002, T007 and completed leaves089 T001–T003 at the same tested
+  native revision. This child supplies the 001 T006 scope/reference, T007
+  result/export/discard and T008 failure clauses listed in the plan; suspension
+  is not required before the first ordinary call. **Consumer:** leaves 089 T004,
+  cas-dsl T162/T164–T166 and T170.
+
+### Unit 5: T004
+
+Paths: :(glob)api/**, python/cas_interfaces.py, :(glob)tests/leaves/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_public_only_second_author`.
+
+Give a separate author only the accepted declarations, generated binding and public guide. The resulting independent CAP binding must pass the same actual Pointed.mk and returned sum/product-map calls without source/target adapters. Check both inverse equations and every required map/leg/point comparison using public selected maps, at the frozen consumer revision.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T004 [US2] Complete the public-only author path for native-produced finite
+  objects and a second representation. Extend `api/README.md`, the existing
+  generated interface and SDK examples without kernel source or acceptance
+  values. **Acceptance:** a separate leaf implementer completes leaves 089
+  T001–T004 using those public inputs; the same constructor signatures accept
+  API outputs from both representations without a representation-specific
+  source/target adapter or remembered initialization fields. **After:** T003,
+  cas-dsl T168's frozen baseline and 001 T016/T018's common author path.
+  **Consumer:** cas-dsl T169. The earlier baseline consumes T001–T003/T007;
+  it does not wait for this frozen-core extension trial.
+  Isolated author preparation may occur earlier; its implementation must stay
+  outside the initial public pin and baseline until the unchanged-source trial.
+
+### Unit 6: T005
+
+Paths: CasContract/Interface.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_checked_derived_action_and_component`.
+
+Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinPointed component through the checked evaluator into initial primitives. Check the point-preservation and identity-square component equations. The exact-reference alias slot succeeds, while its unaddressed shared-head control and canonical old recursive/component/lift forms reject before invocation. Also resolve a genuine current deferred service to actual public values and call the native primitive with those resolved values; rejection of every deferred value would fail this positive control.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T005 [US2] Exercise the existing contract across the formal owner's diagonal
+  extension (010 T009), Arrow(FinPointed) source extension (010 T010), and
+  loss/release/fresh-call controls. **Acceptance:** regeneration exposes the
+  accepted signatures; old leaf bindings need no forwarding port or
+  accommodation; callable scopes and errors retain their declared meaning;
+  replacing a provider does not alter accepted mathematical signatures.
+  **After:** T004, cas-dsl T168's frozen baseline, checked 010 T009/T010
+  extension declarations and their final T012 formal release. This extends
+  the initial T011 publication; it is not
+  a prerequisite for initial T001–T004 candidate execution. **Consumer:** cas-dsl T169–T170.
+  The new operation supplies its existing checked Lean public-call derivation
+  and ordered prerequisites, not merely a name or a handwritten wire recipe.
+  Preserve formal010 T008/T011's actual method/functor alias controls: the
+  exact-reference slot succeeds at its declared boundary; the unaddressed
+  shared-head case rejects before any native call. The common consumer owns
+  this rejection, while this task supplies distinct exact exported identities
+  and real framed evidence that no provider/name heuristic bypasses it.
+  Exercise the nontrivial free-pointing action and formal010 T010/T012's exact
+  component family for `arrowIdentityComparison FinPointed` through the same
+  checked evaluator. At f this is the actual identity square with identity
+  maps on f's public endpoints; its newly registered MorphismId/body uses
+  initial T001/T011 generic square/identity APIs and retains the owning
+  comparison. No such new registration is claimed at the old source pin.
+  Reject the old recursive `action:` and constructor-path `component:`
+  native requests before invocation, including canonical, otherwise well-formed
+  old requests with matching registered identities and parameters. Also reject
+  the otherwise well-formed old lift forms that omit now-required images or
+  evidence parameters, unresolved structural projection/comparison recipes,
+  and unresolved service references delivered as native mathematical inputs.
+  Malformed-only negative examples do not discharge these controls. Passing
+  a renamed residual envelope does not satisfy this task. Prove the positive
+  current-service path resolves actual public values before native consumption,
+  and independently constructed cones expose the same actual projection maps.
+  Preserve ordinary admitted symbolic callable values, leaf-to-kernel deferred
+  replies, suspension and legitimate private implementation reuse. A genuine
+  independently declared primitive with an
+  actual public category/functor parameter remains admissible at its exact
+  generated signature.
+
+### Unit 7: T006
+
+Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, :(glob)specs/002-core-functorial-transport/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+
+**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_published_core_contract_tuple`.
+
+Execute the named real constructor, returned-map, second-author and extension cases against the exact published formal/contract/native tuple. Include every advertised common-protocol facility required by 001 T003–T020/T022 and the precise finite core clauses, with generated help T017 complete. Check that the independent cas-dsl consumer pins this same tuple and completes its mandatory core acceptance; finite success cannot advertise the later T021 domain extensions.
+
+**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+
+- [ ] T006 [US3] Publish the tested compatible contract tuple jointly with 001 T019.
+  Integrate the real leaves 089 T005 and the checked cas-dsl T162–T167
+  computation; complete all advertised protocol checks and formal 010 T012.
+  After cas-dsl T168, complete 001 T017's generated actual public language
+  interface/help before this release; that help is not an initial-call prerequisite.
+  **Acceptance:** the published sole `cas-computation/3` commit contains generated exact interfaces,
+  working bindings and locked dependencies; cas-dsl pins it and reruns the
+  actual constructor-bearing computation and returned-map continuation.
+  Contract conformance is not substituted for mathematical acceptance.
+  **After:** T001–T005; 001 T003–T018/T022 for the advertised common
+  protocol, the finite constructor/map forms of T021, formal 010 T012 and
+  the named candidate consumer/leaf checks. **Consumer:** cas-dsl T172.
+
+## External task locations
+
+- [Formal feature 010 tasks](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/tasks.md).
+- [Native witness feature 089 tasks](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/089-core-transport-witnesses/tasks.md).
+- [Cas-dsl core tasks T160–T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+
+After the core gate, 001 T020/T021 continue their complete original domains.
+Neither skeleton coverage nor a generated signature marks those tasks done.
