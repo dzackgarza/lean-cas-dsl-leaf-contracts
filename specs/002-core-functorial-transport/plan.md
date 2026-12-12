@@ -8,54 +8,19 @@ Implement genuine generated primitive publication and the complete generic v3 bi
 
 ## Technical context and existing design artifacts
 
-The source baseline uses Lean 4.37.0-rc2, Python >=3.12, Pydantic and pytest,
-as fixed by `lean-toolchain`, `pyproject.toml` and the lockfiles. Keep the
-compatible toolchain under 001 T022; do not introduce a separate runtime.
-The target is the existing Linux research container and framed process
-connection. The contract is a reusable typed library, generated public
-interface and protocol peer. Session-owned native values use the existing
-scope/reference lifetime model, not mathematical provenance storage.
+The source baseline uses Lean 4.37.0-rc2, Python >=3.12, Pydantic and pytest, as fixed by `lean-toolchain`, `pyproject.toml` and the lockfiles. Keep the compatible toolchain under 001 T022; do not introduce a separate runtime. The target is the existing Linux research container and framed process connection. The contract is a reusable typed library, generated public interface and protocol peer. Session-owned native values use the existing scope/reference lifetime model, not mathematical provenance storage.
 
-The pointed constructor's mathematical point argument is the public global
-point x:1→X, exactly as published by formal010 T003/T011. Free pointing supplies
-inr(X,1):1→S(X,1), equivalently inr(X,1)∘star with star:1→1=id_1.
-The distinct singleton element unitElt occurs only in public application
-of a map; it is not an arrow composed with an injection. A realization that
-uses an element internally must consume the formal public global-element
-equivalence at its declared boundary; it cannot relabel an element as a map
-or add a private semantic conversion.
+The pointed constructor's mathematical point argument is the public global point x:1→X, exactly as published by formal010 T003/T011. Free pointing supplies inr(X,1):1→S(X,1), equivalently inr(X,1)∘star with star:1→1=id_1. The distinct singleton element unitElt occurs only in public application of a map; it is not an arrow composed with an injection. A realization that uses an element internally must consume the formal public global-element equivalence at its declared boundary; it cannot relabel an element as a map or add a private semantic conversion.
 
-The accepted [research](research.md) supplies the source comparison and
-design. Reuse [001's data model](../001-released-contract-v2/data-model.md)
-for frames, scoped values, maps and results, and the operative
-[public API](../../api/README.md), [manifest](../../api/manifest.md) and
-[wire contract](../../api/wire-examples.md) for their exact interfaces.
-These are the actual external contracts; this feature does not create a
-second field inventory, schema or semantic registry. Its additional relation
-is the checked public-call body → exact primitive reference → typed current
-arguments → admitted result boundary specified in [the feature](spec.md).
+The accepted [research](research.md) supplies the source comparison and design. Reuse [001's data model](../001-released-contract-v2/data-model.md) for frames, scoped values, maps and results, and the operative [public API](../../api/README.md), [manifest](../../api/manifest.md) and [wire contract](../../api/wire-examples.md) for their exact interfaces. These are the actual external contracts; this feature does not create a second field inventory, schema or semantic registry. Its additional relation is the checked public-call body → exact primitive reference → typed current arguments → admitted result boundary specified in [the feature](spec.md).
 
-Use [001's quickstart](../001-released-contract-v2/quickstart.md) for the
-existing real-peer setup and invocation guide. At implementation candidates,
-`just setup` prepares the Python environment and builds the peer; `just test`
-runs the real tier-1 contract suite. Preparation is outside focused commit
-checks. The existing private `just test-commit`, `just test-push` and
-`just test-ci` recipes remain the owning gates; tasks below assign the actual
-boundary, returned-map and failure cases to those gates. Passing current
-source-only checks is not evidence that the proposed protocol3 behavior works.
+Use [001's quickstart](../001-released-contract-v2/quickstart.md) for the existing real-peer setup and invocation guide. At implementation candidates, `just setup` prepares the Python environment and builds the peer; `just test` runs the real tier-1 contract suite. Preparation is outside focused commit checks. The existing private `just test-commit`, `just test-push` and `just test-ci` recipes remain the owning gates; tasks below assign the actual boundary, returned-map and failure cases to those gates. Passing current source-only checks is not evidence that the proposed protocol3 behavior works.
 
-**Performance and scale targets:** not stated by the request. Preserve the
-existing focused-loop obligations without inventing numeric limits.
-**Scope and constraints:** the complete finite witness and all advertised
-common protocol facilities; public-only composition, exact dependent
-endpoints and identities, independent acceptance and the sole planned
-protocol3 boundary. Full downstream mathematical domains remain separately
-assigned after the core gate.
+**Performance and scale targets:** not stated by the request. Preserve the existing focused-loop obligations without inventing numeric limits. **Scope and constraints:** the complete finite witness and all advertised common protocol facilities; public-only composition, exact dependent endpoints and identities, independent acceptance and the sole planned protocol3 boundary. Full downstream mathematical domains remain separately assigned after the core gate.
 
 ## Constitution check
 
-The [constitution](../../.specify/memory/constitution.md) governs the design
-and each implementation acceptance; there is no requested exception.
+The [constitution](../../.specify/memory/constitution.md) governs the design and each implementation acceptance; there is no requested exception.
 
 | Governing requirement | Concrete obligation |
 | --- | --- |
@@ -66,22 +31,13 @@ and each implementation acceptance; there is no requested exception.
 | RC12–RC16: real-process tests, contribution rules and Linux scope | Reuse the actual peer, native processes, focused/milestone gates and existing research container. |
 | RC17–RC19: diagnostic and timing ownership | The sole feedback specification governs 001 T003's QC T009 adoption before first actual core checks and its durable history; 001 T035 retains full-profile followthrough without blocking this release. |
 
-The source inspection and accepted design discharge the planning choices.
-The task acceptance below is still required to establish the implemented
-behavior; a checked plan is not execution or mathematical proof.
+The source inspection and accepted design discharge the planning choices. The task acceptance below is still required to establish the implemented behavior; a checked plan is not execution or mathematical proof.
 
 ## Implementation owners and dependency order
 
-The [shared core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/core-dependencies.dot) is the
-cross-repository ordering source; the local rows below name this owner's tasks.
+The [shared core dependency graph at CAS 277e40ff](https://github.com/dzackgarza/cas-dsl/blob/277e40ff72c09dcba63a03b6aca9d1795bb37206/specs/001-categorical-research-language/core-dependencies.dot) is this candidate's cross-repository ordering source. T001 supplies the initial signatures; T001 and CAS T161 both precede the separate complete binding T007. CAS T169 precedes the T006/001 T019 candidate-validation and contract-publication unit; that publication precedes leaves089 T006, then full CAS T172 on released pins. The local rows below preserve the same actual prerequisites.
 
-The cas-dsl coordinator commissions a **separate contract implementer in this
-repository** for the exact tasks below. That implementer does not author the
-formal mathematics or the native leaf implementations. Missing definitions go
-to the named lean-categories tasks; missing native computations go to the
-named leaves tasks. A cross-repository task is finished only after the
-receiving task's implementation is committed, its relevant checks pass and
-the consumer uses that revision.
+The cas-dsl coordinator commissions a **separate contract implementer in this repository** for the exact tasks below. That implementer does not author the formal mathematics or the native leaf implementations. Missing definitions go to the named lean-categories tasks; missing native computations go to the named leaves tasks. A cross-repository task is finished only after the receiving task's implementation is committed, its relevant checks pass and the consumer uses that revision.
 
 | Milestone | Local tasks | Exact prerequisite and consumer |
 | --- | --- | --- |
@@ -93,31 +49,7 @@ the consumer uses that revision.
 | Extension and resource controls | T005 | Local T003–T004; cas-dsl T168 freeze; formal 010 T009/T010 and final T012; cas-dsl T169–T170 |
 | Candidate validation and single contract publication | T006, executing001 T019 | Local T001–T005/T007; formal010 T012; leaves089 T005; completed CAS T162–T168/T169 candidate paths. Then publish the contract, followed by leaves089 T006 and full CAS T172 on released pins |
 
-T007 completes its precise generic protocol/binding obligation using the real
-process peers, whose scenario/opaque-payload checks do not establish a native
-mathematical computation. The native implementer then completes leaves089
-T001–T003 against that usable binding. Only then do T002/T003 close the real
-constructor and returned-map acceptance on those actual native primitives;
-cas-dsl T162 consumes those completed tasks and the same native revision.
-Initial signatures and real native conformance use checked public declarations
-and ordinary primitive calls. They do not require the not-yet-implemented
-common evaluator to execute a composite body; that full checked-body acceptance
-is T005 after the public baseline. No acceptance is waived by this ordering.
-T019 is the preserved aggregate release obligation executed by T006 in the same
-complete unit; neither is an earlier-completed prerequisite of the other.
-`tests/contract/test_core_transport.py::test_core_contract_release_candidate`
-validates the actual candidate constructor/map/representation/extension paths,
-all common001 T003–T018/T022 facilities and the exact finite forms. Publish the
-contract once, then `test_core_contract_release_identity` verifies its tested
-interfaces, binding and locks at the actual published revision. Leaves089 T006
-next pins that contract and publishes the native witness; CAS T172 then runs
-every independent C01–C14 check on both released pins. The full end-to-end
-acceptance stays mandatory at those subsequent owners. T020 and the broader
-T021 forms remain after T172.
-An independent author may prepare an extension in isolation before the freeze.
-Its declarations and implementation stay outside the initial public pin and
-baseline consumer. T168 gates the unchanged-baseline trial, not the chronology
-of isolated authoring. The trial retains the original kernel and leaf sources.
+T007 completes its precise generic protocol/binding obligation using the real process peers, whose scenario/opaque-payload checks do not establish a native mathematical computation. The native implementer then completes leaves089 T001–T003 against that usable binding. Only then do T002/T003 close the real constructor and returned-map acceptance on those actual native primitives; cas-dsl T162 consumes those completed tasks and the same native revision. Initial signatures and real native conformance use checked public declarations and ordinary primitive calls. They do not require the not-yet-implemented common evaluator to execute a composite body; that full checked-body acceptance is T005 after the public baseline. No acceptance is waived by this ordering. T019 is the preserved aggregate release obligation executed by T006 in the same complete unit; neither is an earlier-completed prerequisite of the other. `tests/contract/test_core_transport.py::test_core_contract_release_candidate` validates the actual candidate constructor/map/representation/extension paths, all common001 T003–T018/T022 facilities and the exact finite forms. Publish the contract once, then `test_core_contract_release_identity` verifies its tested interfaces, binding and locks at the actual published revision. Leaves089 T006 next pins that contract and publishes the native witness; CAS T172 then runs every independent C01–C14 check on both released pins. The full end-to-end acceptance stays mandatory at those subsequent owners. T020 and the broader T021 forms remain after T172. An independent author may prepare an extension in isolation before the freeze. Its declarations and implementation stay outside the initial public pin and baseline consumer. T168 gates the unchanged-baseline trial, not the chronology of isolated authoring. The trial retains the original kernel and leaf sources.
 
 ## Existing implementation work reused
 
@@ -134,9 +66,7 @@ of isolated authoring. The trial retains the original kernel and leaf sources.
 
 ## Exact finite clauses before first execution
 
-The tasks here are child obligations of the named existing implementation
-owners, not a second copy of their status. They supply missing code at those
-owners and leave the larger original task open until its full acceptance holds.
+The tasks here are child obligations of the named existing implementation owners, not a second copy of their status. They supply missing code at those owners and leave the larger original task open until its full acceptance holds.
 
 | Core child | Clauses used before the first real call |
 | --- | --- |
@@ -148,31 +78,12 @@ owners and leave the larger original task open until its full acceptance holds.
 | T005 | Extension regeneration and the same invocation/lifetime clauses, without additional mathematical value forms |
 | T006 | All advertised protocol facilities in 001 T003–T018, including T017 after cas-dsl T168; compatible image T022; finite constructor/point/map/endpoint forms of T021. Other named T021 mathematical domains remain after the core gate |
 
-Completing the initial finite clauses is not completing 001 T014 or T021 on
-their broader domains. The first candidate computation does not wait for the
-entire protocol test matrix. T006 completes that existing advertised matrix
-before publication; no smaller protocol dialect or omitted facility is introduced.
+Completing the initial finite clauses is not completing 001 T014 or T021 on their broader domains. The first candidate computation does not wait for the entire protocol test matrix. T006 completes that existing advertised matrix before publication; no smaller protocol dialect or omitted facility is introduced.
 
-The corrected method grammar is incompatible with the published protocol-2
-residual-envelope form. T002 migrates the existing Lean/Python endpoints and
-peer to sole `cas-computation/3`; T006 publishes their compatible tuple. The
-initial candidate already uses that new grammar before cas-dsl T168 freezes it.
-Keep unchanged facility names `scoped-values/2`, `deferred/2`,
-`suspend-resume/2`, `export-capture-frames/2`, and retain every existing facility
-acceptance. No old protocol or private transitional form is supported.
+The corrected method grammar is incompatible with the published protocol-2 residual-envelope form. T002 migrates the existing Lean/Python endpoints and peer to sole `cas-computation/3`; T006 publishes their compatible tuple. The initial candidate already uses that new grammar before cas-dsl T168 freezes it. Keep unchanged facility names `scoped-values/2`, `deferred/2`, `suspend-resume/2`, `export-capture-frames/2`, and retain every existing facility acceptance. No old protocol or private transitional form is supported.
 
 ## Files and verification
 
-Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`,
-`CasContract/Registration.lean`, `python/cas_interfaces.py`,
-`python/cas_session.py`, `tools/export_declared_ports.lean`,
-`tools/export_api.py`, the existing `peer/` and `tests/contract/`.
-Generated `api/` files are regenerated from checked declarations, never edited
-as a semantic registry. Amend their public guides when the binding changes.
+Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`, `CasContract/Registration.lean`, `python/cas_interfaces.py`, `python/cas_session.py`, `tools/export_declared_ports.lean`, `tools/export_api.py`, the existing `peer/` and `tests/contract/`. Generated `api/` files are regenerated from checked declarations, never edited as a semantic registry. Amend their public guides when the binding changes.
 
-Tests exercise real framed peers and the actual generated binding. The core
-consumer establishes independent mathematical behavior in cas-dsl; no answer
-fixture or acceptance expectation is copied into the contract or leaf.
-Record the exact compatible revision tuple for the release. An independent
-ChatGPT.com one-shot on rack reviews implementation and cross-repository
-coherence through chat-on-steroids under the shared workflow.
+Tests exercise real framed peers and the actual generated binding. The core consumer establishes independent mathematical behavior in cas-dsl; no answer fixture or acceptance expectation is copied into the contract or leaf. Record the exact compatible revision tuple for the release. An independent ChatGPT.com one-shot on rack reviews implementation and cross-repository coherence through chat-on-steroids under the shared workflow.
