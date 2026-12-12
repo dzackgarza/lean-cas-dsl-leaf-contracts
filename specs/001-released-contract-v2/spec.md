@@ -3,6 +3,7 @@
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
+Authority: [#1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/1)
 **Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC19), the current
 [kernel constitution][KC] and [execution contract][KR]. The archived kernel is historical evidence,
 not a consumer to implement or a source of current task dependencies. Older C-number and T-number
