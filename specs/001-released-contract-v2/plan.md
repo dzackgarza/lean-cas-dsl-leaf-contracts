@@ -14,8 +14,7 @@ waits for cas-dsl T172; all existing advertised protocol obligations remain.
 ## Summary
 
 Migrate the existing contract to sole `cas-computation/3`, preserving generated typed category interfaces and
-usable native binding. Recover valid protocol-2 work from `a0417b0` and the historical
-integration branch without importing obsolete kernel architecture. Develop the real finite
+usable native binding. Preserve the fixed recovered protocol-2 inventory from main-line6ea6434/d876665 and compare the named historical sources without inferring ancestry or importing obsolete kernel architecture. Develop the real finite
 Sets/Cardinals leaf and direct checked Lean client concurrently with the contract. Freeze the
 common interface on that real computation, then extend supported domains using actual
 mathematical dependencies. Preserve every advertised protocol facility and issue #14.
@@ -29,8 +28,7 @@ lean-categories revision (FR-026).
 (SDK frame models, locked in `uv.lock`); `pytest` (contract tests, dev dependency).
 **Storage**: commit generated public `api/*.json`; retain raw transport logs and local
 diagnostic captures outside Git. Under the sole [feedback specification](../000-feedback-loop/spec.md),
-T003 consumes QC T009's selected-core recorder/publication release before the
-first actual checks. Normalized history is published in `records/timing/`;
+T036 adopts QC T009's complete selected-core recorder/publication release at the actual local callers before the first preparation or check; T003 reuses it for the full harness. Normalized history is published in `records/timing/`;
 T035 retains full-profile followthrough. Ignored captures alone are insufficient.
 **Testing**: `just test` (tier 1, `uv run --frozen pytest tests/contract`), after
 `just setup` (`uv sync --frozen`, `lake build cas-peer`).
@@ -57,7 +55,7 @@ revision.
 | RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the latest Mathlib of the image. |
 | RC12–RC13 | Contract tests run real processes over real pipes; no mock. |
 | RC14 | `CONTRIBUTING.md` holds the lessons of the disagreements below. |
-| RC17–RC19 | The sole feedback specification governs T003's day-one QC T009 adoption and T035's full-profile followthrough; FR-023 retains separate raw SDK diagnostics. |
+| RC17–RC19 | The sole feedback specification governs T036's actual day-one QC T009 adoption and T035's full-profile followthrough; FR-023 retains separate raw SDK diagnostics. |
 
 These are intended design obligations, not a claim that the implementation has passed them.
 
@@ -159,7 +157,7 @@ and execution contract govern the fixes; historical task references identify pro
 
 ## Merge and release
 
-1. Recover existing protocol-2 changes (T001–T002), establish the shared tuple (T022), and
+1. Complete local recorder adoption T036 on the existing observed baseline and shared T022 tuple, then preserve/reconcile the fixed recovered protocol-2 source (T001–T002), and
    complete and exercise the advertised frames (T003–T013).
 2. Generate the initial accepted category interfaces and versioned domains (T014); provide the
    first usable binding and public-only author path (T015–T016, T018). Add the forms of T021
@@ -231,14 +229,23 @@ T021/T020 aggregate closure does not block an independently complete form.
 ## Shared feedback owner
 
 The sole [feedback specification](../000-feedback-loop/spec.md) governs all
-local runs. Existing T003 consumes [QC T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)'s actual complete
-selected-core recorder/publication release, with AI T001 and QC
-T001/T002/T003/T006/T008 prerequisites, before the first actual core checks.
+local runs. T036 integrates the actual published [QC T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md) complete selected-core recorder/publication release at the real local callers, with AI T001 and QC's actual producer prerequisites, before the first local preparation/build/check. Its own preparation uses the released outer interface. T001/T002 and002 T001/T007 consume this complete local adoption; T003 reuses it and retains the full original harness.
 Its normal workflow publication retains setup/build/fixture/construction/nested
 events and source/input/environment context from day one. Raw diagnostic
 captures remain separate. No producer depends on future consumer code.
 
 T035 retains the complete AI T002–T003 / QC T010 all-profile handoff through
-the same recorder and local boundaries. This independent engineering follows
-its actual dependencies alongside the core, neither waiting for T172 nor
-blocking core002 T006 or T172. Cas-dsl T056 consumes its complete result.
+the same recorder and local boundaries. This full-profile engineering follows its actual dependencies, including QC T010's post-core Cargo qualification, and does not block core002 T006 or T172. Cas-dsl T056 consumes its complete result.
+
+## Working checks and complete publication
+
+The exact per-unit selectors in [tasks.md](tasks.md) run on the prepared tuple
+through the existing focused gate, with no synchronization, peer build or
+full-suite expansion. Their full original acceptance remains at mandatory
+preparation/qualification/publication milestones. T021 closes only after all
+published T023–T034 children and the complete ten-kind matrix; T020 then
+closes the aggregate compatible revisions and required consumer pins. Each
+complete form child publishes before its consumer and never waits for those
+aggregate closures. T019/002 T006 still owns the separate complete core
+release before native089 T006 and CAS T172. T035 consumes full AI/QC
+publication, while T036 supplies all first-use selected-core local recording.

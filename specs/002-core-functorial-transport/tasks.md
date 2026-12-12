@@ -5,14 +5,15 @@ lean-cas-dsl-leaf-contracts. These unchecked tasks require code, real boundary
 checks and committed integration; writing this plan does not complete them.
 Use the existing implementation owners in [plan.md](plan.md).
 
-Before any unit's first actual setup/build/check, consume AI000 T001 and
-QC000 T009's published selected-core recorder/publication tuple under the sole
-[feedback specification](../000-feedback-loop/spec.md). The separate AI/QC
-implementers supply it from existing native fixtures, independently of these
-tasks. existing contract001 T003 integrates the same route while the first real port/harness
-is developed; its full consumer acceptance is not a prerequisite to preparing
-that port. No first-run constituent observation may be deferred. Full-profile
-followthrough remains with its existing later owner.
+Before any unit's first local preparation/import/export/build/check, complete
+[001 T036](../001-released-contract-v2/tasks.md) using the actual published
+AI000 T001/QC000 T009 selected-core tuple under the sole
+[feedback specification](../000-feedback-loop/spec.md). T036 integrates the
+recorder at the actual local callers and qualifies it on the already existing
+baseline fixtures. Its own preparation uses the released outer interface
+from its start. The external producer has no dependency on future contract
+code. Full001 T003/T035 acceptance is not this entry prerequisite. No first
+observation is deferred; all-profile followthrough remains at its later owner.
 
 ### Unit 1: T001
 
@@ -24,8 +25,10 @@ Generate and admit the exact ObjectId primitive family for Pointed.mk and the pa
 
 At the actual initial T011 dependency pin, assert the generated exact references and ordered dependent signatures for: finite extent/count (the extent's points belong to its actual public carrier and the count has the finite-cardinal result type); selected finite isomorphism (forward f:X→Y, inverse g:Y→X, both inverse-equation admission obligations, with neither endpoint replaceable by an unrelated equicardinal object); finite-cardinal construction and the isomorphism-cardinality action (the latter's source and target are the public counts of X and Y); and generic Arrow object-domain/codomain and square-component access (a square from a:A→B to a′:A′→B′ has left A→A′ and right B→B′ with the declared commuting-square admission). Check every actual generated reference against its authoritative tagged T011 publication, not a reverse declaration-name lookup. Reject an attempted isomorphism lacking either declared inverse-equation obligation, exchanged square endpoints, an unbound carrier and a cardinality action given an arbitrary non-isomorphism at typed admission. These are publication/admission checks in the existing Lean/export test owners; native numerical equations follow T002/T003 and are not asserted from inert peer replies.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_exact_object_reference_publication`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
+
+**First-use prerequisite:** completed [001 T036](../001-released-contract-v2/tasks.md), including its real local recorder integration and published selected-core history route, before this unit's first preparation/import/export/build/check. The external QC release alone is insufficient; full001 T003/T035 is not an entry prerequisite.
 
 - [ ] T001 [US1] Generate the finite-source, finite extent/count, selected finite
   isomorphism (both inverse conditions), finite-cardinal constructor and
@@ -105,8 +108,10 @@ Paths: CasContract/Port.lean, CasContract/Failure.lean, CasContract/Interface.le
 
 Run the existing real peer processes over the generated exact v3 invocation, returned-callable/reference, result, discard and failure forms. Assert preservation of declared frame fields and scoped ownership, reject v1/v2 and canonical removed forms before dispatch, and check atomic failure with a later fresh request. The peers may carry opaque payloads for these protocol assertions. This exact check establishes the generic binding; it does not assert a finite constructor, function value or mathematical equation from an echoed/scenario-fed reply.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_v3_generic_binding_contract`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
+
+**First-use prerequisite:** completed [001 T036](../001-released-contract-v2/tasks.md), including its real local recorder integration and published selected-core history route, before this unit's first preparation/import/export/build/check. The external QC release alone is insufficient; full001 T003/T035 is not an entry prerequisite.
 
 - [ ] T007 [US1] Implement the complete generic sole-v3 binding needed by the initial
   finite witness, using T001's genuine generated primitive signatures. Own
@@ -135,7 +140,7 @@ Paths: CasContract/Port.lean, CasContract/Interface.lean, CasContract/Registrati
 
 Use the real initial native leaf to pass the public S(X,1) object and global point inr(X,1):1→S(X,1) to the generated Pointed.mk signature in a framed v3 request. Read its public result fields, reject the point with a wrong source or target and reject v1/v2 before computation. Canonical old raw-receiver, residual method/action/component/lift requests must reject before native dispatch even when their old fields and identities are otherwise valid.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_real_v3_constructor_admission`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T002 [US1] Establish real native conformance of generated calls consuming only
@@ -236,7 +241,7 @@ Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_port.py, pyth
 
 With the real initial leaf, obtain sum injections and a copairing, then invoke them in a separate request and check both copair equations at their actual endpoints; do the dual product check. Distinct selected points remain distinct. A foreign or expired scoped reference must fail before native access; a failed request exports no partial handle/result and a later fresh valid request still succeeds.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_returned_maps_and_scope_atomicity`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T003 [US1] Establish real returned-map and lifetime conformance of the reusable
@@ -261,7 +266,7 @@ Paths: :(glob)api/**, python/cas_interfaces.py, :(glob)tests/leaves/**, :(glob)t
 
 Give a separate author only the accepted declarations, generated binding and public guide. The resulting independent CAP binding must pass the same actual Pointed.mk and returned sum/product-map calls without source/target adapters. Check both inverse equations and every required map/leg/point comparison using public selected maps, at the frozen consumer revision.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_public_only_second_author`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T004 [US2] Complete the public-only author path for native-produced finite
@@ -288,7 +293,7 @@ Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinP
 
 Invoke the actual newly published diagonal on the pointed object A=({0,a},0). Check its source A, target Ppt(A,A), selected point, both projection composites fst∘δ_A=id_A=snd∘δ_A, and their application at both public points. For the source extension use pointed B={0,b,c}, A′={0,d}, B′={0,e}, with h:A→B sending a↦b, h′:A′→B′ sending d↦e, u:A→A′ sending a↦d and v:B→B′ sending b,c↦e; every map sends 0↦0. These give a nonidentity commuting square v∘h=h′∘u. Invoke D through its exact checked body and assert D(h)=δ_A:A→Ppt(A,A), D(u,v)=(u,Ppt.map(u,u)) at the exact endpoints, and Ppt.map(u,u)∘δ_A=δ_A′∘u on both points. Invoke the independently published identity-comparison component at h and assert both actual identity legs. Compare the frozen initial consumer and old native source revisions and primitive-address set before/after exposing the extension pin: no source edit, new forwarding port, new native primitive or representation-specific accommodation may supply either extension. These public cases belong to this contract owner; no protected CAS fixture, expected answer or completed downstream T169 is an input.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_checked_derived_action_and_component`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T005 [US2] Exercise the existing contract across the formal owner's diagonal
@@ -379,7 +384,7 @@ requires the other's earlier completion.
   cas-dsl T172.
 
 **Commit check:** `just test-commit` and the focused
-`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_candidate_identity`.
+`uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_candidate_identity`.
 **Pre-publication milestone:** execute the complete unchanged
 `uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`
 and every required component qualification outside focused checkpoint hooks.

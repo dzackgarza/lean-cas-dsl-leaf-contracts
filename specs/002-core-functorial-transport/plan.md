@@ -16,7 +16,7 @@ The accepted [research](research.md) supplies the source comparison and design. 
 
 Use [001's quickstart](../001-released-contract-v2/quickstart.md) for the existing real-peer setup and invocation guide. At implementation candidates, `just setup` prepares the Python environment and builds the peer; `just test` runs the real tier-1 contract suite. Preparation is outside focused commit checks. The existing private `just test-commit`, `just test-push` and `just test-ci` recipes remain the owning gates; tasks below assign narrow working-step boundary, returned-map, failure and release-identity cases to those gates. The complete candidate/common-protocol acceptance is an explicit pre-publication milestone outside focused checkpoint hooks. Passing current source-only checks is not evidence that the proposed protocol3 behavior works.
 
-**Performance and scale targets:** not stated by the request. Preserve the existing focused-loop obligations without inventing numeric limits. **Scope and constraints:** the complete finite witness and all advertised common protocol facilities; public-only composition, exact dependent endpoints and identities, independent acceptance and the sole planned protocol3 boundary. Full downstream mathematical domains remain separately assigned after the core gate.
+**Performance and scale targets:** preserve the sole feedback specification's existing focused-loop bound and triage; no new performance limit is introduced. **Scope and constraints:** the complete finite witness and all advertised common protocol facilities; public-only composition, exact dependent endpoints and identities, independent acceptance and the sole planned protocol3 boundary. Full downstream mathematical domains remain separately assigned after the core gate.
 
 ## Constitution check
 
@@ -29,7 +29,7 @@ The [constitution](../../.specify/memory/constitution.md) governs the design and
 | RC7–RC8: distinct failures and one protocol | T007 implements the complete generic binding; T002/T003 establish its real constructor/map and lifetime conformance. Protocol3 preserves exact framing, actual endpoints and unchanged failure strata; old residual execution forms have no fallback. |
 | RC9–RC11: public authoring, joint release and extensions | T004/T005 prove public-only authorship and frozen extension; T006 publishes the fully tested compatible tuple. |
 | RC12–RC16: real-process tests, contribution rules and Linux scope | Reuse the actual peer, native processes, focused/milestone gates and existing research container. |
-| RC17–RC19: diagnostic and timing ownership | The sole feedback specification governs 001 T003's QC T009 adoption before first actual core checks and its durable history; 001 T035 retains full-profile followthrough without blocking this release. |
+| RC17–RC19: diagnostic and timing ownership | The sole feedback specification governs 001 T036's actual local QC T009 adoption before first preparation/check and its durable history; 001 T035 retains full-profile followthrough without blocking this release. |
 
 The source inspection and accepted design discharge the planning choices. The task acceptance below is still required to establish the implemented behavior; a checked plan is not execution or mathematical proof.
 
@@ -41,8 +41,9 @@ The cas-dsl coordinator commissions a **separate contract implementer in this re
 
 | Milestone | Local tasks | Exact prerequisite and consumer |
 | --- | --- | --- |
-| Typed constructor signatures | T001 | Pin the actual compatible formal010 T011 dependency before import/export; lean-categories T001–T008/T011; consumed by cas-dsl T161 and local T007 |
-| Complete generic v3 binding | T007 | T001 and cas-dsl T161's fixed independent source; supplies the usable public binding to leaves089 T001–T003 |
+| Local selected-core recorder adoption | 001 T036 | Published AI T001/QC T009; complete actual local caller integration before T001/T007 or001 T001/T002 preparation |
+| Typed constructor signatures | T001 | Completed001 T036; pin the actual compatible formal010 T011 dependency before import/export; lean-categories T001–T008/T011; consumed by cas-dsl T161 and local T007 |
+| Complete generic v3 binding | T007 | Completed001 T036, T001 and cas-dsl T161's fixed independent source; supplies the usable public binding to leaves089 T001–T003 |
 | Real constructor conformance | T002 | T001/T007 and completed leaves089 T001–T003; consumed by T003 and cas-dsl T162 |
 | Real returned-map conformance | T003 | T002 and completed leaves089 T001–T003; consumed by cas-dsl T162/T164–T166 |
 | Public-only second representation | T004 | Usable local T003; leaves 089 T004; the unchanged-baseline trial consumes cas-dsl T168's freeze and is consumed by cas-dsl T169 |
@@ -55,6 +56,7 @@ T007 completes its precise generic protocol/binding obligation using the real pr
 
 | Existing owner task | Continuing responsibility | Relationship to this feature |
 | --- | --- | --- |
+| 001 T036 | Complete selected-core recorder adoption at actual first-use callers | Precedes all initial local preparation/checks; full T003/T035 is not required early |
 | 001 T001–T002, T022 | Preserve valid implementation and compatible toolchain | Foundation for all local tasks; no reset of dirty work |
 | 001 T003–T013 | Real peers, frames, references, exports, errors, suspension and documentation | Supply common invocation/lifetime behavior used by T002–T005; preserve full advertised acceptance |
 | 001 T014–T016 | Generated exact ports, reusable binding and public-only guidance | Implement T001–T004 extensions here in those owners; no second exporter or SDK |
@@ -89,3 +91,13 @@ T001 owns the initial `lake-manifest.json` transition to the actual checked T011
 Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`, `CasContract/Registration.lean`, `python/cas_interfaces.py`, `python/cas_session.py`, `tools/export_declared_ports.lean`, `tools/export_api.py`, the existing `peer/` and `tests/contract/`. Generated `api/` files are regenerated from checked declarations, never edited as a semantic registry. Amend their public guides when the binding changes.
 
 Tests exercise real framed peers and the actual generated binding. The core consumer establishes independent mathematical behavior in cas-dsl; no answer fixture or acceptance expectation is copied into the contract or leaf. Record the exact compatible revision tuple for the release. An independent ChatGPT.com one-shot on rack reviews implementation and cross-repository coherence through chat-on-steroids under the shared workflow.
+
+Initial execution requires completed001 T036, not merely possession of the
+external QC release. That unit qualifies its real local integration using
+the fixed existing peer fixtures, with its own preparation observed by the
+released outer interface; it does not depend on future001 T001/T002 code.
+T003 reuses the integration while completing the full v3 harness. Later
+T035 follows the complete all-profile AI/QC release, including post-core
+Cargo, and does not block this core release. All working-step checks select
+the exact owner case on the prepared tuple; full common-protocol, independent
+author, extension and released-pin acceptance remain their named milestones.

@@ -11,9 +11,10 @@ first setup/build/check, consume the actual [QC feature000 T009](https://github.
 selected-core recorder/publication release and [AI T001](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md)
 contract under the sole [feedback specification](../000-feedback-loop/spec.md).
 This includes source-recovery and reconciliation checks used by core002 T001.
-Existing T003 integrates that shared route with the real harness as the first
-ports develop; its final consumer acceptance is not a prerequisite of its own
-producer or of preparing those ports. Full-profile followthrough remains T035.
+Complete actual local adoption T036 before those first uses. T003 reuses
+that integration and retains the entire later harness acceptance; its full
+consumer result is not an entry prerequisite. Full-profile followthrough
+remains T035 after its actual complete AI/QC producers.
 
 The [core children](../002-core-functorial-transport/tasks.md) execute first
 and identify exact finite clauses of these existing owners. They do not
@@ -39,43 +40,171 @@ Use the current shared compatible tuple and publish the tested release before de
 
 ## Phase 1: Setup
 
-### Unit 1: T001
+
+## Executable entry and check boundaries
+
+Before the first selected-core local preparation, build, test or computation,
+complete T036 against the fixed existing baseline and the actual published
+AI T001/QC T009 tuple. T036 integrates that released recorder at this
+repository's actual callers; merely having an external release is insufficient.
+Its own preparation uses the released outer command interface from the start.
+T001/T002 and feature002 T001/T007 consume this completed local integration.
+T003 later completes the entire protocol harness using it; neither full T003
+nor the all-profile T035 is an entry prerequisite.
+
+Every working-step command below names a file and exact case on the already
+prepared compatible tuple. `--no-sync` forbids environment synchronization in
+that command. The existing `just test-commit` hook selects the affected exact
+case; it must not expand a named case into a whole file, setup, peer build or
+full acceptance matrix. The sole feedback specification supplies the bound
+and complete cost/multiplicity/aggregate-cost/remedy triage. Preparation, full
+suites, fresh-checkout qualification and publication are separately mandatory
+at their named milestone. An aggregate selector does not become a focused
+check merely because it has one name. No selected-case result substitutes for
+the full task acceptance below. Existing T022 remains completed at its recorded
+tuple; requalification is due only when that tuple actually changes.
+
+### Unit 1: T036
+
+Paths: justfile, tests/conftest.py, .github/workflows/ci.yml, tests/contract/test_timing_publication.py, tests/contract/test_peer.py, tests/contract/test_negotiation.py, README.md, :(glob)records/timing/**
+
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_timing_publication.py::test_selected_core_nested_success_failure`, selected by the existing `just test-commit` gate after observed ordinary preparation.
+
+- [ ] T036 Integrate the complete released selected-core recorder at this
+  repository's actual first-use callers. A separately allocated contract
+  implementer consumes [AI000 T001](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md)
+  and [QC000 T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)'s
+  published compatible command/native-event, reader and durable-publication
+  interface, including its complete selected Python/Lean/hook coverage.
+  Adopt that implementation in `tests/conftest.py`, ordinary `just setup`,
+  exact focused tests and existing hook/CI entry points; replace the local
+  timer as an authority, retaining raw diagnostics separately. No second
+  recorder, runner, store, schema or autonomous commit is introduced.
+  **Entry:** the fixed baseline2bc9fd49 already contains the real peer and
+  SDK fixtures. Invoke the published outer command interface before this
+  unit's own first setup/build/check, so preparing the local adoption is
+  observed from its actual start. T001/T002's future recovery changes and
+  the full T003 protocol harness are not prerequisites.
+  **Fixed focused control:** an actual parent invokes one successful tiny
+  child and one child exiting3 through the shared interface. Require
+  monotonic observed intervals, exact actual outcomes, run/parent/child
+  and source/input/environment identities, and both nested records.
+  Deliberate record-delivery failure must fail complete-history acceptance
+  while retaining the observed native exit3; unexecuted work is unexecuted.
+  **Complete local milestone:** through the newly adopted real callers,
+  observe ordinary uv preparation and `lake build cas-peer`, then the
+  existing `test_sdk_leaf_immediate` and UTF-8 roundtrip selectors. Include
+  actual fixture/construction/nested events, a failed and interrupted
+  run, and the existing configured hook/CI command route. All selected
+  events must carry the released context without changing native outcomes.
+  Publish normalized history to `records/timing/` in the normal authorized
+  workflow at a finite evidence cut. From a fresh checkout the existing
+  reader must recover and compare those complete runs and their actual
+  revisions without ignored local files or expired CI artifacts. Preserve
+  later publication-hook events as durable pending records. This complete
+  selected-core capability is published before its consumers start; it
+  does not claim full QC T010/all-profile or T003 harness completion.
+  **After:** actual published AI000 T001/QC000 T009 and the existing
+  compatible T022 preparation tuple. **Consumers:** local T001/T002,
+  feature002 T001/T007 and later T003. T035 retains all-profile integration.
+  **Publication:** unchanged `just test-push`, then
+  `tests/contract/test_timing_publication.py::test_selected_core_history_publication`
+  against the actual published revision and normalized history; this
+  fresh-checkout/publication check is a milestone, not a working-step run.
+
+### Unit 2: T001
 
 Paths: :(glob)CasContract/**, :(glob)python/**, :(glob)peer/**, :(glob)tools/**, :(glob)tests/**, :(glob)api/**, pyproject.toml, uv.lock, justfile, lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_peer.py::test_sdk_leaf_immediate tests/contract/test_negotiation.py::test_utf8_byte_lengths_and_increasing_request_ids`, selected by the existing `just test-commit` gate.
 
-- [ ] T001 Recover the applicable protocol-2 implementation at `a0417b0`, the historical
-  integration branch and any outstanding local work. Compare actual code with the current
-  contract and preserve valid changes. Do not reset or discard another workstream's modifications.
-  **Acceptance**: applicable work is available in a published revision; any superseded mechanism
-  is replaced against the actual contract, not carried forward merely because it existed.
-  **After, for selected-core work:** the published [QC T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)
-  tuple and [AI T001](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md) contract, before the first preparation,
-  source-recovery, setup/build or check. Capture those actual runs through the
-  shared route from their start; the later T003 harness integration is not this
-  producer's prerequisite.
-### Unit 2: T002
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
-Paths: AGENTS.md, README.md, CONTRIBUTING.md, .specify/memory/constitution.md, :(glob)specs/001-released-contract-v2/**, :(glob)api/**, :(glob)CasContract/**, :(glob)python/**, :(glob)records/timing/**
+- [ ] T001 Preserve and reconcile the complete fixed recovered implementation on
+  the current contract line. The actual recovery inputs are main-line
+  [6ea643400bdfd11532923fb3aad1736555bc0c41](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/6ea643400bdfd11532923fb3aad1736555bc0c41)
+  and [d8766655bc710952d05760f32a3c5f17a723126b](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/d8766655bc710952d05760f32a3c5f17a723126b),
+  including d876's outstanding-local archive SHA256
+  `bd78d1389e68d5610fb5070ad22c100eff4a48c5e900bda5e812317b5b89b27f`.
+  Compare historical a0417b0/dcb9a15/3d265fe/db5fd5d as source inputs; they
+  are not ancestors of captured main2bc9fd49 and must not be blindly merged.
+  Preserve another workstream's dirty work. The fixed inventory is
+  `CasContract/Port.lean`, `python/{cas_port,cas_session,cas_interfaces}.py`,
+  `pyproject.toml`, `uv.lock`, `justfile`, `lakefile.lean`, `peer/`,
+  `tests/{conftest.py,contract,leaves,scenarios}`. Keep main's actual
+  `CategoryIdentity`, `Registration`, `Interface` and their two Lean tests.
+  Retain the later423e353 manifest-test correction. The d876→2bc comparison
+  of that runtime/harness inventory differs only in that corrected test;
+  any further recovery change must identify the actual compared blob and
+  required behavior in the existing native work/recovery record. Do not
+  create another recovery registry or resurrect archived kernel imports.
+  **Fixed executable acceptance:** the real SDK scenario preserves opaque
+  text `opaque SDK input ℤ😀`, scope `scope-0-ℤ😀`, request0, one exact
+  reply and no negotiation stratum. The real roundtrip preserves `ℤ😀`,
+  `later request — café`, byte lengths and request IDs `[0,7]` exactly,
+  with two replies. At the recovery milestone run the complete existing
+  peer/negotiation/manifest suite on the observed prepared tuple, including
+  scenario tracing and zero-computation negotiation negatives. Historical
+  a041's commit-body claim of thirteen tests is not an existing test suite.
+  **Acceptance:** the complete retained implementation and its actual recovery
+  record are in a published revision with the fixed controls passing. Later
+  incompatible v3 grammar/removals belong to feature002 T007 and their
+  conformance children; the original suspension/export/map obligations stay
+  at T006–T012. An echo scenario is not their full qualification.
+  **After:** completed T036, actual AI T001/QC T009 and the compatible T022
+  tuple, before this task's first preparation, source-recovery check, setup
+  or build. The baseline fixtures used by T036 already exist at2bc9fd49;
+  T036 does not require this task's future implementation.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+### Unit 3: T002
 
-- [ ] T002 Reconcile recovered implementation, constitution, public spec and current plan on the
-  current contract development line (FR-028). **After**: T001. **Acceptance**: no old-kernel
-  dependency or conflicting protocol semantics remains operative; genuine existing checks remain.
-  The selected-core reconciliation also consumes the actual [QC T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)
-  / [AI T001](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md) tuple before its first preparation/build/check,
-  as required for T001. Its observations are not deferred to T003's completion.
+Paths: AGENTS.md, README.md, CONTRIBUTING.md, .specify/memory/constitution.md, :(glob)specs/001-released-contract-v2/**, :(glob)api/**, :(glob)CasContract/**, :(glob)python/**, :(glob)records/timing/**, tests/contract/test_manifest.py
 
-### Unit 3: T022
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_manifest.py::test_documented_manifest tests/contract/test_manifest.py::test_bad_second_registration_admits_nothing tests/contract/test_manifest.py::test_malformed_document_is_not_semantic`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+- [ ] T002 Reconcile the complete recovered source, constitution, public
+  specification and plan (FR-028), preserving the current typed admission
+  owners. **After:** T001 and T036. The exact baseline behavior is protocol2
+  with the current six `Failure.Stratum` constructors; feature002 T007
+  supplies sole3 migration, and T008 supplies `internal`. Identify those
+  required changes at those actual owners, without claiming they already
+  work or making this source reconciliation depend on their completion.
+  **Fixed checks:** the documented manifest roundtrips exactly; the existing
+  invalid second row yields `invalid`, `registrations=[]` and its row index;
+  truncated JSON yields `malformed` and no admitted rows. At the full
+  reconciliation milestone run `lake env lean CasContract/RegistrationTests.lean`
+  and `lake env lean CasContract/InterfaceTests.lean` after observed ordinary
+  preparation. Preserve all twelve CategoryExpr roundtrips, exact typed
+  category/version/operation/input admission, both competing providers in
+  either order, duplicate-port rejection and generated exact-pair payloads.
+  Invoke the actual `tools/export_api.py --output` option on a private
+  comparison path: without an admission probe require
+  `publicationKind="declarations"`, `categoryInterfaceVersion=1`,
+  `categoryInterfaces=[]`; with the genuine checked probe retain its exact
+  nonempty checked signatures, source-lock before/after validation and
+  atomic replacement. There is no invented `--check` flag. Scan actual Lean
+  import/require declarations in `CasContract`, `peer`, `tools` and
+  `lakefile.lean`: no CasCompiler/CasRuntime/CasKernel/CasSurface or archived
+  lean-cas-dsl dependency may remain. Do not restore the obsolete
+  `export_admission_addresses.lean` kernel dependency.
+  **Acceptance:** published recovered source passes those exact baseline
+  behavior/type/export checks, and every later required migration is
+  assigned to its real implementation/release owner. When T007 migrates
+  the peer scenarios, retain all framing/order/stratum assertions with
+  the intended sole3 grammar; do not retain a v2 fallback to satisfy an old
+  fixture. Source reconciliation does not close future common-protocol or
+  native mathematical conformance.
+
+### Unit 4: T022
 
 Paths: lean-toolchain, lake-manifest.json, .github/workflows/ci.yml, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Preserved completed unit:** retain the original completion state. Its full
+image/toolchain check below is the required preparation/requalification
+milestone when the actual shared tuple changes, not a repeated focused
+working-step test. The ordinary commit/push hooks remain unchanged.
 
 - [X] T022 Move `main` to the Mathlib revision and the toolchain that the research image records
   (FR-026; research R18; issue #12). On `main`, set `lean-toolchain` to the toolchain of the image
@@ -83,19 +212,20 @@ Paths: lean-toolchain, lake-manifest.json, .github/workflows/ci.yml, :(glob)reco
   Mathlib breaks, with its statement unchanged; close #12 with a comment that names the commit.
   **Files**: `lean-toolchain`, `lake-manifest.json`, `.github/workflows/ci.yml`, the modules that
   the update breaks.
-  **Check**: in a container made from the image, `lake build` passes and `lake env lean` elaborates
+  **Full tuple milestone**: in a container made from the image, `lake build` passes and `lake env lean` elaborates
   a file whose only line is `import Mathlib` (SC-007).
   **Acceptance**: `lake-manifest.json` names the Mathlib revision that the image records.
   **Consumer**: shared research image and cas-dsl T001–T003. **After**: none.
 
 ## Phase 2: Foundational
 
-### Unit 4: T003
+### Unit 5: T003
 
 Paths: pyproject.toml, uv.lock, justfile, .github/workflows/ci.yml, lakefile.lean, peer/Driver.lean, peer/protocol_peer.py, peer/leaves.json, peer/README.md, tests/conftest.py, tests/leaves/immediate.py, tests/contract/test_peer.py, :(glob)records/timing/**, specs/000-feedback-loop/spec.md
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_peer.py::test_sdk_leaf_immediate`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T003 Build the tier 1 harness and both protocol peers at negotiation (FR-020; research R11,
   R16). Add `pytest` as a dev dependency (`uv add --dev pytest`); add recipes `setup` (`uv sync
@@ -111,12 +241,12 @@ Paths: pyproject.toml, uv.lock, justfile, .github/workflows/ci.yml, lakefile.lea
   and preserve the raw diagnostic view `tests/logs/<UTC>-<rev>.log` plus one
   record per test in `tests/timing/records.jsonl` (research R12), without
   implementing a second timer. The shared normalized history below remains
-  the durable publication route.
+  the durable publication route, reusing the completed T036 integration.
   **Files**: `pyproject.toml`, `uv.lock`, `justfile`, `.github/workflows/ci.yml`,
   `lakefile.lean`, `peer/Driver.lean`, `peer/protocol_peer.py`, `peer/leaves.json`,
   `peer/README.md`, `tests/conftest.py`, `tests/leaves/immediate.py`, `tests/contract/test_peer.py`,
   `tests/logs/`, `tests/timing/records.jsonl`.
-  **Check**: `just setup && just test` runs a test that negotiates between `cas-peer` and
+  **Full milestone check**: `just setup && just test` runs a test that negotiates between `cas-peer` and
   `tests/leaves/immediate.py` and a test in which `cas-peer` drives `peer/protocol_peer.py`
   through its scenario.
   **Acceptance**: the run writes one log and one timing record per test and finishes in under five
@@ -138,39 +268,49 @@ Paths: pyproject.toml, uv.lock, justfile, .github/workflows/ci.yml, lakefile.lea
   readability without ignored captures. T035 completes all-profile followthrough
   using this same route. **Consumer:** core002's real candidate checks and
   cas-dsl's protocol-peer checks.
-  **After:** T002 and the actual QC T009 core-ready tuple (QC
+  **After:** T002, T036, feature002 T007's complete generic v3 binding and the actual QC T009 core-ready tuple (QC
   T001/T002/T003/T006/T008 plus AI T001). These producers use existing native
   fixture callers and do not wait for this harness.
 
 ## Phase 3: User Story 2 and User Story 1 — the protocol frames
 
-### Unit 5: T004
+
+T036 owns initial executable recorder adoption before this harness work. Reuse
+that integration at `tests/conftest.py`, preparation, focused and hook/CI
+callers; do not add a local recorder. This task still completes every original
+real peer/frame, setup, tier-1, failure, nested and fresh-checkout obligation.
+The full `just setup && just test` run is its preparation/full-harness
+milestone, never the focused working-step command.
+
+### Unit 6: T004
 
 Paths: CasContract/Port.lean, python/cas_port.py, python/cas_session.py, api/python-sdk.md, api/manifest.md, api/wire-examples.md, tests/contract/test_negotiation.py, tests/leaves/immediate.py, :(glob)tests/scenarios/negotiation-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_negotiation.py::test_utf8_byte_lengths_and_increasing_request_ids`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T004 [US2] Framing and negotiation (FR-001, FR-002, FR-003; disagreement D1). Delete
   `Ready`, `readyOf`, the `capabilities` field and every v1 frame and argument from
   `CasContract/Port.lean`, `python/cas_port.py` and the documents. Migrate the existing
   `ReadyV2`, `negotiateV2`, `checkHelloV2Ack` owners and public exports to the sole
-  protocol-3 handshake specified by feature002 T002; no v2 decoder or fallback
+  protocol-3 handshake implemented by feature002 T007 and qualified by T002/T003; no v2 decoder or fallback
   remains. State the request grammar and monotone request IDs.
   **Files**: `CasContract/Port.lean`, `python/cas_port.py`, `python/cas_session.py`,
   `api/python-sdk.md`, `api/manifest.md`, `api/wire-examples.md`, `tests/contract/test_negotiation.py`,
   `tests/leaves/immediate.py`, `tests/scenarios/negotiation-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_negotiation.py`, then
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_negotiation.py`, then
   `git grep -n "readyOf\|adapter_version\|capabilities" -- CasContract python api` prints nothing.
   **Acceptance**: the tests show a complete negotiation; a `ready` frame without `suspend-resume/2`
   gives `unavailable` with `incompatible_protocol` and no request; an extra feature string is
   accepted; an extra field is malformed. **Consumer**: kernel T017. **After**: T003.
-### Unit 6: T005
+### Unit 7: T005
 
 Paths: peer/Driver.lean, CasContract/Interface.lean, CasContract/InterfaceTests.lean, research.md, CasContract/Registration.lean, api/manifest.md, api/manifest.schema.json, tests/contract/test_manifest.py, :(glob)tests/scenarios/manifest-*.json, tests/scenarios/two-providers.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_manifest.py::test_bad_second_registration_admits_nothing`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T005 [US1] [US3] Manifest (FR-004; D2; issue #1). Make `backends`, `registrations`, `args`,
   `preferredRoutes`, `category` and `version` required; implement the typed category-version
@@ -212,19 +352,22 @@ Paths: peer/Driver.lean, CasContract/Interface.lean, CasContract/InterfaceTests.
   `CasContract/Registration.lean`, `api/manifest.md`, `api/manifest.schema.json`,
   `tests/contract/test_manifest.py`, `tests/scenarios/manifest-*.json`,
   `tests/scenarios/two-providers.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_manifest.py`, plus the typed control
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_manifest.py`, plus the typed control
   `lake env lean CasContract/InterfaceTests.lean` after `lake build cas-peer`.
   **Acceptance**: `cas-peer manifest` accepts the example of `api/manifest.md` and
   `tests/scenarios/two-providers.json` with both registrations and no order between them; it
   rejects a field `priority`, a missing `registrations`, an empty `route`, and a manifest whose
   second registration is invalid, naming the field or row and admitting none of its registrations
   (issue #1); missing, unknown or inconsistent category/version also rejects all rows. **Consumer**: kernel T017, kernel T028. **After**: T004.
-### Unit 7: T006
+### Unit 8: T006
 
 Paths: CasContract/Port.lean, python/cas_session.py, api/kernel-service.md, api/python-sdk.md, tests/contract/test_references.py, tests/leaves/references.py, :(glob)tests/scenarios/references-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_references.py::test_backward_reference_and_expired_scope`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with a valid backward resultRef resolved unchanged, then a foreign/expired scope rejected before native access; the full milestone additionally covers self, forward, out-of-range and negative indices.
 
 - [ ] T006 [US2] Exact references and graph controls (FR-005). Complete the decoders of
   `inputRef`, `resultRef`, `scopeRef`, `$cas.project` and `$cas.apply` and the SDK `Proxy` and
@@ -232,16 +375,19 @@ Paths: CasContract/Port.lean, python/cas_session.py, api/kernel-service.md, api/
   **Files**: `CasContract/Port.lean`, `python/cas_session.py`, `api/kernel-service.md`,
   `api/python-sdk.md`, `tests/contract/test_references.py`, `tests/leaves/references.py`,
   `tests/scenarios/references-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_references.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_references.py`.
   **Acceptance**: a self, forward or out-of-range `resultRef`, a negative `inputRef` index and a
   `scopeRef` of an expired frame are rejected, and valid references pass unchanged.
   **Consumer**: kernel T018. **After**: T004.
-### Unit 8: T007
+### Unit 9: T007
 
 Paths: CasContract/Port.lean, python/cas_session.py, api/kernel-service.md, api/python-sdk.md, tests/contract/test_replies_exports.py, tests/leaves/exports.py, :(glob)tests/scenarios/exports-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_replies_exports.py::test_two_captures_fresh_frames_and_discard`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with exactly two captures, two invocations in fresh frames, discard of one request and a later revoked-token unavailable result; the full milestone retains duplicate-token and missing-exports malformed controls.
 
 - [ ] T007 [US2] Replies, exports, export invocation and discard (FR-006, FR-007, FR-008). Fix the
   exact `ok` reply with `exports`; one export entry per new token; the `$cas.invoke_export`
@@ -250,17 +396,20 @@ Paths: CasContract/Port.lean, python/cas_session.py, api/kernel-service.md, api/
   **Files**: `CasContract/Port.lean`, `python/cas_session.py`, `api/kernel-service.md`,
   `api/python-sdk.md`, `tests/contract/test_replies_exports.py`, `tests/leaves/exports.py`,
   `tests/scenarios/exports-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_replies_exports.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_replies_exports.py`.
   **Acceptance**: an export with two captures is invoked twice with fresh frames; a duplicate
   token entry is malformed; a reply without `exports` is malformed; discard revokes only the
   tokens of its request and a later invocation of a revoked token fails as `unavailable`.
   **Consumer**: kernel T021, kernel T020. **After**: T006.
-### Unit 9: T008
+### Unit 10: T008
 
 Paths: CasContract/Failure.lean, CasContract/Port.lean, api/kernel-service.md, tests/contract/test_failures.py, tests/leaves/failing.py, :(glob)tests/scenarios/failures-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_failures.py::test_stratum_and_opaque_payload_boundary`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with a real internal error frame, unsupported naming a different operation rejected as malformed, and a well-framed opaque payload admitted unchanged; the full milestone reaches every one of the seven strata.
 
 - [ ] T008 [US2] [US3] Failure strata (FR-011; D4; pull request #6). Add `internal` to
   `CasContract/Failure.lean`; map `error`, `unsupported` and malformed replies; rewrite the
@@ -268,17 +417,20 @@ Paths: CasContract/Failure.lean, CasContract/Port.lean, api/kernel-service.md, t
   comment that names the commit that carries its stratum.
   **Files**: `CasContract/Failure.lean`, `CasContract/Port.lean`, `api/kernel-service.md`,
   `tests/contract/test_failures.py`, `tests/leaves/failing.py`, `tests/scenarios/failures-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_failures.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_failures.py`.
   **Acceptance**: each of the seven strata is reached from a real frame or an empty registration
   set; `unsupported` naming a different `op` is malformed; a well-framed reply with arbitrary
   opaque data is admitted and no stratum names it (User Story 3, scenario 2).
   **Consumer**: kernel T027. **After**: T007.
-### Unit 10: T009
+### Unit 11: T009
 
 Paths: CasContract/Port.lean, python/cas_port.py, api/deferred.schema.json, api/kernel-service.md, tests/contract/test_deferred.py, tests/leaves/deferred.py, :(glob)tests/scenarios/deferred-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_deferred.py::test_two_node_backward_reference`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with two exact primitive nodes and resultRef(0) in node two; the full milestone additionally rejects forward references and nested literal deferredData and checks the missing-child outcome.
 
 - [ ] T009 [US1] Deferred programs (FR-009; D5). State and decode `deferredData` with backward
   references, reject a nested literal `deferredData`, and state that a child with no eligible
@@ -286,16 +438,19 @@ Paths: CasContract/Port.lean, python/cas_port.py, api/deferred.schema.json, api/
   **Files**: `CasContract/Port.lean`, `python/cas_port.py`, `api/deferred.schema.json`,
   `api/kernel-service.md`, `tests/contract/test_deferred.py`, `tests/leaves/deferred.py`,
   `tests/scenarios/deferred-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_deferred.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_deferred.py`.
   **Acceptance**: a two-node program with `resultRef(0)` in the second call is accepted, and a
   nested `deferredData` and a forward reference are rejected. **Consumer**: kernel T022.
   **After**: T008.
-### Unit 11: T010
+### Unit 12: T010
 
 Paths: CasContract/Port.lean, python/cas_session.py, api/python-sdk.md, api/kernel-service.md, tests/contract/test_suspension.py, tests/leaves/suspending.py, :(glob)tests/scenarios/suspension-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_suspension.py::test_second_resume_and_no_implementation_slot`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with the actual two-child suspension, one proxy and NoImplementation("op.x","in.x"), a new second token and consumed-token rejection. Retain empty-group and illegal leaf noImplementation frame rejection in the full milestone.
 
 - [ ] T010 [US1] Adaptive suspension and the `noImplementation` slot (FR-010; D6; research R5).
   Add `cas_session.NoImplementation`, send it to the generator at its slot, reject a leaf reply
@@ -305,18 +460,21 @@ Paths: CasContract/Port.lean, python/cas_session.py, api/python-sdk.md, api/kern
   **Files**: `CasContract/Port.lean`, `python/cas_session.py`, `api/python-sdk.md`,
   `api/kernel-service.md`, `tests/contract/test_suspension.py`, `tests/leaves/suspending.py`,
   `tests/scenarios/suspension-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_suspension.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_suspension.py`.
   **Acceptance**: a generator that suspends with two children receives a proxy and a
   `NoImplementation("op.x","in.x")`, then suspends again with a new token and returns; a second
   resume of a consumed token is malformed; an empty child group is malformed; a reply containing
   `noImplementation` raises in the SDK and no frame is written. **Consumer**: kernel T023.
   **After**: T009.
-### Unit 12: T011
+### Unit 13: T011
 
 Paths: CasContract/Port.lean, python/cas_session.py, api/python-sdk.md, api/kernel-service.md, tests/contract/test_decision.py, tests/leaves/predicate.py, :(glob)tests/scenarios/decision-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_decision.py::test_option_bool_outcomes`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with some true, some false and none preserving two truths and unknown without a stratum; reject a raw JSON Boolean and status:"unknown". The full milestone retains every wrong-value/role variant.
 
 - [ ] T011 [US2] Decision replies (FR-012; D14; research R6). Decode and encode the `Option Bool`
   decision packet as the value of every decision reply (property requests and morphisms into
@@ -325,31 +483,37 @@ Paths: CasContract/Port.lean, python/cas_session.py, api/python-sdk.md, api/kern
   **Files**: `CasContract/Port.lean`, `python/cas_session.py`, `api/python-sdk.md`,
   `api/kernel-service.md`, `tests/contract/test_decision.py`, `tests/leaves/predicate.py`,
   `tests/scenarios/decision-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_decision.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_decision.py`.
   **Acceptance**: the packets `some true`, `some false` and `none` decode to two truth values and
   the outcome `unknown`; a JSON boolean, a string and a reply with `status:"unknown"` are
   malformed. **Consumer**: kernel T302, kernel T113. **After**: T010.
-### Unit 13: T012
+### Unit 14: T012
 
 Paths: python/cas_session.py, api/python-sdk.md, tests/contract/test_routines.py, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_routines.py::test_negotiated_entrypoint_and_delegation`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with one entrypoint and one delegated observation under negotiation, then the same base hello with no routines field and one stderr line per actual frame. Preserve every handler/export/suspend/resume/dispose observation in the milestone.
 
 - [ ] T012 [US1] Routine observations and SDK logging (FR-013, FR-023). Keep
   `routine-observations/1` and `invoke_routine`; add the standard-error logger of every frame,
   handler, export, suspension, resume and disposal.
   **Files**: `python/cas_session.py`, `api/python-sdk.md`, `tests/contract/test_routines.py`.
-  **Check**: `uv run --frozen pytest tests/contract/test_routines.py`.
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_routines.py`.
   **Acceptance**: a negotiated reply has one `entrypoint` and one `delegated` record, a base hello
   has no `routines` field, and the run log has one log line per frame. **Consumer**: kernel T100.
   **After**: T011.
-### Unit 14: T013
+### Unit 15: T013
 
 Paths: api/kernel-service.md, api/README.md, api/wire-examples.md, api/manifest.md, tests/contract/test_document_examples.py, :(glob)tests/scenarios/document-examples-*.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_document_examples.py::test_current_primitive_and_returned_map_examples`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case by replaying one actual generated primitive request and its returned-map continuation from the operative documents through the real peer; every public example and both SC-004 commands remain mandatory at the full milestone.
 
 - [ ] T013 [US1] Public documents (FR-017, FR-018, FR-019; D3, D7–D11). Delete the legacy recipe
   framing, the raw-receiver permission and the three legacy wire forms; add `exports` to every
@@ -360,7 +524,7 @@ Paths: api/kernel-service.md, api/README.md, api/wire-examples.md, api/manifest.
   replays each example frame of these documents through `cas-peer`.
   **Files**: `api/kernel-service.md`, `api/README.md`, `api/wire-examples.md`, `api/manifest.md`,
   `tests/contract/test_document_examples.py`, `tests/scenarios/document-examples-*.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_document_examples.py`, then the two
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_document_examples.py`, then the two
   commands of SC-004.
   **Acceptance**: each example frame of these documents is accepted by `cas-peer` when a scenario
   replays it, and SC-004 holds. **Consumer**: kernel T028, kernel T042, kernel T061, kernel T322.
@@ -368,12 +532,15 @@ Paths: api/kernel-service.md, api/README.md, api/wire-examples.md, api/manifest.
 
 ## Phase 4: User Story 1 — the generated category interface
 
-### Unit 15: T014
+### Unit 16: T014
 
-Paths: tools/export_declared_ports.lean, CasContract/Interface.lean, tools/export_api.py, api/README.md, api/declared-ports.json, api/extension-ports.json, :(glob)records/timing/**
+Paths: tools/export_declared_ports.lean, CasContract/Interface.lean, tools/export_api.py, api/README.md, api/declared-ports.json, api/extension-ports.json, :(glob)records/timing/**, tests/contract/test_manifest.py
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_manifest.py::test_generated_publication_matches_admitted_pair`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case against the generated checked publication: one exact admitted operation/input pair roundtrips, a cross-pair and wrong version reject, and the actual structural flag matches its pinned declaration. The complete exporter/category/provenance checks below remain the milestone.
 
 - [ ] T014 [US1] Exporter: category view and structural flag (FR-014, FR-015; D12, D13; research
   R8, R9). Publish the actual typed catalogue at its structural owners directly from the built contract checkout, without requiring a successor kernel. Establish shared concrete port descriptions and use InterfacePort.publication on exactly the checked ports admitted by Manifest.admit for the checked publication; do not enumerate independent operation/form sets. Complete `categoryInterfaces` with object and morphism constructors, operations at
@@ -383,33 +550,36 @@ Paths: tools/export_declared_ports.lean, CasContract/Interface.lean, tools/expor
   **Files**: `tools/export_declared_ports.lean`, `CasContract/Interface.lean` and the shared checked publication probe,
   `tools/export_api.py`, `api/README.md`; generated `api/declared-ports.json`,
   `api/extension-ports.json`.
-  **Check**: `jq` over `api/declared-ports.json`: every row of `functors` has a boolean
+  **Full milestone check**: `jq` over `api/declared-ports.json`: every row of `functors` has a boolean
   `structural` equal to its lean-categories row at the pinned revision (SC-005), and the `cat.sets`
   entry exposes its actual catalogue members; the first released version exposes only its exact specified domain. The Core(Sets) entry owns the cardinality functor action. Check exported port keys against the actual admission relation, including wrong version, wrong owner and mismatched operation/form negatives.
   **Acceptance**: the provenance of the generated files names the locked revisions.
   **Consumer**: kernel T028; computational milestone order (kernel plan). **After**: T013.
-### Unit 16: T021
+### Unit 17: T021
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, api/wire-examples.md, api/kernel-service.md, api/README.md, python/cas_interfaces.py, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, api/declared-ports.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_ten_kind_publication_identity`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named identity case by reading the actual generated interface and the completed T023–T034 publication tuples for the ten original kinds; a missing kind or stale form/dependency identity fails. No new completion registry is created. The entire test_value_forms.py suite and every accepted/malformed real-frame pair remain the mandatory ten-kind milestone.
 
 - [ ] T021 [US1] Value forms of category data (FR-025; D17; research R17; issue #14). Declare in
   `api/wire-examples.md` and `api/kernel-service.md`, and generate in `api/declared-ports.json`, the
   form, validators, one worked example and one malformed example of each data kind of #14: native
-  constructor packets for `obj.sets.degrees`; registered rows applied to registered points for
+  constructor values for `obj.sets.degrees`; registered rows applied to registered points for
   non-integral rationals, irrational reals, complex numbers, Kähler differentials and matrices;
   the power-object rows of lean-categories #191 for infinite subsets; the binder operation of
   #190 for binder requests; the registered limit with shape-object legs of #187 for a product with
-  an infinite factor; the operation owners of #193 for an element operation in `apply`; a morphism
-  packet for a closed point in a morphism position; the selected intermediate object in `compose`.
+  an infinite factor; the operation owners of #193 for an element operation in `apply`; a genuine morphism
+  value for a closed point in a morphism position; the selected intermediate object in `compose`.
   Close #14 with a comment that names the commit.
   **Files**: `tools/export_declared_ports.lean`, `tools/export_api.py`, `api/wire-examples.md`,
   `api/kernel-service.md`, `api/README.md`, `python/cas_interfaces.py`,
   `tests/contract/test_value_forms.py`, `tests/leaves/value_forms.py`,
   `tests/scenarios/value-forms-*.json`; generated `api/declared-ports.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_value_forms.py`, then
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_value_forms.py`, then
   `git grep -n "leaf-chosen\|leaf's choice" api/` prints nothing.
   **Acceptance**: for each of the ten kinds, one accepted and one malformed frame pass through
   `cas-peer`, and the accepted frame is built by `cas_interfaces` from the generated layout.
@@ -424,18 +594,21 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, api/wire-examples.
   forms use the existing declared interface-version/extension mechanism when
   compatible; an incompatible grammar change requires another major protocol
   with coordinated endpoints under RC8/RC10, without a fallback dialect.
-  **After:** T014 for generated publication; each child's exact formal producer below
+  **After:** T014 and every completed, published T023–T034 child for aggregate closure; each child's exact formal producer below
   replaces the former whole-feature prerequisite. Existing formal001 T005 (#193), T013
   (#191), T027 (#190) and T031 (#187) remain source/reuse owners, not blanket prerequisites.
   **Consumer:** the exact leaf version/task rows linked by T023–T034 and their corresponding
   cas-dsl parents. No dependency is inferred from a nonexistent leaf plan column. All ten
   forms and every original accepted/malformed frame obligation remain required for #14.
-### Unit 17: T015
+### Unit 18: T015
 
 Paths: python/cas_interfaces.py, api/python-sdk.md, tests/contract/test_interfaces.py, tests/leaves/sets_category.py, tests/scenarios/sets-category.json, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_interfaces.py::test_dependent_endpoints_and_cross_pair_rejection`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case with actual declared constructor arguments and both image endpoints; wrong version and a cross-paired operation/input reject before dispatch. The complete public helper/quickstart acceptance remains mandatory.
 
 - [ ] T015 [US1] SDK category helpers (FR-016; D12). Complete `cas_interfaces.load_interfaces`
   with category, constructor, call and result access, and explicit dependent descriptors; write
@@ -443,19 +616,24 @@ Paths: python/cas_interfaces.py, api/python-sdk.md, tests/contract/test_interfac
   request and reply with these helpers and returns opaque scenario data.
   **Files**: `python/cas_interfaces.py`, `api/python-sdk.md`, `tests/contract/test_interfaces.py`,
   `tests/leaves/sets_category.py`, `tests/scenarios/sets-category.json`.
-  **Check**: `uv run --frozen pytest tests/contract/test_interfaces.py` and the User Story 1
+  **Full milestone check**: `uv run --frozen pytest tests/contract/test_interfaces.py` and the User Story 1
   command of the [quickstart](quickstart.md).
   **Acceptance**: the method boundary consumes actual declared arguments produced by public
   source APIs under FR-017, without a residual route payload or saved constructor recipe;
   a map request carries both actual image endpoints
   (FR-018). **Consumer**: kernel T028, kernel T042, kernel T061, kernel T322, the kernel category
-  tasks. **After**: T014 and the applicable subset of T021. Resolve calls using the actual structural expression, selected version and exact operation/input pair in its ports array; independent operations/inputForms projections are documentation/search aids only. Update the load-time SDK accordingly, including tests for wrong version and cross-pair rejection. Do not key expressions by reprStr or treat different versions as implementation priorities.
-### Unit 18: T016
+  tasks. **After**: T014 and feature002 T007's actual initial finite generated forms.
+  For each later form, consume its specific completed T023–T034 child before
+  first use; the initial SDK does not wait for all T021. Resolve calls using the actual structural expression, selected version and exact operation/input pair in its ports array; independent operations/inputForms projections are documentation/search aids only. Update the load-time SDK accordingly, including tests for wrong version and cross-pair rejection. Do not key expressions by reprStr or treat different versions as implementation priorities.
+### Unit 19: T016
 
-Paths: api/README.md, README.md, AGENTS.md, :(glob)records/timing/**
+Paths: api/README.md, README.md, AGENTS.md, :(glob)records/timing/**, tests/contract/test_document_examples.py
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_document_examples.py::test_author_index_resolves_used_public_inputs`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named source-level case by enumerating actual python imports and api file reads used by the public leaf fixtures and resolving their api/README links; a deliberately removed required link must fail. The full public-only author run remains T018.
 
 - [ ] T016 [US1] Author guidance (FR-021; D16). Index in `api/README.md` every document, generated
   file, SDK module and setup command that a leaf author needs; state in `README.md` and
@@ -463,16 +641,19 @@ Paths: api/README.md, README.md, AGENTS.md, :(glob)records/timing/**
   logic (kernel C22), permitted private reuse, and the absence of leaf mathematical, proof and
   acceptance authority; set the ownership row of `lean-cas-dsl-leaves` to depend on this contract.
   **Files**: `api/README.md`, `README.md`, `AGENTS.md`.
-  **Check**: for each module of `python/` that a file of `tests/leaves/` imports and each file of
+  **Full milestone check**: for each module of `python/` that a file of `tests/leaves/` imports and each file of
   `api/` that it reads, `grep` finds its link in `api/README.md`.
   **Acceptance**: a public-only author finds every needed file from `api/README.md`.
   **Consumer**: kernel T028, the kernel category tasks. **After**: T015.
-### Unit 19: T017
+### Unit 20: T017
 
-Paths: tools/export_api.py, api/language-interface.json, api/language-help.md, api/kernel-service.md, api/README.md, :(glob)records/timing/**
+Paths: tools/export_api.py, api/language-interface.json, api/language-help.md, api/kernel-service.md, api/README.md, :(glob)records/timing/**, tests/contract/test_document_examples.py
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_document_examples.py::test_generated_language_help_identity`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement test_generated_language_help_identity in tests/contract/test_document_examples.py. Check the four actual public links and the generated interface/source identity for data-only and preferred-route entries; a stale identity or private path fails. Full regeneration from the actual CAS T168 declarations and all public help content remain a milestone. Add this exact test owner to the unit Paths.
 
 - [ ] T017 [US1] Publish generated public language interface and help (FR-029; R10), including
   data-only and preferred-route interfaces. Reuse actual cas-dsl surface-language declarations
@@ -482,21 +663,26 @@ Paths: tools/export_api.py, api/language-interface.json, api/language-help.md, a
   actual surface declarations; both describe the actual public interface, all four links
   resolve, and neither contains private paths or acceptance answers.
   **After**: T016 and the actual surface interface from cas-dsl T168. Complete before feature002 T006 and cas-dsl T172; no initial candidate call waits for this help publication.
-### Unit 20: T018
+### Unit 21: T018
 
 Paths: :(glob)tests/leaves/**, :(glob)tests/contract/**, :(glob)tests/scenarios/**, api/README.md, specs/001-released-contract-v2/quickstart.md, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_document_examples.py::test_public_only_finite_call`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named case on an already prepared public-only installation: perform one generated finite constructor call and a returned map continuation without kernel-source imports. The complete fresh-checkout quickstart is the separate SC-003 milestone; it is not run on every edit.
 
 - [ ] T018 [US1] Public-only run (SC-003). Run the category quickstart in a fresh checkout with no
-  kernel source. **Check**: every applicable quickstart command passes with the compatible checked candidate native
-  binding and generated interface. **After**: T016 and the applicable initial forms of T021.
+  kernel source. **Full milestone check**: every applicable quickstart command passes with the compatible checked candidate native
+  binding and generated interface. **After**: T016, feature002 T007's complete initial finite forms and
+  leaves089 T001–T003's actual candidate primitives. It does not wait for
+  post-core T021 children or the independent second author in002 T004.
   Peer tests establish the protocol, not mathematical correctness.
 
 ## Phase 5: Releases
 
-### Unit 21: T019
+### Unit 22: T019
 
 Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, :(glob)specs/001-released-contract-v2/**, specs/002-core-functorial-transport/tasks.md, tests/contract/test_core_transport.py, :(glob)records/timing/**
 
@@ -508,7 +694,7 @@ requires the other's earlier completion. Record both from that same complete
 result; do not run a second publication.
 
 **Commit check:** `just test-commit` and the narrow
-`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_candidate_identity`
+`uv run --frozen --no-sync pytest tests/contract/test_core_transport.py::test_core_contract_candidate_identity`
 defined in the linked executing child; it checks actual pins/interface and
 existing component-qualification identity without re-running their acceptance.
 **Pre-publication milestone:** execute the complete unchanged
@@ -544,18 +730,23 @@ against the exact published contract revision.
   not complete the core. T020 and the broader T021 forms retain their full
   post-T172 scope.
 
-### Unit 22: T020
+### Unit 23: T020
 
 Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, :(glob)CasContract/**, :(glob)python/**, :(glob)tests/**, README.md, :(glob)specs/001-released-contract-v2/**, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_published_domain_tuple_identity`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named identity case against the actual published contract/domain/interface/dependency tuple and completed T021 qualification; a stale revision or mismatched generated digest fails. It must not rerun the full form matrix. Full required tests, SC-007 on changed locks/image and each actual consumer pin remain the complete release milestone.
 
 - [ ] T020 After cas-dsl T172, complete the remaining demanded forms and publish compatible contract revisions as
   needed; run all required tests on the shared tuple, recheck SC-007 whenever the image or lock
   changes, and pin the tested published revision in each consuming cas-dsl revision (FR-027).
-  **After**: T019 and each actual mathematical
-  dependency of T021. T017 completes after cas-dsl T168 and before the core release T019/feature002 T006. No automatic patch release.
+  **After**: T019, complete T021 with all T023–T034 children and their actual
+  published revisions, and the completed compatible consumer pins required
+  by FR-027 for this aggregate. Individual children publish independently
+  before their consumers; no child waits for T020 aggregate completion. T017 completes after cas-dsl T168 and before the core release T019/feature002 T006. No automatic patch release.
 
 ## Phase 6: Complete downstream value-form children
 
@@ -567,7 +758,7 @@ and real-frame acceptance is verified; no category-specific SDK is invented.
 Every task below is after cas-dsl T172. None is a prerequisite of the initial
 core release in feature002 T006 or the earlier finite clauses of T021.
 
-### Unit 23: T023
+### Unit 24: T023
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -575,8 +766,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Round-trip the generated mor.sets.divide form with its selected rational field, numerator point and actual unit-typed denominator. Reject a raw zero point in the unit slot, a missing selected field and a foreign scope. This checks declared role/type admission; it does not compute a quotient. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_rational_point_form`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T023 [US1] Non-integral rational points (T021; issue14 item 1 (rational)).
   Generate the registered rational-point form through mor.sets.divide on its actual units/division domain. Preserve numerator, denominator, selected field and the complete public point/map roles; do not infer a scalar type from a printed numeral or admit division at zero.
@@ -588,8 +780,12 @@ Round-trip the generated mor.sets.divide form with its selected rational field, 
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -601,7 +797,7 @@ Round-trip the generated mor.sets.divide form with its selected rational field, 
   later form. **Native consumers:** [001-sets@2 T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-2); [023-fields@0 T001/T002/T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/tasks.md#version-0); they consume that published revision.
   **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md), [021-commutative-monoids T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
-### Unit 24: T024
+### Unit 25: T024
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -609,8 +805,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Build the generated real_sqrt, complex_i and reals_complexes forms with their actual selected inclusion and dependent endpoints. Reject a decimal string in an exact declared-value role and an inclusion with the wrong source or target. Preserve the accepted frame through both codecs. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_exact_real_complex_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T024 [US1] Exact real and complex points (T021; issue14 item 1 (real and complex)).
   Generate registered real_sqrt, complex_i and reals_complexes inclusion applications at their actual public types. Preserve selected inclusions and map endpoints; arbitrary native complex tuples or decimal strings are not a replacement for a registered public value. Analytic pi belongs to T030, so this task does not wait for the analytic domain.
@@ -622,8 +819,12 @@ Build the generated real_sqrt, complex_i and reals_complexes forms with their ac
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -634,7 +835,7 @@ Build the generated real_sqrt, complex_i and reals_complexes forms with their ac
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@4 T013/T014/T015](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-4); [023-fields@2 T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/tasks.md#version-2); they consume that published revision.
 
-### Unit 25: T025
+### Unit 26: T025
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -642,8 +843,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Round-trip both registered WithBot Nat constructors at the polynomial_degree result interface. Reject a wrong constructor arity or a non-Nat value in the natural constructor. The test validates the published layout, without claiming to compute any polynomial degree. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_degree_constructor_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T025 [US1] Bottom-valued polynomial degree (T021; issue14 item 2).
   Generate the native inductive constructor layout of obj.sets.degrees = WithBot Nat, including bottom and the natural inclusion. Build the actual polynomial_degree result through that generated layout; validate constructor arity and natural argument type, without requiring a computation to admit the layout.
@@ -655,8 +857,12 @@ Round-trip both registered WithBot Nat constructors at the polynomial_degree res
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -667,7 +873,7 @@ Round-trip both registered WithBot Nat constructors at the polynomial_degree res
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
 
-### Unit 26: T026
+### Unit 27: T026
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -675,8 +881,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Preserve the selected coefficient ring, polynomial object, coordinate point and coordinate-comparison maps in the kaehler_from_coordinate and kaehler_dx forms. Reject a substituted coefficient object or a comparison map with incompatible dependent endpoints. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_differential_coordinate_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T026 [US1] Kähler differential values (T021; issue14 item 3).
   Generate the actual registered kaehler_from_coordinate/kaehler_dx point and coordinate-comparison forms at the selected coefficient ring and polynomial object. Preserve the defining maps and dependent parameters; no leaf-selected polynomial/derivative encoding substitutes for the declared differential object.
@@ -688,8 +895,12 @@ Preserve the selected coefficient ring, polynomial object, coordinate point and 
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -700,7 +911,7 @@ Preserve the selected coefficient ring, polynomial object, coordinate point and 
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@5 T016/T017/T018](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-5); they consume that published revision.
 
-### Unit 27: T027
+### Unit 28: T027
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -708,8 +919,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Round-trip the matrices, matrix_rows and companion_matrix result layouts with both finite index objects, coefficient object and typed row/entry callables. Reject a missing index, a wrong coefficient object and a row callable with a mismatched selected domain, even at equal cardinality. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_matrix_row_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T027 [US1] Matrix values and row maps (T021; issue14 item 4).
   Generate the actual obj.sets.matrices and matrix_rows dependent layouts, preserving both finite index objects, selected coefficient object, and row/entry callables. Exercise companion_matrix output through this public interface; nested graph shapes alone do not infer missing index or coefficient objects.
@@ -721,8 +933,12 @@ Round-trip the matrices, matrix_rows and companion_matrix result layouts with bo
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -734,7 +950,7 @@ Round-trip the matrices, matrix_rows and companion_matrix result layouts with bo
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
   **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
-### Unit 28: T028
+### Unit 29: T028
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -742,8 +958,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Build the registered power-object transpose/image/subset forms with their actual defining map and selected domain/codomain. Reject an enumeration envelope or an untyped matrix-application recipe offered in that public subset role. Admission must neither enumerate the subset nor compute an image. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_infinite_subset_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T028 [US1] Infinite subsets and spans (T021; issue14 item 5).
   Generate the actual public power-object transpose/image/subset forms for rational kernels and spans, including the selected domain/codomain and defining map. Reuse the accepted power-object owner required by issue14 item5, rather than treating an enumeration or private matrix-application packet as an infinite subset.
@@ -754,8 +971,12 @@ Build the registered power-object transpose/image/subset forms with their actual
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -767,7 +988,7 @@ Build the registered power-object transpose/image/subset forms with their actual
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
   **Additional exact native receivers:** [025-modules-r T013/T014/T015](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
-### Unit 29: T029
+### Unit 30: T029
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -775,8 +996,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Drive both finite_sum and finite_product request forms through the peers with their actual bound maps, selected index/bound objects and declared parameters. Reject an incorrect binder scope, a missing parameter or an operation/input mismatch. Preserve callable ownership on the accepted frames. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_finite_binder_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T029 [US1] Finite binder requests (T021; issue14 item 6 (finite binders)).
   Generate complete finite_sum and finite_product binder requests with their bound maps, selected bounds/index objects and declared parameters. The common apply role and scope of the bound map must be explicit; preserve the actual published binder signature. This independently usable finite clause does not wait for T030.
@@ -787,8 +1009,12 @@ Drive both finite_sum and finite_product request forms through the peers with th
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -800,7 +1026,7 @@ Drive both finite_sum and finite_product request forms through the peers with th
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
   **Additional exact native receivers:** [021-commutative-monoids T004/T005/T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
-### Unit 30: T030
+### Unit 31: T030
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -808,8 +1034,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Drive real_pi, integral, limit and limit_at_infinity forms with a declared R→R callable, the required bounds/approach parameters and admitted domain. Reject a finite sample-table substitute, wrong endpoints and an expired callable. Exercise a later valid continuation without claiming a numerical answer. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_analytic_binder_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T030 [US1] Analytic points and binder callables (T021; issue14 item 1 and 6 (analytic)).
   Generate registered real_pi point applications and complete integral, limit and limit_at_infinity binder requests, including an actual callable R→R, bounds/approach parameters, exact endpoints, declared partial domain and continuation lifetime. Retain the complete binder family; a finite sample table or printed expression is not a total callable.
@@ -821,8 +1048,12 @@ Drive real_pi, integral, limit and limit_at_infinity forms with a declared R→R
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -833,7 +1064,7 @@ Drive real_pi, integral, limit and limit_at_infinity forms with a declared R→R
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@5 T016/T017/T018](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-5); they consume that published revision.
 
-### Unit 31: T031
+### Unit 32: T031
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -841,8 +1072,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Round-trip the selected Fin(2)×Z limit interface, including its actual apex, shape-indexed projection maps and mediator inputs/results. Reject a missing factor, an unowned guessed leg address and a projection with the wrong endpoint. No mathematical cone is inferred from a carrier alone. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_infinite_factor_product_forms`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T031 [US1] Products with an infinite factor (T021; issue14 item 7).
   Generate the selected registered limit form for products such as Fin(2)×Z, with actual apex, shape-object-indexed projection legs and mediator input/result interfaces. Preserve their dependent endpoints and returned-callable ownership; no arbitrary connection token or standalone guessed leg address is admitted.
@@ -854,8 +1086,12 @@ Round-trip the selected Fin(2)×Z limit interface, including its actual apex, sh
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -866,7 +1102,7 @@ Round-trip the selected Fin(2)×Z limit interface, including its actual apex, sh
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@2 T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-2); they consume that published revision.
 
-### Unit 32: T032
+### Unit 33: T032
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -874,8 +1110,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Admit an actual public point p:1→X in a declared morphism input with a compatible f:X→Y or mediator component. Preserve the selected X and the complete public map roles. Reject a bare element envelope and a mismatched intermediate object before a native call. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_closed_point_morphism_roles`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T032 [US1] Closed points in morphism positions (T021; issue14 item 8).
   Extend the already validated core finite point/map boundary to the full advertised closed-point roles in composition and mediator components. Resolve each point through its actual public morphism signature, with selected source/target objects; a bare element envelope does not become a morphism merely because its carrier looks compatible.
@@ -887,8 +1124,12 @@ Admit an actual public point p:1→X in a declared morphism input with a compati
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -900,7 +1141,7 @@ Admit an actual public point p:1→X in a declared morphism input with a compati
   later form. **Native consumers:** [001-sets@2 T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-2); they consume that published revision.
   **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md), [021-commutative-monoids T004/T005/T006/T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
-### Unit 33: T033
+### Unit 34: T033
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -908,8 +1149,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Preserve the actual selected intermediate group and both incident maps in the composition layout for two unlabelled group maps. Reject a missing group or a different selected group offered only because its carrier matches. Also admit the public closed-point form in the group-map role. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_selected_group_intermediates`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T033 [US1] Selected intermediate group objects (T021; issue14 item 9).
   Generate composite-map input/result layouts that retain the actual selected intermediate group and both incident maps at their full public interfaces. Exercise composition of two unlabelled group maps; equal underlying carriers or serialized function graphs may not reconstruct the missing group object. Verify the same public closed-point-in-morphism form on group map applications here; the generic T032 form is reused, not made to depend on Groups@0.
@@ -921,8 +1163,12 @@ Preserve the actual selected intermediate group and both incident maps in the co
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -934,7 +1180,7 @@ Preserve the actual selected intermediate group and both incident maps in the co
   later form. **Native consumers:** [013-groups@0 T001/T002/T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/tasks.md#version-0); they consume that published revision.
   **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
-### Unit 34: T034
+### Unit 35: T034
 
 Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfaces.py, api/wire-examples.md, api/kernel-service.md, api/README.md, api/declared-ports.json, tests/contract/test_value_forms.py, tests/leaves/value_forms.py, :(glob)tests/scenarios/value-forms-*.json, lean-toolchain, lake-manifest.json, README.md, :(glob)records/timing/**
 
@@ -942,8 +1188,9 @@ Paths: tools/export_declared_ports.lean, tools/export_api.py, python/cas_interfa
 
 Build the application forms for registered ring addition, multiplication, negation and power using their exact checked operation IDs, selected ring and complete typed arguments. Reject wrong arity, a foreign ring operand and a raw-receiver or inferred-identity substitute before dispatch. Use generated signatures and the real protocol peers; these are complete wire/admission checks, not native mathematical conformance or a prerequisite on the later native consumer.
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_value_forms.py::test_ring_operation_apply_roles`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
 
 - [ ] T034 [US1] Element operations in apply (T021; issue14 item 10).
   Generate the complete application roles of registered op.rings.add, op.rings.mul, op.rings.neg and op.rings.pow at their actual operation owners. An element operation in the arrow role is accepted only through its checked published signature and complete arguments; no ad hoc direct handler or inferred operation identity supplies missing structure.
@@ -955,8 +1202,12 @@ Build the application forms for registered ring addition, multiplication, negati
   `api/README.md`, `api/declared-ports.json`, `tests/contract/test_value_forms.py`,
   `tests/leaves/value_forms.py`, `tests/scenarios/value-forms-*.json`,
   `lean-toolchain`, `lake-manifest.json`, `README.md`.
-  **Check:** `uv run --frozen pytest tests/contract/test_value_forms.py`, with
-  this form's accepted and malformed frames driven through real `cas-peer`.
+  **Full form milestone:** execute every accepted and malformed frame for this
+  form through real `cas-peer`, with the named exact boundary case as one
+  required control. Re-run its changed common-protocol dependencies and
+  publish the qualified generated interface/binding/lock tuple. The whole
+  `tests/contract/test_value_forms.py` suite belongs to T021's ten-kind
+  aggregate; it is not this working-step command.
   **Acceptance:** publish the generated complete dependent request/reply layout,
   role/type/scope/owner validators, one worked example and one malformed example;
   build the accepted frame through `cas_interfaces` from that same layout.
@@ -970,23 +1221,26 @@ Build the application forms for registered ring addition, multiplication, negati
 ## Phase 7: Shared feedback-history integration
 
 The sole [feedback specification](../000-feedback-loop/spec.md) governs this
-full-profile followthrough. T003 already consumes QC T009's complete selected-core
-route before the first actual core checks. This remaining independent engineering
-uses its actual producer dependencies alongside the core; it neither waits for
-cas-dsl T172 nor blocks feature002 T006 or T172. A separate contract implementer
+full-profile followthrough. T036 supplies the complete local selected-core integration before the first
+actual checks, and T003 reuses it. This full-profile followthrough waits for
+its actual AI/QC producers, including QC T010's post-core Cargo qualification;
+it does not block feature002 T006 or cas-dsl T172. A separate contract implementer
 consumes the same shared AI/QC implementation without creating another recorder.
 
-### Unit 35: T035
+### Unit 36: T035
 
-Paths: justfile, tests/conftest.py, .github/workflows/ci.yml, records/timing/, specs/001-released-contract-v2/spec.md, specs/001-released-contract-v2/quickstart.md, README.md, :(glob)records/timing/**, specs/000-feedback-loop/spec.md
+Paths: justfile, tests/conftest.py, .github/workflows/ci.yml, records/timing/, specs/001-released-contract-v2/spec.md, specs/001-released-contract-v2/quickstart.md, README.md, :(glob)records/timing/**, specs/000-feedback-loop/spec.md, tests/contract/test_timing_publication.py
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_timing_publication.py::test_current_tuple_nested_failure_identity`, selected by the existing `just test-commit` gate.
+
+**Complete milestone:** all acceptance and full checks in this task remain mandatory outside focused checkpoint hooks; then run the unchanged `just test-push` gate. Producer publication precedes the separate consumer pin/check and never requires that consumer to finish first.
+
+Implement the named focused case using the released shared interface and current compatible tuple: one tiny successful child and one exit-3 child nested under a parent preserve actual outcome, source/input/environment and run/parent/child identities. It does not run setup, build, CI or the all-profile matrix. The full existing focused/protocol/hook/CI, setup/build/construction, interruption and fresh-checkout publication acceptance below is a separate mandatory milestone.
 
 - [ ] T035 Adopt the complete shared timing recorder and publication route in
   the existing contract feedback owners. **After:** local T003's real protocol
   harness, [ai feature000 T001–T003](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md)
-  and [ai-review-ci feature000 T001–T010](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md).
+  and [ai-review-ci feature000 T001–T011](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md).
   Separate ai and ai-review-ci implementers publish the complete shared
   contract, recorder/reader, native-profile coverage and fresh-checkout handoff
   there. Consume their exact released revisions through the existing
@@ -999,7 +1253,7 @@ Paths: justfile, tests/conftest.py, .github/workflows/ci.yml, records/timing/, s
   `records/timing/`, `specs/000-feedback-loop/spec.md`,
   `specs/001-released-contract-v2/spec.md`,
   `specs/001-released-contract-v2/quickstart.md`, `README.md`.
-  **Check:** run the actual existing focused, protocol, hook and CI paths on
+  **Full milestone:** run the actual existing focused, protocol, hook and CI paths on
   their intended inputs; include a failed/interrupted run and a real nested
   setup/build/construction run, without replacing a native runner or changing
   its outcome. **Acceptance:** each event retains run/parent/child identity,
