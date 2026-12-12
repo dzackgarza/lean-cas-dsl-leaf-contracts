@@ -282,10 +282,13 @@ satisfy this requirement, and the recorder never commits or pushes.
 
 ### RC19. Timing triage
 
-Use actual records to repair the dominant cost when the focused loop exceeds
-its existing bound. Preserve independent mathematical acceptance; introduce no
-new product-runtime target, speculative optimization or unrelated work gate.
-The feedback specification is the single operational owner of these rules.
+For any observed timing problem, measure first and maintain the shared
+runbook's triage burndown table before optimizing: operation, cost per call,
+every real multiplicative factor, aggregate cost, priority, proposed remedy
+and remaining measured cost. Address compounding small costs and objectively
+large individual costs according to that measured table. Preserve independent
+mathematical acceptance; introduce no invented runtime target. The sole
+feedback specification owns the operational procedure.
 
 ## Ownership and Inputs
 

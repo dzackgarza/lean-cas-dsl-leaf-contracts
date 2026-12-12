@@ -69,3 +69,22 @@ remains required before publishing this planning contribution.
 
 These checks concern the repaired specification. Actual receiving task rows
 and executable acceptance remain required in their later native gates.
+
+
+## Specification review dea424f8 repair
+
+- [x] The sole feedback specification and RC19 retain the full binding
+  timing-triage procedure for any observed timing problem, with measurement
+  before optimization, per-call cost, every actual multiplier, aggregate
+  cost, priority, proposed remedy and remaining measured cost. Both
+  compounding small costs and individually large costs are covered.
+- [x] Inspected the actual coordinated AI/QC producer design and cas-dsl
+  normative task source: their selected-core release precedes every first-core
+  feedback run, independent of future CAS work, and full-profile followthrough
+  is separate. Exact inspected owner revisions/worktree locators are in the
+  native work log. This is source-coherence evidence, not external final review,
+  publication or implementation acceptance. Proposed future task IDs do not
+  establish completed producer capabilities.
+
+The accepted transport design remains unchanged. This checklist is
+specification quality evidence only.

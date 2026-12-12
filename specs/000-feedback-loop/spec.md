@@ -89,8 +89,15 @@ interrupted run. Check preserved native outcomes, constituent context and
 fresh-checkout readability at the declared cut. This verifies the complete
 selected-core capability and does not close the shared all-profile task.
 
-When the actual focused loop exceeds its existing bound, use these observed
-records to identify and repair the dominant setup/build/test/computation cost.
+For any observed timing problem, measure first and keep a triage burndown
+table before optimizing anything. Its required columns are operation,
+cost per call, multiplicative factors, aggregate cost, priority, proposed
+remedy and remaining measured cost. Price the work using cost per call and
+every actual multiplier: calls, examples, fixtures, repetitions and nested
+work. Consider both small costs that compound badly and individually large
+costs. Select and revise the work from those measurements, and record the
+remaining measured cost after the remedy; a dominant-cost guess or a
+focused-loop bound violation alone does not satisfy this rule.
 Keep preparation outside focused/hook checks and preserve the mathematical
-acceptance. Do not add a local telemetry system, an invented numeric threshold
-or timing conditions unrelated to the work being measured.
+acceptance. This uses the existing shared records and source requirement,
+without a second telemetry system or an invented runtime target.
