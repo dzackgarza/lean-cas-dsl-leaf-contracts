@@ -566,6 +566,7 @@ Round-trip the generated mor.sets.divide form with its selected rational field, 
   policy, retaining unchanged common-protocol acceptance and dependency pins.
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@2 T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-2); [023-fields@0 T001/T002/T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/tasks.md#version-0); they consume that published revision.
+  **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md), [021-commutative-monoids T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
 ### Unit 24: T024
 
@@ -698,6 +699,7 @@ Round-trip the matrices, matrix_rows and companion_matrix result layouts with bo
   policy, retaining unchanged common-protocol acceptance and dependency pins.
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
+  **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
 ### Unit 28: T028
 
@@ -712,8 +714,7 @@ Build the registered power-object transpose/image/subset forms with their actual
 
 - [ ] T028 [US1] Infinite subsets and spans (T021; issue14 item 5).
   Generate the actual public power-object transpose/image/subset forms for rational kernels and spans, including the selected domain/codomain and defining map. Reuse the accepted power-object owner required by issue14 item5, rather than treating an enumeration or private matrix-application packet as an infinite subset.
-  **Formal implementer:** [001-catalogue-inputs-for-the-cas T374/T375/T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md). Consume all constructor/map/law-release children
-  for these exact required domains, not their broader reused parent features.
+  **Formal implementer:** [009-algebraic-category-catalogue T177/T178/T179](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md). Consume all three complete constructor/action/publication children for the complete selected rational kernel/image/span public subset forms. The full original form acceptance below remains binding; this is an exact producer dependency, not completion of the broader Sets version.
   **After:** cas-dsl T172, the exact formal producers just linked, plus T027.
   **Files**: `tools/export_declared_ports.lean`, `tools/export_api.py`,
   `python/cas_interfaces.py`, `api/wire-examples.md`, `api/kernel-service.md`,
@@ -731,6 +732,7 @@ Build the registered power-object transpose/image/subset forms with their actual
   policy, retaining unchanged common-protocol acceptance and dependency pins.
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
+  **Additional exact native receivers:** [025-modules-r T013/T014/T015](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
 ### Unit 29: T029
 
@@ -745,8 +747,7 @@ Drive both finite_sum and finite_product request forms through the peers with th
 
 - [ ] T029 [US1] Finite binder requests (T021; issue14 item 6 (finite binders)).
   Generate complete finite_sum and finite_product binder requests with their bound maps, selected bounds/index objects and declared parameters. The common apply role and scope of the bound map must be explicit; preserve the actual published binder signature. This independently usable finite clause does not wait for T030.
-  **Formal implementer:** [001-catalogue-inputs-for-the-cas T374/T375/T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md). Consume all constructor/map/law-release children
-  for these exact required domains, not their broader reused parent features.
+  **Formal implementer:** [005-catalogue-foundation-and-release T198/T199/T200](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md). Consume all three complete constructor/action/publication children for the complete finite ordered/commutative fold and binder public forms. The full original form acceptance below remains binding; this is an exact producer dependency, not completion of the broader Sets version.
   **After:** cas-dsl T172, the exact formal producers just linked.
   **Files**: `tools/export_declared_ports.lean`, `tools/export_api.py`,
   `python/cas_interfaces.py`, `api/wire-examples.md`, `api/kernel-service.md`,
@@ -764,6 +765,7 @@ Drive both finite_sum and finite_product request forms through the peers with th
   policy, retaining unchanged common-protocol acceptance and dependency pins.
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@3 T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-3); they consume that published revision.
+  **Additional exact native receivers:** [021-commutative-monoids T004/T005/T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
 ### Unit 30: T030
 
@@ -863,6 +865,7 @@ Admit an actual public point p:1→X in a declared morphism input with a compati
   policy, retaining unchanged common-protocol acceptance and dependency pins.
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [001-sets@2 T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/tasks.md#version-2); they consume that published revision.
+  **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md), [021-commutative-monoids T004/T005/T006/T007/T008/T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
 ### Unit 33: T033
 
@@ -896,6 +899,7 @@ Preserve the actual selected intermediate group and both incident maps in the co
   policy, retaining unchanged common-protocol acceptance and dependency pins.
   This child does not wait for T020's final aggregate closure or an unrelated
   later form. **Native consumers:** [013-groups@0 T001/T002/T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/tasks.md#version-0); they consume that published revision.
+  **Additional exact native receivers:** [025-modules-r T010/T011/T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/tasks.md). Their separate native implementers consume this completed compatible form at the first actual public input; they do not implement contract-owner code.
 
 ### Unit 34: T034
 
