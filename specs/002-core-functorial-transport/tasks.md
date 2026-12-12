@@ -16,11 +16,13 @@ followthrough remains with its existing later owner.
 
 ### Unit 1: T001
 
-Paths: CasContract/Interface.lean, CasContract/Registration.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+Paths: lake-manifest.json, lakefile.lean, lean-toolchain, CasContract/Interface.lean, CasContract/Registration.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
 
 **Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_exact_object_reference_publication`.
 
 Generate and admit the exact ObjectId primitive family for Pointed.mk and the parameterized S/P constructors with dependent input/result types. Check that wrong owner, interface version, operation/input pairing and dependent endpoint reject. Preserve the distinct exact meth.cardinality and fun.sets.cardinality references despite their shared Lean declaration head; no reverse-name lookup or extra registry may determine their addresses.
+
+At the actual initial T011 dependency pin, assert the generated exact references and ordered dependent signatures for: finite extent/count (the extent's points belong to its actual public carrier and the count has the finite-cardinal result type); selected finite isomorphism (forward f:X→Y, inverse g:Y→X, both inverse-equation admission obligations, with neither endpoint replaceable by an unrelated equicardinal object); finite-cardinal construction and the isomorphism-cardinality action (the latter's source and target are the public counts of X and Y); and generic Arrow object-domain/codomain and square-component access (a square from a:A→B to a′:A′→B′ has left A→A′ and right B→B′ with the declared commuting-square admission). Check every actual generated reference against its authoritative tagged T011 publication, not a reverse declaration-name lookup. Reject an attempted isomorphism lacking either declared inverse-equation obligation, exchanged square endpoints, an unbound carrier and a cardinality action given an arbitrary non-isomorphism at typed admission. These are publication/admission checks in the existing Lean/export test owners; native numerical equations follow T002/T003 and are not asserted from inert peer replies.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
@@ -49,7 +51,13 @@ Generate and admit the exact ObjectId primitive family for Pointed.mk and the pa
   type and a public producer; wrong owner/version/operation-input pairs reject;
   no independent handwritten transport registry is introduced. **After:** the
   checked formal 010 T001–T008/T011 declarations and the compatible
-  existing contract source (001 T001–T002 preserve/reconcile that source). **Consumer:**
+  existing contract source (001 T001–T002 preserve/reconcile that source).
+  This unit owns the initial `lake-manifest.json` transition to the exact
+  published T011 dependency revision before importing the new ObjectId/public
+  families or regenerating interfaces. Change `lakefile.lean` or `lean-toolchain`
+  only when that same compatible checked tuple requires it. Record the actual
+  initial dependency and generated-interface revisions for CAS T168's frozen
+  baseline; later T006 is not the owner of this prerequisite transition. **Consumer:**
   cas-dsl T161–T163; leaves 089 T001–T003.
   The sum interface names S(X,Y), inl/inr(X,Y), copair(X,Y,Z,a,b) and the
   derived S.map at exact endpoints; the product interface names P(X,Y),
@@ -263,6 +271,7 @@ Give a separate author only the accepted declarations, generated binding and pub
   T001–T004 using those public inputs; the same constructor signatures accept
   API outputs from both representations without a representation-specific
   source/target adapter or remembered initialization fields. **After:** T003,
+  completed leaves089 T004's independent native binding at its tested candidate,
   cas-dsl T168's frozen baseline and 001 T016/T018's common author path.
   **Consumer:** cas-dsl T169. The earlier baseline consumes T001–T003/T007;
   it does not wait for this frozen-core extension trial.
@@ -271,11 +280,13 @@ Give a separate author only the accepted declarations, generated binding and pub
 
 ### Unit 6: T005
 
-Paths: CasContract/Interface.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+Paths: lake-manifest.json, lakefile.lean, lean-toolchain, CasContract/Interface.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
 
 **Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_checked_derived_action_and_component`.
 
 Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinPointed component through the checked evaluator into initial primitives. Check the point-preservation and identity-square component equations. The exact-reference alias slot succeeds, while its unaddressed shared-head control and canonical old recursive/component/lift forms reject before invocation. Also resolve a genuine current deferred service to actual public values and call the native primitive with those resolved values; rejection of every deferred value would fail this positive control.
+
+Invoke the actual newly published diagonal on the pointed object A=({0,a},0). Check its source A, target Ppt(A,A), selected point, both projection composites fst∘δ_A=id_A=snd∘δ_A, and their application at both public points. For the source extension use pointed B={0,b,c}, A′={0,d}, B′={0,e}, with h:A→B sending a↦b, h′:A′→B′ sending d↦e, u:A→A′ sending a↦d and v:B→B′ sending b,c↦e; every map sends 0↦0. These give a nonidentity commuting square v∘h=h′∘u. Invoke D through its exact checked body and assert D(h)=δ_A:A→Ppt(A,A), D(u,v)=(u,Ppt.map(u,u)) at the exact endpoints, and Ppt.map(u,u)∘δ_A=δ_A′∘u on both points. Invoke the independently published identity-comparison component at h and assert both actual identity legs. Compare the frozen initial consumer and old native source revisions and primitive-address set before/after exposing the extension pin: no source edit, new forwarding port, new native primitive or representation-specific accommodation may supply either extension. These public cases belong to this contract owner; no protected CAS fixture, expected answer or completed downstream T169 is an input.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
@@ -289,7 +300,15 @@ Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinP
   **After:** T004, cas-dsl T168's frozen baseline, checked 010 T009/T010
   extension declarations and their final T012 formal release. This extends
   the initial T011 publication; it is not
-  a prerequisite for initial T001–T004 candidate execution. **Consumer:** cas-dsl T169–T170.
+  a prerequisite for initial T001–T004 candidate execution. This unit owns
+  the actual `lake-manifest.json` transition to the compatible published T012
+  extension revision before its imports, regeneration and invocations; include
+  `lakefile.lean`/`lean-toolchain` only if that checked tuple requires them.
+  Retain T001/CAS T168's exact initial dependency pin, generated interface and
+  frozen consumer/native source revisions as the unchanged baseline. Record
+  the extension pin separately and compare the permitted declaration exposure;
+  do not rewrite the old baseline or defer this transition to T006.
+  **Consumer:** cas-dsl T169–T170.
   The new operation supplies its existing checked Lean public-call derivation
   and ordered prerequisites, not merely a name or a handwritten wire recipe.
   Preserve formal010 T008/T011's actual method/functor alias controls: the
@@ -330,6 +349,14 @@ requires the other's earlier completion.
 
 **Exact semantic cases to implement:**
 
+- `tests/contract/test_core_transport.py::test_core_contract_candidate_identity`:
+  the focused working-step check reads the actual candidate's locked formal
+  pin, generated interface identity, binding revision and existing completed
+  component qualifications from T001–T005/CAS's candidate paths. It checks
+  that these identify this candidate and the declared initial/extension tuple;
+  changing one pin, interface digest or qualified native manifest must reject.
+  This narrow identity check does not re-execute those components or the
+  common-protocol matrix and does not assert aggregate release acceptance.
 - `tests/contract/test_core_transport.py::test_core_contract_release_candidate`:
   execute the named real constructor, returned-map, public-only second-author
   and extension controls against the actual checked contract/native candidates.
@@ -351,8 +378,12 @@ requires the other's earlier completion.
   release and full independent C01–C14 check follow at leaves089 T006 and
   cas-dsl T172.
 
-**Commit check:** `just test-commit` and
-`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`.
+**Commit check:** `just test-commit` and the focused
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_candidate_identity`.
+**Pre-publication milestone:** execute the complete unchanged
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`
+and every required component qualification outside focused checkpoint hooks.
+A single aggregate selector is still broad acceptance, not a focused check.
 **Milestone push check:** `just test-push`, then
 `uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_identity`
 on the published revision.
@@ -363,7 +394,8 @@ on the published revision.
   T012. Complete all advertised common protocol and exact finite-domain
   obligations. T017 supplies the actual public language interface/help after
   cas-dsl T168 and before this publication.
-  **Acceptance:** both exact cases above pass at their stated boundaries. The
+  **Acceptance:** the focused identity check, complete pre-publication candidate
+  acceptance and post-publication identity check pass at their stated boundaries. The
   published sole `cas-computation/3` revision contains the qualified generated
   interfaces, working bindings and locked dependencies. Record001 T019's
   aggregate completion from this same execution/publication.

@@ -507,8 +507,13 @@ execute one candidate validation and one contract publication. Neither task
 requires the other's earlier completion. Record both from that same complete
 result; do not run a second publication.
 
-**Commit check:** `just test-commit` and
-`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`.
+**Commit check:** `just test-commit` and the narrow
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_candidate_identity`
+defined in the linked executing child; it checks actual pins/interface and
+existing component-qualification identity without re-running their acceptance.
+**Pre-publication milestone:** execute the complete unchanged
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`
+and all required FR-022/common/finite checks outside focused checkpoint hooks.
 **Milestone push check:** `just test-push`, followed by
 `uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_identity`
 against the exact published contract revision.
