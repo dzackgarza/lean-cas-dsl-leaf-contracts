@@ -217,3 +217,13 @@ The mathematical owner must complete the actual definitions and laws, and the
 native/contract owners must implement their interfaces. This specification
 does not assume their completion or treat generated declarations as evidence
 of native correctness. Existing full-version requirements are preserved.
+
+## Development feedback dependency
+
+The sole [feedback specification](../000-feedback-loop/spec.md) governs the
+actual first runs, their existing bounds and their shared durable history.
+Consume QC feature000 T009's complete selected-core recorder/publication tuple
+before executing core feedback; no ignored parent timer or later all-profile
+task substitutes for that capability. The separate mathematical acceptance
+still belongs to cas-dsl. Full-profile followthrough uses the same owner and
+does not add a product-runtime threshold or a second recorder.

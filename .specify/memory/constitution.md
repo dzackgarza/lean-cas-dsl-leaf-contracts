@@ -197,8 +197,11 @@ Establish the common kernel–leaf interface at the beginning of development
 with an actual first category implementation. Before dependent category versions
 rely on it, publish and pin the tested protocol, typed invocation and data
 interfaces, failure/lifetime behavior, compatible mathematical declarations and
-dependency tuple. Use real typed Lean calls to the real leaf; surface elaboration
-is not a prerequisite. A category version names its actual mathematical interface
+dependency tuple. Use real typed Lean calls to the real leaf for the initial
+candidate; surface elaboration is not a prerequisite of that first call.
+The final core release additionally completes the public-session witness,
+generated public help and frozen extension trials required by feature002.
+A category version names its actual mathematical interface
 and required inputs. New categories use the existing contract, not a new wire
 dialect. The normative contract is typed; language bindings expose it in the native
 languages of their users. A language-specific SDK implements that same
@@ -259,26 +262,30 @@ platform is added only on explicit request.
 
 ### RC17. Logging
 
-Diagnostics use standard error, never the protocol channel. Keep useful logs
-outside Git and compact durable measurements where they support actual fixes.
-Do not build telemetry, archival integrity or logging machinery in place of
-contract delivery.
+Diagnostics use standard error, never the protocol channel. Raw transport logs
+and local diagnostic captures stay outside Git. The sole
+[feedback specification](../../specs/000-feedback-loop/spec.md) governs the
+focused loop, preserved diagnostics and normalized durable history. Reuse the
+shared implementation; do not create local telemetry or archival machinery.
 
 ### RC18. Timing
 
-Measure actual setup, computation and nested work when diagnosing performance.
-Use the measured environment, input and revision; keep compact comparable
-results. Raw transport logs and local diagnostic capture files stay outside
-Git. They are distinct from normalized durable timing history under the shared
-AI/QC contract. Feature 001 T035 consumes that owner's released recorder and
-publication route for actual tests, setup, builds, fixtures, constructions and
-nested work; it does not implement another recorder or delay the core release.
+From the first actual feedback run, record every exercised test, setup, build,
+fixture, construction and nested computation with its run, source/input,
+environment, duration and outcome. Consume the shared recorder/publication
+route under the feedback specification. Existing feature001 T003 receives the
+complete selected-core capability before its first checks; T035 retains the
+full-profile followthrough. Normal authorized publication carries normalized
+history in `records/timing/` at a finite evidence cut, with later hook events
+durably pending for the next publication. Ignored raw captures alone do not
+satisfy this requirement, and the recorder never commits or pushes.
 
 ### RC19. Timing triage
 
-Optimize the actual dominant cost; preserve fast focused feedback and the
-independent mathematical acceptance. Measurements do not become a prerequisite
-to unrelated implementation work.
+Use actual records to repair the dominant cost when the focused loop exceeds
+its existing bound. Preserve independent mathematical acceptance; introduce no
+new product-runtime target, speculative optimization or unrelated work gate.
+The feedback specification is the single operational owner of these rules.
 
 ## Ownership and Inputs
 
@@ -323,12 +330,15 @@ owner source is [feature 002's accepted migration design](../../specs/002-core-f
 and [feature 001 FR-017](../../specs/001-released-contract-v2/spec.md), under
 the user's core-first public-API composition requirement.
 
-RC18 distinguishes its old raw diagnostic-capture exclusion from normalized
-durable timing history required by the shared AI/QC contract. Raw transport
-logs/local captures remain outside Git; the contract owner consumes the
-released shared recorder/publication route without delaying the core release
-or creating a second recorder. The receiving integration is specified by
-feature 001 SC-002 and assigned as T035 at the subsequent planning gate.
+RC17–RC19 now apply the shared workflow runbook's day-one measurement and
+durable history requirement through the sole [feedback specification](../../specs/000-feedback-loop/spec.md).
+The former diagnostic-only timing language and blanket raw-history exclusion
+could not meet that obligation. Raw transport captures remain outside Git;
+the shared selected-core recorder/publication release is consumed by existing
+feature001 T003 before the first actual checks. Proposed T035 retains the full
+all-profile followthrough. Neither requirement creates a second recorder or a
+new runtime threshold. The feedback specification cites the exact binding
+source and the actual shared implementation gap.
 
 **Version**: 5.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12
 

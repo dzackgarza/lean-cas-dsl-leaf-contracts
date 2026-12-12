@@ -52,3 +52,20 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 The inspected source authority and design decisions are in
 [research.md](../research.md). Native independent review of the actual candidate
 remains required before publishing this planning contribution.
+
+## Specification repair500a5464
+
+- [x] Every operative native action/component inventory and example requires
+  exact primitive admission; canonical removed recursive/action-path forms
+  reject before invocation. The additive identity component uses its checked
+  public body, and derived projections/images are actual values before native
+  consumption. Genuine public higher-order values and leaf-to-kernel deferred
+  or suspended services retain their roles and scopes.
+- [x] The sole feedback specification cites the binding runbook and the actual
+  old timer capability gap. It requires the complete selected-core shared
+  recorder/publication tuple before first checks and retains full-profile
+  followthrough. No new recorder, runtime target, implementation-completion
+  claim or premature task-existence assertion supplies the requirement.
+
+These checks concern the repaired specification. Actual receiving task rows
+and executable acceptance remain required in their later native gates.

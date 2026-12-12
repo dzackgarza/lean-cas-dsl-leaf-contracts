@@ -9,7 +9,13 @@ The v2 residual-method envelope and raw-receiver alternatives are removed.
 A leaf handler may compute through published constructors and operations without
 choosing their implementations. It returns a deferred program directly as the
 normal successful reply's `value`. The shared kernel service interprets that
-program before ordinary computational result decoding.
+program before ordinary computational result decoding. This direction is
+leaf-to-kernel: the service asks for ordinary published public computations
+with complete typed arguments. It does not carry an upstream checked Lean
+derivation body or authorize a native handler to interpret a structural
+transport program. The common consumer resolves each selected public
+computation and every current reference; only genuine admitted primitive
+calls with actual typed arguments are delivered to native implementations.
 
 `deferredData`, `resultRef` and `inputRef` are computational control forms. They create no
 mathematical constructor, operation, category, equality or proof. The formal
@@ -48,7 +54,7 @@ data must satisfy the original call's independently fixed result interface. It
 does not establish that the returned construction equals the object originally
 requested. A well-framed wrong answer remains possible.
 
-The equivalent Python builders retain supplied packets:
+The equivalent Python builders preserve the supplied public arguments:
 
 ```python
 from cas_port import deferred_call, deferred_data, result_ref
@@ -110,9 +116,11 @@ typed service references as other operands. The kernel resolves each reference
 at the already selected image interface and retains that exact occurrence's
 session ownership. A prescribed `sourceImage` resolves to a complete transported
 Arrow interface; explicit-object and factor requests use the object image fixed
-by the retained base inclusion. Image slots can carry actual data or typed deferred
-plans under the full public interface. Only the actual executed action and its retained result
-establish that execution occurred; no provenance receipt supplies mathematical structure. `comparisonImage`
+by the supplied base inclusion. Current service references are resolved by
+the kernel before it delivers a primitive request; that request contains the
+actual image value at the full selected interface, never an unresolved plan.
+The actual public computation supplies the result. No provenance receipt
+supplies mathematical structure. `comparisonImage`
 is optional in the forward request. When omitted there, the complete forward
 reply supplies its source at the fixed `U(O)` interface, while its target must
 match the retained base object. The returned source then becomes the required
@@ -122,11 +130,15 @@ are read. These metadata slots preserve selected image occurrences; they do not 
 operations, supply inverse laws, or identify mathematical objects through JSON
 equality. Missing required arguments are rejected; there is no legacy recipe framing.
 
-A factor's internally derived cone and action inputs may be typed deferred plans.
-A complete factor implementation can use the public kernel service or private
-implementation reuse; it need not install or invoke every internal `U#obj` or
-`U#map` through the kernel. Its seven ordered input arguments and selected full
-interfaces are unchanged.
+The common consumer evaluates a factor's derived cone/action inputs through
+their checked public bodies or current public service calls. It resolves the
+results at their actual dependent types before a native primitive consumes
+them. A native factor receives all seven ordered arguments and required image
+fields as actual typed public values. A factor implementation may itself
+return the unchanged leaf-to-kernel deferred service reply, or reuse native
+implementation code privately, without installing every internal `U#obj` or
+`U#map` as another port. Neither choice supplies an absent source argument,
+changes a selected interface, or permits a residual native execution program.
 
 References inside public arguments are resolved at their declared dependent
 types. No raw-receiver compatibility form recovers absent parameters. A native
@@ -175,8 +187,12 @@ frames. They denote complete results, not arbitrary field projections. Existing
 published construction-field and defining-map interfaces remain the way to select
 such data.
 
-For example, after object-action calls at `X` and `Y` occupy nodes zero and one,
-the whole map call can retain those selected image results:
+For example, after the selected public object-action calls at `X` and `Y`
+occupy nodes zero and one, a leaf-to-kernel service call can reference those
+selected image results. The public map interface must exist in the compatible
+publication; its spelling is not a native-port assertion. The kernel evaluates
+a derived action's checked body, or invokes its genuine admitted primitive,
+only after reference resolution:
 
 ```python
 from cas_port import map_data
@@ -194,7 +210,7 @@ map_call = deferred_call(map_operation, functor_id + "#input", node(
 References resolve to actual results **with their typed dependencies**. Copying
 only their JSON is insufficient. The kernel checks every referenced value at its
 declared role, including parameters and complete endpoints. It retains the actual
-computational provenance and supplying live session. Equal JSON does not merge
+typed occurrence and supplying live session. Equal JSON does not merge
 independently owned results, and a final result supplied by backend B does not
 acquire the returning leaf A's owner.
 

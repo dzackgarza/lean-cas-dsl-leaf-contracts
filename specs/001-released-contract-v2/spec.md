@@ -265,13 +265,18 @@ both admitted; a manifest with both registrations is admitted and the selection 
   file and SDK module that a leaf author needs, with the setup command of the SDK environment.
   No published file names kernel internals, the acceptance corpus or expected answers. *T028,
   the kernel category tasks.*
-- **FR-022 — Releases.** Complete and release the common typed protocol with the first actual
-  finite Sets/Cardinals computation through the direct checked Lean client. The release locks the
-  matching lean-categories revision, generated interface, codecs and usable native binding, and is
-  published and pinned by the consumer. Exercise actual construction, cardinality, retained-value
-  continuation, empty manifest, malformed reply, process failure and close/restart, alongside the
-  contract tests for the advertised protocol facilities. No surface parser or full catalogue is
-  a prerequisite. Extend category interfaces on that contract as their actual domains demand;
+- **FR-022 — Releases.** Establish the common typed candidate with the first actual finite
+  Sets/Cardinals computation and constructor-bearing finite/pointed witness through the direct
+  checked Lean client. These initial candidate calls do not wait for a surface parser or full
+  catalogue. Preserve actual construction, cardinality, retained-value continuation, empty
+  manifest, malformed reply, process failure and close/restart, alongside every advertised
+  protocol facility. The final core release additionally requires cas-dsl T168's public-session
+  witness and baseline freeze, the independent second representation and unchanged-consumer
+  extension trials, and T017's generated public language interface/help. Feature002 T006 then
+  publishes the tested formal/contract tuple; leaves089 T006 publishes its compatible native
+  revision; cas-dsl T172 pins and checks the complete tuple. The release locks the matching
+  lean-categories revision, generated interface, codecs and usable native binding. Extend later
+  category interfaces only after the core gate and under their exact domain dependencies;
   release incompatible changes explicitly rather than silently changing the wire grammar.
 - **FR-023 — SDK logging.** The SDK MUST log to standard error each received and sent frame (by
   request ID, `op` and status), each handler start and end, and each export, suspension, resume and
@@ -315,8 +320,9 @@ both admitted; a manifest with both registrations is admitted and the selection 
   (`api/language-interface.json`, `api/language-help.md`), including data-only and preferred-route
   interfaces, generated from the accepted catalogue and actual cas-dsl public language interface.
   Link them from `api/kernel-service.md` and `api/README.md`. No private kernel paths or acceptance
-  answers are published. The surface-language-dependent export follows the first direct-runtime
-  release; it does not gate the first real computation.
+  answers are published. This export follows the first direct-runtime candidate computation
+  and cas-dsl T168's actual public surface. It completes before feature002 T006 publishes the
+  final core contract; it does not gate the first candidate call.
 ### Key Entities
 
 - **Manifest**: backends and registrations of one leaf package, with preferred routes.
@@ -338,12 +344,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
 
 - **SC-001**: Tier 1 contract tests run in under five minutes on the research container after the
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
-- **SC-002**: Every tier 1 run writes one log under `tests/logs/` and one timing record per test
-  to `tests/timing/records.jsonl`, with run, revision, environment and input. Raw logs and timing
-  capture files stay outside Git. They are distinct from the normalized durable timing
-  history published through the released shared AI/QC recorder under T035. That integration
-  preserves every current protocol/harness check and is not a prerequisite of feature002's
-  core release; ignored diagnostic captures alone do not satisfy its history acceptance.
+- **SC-002**: Preserve one raw log per tier1 run under `tests/logs/` and one local capture
+  per test under `tests/timing/records.jsonl`, with run, revision, environment and input.
+  These untracked diagnostics do not replace the normalized durable history required by
+  the sole [feedback specification](../000-feedback-loop/spec.md). Existing T003 consumes
+  the shared QC T009 selected-core recorder/publication release before its first actual
+  checks, covering setup/build/fixture/construction/nested work and ordinary publication
+  from day one. T035 retains full-profile followthrough under that same specification;
+  no full-profile completion is required by feature002's core release.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no

@@ -22,10 +22,13 @@ just test         # uv run --frozen pytest tests/contract
 
 Expected: every test in the [plan's contract-test table](plan.md#contract-tests) passes; one new
 file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These raw diagnostic files are local, not committed.
-They are distinct from T035's normalized durable history through the shared
-AI/QC recorder and ordinary `records/timing/` publication. The core validation
-does not wait for that separate integration, whose complete acceptance requires
-fresh-checkout evidence rather than these ignored captures alone.
+Follow the sole [feedback specification](../000-feedback-loop/spec.md):
+before executing setup or checks for the core, T003 consumes the shared QC T009
+selected-core recorder/publication release. It records actual preparation,
+tests and nested work from the first run and publishes normalized history
+through the normal workflow. Verify that history from a fresh checkout at the
+declared evidence cut. T035's full-profile followthrough uses the same route;
+its unrelated profiles are not prerequisites of this core validation.
 
 ## User Story 1: a category implementation from this repository
 
@@ -52,6 +55,9 @@ lake exe cas-peer manifest tests/scenarios/two-providers.json
 
 Expected: both registrations are admitted by the decoder; the file has no priority field.
 
-The protocol peers establish framing and admission only. For release, run FR-022 with the actual
-cas-dsl direct Lean client and real finite Sets/Cardinals leaf at their owners. No surface parser
-is needed for that release.
+The protocol peers establish framing and admission only. Run FR-022's initial
+candidate calls with the actual cas-dsl direct Lean client and native finite
+Sets/Cardinals and pointed witness at their owners. Those calls need no surface
+parser. Final publication under feature002 T006 additionally requires the
+public-session witness and baseline freeze, generated language help and the
+complete unchanged-consumer extension/representation trials in FR-022.

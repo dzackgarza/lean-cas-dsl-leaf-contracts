@@ -221,7 +221,7 @@ the existing `apply` record. See [registered functor actions](wire-examples.md#r
 Providing one action does not provide the other or a later target operation.
 
 The shared executor materializes the registered action before an unrelated target
-consumer needs its data. A self-contained returned packet is usable by another
+consumer needs its data. A self-contained returned public value is usable by another
 admitted consumer; a nested opaque dependency keeps its supplying live session.
 The registration never authorizes a consumer to infer a category, reconstruct a
 source functor, relabel an opaque owner or change selected image endpoints.

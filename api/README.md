@@ -202,8 +202,10 @@ may implement a primitive without also registering every operation derived from 
 The additive owner `op.additive_monoids.add`, structural functor
 `fun.additive_groups.additive_monoid`, and invertible cell
 `cell.additive_groups.carrier` use the existing operation, functor and cell
-metadata. Their signatures, exact routes and component operation/input address
-are exported through the same inventories. The
+metadata. Their complete mathematical signatures and exact routes remain
+exported. The carrier cell's accepted component body is the identity map;
+the common evaluator obtains that actual public map through its checked body.
+The cell identifier does not itself admit a native component port. The
 [additive wire guide](wire-examples.md#additive-operations-and-their-carrier-comparison)
 gives their complete parameters and framing without requiring kernel source.
 
@@ -222,13 +224,18 @@ give the framing and its Python/Lean helpers.
 signatures. Categories also retain their complete category expressions and realizations.
 `categoryFamilies` publishes each ordered dependent parameter schema, actual realization,
 transport declaration and transport semantics. A registered reindexing functor's `cartesian`
-metadata names its derived complete callable address and the canonical cartesian-lift action;
-the signature retains the actual base morphism. The
+metadata describes its canonical cartesian-lift action and actual base
+morphism. A callable native address is published only for an independently
+declared primitive admitted at that exact signature. A derived cartesian
+action instead uses its checked public-call body in the common evaluator. The
 [family-action wire section](wire-examples.md#family-reindexing-and-cartesian-arrows) gives
 the three-field cartesian-map descriptor and its ordinary application/result framing.
 `constructions` also records each direct construction's surface name,
-registered target, full dependent declaration, complete-request input, object-action
-operation and map-point operation. `objectActionType` and `mapActionType` are the
+registered target and full dependent declaration. Complete-request input,
+object-action and map-point native addresses require exact independently
+declared primitive admission; formal construction metadata alone supplies no
+port. Derived actions retain their checked public bodies. `objectActionType`
+and `mapActionType` are the
 closed types of that exact functor's object and morphism projections, abstracted over
 all declaration parameters. They preserve the complete source domain and chosen
 category/functor dictionaries; no per-category specialization is invented.
@@ -243,9 +250,12 @@ The `resultType` is the same public signature with only its result type head
 normalized to expose aliases.
 
 `cells` publishes each registered natural transformation and its component type,
-with exact source/target routes, invertibility, and the derived complete component
-operation/input address. Its selected receiver is an actual argument, not an
-inferred carrier; inverse orientation is available only when formally registered.
+with exact source/target routes and invertibility. A component operation/input
+address is native-callable only when separately published as an admitted
+primitive. Otherwise the common evaluator obtains the genuine component from
+its exact checked public body, preserving the owning cell and selected
+endpoints. Its receiver is an actual argument, not an inferred carrier;
+inverse orientation is available only when formally registered.
 
 `typeAliases` additionally covers public Type-valued declarations occurring in the
 reference. The exporter applies each declaration to its complete generic parameters
@@ -254,8 +264,12 @@ its referenced datatype constructors. This exposes existing public types hidden 
 aliases without evaluating operational computations or proof propositions. An
 opaque or unreduced type has `representation: "abstract"` and a null
 `normalizedType`; no constructors are guessed. These fields are type reference
-metadata, not additional wire encodings. No operational declaration value,
-constructor body or proof is exported, reconstructed or certified.
+metadata, not additional wire encodings. This type-reference metadata export
+does not export, reconstruct or certify operational values, constructor bodies
+or proofs. That restriction concerns this metadata operation; it does not
+restrict the upstream checked derivation publication consumed by the common
+evaluator. Those checked bodies remain the authoritative source of derived
+public computations, and are not native wire programs.
 
 Wire shapes are fixed by `CasContract/Port.lean`: named objects and ordered
 parameters, constructor data slots, callable graphs or owned opaque callables,
@@ -266,9 +280,13 @@ dictionaries, complete core comparison data, and `typedMap` replies. The signatu
 formal types; the protocol fixes their computational encoding. A well-framed wrong
 answer remains possible.
 
-Lift requests supply the complete declared public arguments and the actual
-`sourceImage` interface. A typed deferred call is permitted only as a current
-evaluation of the accepted public composition, not as construction history.
+Lift requests delivered to a native primitive supply complete declared public
+arguments and actual `sourceImage` values. During the current computation the
+kernel may resolve its existing typed service references at those dependent
+interfaces. It must finish that resolution before native invocation; an image
+slot in the delivered request is not a deferred plan or structural-action recipe.
+The unchanged leaf-to-kernel deferred request and suspension services remain
+available for actual public computations, with their existing reference scopes.
 The forward request may supply `comparisonImage` or obtain it from the complete
 forward result's public source endpoint at the fixed `U(O)` interface. The
 backward request requires that image. Completed `liftStep` and factor contexts
