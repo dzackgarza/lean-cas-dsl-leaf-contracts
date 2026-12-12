@@ -498,19 +498,47 @@ Paths: :(glob)tests/leaves/**, :(glob)tests/contract/**, :(glob)tests/scenarios/
 
 ### Unit 21: T019
 
-Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, :(glob)specs/001-released-contract-v2/**, :(glob)records/timing/**
+Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, :(glob)specs/001-released-contract-v2/**, specs/002-core-functorial-transport/tasks.md, tests/contract/test_core_transport.py, :(glob)records/timing/**
 
-**Commit check:** `just test-commit` and this task's existing checks below.
-**Milestone push check:** `just test-push`; release tasks also require their named real consumer acceptance.
+**One release unit:** T019 is the preserved aggregate first-release obligation;
+[feature002 T006](../002-core-functorial-transport/tasks.md) is its executing
+child. Allocate their combined scope to the same contract implementer and
+execute one candidate validation and one contract publication. Neither task
+requires the other's earlier completion. Record both from that same complete
+result; do not run a second publication.
 
-- [ ] T019 Freeze and publish the first actual typed contract (FR-022, SC-006), including
-  the additional constructor-composition children in feature 002 T001–T007. Use the compatible
-  shared tuple and the real first Sets/Cardinals leaf with cas-dsl's initial direct checked Lean
-  client. Execute every FR-022 acceptance case and all advertised common protocol tests. Generate
-  the interface from the pinned actual declarations; tag and publish the tested revision and pin it
-  in the consumer (FR-027). Recheck SC-007 on the release tuple if the image or lock changed
-  since the last successful SC-007 run. **After**: T001–T018, T022, the demanded initial forms of T021 and the real
-  first category/client work (concurrent with cas-dsl T002–T004).
+**Commit check:** `just test-commit` and
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`.
+**Milestone push check:** `just test-push`, followed by
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_identity`
+against the exact published contract revision.
+
+- [ ] T019 Freeze and publish the first actual typed contract (FR-022, SC-006),
+  through the same complete unit as feature002 T006. Consume the completed
+  constructor-composition children002 T001–T005/T007 and the actual finite
+  Sets/Cardinals and constructor-bearing FinSet/FinPointed native candidates.
+  Use cas-dsl T162–T168/T169's completed candidate computations and unchanged-source
+  trials, with their exact initial/extension formal pins and compatible candidate
+  bindings. Execute every FR-022 acceptance case, all advertised common protocol
+  tests and the exact finite forms required by the core. Generate the interface
+  from the actual checked declarations; finish T017's public help after T168.
+  Publish the tested contract revision once, with locked compatible dependencies.
+  Recheck SC-007 on that tuple if the image or lock changed since its last
+  successful run. The publication-identity check verifies that the published
+  revision contains the tested interfaces, binding and locks.
+  **After:** T001–T018, T022, the exact finite constructor/point/map/endpoint
+  clauses of T021, and the named real candidate leaf/client checks. Feature002
+  T006 is the executing child in this same unit, not an earlier-completion
+  prerequisite.
+  **Complete end-to-end continuation:** the separate leaves089 T006 implementer
+  then pins this published contract and publishes the native witness. The
+  separate cas-dsl T172 implementer pins both released revisions and completes
+  every mandatory C01–C14 acceptance, including the real constructor-bearing
+  computation and returned-map continuation (FR-027). Those requirements remain
+  mandatory at their actual subsequent owners; contract publication alone does
+  not complete the core. T020 and the broader T021 forms retain their full
+  post-T172 scope.
+
 ### Unit 22: T020
 
 Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, :(glob)CasContract/**, :(glob)python/**, :(glob)tests/**, README.md, :(glob)specs/001-released-contract-v2/**, :(glob)records/timing/**

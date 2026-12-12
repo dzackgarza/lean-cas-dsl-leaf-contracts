@@ -23,7 +23,7 @@ Paths: CasContract/Interface.lean, CasContract/Registration.lean, CasContract/In
 Generate and admit the exact ObjectId primitive family for Pointed.mk and the parameterized S/P constructors with dependent input/result types. Check that wrong owner, interface version, operation/input pairing and dependent endpoint reject. Preserve the distinct exact meth.cardinality and fun.sets.cardinality references despite their shared Lean declaration head; no reverse-name lookup or extra registry may determine their addresses.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T001 [US1] Generate the finite-source, finite extent/count, selected finite
   isomorphism (both inverse conditions), finite-cardinal constructor and
@@ -98,7 +98,7 @@ Paths: CasContract/Port.lean, CasContract/Failure.lean, CasContract/Interface.le
 Run the existing real peer processes over the generated exact v3 invocation, returned-callable/reference, result, discard and failure forms. Assert preservation of declared frame fields and scoped ownership, reject v1/v2 and canonical removed forms before dispatch, and check atomic failure with a later fresh request. The peers may carry opaque payloads for these protocol assertions. This exact check establishes the generic binding; it does not assert a finite constructor, function value or mathematical equation from an echoed/scenario-fed reply.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T007 [US1] Implement the complete generic sole-v3 binding needed by the initial
   finite witness, using T001's genuine generated primitive signatures. Own
@@ -128,7 +128,7 @@ Paths: CasContract/Port.lean, CasContract/Interface.lean, CasContract/Registrati
 Use the real initial native leaf to pass the public S(X,1) object and global point inr(X,1):1→S(X,1) to the generated Pointed.mk signature in a framed v3 request. Read its public result fields, reject the point with a wrong source or target and reject v1/v2 before computation. Canonical old raw-receiver, residual method/action/component/lift requests must reject before native dispatch even when their old fields and identities are otherwise valid.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T002 [US1] Establish real native conformance of generated calls consuming only
   the actual declared public
@@ -229,7 +229,7 @@ Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_port.py, pyth
 With the real initial leaf, obtain sum injections and a copairing, then invoke them in a separate request and check both copair equations at their actual endpoints; do the dual product check. Distinct selected points remain distinct. A foreign or expired scoped reference must fail before native access; a failed request exports no partial handle/result and a later fresh valid request still succeeds.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T003 [US1] Establish real returned-map and lifetime conformance of the reusable
   access, callable invocation and result/lifetime handling implemented by
@@ -254,7 +254,7 @@ Paths: :(glob)api/**, python/cas_interfaces.py, :(glob)tests/leaves/**, :(glob)t
 Give a separate author only the accepted declarations, generated binding and public guide. The resulting independent CAP binding must pass the same actual Pointed.mk and returned sum/product-map calls without source/target adapters. Check both inverse equations and every required map/leg/point comparison using public selected maps, at the frozen consumer revision.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T004 [US2] Complete the public-only author path for native-produced finite
   objects and a second representation. Extend `api/README.md`, the existing
@@ -278,7 +278,7 @@ Paths: CasContract/Interface.lean, tools/export_declared_ports.lean, tools/expor
 Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinPointed component through the checked evaluator into initial primitives. Check the point-preservation and identity-square component equations. The exact-reference alias slot succeeds, while its unaddressed shared-head control and canonical old recursive/component/lift forms reject before invocation. Also resolve a genuine current deferred service to actual public values and call the native primitive with those resolved values; rejection of every deferred value would fail this positive control.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T005 [US2] Exercise the existing contract across the formal owner's diagonal
   extension (010 T009), Arrow(FinPointed) source extension (010 T010), and
@@ -321,27 +321,61 @@ Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinP
 
 ### Unit 7: T006
 
-Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, :(glob)specs/002-core-functorial-transport/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
+Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, specs/001-released-contract-v2/tasks.md, :(glob)specs/002-core-functorial-transport/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
 
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_published_core_contract_tuple`.
+**One release unit:** this task executes the existing001 T019 aggregate
+first-release obligation. Allocate both linked scopes together and close them
+from one complete candidate validation and one contract publication; neither
+requires the other's earlier completion.
 
-Execute the named real constructor, returned-map, second-author and extension cases against the exact published formal/contract/native tuple. Include every advertised common-protocol facility required by 001 T003–T020/T022 and the precise finite core clauses, with generated help T017 complete. Check that the independent cas-dsl consumer pins this same tuple and completes its mandatory core acceptance; finite success cannot advertise the later T021 domain extensions.
+**Exact semantic cases to implement:**
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+- `tests/contract/test_core_transport.py::test_core_contract_release_candidate`:
+  execute the named real constructor, returned-map, public-only second-author
+  and extension controls against the actual checked contract/native candidates.
+  Require the completed cas-dsl T162–T168/T169 candidate paths to identify their
+  exact initial/extension formal pins, candidate bindings and required
+  frozen-source comparisons. Keep those independent mathematical checks at the
+  cas-dsl owner. Include every advertised common-protocol facility in001
+  T003–T018/T022, the precise finite constructor/point/map/endpoint clauses of
+  T021, and generated public help T017. Run the complete candidate checks
+  before contract publication; do not require a completed T019/T006 or a
+  later native publication as their input. The advertised supported domains
+  must match the actually qualified finite interfaces.
+- `tests/contract/test_core_transport.py::test_core_contract_release_identity`:
+  after the ordinary contract publication, resolve its actual published
+  revision and verify that its generated interfaces, binding implementation
+  and locked dependencies are exactly those qualified by the candidate check.
+  Record the real contract revision and compatible upstream formal pins for
+  the native publisher. This is the contract's publication check; the native
+  release and full independent C01–C14 check follow at leaves089 T006 and
+  cas-dsl T172.
 
-- [ ] T006 [US3] Publish the tested compatible contract tuple jointly with 001 T019.
-  Integrate the real leaves 089 T005 and the checked cas-dsl T162–T167
-  computation; complete all advertised protocol checks and formal 010 T012.
-  After cas-dsl T168, complete 001 T017's generated actual public language
-  interface/help before this release; that help is not an initial-call prerequisite.
-  **Acceptance:** the published sole `cas-computation/3` commit contains generated exact interfaces,
-  working bindings and locked dependencies; cas-dsl pins it and reruns the
-  actual constructor-bearing computation and returned-map continuation.
-  Contract conformance is not substituted for mathematical acceptance.
-  **After:** T001–T005; 001 T003–T018/T022 for the advertised common
-  protocol, the finite constructor/map forms of T021, formal 010 T012 and
-  the named candidate consumer/leaf checks. **Consumer:** cas-dsl T172.
+**Commit check:** `just test-commit` and
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`.
+**Milestone push check:** `just test-push`, then
+`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_identity`
+on the published revision.
+
+- [ ] T006 [US3] Complete the001 T019/T006 release unit and publish the tested
+  compatible contract once. Integrate the actual leaves089 T001–T005 candidates,
+  completed cas-dsl T162–T168/T169 candidate computations/trials and formal010
+  T012. Complete all advertised common protocol and exact finite-domain
+  obligations. T017 supplies the actual public language interface/help after
+  cas-dsl T168 and before this publication.
+  **Acceptance:** both exact cases above pass at their stated boundaries. The
+  published sole `cas-computation/3` revision contains the qualified generated
+  interfaces, working bindings and locked dependencies. Record001 T019's
+  aggregate completion from this same execution/publication.
+  **After:** local T001–T005/T007;001 T003–T018/T022 for the advertised common
+  protocol; the exact finite constructor/point/map/endpoint clauses of T021;
+  formal010 T012; leaves089 T005; and the completed cas-dsl T162–T168/T169
+  candidate paths. The broader001 T020/T021 obligations remain after T172.
+  **Subsequent mandatory owners:** leaves089 T006 pins this contract and
+  publishes the native witness; cas-dsl T172 then pins both published revisions
+  and runs all C01–C14 independently, including actual constructor and returned-map
+  continuations. Contract conformance does not close that mathematical gate.
+
 
 ## External task locations
 

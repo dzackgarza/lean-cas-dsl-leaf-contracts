@@ -67,10 +67,13 @@ Use the current contract repository and the successor `cas-dsl`. The old integra
 is a source of implementation material, not a mandatory delivery line. Recover its applicable
 work at T001–T002, resolving conflicts on the current shared compatible Lean/Mathlib tuple (T022).
 Generate typed category data from actual accepted lean-categories declarations
-before a surface parser is needed for candidate calls. Coordinate T019 and
-feature002 T006 with cas-dsl T160–T171 and the actual native witness: public help
-follows T168, then the complete frozen extension/representation trials precede
-publication. Cas-dsl T172 checks and pins that compatible tuple.
+before a surface parser is needed for candidate calls. T019 is the preserved
+aggregate first-release obligation executed by feature002 T006 in one allocated
+unit. The actual candidate leaf and cas-dsl T162–T168/T169 paths establish
+constructor/map and frozen extension/representation behavior; public help
+follows T168. That complete candidate validation precedes one contract publication.
+Leaves089 T006 then pins it and publishes the native witness. Cas-dsl T172 pins
+both releases and completes every independent C01–C14 acceptance.
 
 ## Requirement map
 
@@ -121,6 +124,7 @@ Each test starts real processes and exchanges real frames over pipes (constituti
 | `test_routines.py` | `tests/leaves/immediate.py` | `cas-peer` | FR-013 |
 | `test_interfaces.py` | `tests/leaves/sets_category.py` | `cas-peer` | FR-014–FR-018 through generated packets of `cat.sets` |
 | `test_peer.py` | `peer/protocol_peer.py` | `cas-peer` | FR-020: the leaf-side peer replays its scenario exactly |
+| `test_core_transport.py` | Actual registered native witness candidates and their public returned maps | Generated binding and completed candidate client paths | `test_core_contract_release_candidate` checks the full common/finite candidate contract; `test_core_contract_release_identity` verifies the one published contract revision. Leaves089 T006 and CAS T172 separately complete native publication and all released-pin mathematical acceptance. |
 | `test_document_examples.py` | `peer/protocol_peer.py` | `cas-peer` | FR-019: each example frame of `api/` is accepted |
 
 `cas-peer` is built from `peer/Driver.lean`, which uses the decoders and `negotiateV2` of
@@ -160,11 +164,15 @@ and execution contract govern the fixes; historical task references identify pro
 2. Generate the initial accepted category interfaces and versioned domains (T014); provide the
    first usable binding and public-only author path (T015–T016, T018). Add the forms of T021
    when their actual domains are needed, including any needed for the first finite workload.
-3. With the actual first finite Sets/Cardinals leaf, constructor-bearing finite/pointed
-   witness of feature 002 and direct Lean client, execute FR-022 and the core composition checks.
-   After cas-dsl T168, generate the actual public language interface/help (T017).
-   Publish the tested core release (T019 and feature002 T006), pin it in cas-dsl,
-   and use that contract for further work.
+3. With the actual finite Sets/Cardinals and constructor-bearing FinSet/FinPointed
+   native candidates, complete FR-022, the core composition controls and cas-dsl
+   T162–T168/T169's candidate paths. After T168, generate the public help (T017).
+   T019 and its executing child002 T006 form one validation/publication unit:
+   run `test_core_contract_release_candidate`, publish the tested contract once,
+   then run `test_core_contract_release_identity` against that revision.
+   Leaves089 T006 next pins this contract and publishes the native witness;
+   cas-dsl T172 pins both releases and runs every mandatory C01–C14 check.
+   All original FR-022/FR-027 and SC-006/SC-007 obligations remain at these boundaries.
 4. After cas-dsl T172, extend the actual selected domains, complete all ten forms of T021,
    and test/publish compatible revisions as needed (T020). No mandatory second branch,
    artificial patch release, or archived-kernel dependency.

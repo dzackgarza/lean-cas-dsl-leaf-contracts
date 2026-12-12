@@ -91,7 +91,7 @@ the consumer uses that revision.
 | Real returned-map conformance | T003 | T002 and completed leaves089 T001–T003; consumed by cas-dsl T162/T164–T166 |
 | Public-only second representation | T004 | Usable local T003; leaves 089 T004; the unchanged-baseline trial consumes cas-dsl T168's freeze and is consumed by cas-dsl T169 |
 | Extension and resource controls | T005 | Local T003–T004; cas-dsl T168 freeze; formal 010 T009/T010 and final T012; cas-dsl T169–T170 |
-| Tested published tuple | T006 | Local T001–T005; formal 010 T012; leaves 089 T005; direct core consumer, then cas-dsl T172 |
+| Candidate validation and single contract publication | T006, executing001 T019 | Local T001–T005/T007; formal010 T012; leaves089 T005; completed CAS T162–T168/T169 candidate paths. Then publish the contract, followed by leaves089 T006 and full CAS T172 on released pins |
 
 T007 completes its precise generic protocol/binding obligation using the real
 process peers, whose scenario/opaque-payload checks do not establish a native
@@ -103,8 +103,17 @@ Initial signatures and real native conformance use checked public declarations
 and ordinary primitive calls. They do not require the not-yet-implemented
 common evaluator to execute a composite body; that full checked-body acceptance
 is T005 after the public baseline. No acceptance is waived by this ordering.
-No task waits on its consumer's eventual conformance or release. T006 publishes the tested
-tuple. Cas-dsl T172 waits for that release; T006 does not wait for T172.
+T019 is the preserved aggregate release obligation executed by T006 in the same
+complete unit; neither is an earlier-completed prerequisite of the other.
+`tests/contract/test_core_transport.py::test_core_contract_release_candidate`
+validates the actual candidate constructor/map/representation/extension paths,
+all common001 T003–T018/T022 facilities and the exact finite forms. Publish the
+contract once, then `test_core_contract_release_identity` verifies its tested
+interfaces, binding and locks at the actual published revision. Leaves089 T006
+next pins that contract and publishes the native witness; CAS T172 then runs
+every independent C01–C14 check on both released pins. The full end-to-end
+acceptance stays mandatory at those subsequent owners. T020 and the broader
+T021 forms remain after T172.
 An independent author may prepare an extension in isolation before the freeze.
 Its declarations and implementation stay outside the initial public pin and
 baseline consumer. T168 gates the unchanged-baseline trial, not the chronology
@@ -117,7 +126,8 @@ of isolated authoring. The trial retains the original kernel and leaf sources.
 | 001 T001–T002, T022 | Preserve valid implementation and compatible toolchain | Foundation for all local tasks; no reset of dirty work |
 | 001 T003–T013 | Real peers, frames, references, exports, errors, suspension and documentation | Supply common invocation/lifetime behavior used by T002–T005; preserve full advertised acceptance |
 | 001 T014–T016 | Generated exact ports, reusable binding and public-only guidance | Implement T001–T004 extensions here in those owners; no second exporter or SDK |
-| 001 T018–T019 | Public-only authorship and first joint release | T004 and T006 add constructor-bearing core requirements to the same release |
+| 001 T018 | Public-only authorship | T004 completes the actual candidate author path |
+| 001 T019 | Preserved aggregate first-release obligation | Executed by T006 in one complete candidate-validation/publication unit, with neither completion required earlier |
 | 001 T021 | All originally specified value forms | Add the finite witness's required forms first; all remaining forms stay open behind cas-dsl T172 and their actual mathematical prerequisites |
 | 001 T017 | Generated actual public language interface/help | Complete after cas-dsl T168 exposes the surface and before local T006; never a prerequisite for the initial candidate call |
 | 001 T020 | Later compatible releases | Broad domain expansion remains behind T172 |
