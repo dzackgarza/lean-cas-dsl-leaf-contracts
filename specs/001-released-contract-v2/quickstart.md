@@ -21,7 +21,11 @@ just test         # uv run --frozen pytest tests/contract
 ```
 
 Expected: every test in the [plan's contract-test table](plan.md#contract-tests) passes; one new
-file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These diagnostic files are local, not committed.
+file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These raw diagnostic files are local, not committed.
+They are distinct from T035's normalized durable history through the shared
+AI/QC recorder and ordinary `records/timing/` publication. The core validation
+does not wait for that separate integration, whose complete acceptance requires
+fresh-checkout evidence rather than these ignored captures alone.
 
 ## User Story 1: a category implementation from this repository
 

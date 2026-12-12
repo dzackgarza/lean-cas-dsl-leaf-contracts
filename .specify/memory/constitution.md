@@ -268,7 +268,11 @@ contract delivery.
 
 Measure actual setup, computation and nested work when diagnosing performance.
 Use the measured environment, input and revision; keep compact comparable
-results. Raw run logs and timing JSONL do not belong in the repository.
+results. Raw transport logs and local diagnostic capture files stay outside
+Git. They are distinct from normalized durable timing history under the shared
+AI/QC contract. Feature 001 T035 consumes that owner's released recorder and
+publication route for actual tests, setup, builds, fixtures, constructions and
+nested work; it does not implement another recorder or delay the core release.
 
 ### RC19. Timing triage
 
@@ -306,6 +310,26 @@ together; subsequent work follows actual categorical and contract dependencies,
 with substantive category expansion gated by cas-dsl T172. The minimal
 native witness is part of the core milestone, not downstream expansion.
 
-**Version**: 4.2.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12
+### Amendment of 2026-12-12
+
+RC8 formerly required the sole protocol 2 wire contract. It now
+requires the planned sole `cas-computation/3` contract: derived public
+compositions execute in the checked common evaluator, and native calls carry
+only an independently declared primitive's actual typed arguments. The
+residual-method and recursive derived-action dispatch forms have no
+compatibility fallback. This is an incompatible obligation, so the
+constitutional version advances to 5.0.0 under this Governance rule. The
+owner source is [feature 002's accepted migration design](../../specs/002-core-functorial-transport/research.md)
+and [feature 001 FR-017](../../specs/001-released-contract-v2/spec.md), under
+the user's core-first public-API composition requirement.
+
+RC18 distinguishes its old raw diagnostic-capture exclusion from normalized
+durable timing history required by the shared AI/QC contract. Raw transport
+logs/local captures remain outside Git; the contract owner consumes the
+released shared recorder/publication route without delaying the core release
+or creating a second recorder. The receiving integration is specified by
+feature 001 SC-002 and assigned as T035 at the subsequent planning gate.
+
+**Version**: 5.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

@@ -7,6 +7,8 @@ interpretation: the planned sole release is `cas-computation/3`, with genuine
 generated public primitive constructor addresses and actual dependent API
 arguments. The [current specification](spec.md) and [core specification](../002-core-functorial-transport/spec.md)
 state the required future behavior; no implementation completion is asserted.
+R12's local raw captures remain historical inputs; current SC-002 and T035
+distinguish them from normalized durable history under the shared AI/QC policy.
 All ten original R17 value-form obligations remain due. Their current exact
 receiving formal/native tasks and independently deliverable contract children
 are in [tasks.md](tasks.md), T021 and T023–T034; the old task references below

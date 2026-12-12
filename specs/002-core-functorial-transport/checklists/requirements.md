@@ -35,15 +35,19 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 
 ## Acceptance and ownership
 
-- [x] The separate mathematical, contract, native and cas-dsl implementers have
-  exact receiving tasks and consumer responsibilities in the associated plan.
+- [x] The specification identifies separate mathematical, contract, native and
+  cas-dsl owners and their consumer responsibilities.
+- [x] The specification requires exact owner-local receiving tasks and their
+  complete decomposition at the subsequent native planning gate. This
+  specification-stage check does not assert that plan/task files already exist.
 - [x] Success criteria name observable core computation and independent
   acceptance; generated declarations and framing checks alone do not prove it.
 - [x] Skeleton coverage cannot close a complete existing category version.
 - [x] No unresolved clarification marker or invented performance threshold is
   used to weaken a requirement; feedback consumes its existing owner contract.
-- [x] Existing task IDs and completion evidence are preserved. New task boxes
-  remain open; this planning work claims no executable transport or formal proof.
+- [x] Existing source requirements and completion evidence are preserved.
+  Future implementation/proof tasks must remain open until their full actual
+  acceptance; this specification claims no executable transport or formal proof.
 
 The inspected source authority and design decisions are in
 [research.md](../research.md). Native independent review of the actual candidate

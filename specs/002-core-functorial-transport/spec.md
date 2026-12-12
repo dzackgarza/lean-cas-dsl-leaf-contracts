@@ -86,6 +86,14 @@ families use the formal owner's `ObjectEntry` and `.object ObjectId` extension
 through the existing exporter/admission. Their actual generated primitive
 addresses and dependent layouts cannot be replaced by morphism- or
 functor-family registrations.
+Preserve the exact tagged `ComputationRef` identity. A Lean declaration head
+is not an injective reference key: a method and its attached functor can share
+that head. A call is addressed by its exact typed prerequisite/publication
+identity, an authoritative reference fixed by the existing typed publication,
+or an explicit upstream identity/comparison. A sole current Name match is
+insufficient, and adding an alias cannot reinterpret an addressed call.
+Reject an unresolved alias before any native
+call; name, equal type, priority or an installed provider cannot select it.
 
 There is no inheritance traversal, ancestor payload, remembered constructor
 argument list, provenance lookup, residual transport packet, or private source

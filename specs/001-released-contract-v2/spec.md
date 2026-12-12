@@ -224,7 +224,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
   result layout and subsequent uses. Constructors of categories stay in a separate list. The
   generated files are never edited by hand. Publish the selected category/family interface version,
   parameters, supported input domains and exact registration addresses; versioning must not alter
-  mathematical meaning. *Kernel T001–T004.*
+  mathematical meaning. The callable publication/admission must distinguish genuine
+  independently declared primitives from derived action identities. A recursive action or
+  constructor path does not create a native registration; derived bodies evaluate through
+  the common checked interpreter into actual primitive arguments. *Kernel T001–T004.*
 - **FR-015 — Structural flag.** Each functor row of the generated catalogue MUST carry
   `structural` as a first-class boolean field, read from the lean-categories row, beside its
   source and target. The flag is not only inside `registeredMetadata`. *T028; computational
@@ -243,10 +246,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
   route and the historical raw receiver allowance. Multiple native implementations of
   an independently declared primitive may share that same interface; there is no
   source-composite transport registration. *Core feature 002 T001–T005.*
-- **FR-018 — Functor map requests.** The request of a functor's map action MUST carry the complete
-  source arrow, every ordered functor parameter and both already computed image endpoints; the
-  reply is admitted at those images (`api/manifest.md`). *Kernel consumers: T042, T061, T322.*
-- **FR-019 — Public documents without legacy or route rules.** The `api/` documents MUST state
+- **FR-018 — Functor map requests.** An independently declared primitive functor map
+  request MUST carry the complete source arrow, every ordered public functor parameter and
+  both already computed image endpoints; its reply is admitted at those images
+  (`api/manifest.md`). A derived map action executes its checked public-call body in the
+  common kernel, then supplies actual public arguments to the required primitives. A
+  `constructorMap`/`functorAction` expression alone is not a computed image or permission
+  for a recursive native transport handler. *Kernel consumers: T042, T061, T322.*
+- **FR-019 — Public documents without legacy forms or route heuristics.** The `api/` documents MUST state
   only the planned protocol-3 forms; they MUST hold no legacy recipe framing, no raw-receiver permission,
   no nearest-binding or route-length rule, no admission condition that needs a computation, no
   undefined "producer receipt" and no restated catalogue mathematics. *T028.*
@@ -333,7 +340,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
 - **SC-002**: Every tier 1 run writes one log under `tests/logs/` and one timing record per test
   to `tests/timing/records.jsonl`, with run, revision, environment and input. Raw logs and timing
-  files stay outside Git; use retained summaries only when they inform actual work.
+  capture files stay outside Git. They are distinct from the normalized durable timing
+  history published through the released shared AI/QC recorder under T035. That integration
+  preserves every current protocol/harness check and is not a prerequisite of feature002's
+  core release; ignored diagnostic captures alone do not satisfy its history acceptance.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no

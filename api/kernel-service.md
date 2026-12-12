@@ -89,8 +89,8 @@ resolution.
 | Properties | Exact registered declaration, selected receiver/form and the property's existing complete request and result interface. |
 | Element operations, named morphisms, object applications and binders | Complete `apply` data where prescribed: original generalized domain, argument, whole callable, parameters and endpoints. |
 | Functor and direct-construction object/map actions | Actual source object or complete original source arrow, full functor parameters, and both selected image endpoints around a map action. |
-| Classifier-forget and constructor-induced edge actions | Canonical recursive action identity, complete nested parameter descriptor, actual source and image data. |
-| Natural-cell components, including constructor-induced components | Selected cell, constructor path, parameters, direction, receiver and endpoints. |
+| Classifier-forget and constructor-induced actions | Checked-body evaluation in the common kernel, with exact public identities and actual parameters; only resulting independently declared primitive calls cross the native boundary. No recursive action-address invocation. |
+| Natural-cell components | A genuine independently declared primitive component uses its exact public signature and actual parameters/endpoints. Derived and constructor-induced components evaluate through checked public-call bodies; constructor paths are formal identities, not native execution programs. |
 | Cartesian reindex maps | Registered family action, original base morphism, full parameters and receiver. |
 | Presentation comparisons | Selected comparison, direction, complete parameters, actual endpoints and original point data. |
 | Ordinary limits and colimits | Full registered diagram constructor and ordered defining maps; complete declared construction result data. |
