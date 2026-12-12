@@ -1,5 +1,17 @@
 # Research: Released contract, protocol 2
 
+**Historical source decisions.** This file preserves the original protocol-2
+research and source locators. The accepted [core transport design](../002-core-functorial-transport/research.md)
+supersedes R2's version choice and any residual-method or construction-history
+interpretation: the planned sole release is `cas-computation/3`, with genuine
+generated public primitive constructor addresses and actual dependent API
+arguments. The [current specification](spec.md) and [core specification](../002-core-functorial-transport/spec.md)
+state the required future behavior; no implementation completion is asserted.
+All ten original R17 value-form obligations remain due. Their current exact
+receiving formal/native tasks and independently deliverable contract children
+are in [tasks.md](tasks.md), T021 and T023–T034; the old task references below
+remain source history rather than current whole-feature prerequisites.
+
 Each entry states a decision, its source and its reason. Source state read on 2026-11-25:
 this repository `main` `ef3771d`, integration branch head `dcb9a15` and local commit `a0417b0`;
 the local worktree `v1-integration-20261106/lean-cas-dsl-leaf-contracts` (14 modified paths and
@@ -303,4 +315,3 @@ the manifest of `521bc14` names `5d0d3c0c77`, not the head); commits `521bc14` a
 manifest follows the lean-categories lock); kernel issue #90 (the Lean repositories of the
 programme follow the one Mathlib of the image; a checkout whose pin disagrees fails the image's
 check).
-

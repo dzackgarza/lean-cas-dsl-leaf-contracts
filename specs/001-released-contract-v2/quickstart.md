@@ -1,4 +1,9 @@
-# Quickstart validation: Released contract, protocol 2
+# Quickstart validation: Planned core contract, protocol 3
+
+Execute this validation after feature 002 T002 implements the sole protocol-3
+binding and peer. Use the compatible checked candidate during the joint trial;
+T006 publishes the tested tuple. An older executable is not evidence that the
+new handshake or public-composition grammar works.
 
 Run in the research container from a checkout of this repository. No lean-cas-dsl checkout is
 needed.

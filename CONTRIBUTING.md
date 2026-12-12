@@ -58,3 +58,18 @@ actual costs.
 **DOC001 — State the present rule (RC1).** Defective: a document explains how an earlier form
 came to be replaced. Replacement: the document states the present rule; git history keeps the
 earlier form.
+
+## Constructor composition (CMP)
+
+**CMP001 — Source APIs produce target inputs.** A public target constructor
+consumes outputs of the declared source's public APIs at their exact types.
+For every claimed domain, each used source operation is guaranteed there.
+An adapter never recovers missing structure from class ancestry, stored
+initialization arguments, a residual descriptor package or private provenance.
+Bind the ordinary API composition under [feature 002](specs/002-core-functorial-transport/spec.md).
+
+**CMP002 — Core before category expansion.** Complete the core boundary and
+native witness with cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before
+prioritizing substantive downstream mathematics. Assign the named local
+tasks to a separate contract implementer; mathematical and native work is
+implemented by separate workers at their receiving repositories.

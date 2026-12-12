@@ -1,5 +1,11 @@
 # Kernel-mediated computational services
 
+**Planned core contract:** these normative requirements target the sole
+`cas-computation/3` release of [feature 002](../specs/002-core-functorial-transport/spec.md).
+The migration requires implementation and a compatible published tuple; this
+document does not assert that the current executable already implements it.
+The v2 residual-method envelope and raw-receiver alternatives are removed.
+
 A leaf handler may compute through published constructors and operations without
 choosing their implementations. It returns a deferred program directly as the
 normal successful reply's `value`. The shared kernel service interprets that
@@ -78,7 +84,8 @@ resolution.
 
 | Published family | Required retained data |
 | --- | --- |
-| Methods | Construction-invocation envelope with the exact method id, chosen receiver, ordered complete residual-action descriptors and final method-functor descriptor; the declared result interface. |
+| Object-constructor primitives | Genuine generated ObjectId address and its full dependent arguments/results from the public ObjectEntry declaration; no morphism/functor-family relabelling or constructor-history recovery. |
+| Methods | Exact selected primitive operation and its complete declared public arguments, computed by the accepted composite; the declared result interface. No residual transport payload. |
 | Properties | Exact registered declaration, selected receiver/form and the property's existing complete request and result interface. |
 | Element operations, named morphisms, object applications and binders | Complete `apply` data where prescribed: original generalized domain, argument, whole callable, parameters and endpoints. |
 | Functor and direct-construction object/map actions | Actual source object or complete original source arrow, full functor parameters, and both selected image endpoints around a map action. |
@@ -89,17 +96,14 @@ resolution.
 | Ordinary limits and colimits | Full registered diagram constructor and ordered defining maps; complete declared construction result data. |
 | Prescribed lift fields and factors | Selected lift/evidence parameters, complete source/action/base data, actual source and comparison images, prior actual outputs and defining/factor maps. |
 
-The [complete method request](wire-examples.md#complete-method-requests) keeps its
-whole selected computation visible. A node uses the existing method operation id
-and admitted input form; its `args` is
-`{"ctor":method_id,"args":[residual_action_1,...,method_functor],"receiver":actual_input}`.
-Every descriptor includes all ordered explicit data parameters. At a fully
-transported method-owner input, the residual list is empty and the final functor
-descriptor remains. The receiver keeps the chosen registration form; the method's
-published shape fixes any formal Core wrapping without adding a wire wrapper.
-An explicitly admitted source-composite implementation owns its supplied residual
-actions. An unrelated target-category implementation receives their actual results
-through the shared executor.
+The [complete method request](wire-examples.md#complete-method-requests)
+contains the selected primitive's ordinary declared arguments. The common
+kernel executes source public APIs and passes their actual typed outputs to
+the public target constructor or operation. Each used source operation must
+be guaranteed on the declared domain. Object and arrow actions use those same
+public interfaces; their parameters and actual endpoints are never guessed
+from the receiver, its class ancestry, initialization history or a carried
+transport package. A derived definition needs no extra forwarding port.
 
 The top-level lift `sourceImage` and `comparisonImage` slots may contain the same
 typed service references as other operands. The kernel resolves each reference
@@ -107,8 +111,8 @@ at the already selected image interface and retains that exact occurrence's
 session ownership. A prescribed `sourceImage` resolves to a complete transported
 Arrow interface; explicit-object and factor requests use the object image fixed
 by the retained base inclusion. Image slots can carry actual data or typed deferred
-plans under the full public interface. Only an actual retained producer receipt
-establishes that an action was executed. `comparisonImage`
+plans under the full public interface. Only the actual executed action and its retained result
+establish that execution occurred; no provenance receipt supplies mathematical structure. `comparisonImage`
 is optional in the forward request. When omitted there, the complete forward
 reply supplies its source at the fixed `U(O)` interface, while its target must
 match the retained base object. The returned source then becomes the required
@@ -116,7 +120,7 @@ comparison image for backward and completed factor contexts.
 The selected action and existing outputs fix these formal roles before the data
 are read. These metadata slots preserve selected image occurrences; they do not create new
 operations, supply inverse laws, or identify mathematical objects through JSON
-equality. Metadata-absent requests retain the documented legacy recipe framing.
+equality. Missing required arguments are rejected; there is no legacy recipe framing.
 
 A factor's internally derived cone and action inputs may be typed deferred plans.
 A complete factor implementation can use the public kernel service or private
@@ -124,15 +128,17 @@ implementation reuse; it need not install or invoke every internal `U#obj` or
 `U#map` through the kernel. Its seven ordered input arguments and selected full
 interfaces are unchanged.
 
-References inside those descriptor parameters are resolved with their original
-typed dependencies, just like references in the receiver. A kernel may explicitly
-permit legacy raw receiver data only after checking an empty residual route and
-no explicit computational method parameters. This is not a parser fallback or
-permission to reconstruct absent parameters from the receiver.
+References inside public arguments are resolved at their declared dependent
+types. No raw-receiver compatibility form recovers absent parameters. A native
+object created outside the DSL constructor must support the same guaranteed
+source API before it can be used in the composition.
 
 Use the compatible exported declarations and admission addresses for each concrete
-call. Object, category and ordinary constructor descriptors can be typed input or
-result data without being executable operation addresses themselves.
+call. A typed object/category descriptor alone is not an executable address.
+An object-constructor primitive is executable only at its genuine generated
+address and complete layout from the checked ObjectEntry declaration. The
+same publication/admission owner supplies that address; no descriptor-name
+inference or parallel constructor table is permitted.
 
 This protocol does not claim that every generic kernel path is implemented merely
 because constructor or functor examples pass. A required uncovered

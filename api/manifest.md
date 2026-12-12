@@ -1,5 +1,11 @@
 # Backend and registration manifest
 
+**Planned core contract:** these normative requirements target the sole
+`cas-computation/3` release of [feature 002](../specs/002-core-functorial-transport/spec.md).
+The migration requires implementation and a compatible published tuple; this
+document does not assert that the current executable already implements it.
+The v2 residual-method envelope and raw-receiver alternatives are removed.
+
 A leaf package contains `leaves.json` at its root. This document is the complete
 JSON interface read by `CasContract.Registration`; no kernel source is needed to
 declare or launch a backend.
@@ -41,7 +47,7 @@ For example, the intended finite cardinality action on the registered Fin family
 | Backend | `name` | String | Yes | Local backend identity referenced by registrations. Use a distinct name for each program. |
 | Backend | `command` | String | Yes | Executable to start. An executable name is found through the process environment; an explicit path may also be supplied. |
 | Backend | `args` | Array of strings | Yes | Ordered arguments passed verbatim to the executable; use `[]` for no arguments. |
-| Registration | `operation` | String | Yes | Exact public operation or derived callable-port address. |
+| Registration | `operation` | String | Yes | Exact generated public primitive or derived callable-port address, including an admitted object-constructor family. |
 | Registration | `input` | String | Yes | Exact public input-form address accepted by that operation. |
 | Registration | `backend` | String | Yes | `name` of a backend in this same manifest. |
 | Registration | `preferredRoutes` | Array of preferred-route objects | Yes | Declared preferred routes of this registration; use `[]` for no preference. |
@@ -87,6 +93,14 @@ Manifest.admit then checks each exact category/version/operation/input quadruple
 addresses. A syntactically valid registration may therefore still be rejected.
 An unrecognized address does not create a new operation or form.
 
+The field name `operation` does not restrict a primitive to the formal
+`OperationEntry` registry. Public object constructors use their genuine
+`ObjectEntry`/`ObjectId` declarations, with generated dependent layouts and
+addresses admitted by the same relation. Feature 002 T001/T002 extends the
+existing exporter and binding for those families. A descriptor spelling is
+not sufficient to invent an object-constructor port, and relabelling an object
+family as a morphism or functor family does not satisfy admission.
+
 ## Process and port
 
 The program runs with the manifest's directory as its working directory. In the
@@ -113,8 +127,8 @@ The optional `CAS_SAGE_PYTHON` and `CAS_GAP_PYTHON` selectors identify engine Py
 interpreters where configured by the host; the backend must explicitly use them
 if it launches an engine subprocess. They do not expand inside manifest strings.
 
-The process first writes the exact protocol-2 `ready` announcement, then
-acknowledges the kernel's `hello` with the same `cas-computation/2` contract
+The process first writes the exact planned protocol-3 `ready` announcement, then
+acknowledges the kernel's `hello` with the same `cas-computation/3` contract
 before computation starts. The [connection grammar](python-sdk.md#connection)
 fixes the required fields, feature set and optional routine-observation
 negotiation. An incompatible protocol or missing required feature is
@@ -236,7 +250,7 @@ A limit's raw operation and native universal-data family are distinct. The actua
 `LimitCone.isLimit` or `ColimitCocone.isColimit` field yields
 `<limit id>#isLimit` or `<colimit id>#isColimit`; its complete input appends
 `#input`. The full native role and actual earlier cone are required by the
-[universal-data protocol](wire-examples.md#native-universal-data). A realization
+[universal-data protocol](wire-examples.md#complete-results-projections-and-lifts). A realization
 profile targeting that limit may admit its raw operation and those exact native
 universal fields; it does not admit arbitrary suffixes such as `#leg`, `#apex`
 or `#map`.
@@ -244,11 +258,11 @@ or `#map`.
 An accepted creates-limits lift publishes its complete `LiftsToLimit` computation
 only under its registered lift id, with complete input `<lift id>#input`. Its
 native fields are part of that complete result interface, not independently
-registered creation-subfield operations. The exact target presentation, original
+registered creation-subfield operations. The exact target presentation, declared public
 evidence, accepted comparison, actual target cone/universal data and source owner
 remain in its complete input context. A profile targeting this creation lift
 admits that exact root operation. Use the generated `lifts[].creation` signatures
-and the [complete creation protocol](wire-examples.md#complete-creation-families).
+and the [complete creation protocol](wire-examples.md#complete-results-projections-and-lifts).
 
 Exact-form and category-wide registrations have equal standing. If both are
 applicable to one invocation, that invocation is ambiguous; manifest order and

@@ -58,3 +58,27 @@ compatible published dependencies, the active Spec Kit work order and
 dependencies, not a kernel-first waterfall. Publish a tested compatible
 contract revision; consumers pin it. No new orchestration or approval
 machinery is required.
+
+## Core-first work order
+
+[Core transport feature 002](specs/002-core-functorial-transport/spec.md) and its
+[tasks](specs/002-core-functorial-transport/tasks.md) supply the first mandatory
+boundary milestone. Establish constructor-bearing public-API composition with
+the native finite witnesses and generic kernel before substantive category
+expansion. Cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) is the release gate
+for that expansion. The original protocol-2 feature retains task ownership;
+feature 002 identifies its exact finite clauses and the coordinated migration
+to sole `cas-computation/3`. This is required implementation, not a claim that
+the current binding already negotiates that protocol.
+
+A functor uses only the public operations guaranteed on its declared source
+domain to produce the inputs of public target constructors. The contract
+carries those actual typed arguments and results. It supplies no inheritance,
+ancestral payload, retained initialization recipe or residual transport packet.
+Scoped handles manage native resources; they are not mathematical transport.
+
+The cas-dsl coordinator assigns a separate contract implementer in this repo,
+a mathematical implementer in lean-categories, and a native implementer in
+lean-cas-dsl-leaves. Use their linked owner-local tasks and exact revisions.
+A cross-repository dependency is not complete merely because it was described
+here or because a producer's documentation was updated.

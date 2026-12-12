@@ -1,4 +1,13 @@
-# Contract: `cas-computation/2` frames
+# Contract: `cas-computation/3` frames
+
+This stable file path records the original feature's ownership. Its operative
+requirements now target the planned sole `cas-computation/3` release under
+[feature 002](../../002-core-functorial-transport/spec.md). It is not a v2
+compatibility specification. Every existing `protocol` field is integer `3`;
+frames without that field retain their grammar. Ready/hello/ack use the new
+contract string; v1/v2 negotiation rejects as `unavailable` with
+`incompatible_protocol`. The unchanged facility strings retain their `/2`
+versions. Residual method-envelope execution and raw-receiver fallback are absent.
 
 This file indexes the frames and the value constructors that tasks T003–T013 bring into
 `api/python-sdk.md`, `api/kernel-service.md` and `CasContract/Port.lean`. The requirement in the
@@ -33,4 +42,4 @@ malformed (constitution RC8). The kernel's [runtime contract][KR] governs.
 | `some(true)`, `some(false)`, `none` | leaf | FR-012 |
 | value forms of issue #14 | leaf and kernel | FR-025 |
 
-[KR]: https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/001-categorical-research-language/contracts/computational-runtime.md
+[KR]: https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/execution.md

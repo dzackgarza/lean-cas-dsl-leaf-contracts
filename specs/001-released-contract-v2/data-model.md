@@ -1,4 +1,11 @@
-# Data Model: Released contract, protocol 2
+# Data Model: Core contract, protocol 3 migration
+
+The [public-API composition requirement](../002-core-functorial-transport/spec.md)
+governs every encoding here. Records and scoped references represent actual
+public typed mathematical arguments/results or invocation controls. They
+never carry an ancestral transport package or remembered constructor recipe.
+The first core domain includes the finite/pointed constructor and map
+interfaces of feature 002, not only a cardinality observation.
 
 The frames are indexed in [contracts/protocol-2.md](contracts/protocol-2.md), and the
 requirements of the specification state their exact fields. This file states the entities, their

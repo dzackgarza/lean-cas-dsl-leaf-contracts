@@ -18,6 +18,24 @@ constitution governs their interpretation.
 
 ## Core Principles
 
+### Core milestone and public-API composition
+
+Before substantive downstream category work, complete the
+[core transport feature](../../specs/002-core-functorial-transport/spec.md)
+with the minimal native witness and the common kernel, culminating in
+[cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate). The witness co-develops with
+the contract; this does not require finishing a broad category library first.
+
+For F:C→D, every input of a public D constructor is an output of public APIs
+guaranteed on C, composed with ordinary public typed parameters. The accepted
+definition supplies object and arrow actions and their laws. No inheritance,
+ancestral data packet, saved constructor recipe or provenance lookup supplies
+mathematical structure. Genuine selected objects, points and maps remain
+available through their public category APIs. Encodings and scoped handles
+serve invocation and resource lifetime only. This rule applies to every
+category/version and every generated binding, not only the first example.
+
+
 ### RC1. The contract confers no mathematical authority
 
 The contract fixes how a computation is invoked, encoded and returned. It defines no category,
@@ -157,7 +175,7 @@ distinct from every stratum and from every other outcome (K:C13; kernel T302, T1
 
 ### RC8. One exact protocol
 
-The contract specifies one protocol, `cas-computation/2`, with exact framing, negotiation and
+The contract specifies one protocol, `cas-computation/3`, with exact framing, negotiation and
 frame grammar (kernel runtime contract §3). Unknown control fields and unknown manifest fields
 are malformed. A missing required field is malformed and is never given a default. The contract
 holds no legacy wire form, no downgrade path and no compatibility shim. A breaking change is a
@@ -285,8 +303,9 @@ additions, patch for editorial corrections. Article identifiers are never renumb
 The active feature under `specs/` specifies concrete work within these durable
 invariants. Contract development and the first real category versions proceed
 together; subsequent work follows actual categorical and contract dependencies,
-not a serial kernel-first task order.
+with substantive category expansion gated by cas-dsl T172. The minimal
+native witness is part of the core milestone, not downstream expansion.
 
-**Version**: 4.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
+**Version**: 4.2.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-12
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

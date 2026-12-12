@@ -1,4 +1,9 @@
-# Feature Specification: Released contract, protocol 2
+# Feature Specification: Core contract, protocol 3 migration
+
+The [core transport feature](../002-core-functorial-transport/spec.md)
+adds the mandatory constructor-composition gate and exact implementation
+children. Its work precedes substantive mathematical domain expansion; all
+original protocol and value-form obligations below remain required.
 
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
@@ -50,9 +55,11 @@ request, returns a deferred program, suspends, resumes with one result slot and 
 4. **Given** a manifest with a field `priority`, a missing `registrations` array or a preferred
    route with an empty route, **When** it is decoded, **Then** decoding fails as malformed and
    names the field.
-5. **Given** a registration at a category inside the route of an inherited method, **When** it
-   receives a method request, **Then** the request carries the receiver, one descriptor for each
-   residual action and then the method-functor descriptor.
+5. **Given** a registration at a category used by a public method composition, **When** it
+   receives a primitive method request, **Then** every declared argument is the actual
+   output of a public source API or an explicit public typed parameter. The generic kernel
+   evaluates the accepted composition; no residual transport descriptors or construction
+   history supply a target constructor's inputs.
 6. **Given** a registration of a functor's map action, **When** it receives a request, **Then**
    the request carries the complete source arrow and both already computed image endpoints.
 
@@ -130,14 +137,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
   newline, and one JSON value. Standard output of a leaf carries frames only; standard error is
   diagnostic. *Kernel consumer: T017.*
 - **FR-002 — Negotiation.** A leaf MUST first write exactly
-  `{"op":"ready","protocol":2,"contract":"cas-computation/2","features":[...],"backend":...,"backend_version":...}`
+  `{"op":"ready","protocol":3,"contract":"cas-computation/3","features":[...],"backend":...,"backend_version":...}`
   with the features `scoped-values/2`, `deferred/2`, `suspend-resume/2` and
   `export-capture-frames/2`. Extra feature strings are ignored; extra fields are malformed. The
-  kernel sends `{"op":"hello","protocol":2,"contract":"cas-computation/2"}` and the leaf
+  kernel sends `{"op":"hello","protocol":3,"contract":"cas-computation/3"}` and the leaf
   acknowledges with the same fields and `"status":"ok"`. Before the acknowledgement only
   negotiation or shutdown may occur. Shutdown closes the leaf's input stream and reaps the
   process; it is not an additional framed message. A missing or incompatible negotiation is `unavailable` with
-  reason `incompatible_protocol`. No v1 frame, field or downgrade exists. *T017.*
+  reason `incompatible_protocol`. No v1/v2 negotiation, legacy field or downgrade exists. Unchanged feature strings retain their own facility versions. *T017.*
 - **FR-003 — Requests.** An ordinary request MUST have exactly `protocol`, `request_id`, `op`,
   `input`, `args` and `scope_id`. Request IDs are nonnegative, increase on a connection and are
   never reused. `op` and `input` are admitted published addresses; `args` keeps the complete
@@ -226,16 +233,21 @@ both admitted; a manifest with both registrations is admitted and the selection 
   access to a category's signatures and build its constructor, call and result packets from the
   generated interface, with explicit dependent descriptors where Python types cannot express a
   dependency. It defines no wire codec and chooses no realization. *T028.*
-- **FR-017 — Inherited methods along a route.** A registration at the source category of an
-  inherited method, or at a category inside its route, MUST receive the receiver with one
-  descriptor for each residual action and then the method-functor descriptor
-  (`CasContract/Port.lean`, method invocation). *Kernel consumers: T061, T026 ("Released contract
-  rules with no implementation").*
+- **FR-017 — Public composition at the method boundary.** A derived method denotes
+  the accepted composite of public source operations and the target operation. The common
+  kernel evaluates that composite and invokes its declared primitives with actual typed
+  arguments. A target constructor receives only inputs producible by APIs guaranteed on the
+  source domain and explicit public typed parameters. No residual-action package, ancestor
+  payload, remembered initialization fields or raw-receiver compatibility form supplies
+  missing arguments. Remove the residual method-envelope form, its decoder/dispatcher
+  route and the historical raw receiver allowance. Multiple native implementations of
+  an independently declared primitive may share that same interface; there is no
+  source-composite transport registration. *Core feature 002 T001–T005.*
 - **FR-018 — Functor map requests.** The request of a functor's map action MUST carry the complete
   source arrow, every ordered functor parameter and both already computed image endpoints; the
   reply is admitted at those images (`api/manifest.md`). *Kernel consumers: T042, T061, T322.*
 - **FR-019 — Public documents without legacy or route rules.** The `api/` documents MUST state
-  only the protocol-2 forms; they MUST hold no legacy recipe framing, no raw-receiver permission,
+  only the planned protocol-3 forms; they MUST hold no legacy recipe framing, no raw-receiver permission,
   no nearest-binding or route-length rule, no admission condition that needs a computation, no
   undefined "producer receipt" and no restated catalogue mathematics. *T028.*
 - **FR-020 — Protocol peer.** The repository MUST publish a protocol peer: a kernel-side driver
