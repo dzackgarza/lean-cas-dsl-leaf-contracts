@@ -94,13 +94,19 @@ Paths: justfile, tests/conftest.py, .github/workflows/ci.yml, tests/contract/tes
   **Complete local milestone:** through the newly adopted real callers,
   observe ordinary uv preparation and `lake build cas-peer`, then the
   existing `test_sdk_leaf_immediate` and UTF-8 roundtrip selectors. Include
-  actual fixture/construction/nested events, a failed and interrupted
-  run, and the existing configured hook/CI command route. All selected
-  events must carry the released context without changing native outcomes.
+  actual fixture/construction/nested events and a failed and interrupted
+  run. At each of two distinct source/input revisions, execute the exact
+  focused route, the unchanged staged hook, the outgoing hook and the
+  current-core CI route through these actual callers. Retain each route's
+  actual success/failure/interruption and every constituent preparation,
+  build, fixture, construction and nested record with its released
+  run/parent/process, source/input/environment and monotonic context.
+  The full two-revision by four-route qualification is mandatory here
+  before any first-use consumer; it is not deferred to T003 or T035.
   Publish normalized history to `records/timing/` in the normal authorized
   workflow at a finite evidence cut. From a fresh checkout the existing
-  reader must recover and compare those complete runs and their actual
-  revisions without ignored local files or expired CI artifacts. Preserve
+  reader must recover and compare both complete revision tuples and all
+  four routes without ignored local files or expired CI artifacts. Preserve
   later publication-hook events as durable pending records. This complete
   selected-core capability is published before its consumers start; it
   does not claim full QC T010/all-profile or T003 harness completion.

@@ -35,7 +35,7 @@ The source inspection and accepted design discharge the planning choices. The ta
 
 ## Implementation owners and dependency order
 
-The [shared core dependency graph at CAS 277e40ff](https://github.com/dzackgarza/cas-dsl/blob/277e40ff72c09dcba63a03b6aca9d1795bb37206/specs/001-categorical-research-language/core-dependencies.dot) is this candidate's cross-repository ordering source. T001 supplies the initial signatures; T001 and CAS T161 both precede the separate complete binding T007. CAS T169 precedes the T006/001 T019 candidate-validation and contract-publication unit; that publication precedes leaves089 T006, then full CAS T172 on released pins. The local rows below preserve the same actual prerequisites.
+The [shared core dependency graph at CAS 3330c8ff](https://github.com/dzackgarza/cas-dsl/blob/3330c8ff58dbdf2e736c4fc6a6d47bdd254c6ba2/specs/001-categorical-research-language/core-dependencies.dot) is this candidate's cross-repository ordering source. T001 supplies the initial signatures; T001 and CAS T161 both precede the separate complete binding T007. CAS T169 precedes the T006/001 T019 candidate-validation and contract-publication unit; that publication precedes leaves089 T006, then full CAS T172 on released pins. The local rows below preserve the same actual prerequisites.
 
 The cas-dsl coordinator commissions a **separate contract implementer in this repository** for the exact tasks below. That implementer does not author the formal mathematics or the native leaf implementations. Missing definitions go to the named lean-categories tasks; missing native computations go to the named leaves tasks. A cross-repository task is finished only after the receiving task's implementation is committed, its relevant checks pass and the consumer uses that revision.
 
@@ -101,3 +101,11 @@ T035 follows the complete all-profile AI/QC release, including post-core
 Cargo, and does not block this core release. All working-step checks select
 the exact owner case on the prepared tuple; full common-protocol, independent
 author, extension and released-pin acceptance remain their named milestones.
+
+The T036 publication milestone qualifies focused, staged, outgoing and
+current-core CI execution at two distinct source/input revisions, with full
+constituent context and a fresh-checkout history comparison before first use.
+T005's working check is only `test_free_pointing_nonidentity_action`; its full
+extension/component/alias/legacy-form/deferred-service/freeze matrix remains
+mandatory at the separate complete milestone. These distinctions preserve
+all accepted requirements while keeping the focused feedback route narrow.

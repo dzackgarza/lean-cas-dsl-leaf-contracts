@@ -287,13 +287,25 @@ Give a separate author only the accepted declarations, generated binding and pub
 
 Paths: lake-manifest.json, lakefile.lean, lean-toolchain, CasContract/Interface.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
 
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_checked_derived_action_and_component`.
+**Exact focused case to implement:** `tests/contract/test_core_transport.py::test_free_pointing_nonidentity_action`.
+
+On the prepared checked tuple, construct X={a,b}, Y={c,d} and the public
+nonidentity map f:X→Y with f(a)=d=f(b). Invoke its checked free-pointing
+map F(f):F(X)→F(Y). At the three public injection points require
+F(f)(inl(a))=inl(d)=F(f)(inl(b)) and F(f)(inr(*))=inr(*), with the exact
+selected endpoints. This one derived-action control is the working check;
+it does not rebuild or execute the extension, alias or service matrix.
+
+**Complete extension/control milestone:** run
+`tests/contract/test_core_transport.py::test_checked_derived_action_and_component`
+on the qualified extension tuple outside focused hooks, including every
+scenario below. No component of this complete acceptance is omitted.
 
 Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinPointed component through the checked evaluator into initial primitives. Check the point-preservation and identity-square component equations. The exact-reference alias slot succeeds, while its unaddressed shared-head control and canonical old recursive/component/lift forms reject before invocation. Also resolve a genuine current deferred service to actual public values and call the native primitive with those resolved values; rejection of every deferred value would fail this positive control.
 
 Invoke the actual newly published diagonal on the pointed object A=({0,a},0). Check its source A, target Ppt(A,A), selected point, both projection composites fst∘δ_A=id_A=snd∘δ_A, and their application at both public points. For the source extension use pointed B={0,b,c}, A′={0,d}, B′={0,e}, with h:A→B sending a↦b, h′:A′→B′ sending d↦e, u:A→A′ sending a↦d and v:B→B′ sending b,c↦e; every map sends 0↦0. These give a nonidentity commuting square v∘h=h′∘u. Invoke D through its exact checked body and assert D(h)=δ_A:A→Ppt(A,A), D(u,v)=(u,Ppt.map(u,u)) at the exact endpoints, and Ppt.map(u,u)∘δ_A=δ_A′∘u on both points. Invoke the independently published identity-comparison component at h and assert both actual identity legs. Compare the frozen initial consumer and old native source revisions and primitive-address set before/after exposing the extension pin: no source edit, new forwarding port, new native primitive or representation-specific accommodation may supply either extension. These public cases belong to this contract owner; no protected CAS fixture, expected answer or completed downstream T169 is an input.
 
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_checked_derived_action_and_component`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_free_pointing_nonidentity_action`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T005 [US2] Exercise the existing contract across the formal owner's diagonal
