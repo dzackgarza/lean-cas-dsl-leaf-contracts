@@ -1246,7 +1246,7 @@ Implement the named focused case using the released shared interface and current
 - [ ] T035 Adopt the complete shared timing recorder and publication route in
   the existing contract feedback owners. **After:** local T003's real protocol
   harness, [ai feature000 T001–T003](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md)
-  and [ai-review-ci feature000 T001–T011](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md).
+  and [ai-review-ci feature000 T001–T012](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md).
   Separate ai and ai-review-ci implementers publish the complete shared
   contract, recorder/reader, native-profile coverage and fresh-checkout handoff
   there. Consume their exact released revisions through the existing

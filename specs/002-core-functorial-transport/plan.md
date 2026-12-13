@@ -2,6 +2,11 @@
 
 **Feature:** [specification](spec.md). **Date:** 2026-12-12.
 
+**Receiving planning source:** `ai-review-ci@5aa3003a798a3e0a1f3f3b40e4c50044805dc5c0`,
+`specs/000-feedback-loop/tasks.md`. Initial001 T036 still consumes QC T009.
+Full001 T035 consumes T010's complete T001–T012 closure; post-core T012 does
+not become an initial-core prerequisite.
+
 ## Summary
 
 Implement genuine generated primitive publication and the complete generic v3 binding first. After the separate native implementer supplies the finite primitives, verify real constructor/returned-map conformance, frozen extensions and the complete compatible release.
