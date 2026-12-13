@@ -262,11 +262,14 @@ With the real initial leaf, obtain sum injections and a copairing, then invoke t
 
 Paths: :(glob)api/**, python/cas_interfaces.py, :(glob)tests/leaves/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
 
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_public_only_second_author`.
+**Complete milestone case:** `tests/contract/test_core_transport.py::test_public_only_second_author`.
+
+**Exact focused case to implement:** `tests/contract/test_core_transport.py::test_cap_sum_swap_retained_map`. Preparation supplies the actual public finite object X={a,b}, its swap f, the singleton identity and the coproduct injections through the released API. On the prepared independent CAP binding, make the one registered sum-map request S(f,id1); invoke that returned map at the already supplied public point inl(a), and require inl(b) at the exact published codomain. Preserve the returned native map/owner throughout that continuation. Constructing the fixtures and the complete author/inverse/leg/point matrix are separate milestone work. This public finite control is independently stated from the declared sum-map action, not copied from protected CAS answers.
 
 Give a separate author only the accepted declarations, generated binding and public guide. The resulting independent CAP binding must pass the same actual Pointed.mk and returned sum/product-map calls without source/target adapters. Check both inverse equations and every required map/leg/point comparison using public selected maps, at the frozen consumer revision.
 
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_public_only_second_author`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
+**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_cap_sum_swap_retained_map`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
+**Complete milestone command:** `uv run --frozen pytest -q tests/contract/test_core_transport.py::test_public_only_second_author` retains the entire independent author/substitution/inverse/map/leg/point acceptance.
 **Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
 
 - [ ] T004 [US2] Complete the public-only author path for native-produced finite
@@ -384,12 +387,21 @@ requires the other's earlier completion.
   T003–T018/T022, the precise finite constructor/point/map/endpoint clauses of
   T021, and generated public help T017. Run the complete candidate checks
   before contract publication; do not require a completed T019/T006 or a
-  later native publication as their input. The advertised supported domains
+  later native publication as their input. Require the complete SC-003
+  quickstart at001 T018 on a fresh clean public-only checkout of this final
+  whole candidate commit Q, with every applicable command and the compatible
+  native binding passing without a cas-dsl checkout. Its existing qualification
+  record names Q and the complete runtime tuple. If any tracked source changed
+  after that check, fully qualify the new final Q before publication. The advertised supported domains
   must match the actually qualified finite interfaces.
 - `tests/contract/test_core_transport.py::test_core_contract_release_identity`:
   after the ordinary contract publication, resolve its actual published
-  revision and verify that its generated interfaces, binding implementation
-  and locked dependencies are exactly those qualified by the candidate check.
+  revision and require its exact immutable whole commit identity to equal Q
+  from the complete candidate and T018 public-only quickstart qualification.
+  Equality of only the generated interface, binding and dependency artifacts
+  is insufficient. Any other commit fails, even if those artifacts match.
+  This read-back verifies the entire qualified published checkout without
+  repeating its full acceptance in the focused loop.
   Record the real contract revision and compatible upstream formal pins for
   the native publisher. This is the contract's publication check; the native
   release and full independent C01–C14 check follow at leaves089 T006 and
@@ -413,8 +425,9 @@ on the published revision.
   cas-dsl T168 and before this publication.
   **Acceptance:** the focused identity check, complete pre-publication candidate
   acceptance and post-publication identity check pass at their stated boundaries. The
-  published sole `cas-computation/3` revision contains the qualified generated
-  interfaces, working bindings and locked dependencies. Record001 T019's
+  published sole `cas-computation/3` revision is exactly the whole commit Q
+  qualified by the full candidate and SC-003 public-only fresh-checkout runs,
+  including its generated interfaces, working bindings and locked dependencies. Record001 T019's
   aggregate completion from this same execution/publication.
   **After:** local T001–T005/T007;001 T003–T018/T022 for the advertised common
   protocol; the exact finite constructor/point/map/endpoint clauses of T021;

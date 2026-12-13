@@ -681,7 +681,12 @@ Implement the named case on an already prepared public-only installation: perfor
 
 - [ ] T018 [US1] Public-only run (SC-003). Run the category quickstart in a fresh checkout with no
   kernel source. **Full milestone check**: every applicable quickstart command passes with the compatible checked candidate native
-  binding and generated interface. **After**: T016, feature002 T007's complete initial finite forms and
+  binding and generated interface. Record the exact whole candidate commit Q,
+  clean checkout, locked compatible runtime inputs and complete command/results in
+  the existing qualification record. The release unit must use this same fully
+  qualified Q; any later source commit requires this full qualification on the
+  new final candidate before publication. No cas-dsl checkout or protected
+  acceptance source is present. **After**: T016, feature002 T007's complete initial finite forms and
   leaves089 T001–T003's actual candidate primitives. It does not wait for
   post-core T021 children or the independent second author in002 T004.
   Peer tests establish the protocol, not mathematical correctness.
@@ -706,6 +711,10 @@ existing component-qualification identity without re-running their acceptance.
 **Pre-publication milestone:** execute the complete unchanged
 `uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`
 and all required FR-022/common/finite checks outside focused checkpoint hooks.
+Require T018's complete SC-003 fresh-checkout quickstart qualification to name
+this exact final whole contract commit Q. If T017, any source, documentation,
+manifest, lock or other tracked file changed after that qualification, run the
+complete unchanged T018 check on the new final Q before publication.
 **Milestone push check:** `just test-push`, followed by
 `uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_identity`
 against the exact published contract revision.
@@ -721,8 +730,11 @@ against the exact published contract revision.
   from the actual checked declarations; finish T017's public help after T168.
   Publish the tested contract revision once, with locked compatible dependencies.
   Recheck SC-007 on that tuple if the image or lock changed since its last
-  successful run. The publication-identity check verifies that the published
-  revision contains the tested interfaces, binding and locks.
+  successful run. Publish Q itself. The publication-identity check resolves the
+  remote release to the exact same immutable whole commit Q qualified by T018
+  and the complete candidate check, rather than checking only interfaces,
+  binding and locks. A different commit fails even if those three artifacts
+  match; no later CAS/native release is needed for this local qualification.
   **After:** T001–T018, T022, the exact finite constructor/point/map/endpoint
   clauses of T021, and the named real candidate leaf/client checks. Feature002
   T006 is the executing child in this same unit, not an earlier-completion
