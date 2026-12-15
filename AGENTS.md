@@ -8,7 +8,7 @@ Use the domain research-contract for mathematical contracts and their actual con
 
 > **Planning migration — Spec Kit and itree**
 >
-> Select the next eligible unchecked task in the owning Spec Kit feature, respecting its prerequisites; locate the owning issue with itree. The separately authorized planner maintains the governing artifacts. The execution worker implements only the assigned task from the approved plan. In the protocol-2 feature, T002's constitution, public-specification and plan reconciliation belongs to planning after T001; any remaining implementation follows the approved reconciled plan. Keep T002 open until its full original acceptance is verified.
+> Select the next eligible unchecked task in the owning Spec Kit feature, respecting its prerequisites; locate the owning issue with itree. The separately authorized planner maintains the governing artifacts. The execution worker implements only the assigned task from the approved plan. In the released-contract feature, T002's constitution, public-specification and plan reconciliation belongs to planning after T001; any remaining implementation follows the approved reconciled plan. Keep T002 open until its full original acceptance is verified.
 > The issue body and comments hold the current plan, tasks, progress and evidence.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
@@ -33,6 +33,21 @@ selection, checked execution and independent acceptance. This repository
 owns the concrete invocation, data, failure and lifetime protocol. The
 published interface must suffice to implement a category without reading
 kernel source or its independent acceptance corpus.
+
+Cross-repository specification ownership is explicit. The common cas-dsl
+constitution establishes programme-wide architecture, mathematical purity,
+separate authorship and acceptance; this repository's constitution owns local
+durable interface principles; feature and API documents own the concrete wire
+grammar, protocol version, codecs, handles, lifetime/failure behavior and
+release qualification. lean-categories owns actual mathematical definitions and
+comparisons in its constitution, FOUNDATIONS.md, specifications and checked
+declarations; leaf category specifications state the required mathematical
+domains and producer conformance without defining an incompatible meaning.
+Local policy cannot amend another owner's mathematics, the common architecture
+or independent acceptance. Generated interfaces project accepted formal
+declarations faithfully and never invent or narrow mathematics. A concrete
+protocol version is release data chosen and qualified by the active feature
+and approved plan, not constitutional law.
 
 ## Build the interface a leaf author uses
 
@@ -62,3 +77,28 @@ compatible published dependencies, the active Spec Kit work order and
 dependencies, not a kernel-first waterfall. Publish a tested compatible
 contract revision; consumers pin it. No new orchestration or approval
 machinery is required.
+
+## Core-first work order
+
+[Core transport feature 002](specs/002-core-functorial-transport/spec.md) and its
+[tasks](specs/002-core-functorial-transport/tasks.md) supply the first mandatory
+boundary milestone. Establish constructor-bearing public-API composition with
+the native finite witnesses and generic kernel before substantive category
+expansion. Cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) is the release gate
+for that expansion. The original released-contract feature
+(`001-released-contract-v2`) retains task ownership;
+feature 002 identifies its exact finite clauses and the coordinated migration
+to sole `cas-computation/3`. This is required implementation, not a claim that
+the current binding already negotiates that protocol.
+
+A functor uses only the public operations guaranteed on its declared source
+domain to produce the inputs of public target constructors. The contract
+carries those actual typed arguments and results. It supplies no inheritance,
+ancestral payload, retained initialization recipe or residual transport packet.
+Scoped handles manage native resources; they are not mathematical transport.
+
+The cas-dsl coordinator assigns a separate contract implementer in this repo,
+a mathematical implementer in lean-categories, and a native implementer in
+lean-cas-dsl-leaves. Use their linked owner-local tasks and exact revisions.
+A cross-repository dependency is not complete merely because it was described
+here or because a producer's documentation was updated.

@@ -1,4 +1,10 @@
-# Quickstart validation: Released contract, protocol 2
+# Quickstart validation: Planned core contract, protocol 3
+
+Execute this validation after feature 002 T007 implements the complete generic
+protocol-3 binding and peer and T002 establishes real native conformance. Use
+the compatible checked candidate during the joint trial; T006 publishes the
+tested tuple after T008's actual mixed-engine conformance. An older executable
+is not evidence that the new handshake or public-composition grammar works.
 
 Run in the research container from a checkout of this repository. No lean-cas-dsl checkout is
 needed.
@@ -16,7 +22,15 @@ just test         # uv run --frozen pytest tests/contract
 ```
 
 Expected: every test in the [plan's contract-test table](plan.md#contract-tests) passes; one new
-file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These diagnostic files are local, not committed.
+file under `tests/logs/`; one new line per test in `tests/timing/records.jsonl`. These raw diagnostic files are local, not committed.
+Follow the sole [feedback specification](../000-feedback-loop/spec.md):
+before executing setup or checks for the core, T036 integrates the shared QC T009
+selected-core recorder/publication release at the actual local callers. It records
+actual preparation, tests and nested work from the first run and publishes
+normalized history through the normal workflow; T003 reuses that integration for
+the full protocol harness. Verify that history from a fresh checkout at the
+declared evidence cut. T035's full-profile followthrough uses the same route;
+its unrelated profiles are not prerequisites of this core validation.
 
 ## User Story 1: a category implementation from this repository
 
@@ -41,8 +55,12 @@ exits nonzero and names the first difference otherwise.
 lake exe cas-peer manifest tests/scenarios/two-providers.json
 ```
 
-Expected: both registrations are admitted by the decoder; the file has no priority field.
+Expected: `cas-peer manifest` parses the document and admits both registrations through the checked `Manifest.admit` relation; the file has no priority field.
 
-The protocol peers establish framing and admission only. For release, run FR-022 with the actual
-cas-dsl direct Lean client and real finite Sets/Cardinals leaf at their owners. No surface parser
-is needed for that release.
+The protocol peers establish framing and admission only. Run FR-022's initial
+candidate calls with the actual cas-dsl direct Lean client and native finite
+Sets/Cardinals and pointed witness at their owners. Those calls need no surface
+parser. Final publication under feature002 T006 additionally requires the
+public-session witness and baseline freeze, generated language help, T008's
+actual mixed-engine Sage/CAP conformance and the complete unchanged-consumer
+extension/representation trials in FR-022.

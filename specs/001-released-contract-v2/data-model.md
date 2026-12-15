@@ -1,8 +1,30 @@
-# Data Model: Released contract, protocol 2
+# Data Model: Core contract, protocol 3 migration
+
+The [public-API composition requirement](../002-core-functorial-transport/spec.md)
+governs every encoding here. Records and scoped references represent actual
+public typed mathematical arguments/results or invocation controls. They
+never carry an ancestral transport package or remembered constructor recipe.
+The first core domain includes the finite/pointed constructor and map
+interfaces of feature 002, not only a cardinality observation.
 
 The frames are indexed in [contracts/protocol-2.md](contracts/protocol-2.md), and the
 requirements of the specification state their exact fields. This file states the entities, their
 fields, their validation and their states.
+
+## Managed-state atomicity and lifetime
+
+The protocol's managed scope is the live connection, its opaque values and their owners,
+scoped references, exports, continuation tokens, and the kernel's checked session/result
+publication. Its guarantee is atomic publication: a successful request publishes its complete
+result, exports, checked bindings and owned resource references together; a failed, cancelled,
+malformed or interrupted request publishes none of them and leaves earlier valid state intact.
+FR-030 fixes the boundary. The protocol has no in-band cancellation frame: cancellation and
+worker loss occur by kernel-side abandonment, discarding the request's exports, or closing and
+reaping the leaf process. Closing or replacing a connection retires every opaque value, export
+and continuation owned by it; stale, foreign or post-close references fail before native
+access, and reconnecting never revives them. The guarantee does not assert that an external
+engine's private internal or external side effects are rolled back by cancellation, failure or
+process termination.
 
 ## Manifest (`leaves.json`)
 
@@ -128,16 +150,23 @@ owner) are separate keys.
 | Entity | Fields | Lifetime |
 | --- | --- | --- |
 | Proxy | one public reference packet | One gateway frame |
-| Gateway frame | request ID, scope ID, capture map | Expires on return, error or suspension |
-| Export | token, handler, ordered captures | Until `$cas.discard` of its request or EOF |
-| Continuation | token, generator, ordered captures | One resume |
+| Gateway frame | request ID, scope ID, capture map | Expires on return, error, cancellation or suspension |
+| Export | token, handler, ordered captures | Until `$cas.discard` of its request, its owner connection closing, or EOF |
+| Continuation | token, generator, ordered captures | One resume; retired on close or owning connection loss, never reissued |
+| Opaque value | owner connection, generation and native resource | Until explicit discard, its request scope ends where applicable, or its connection closes/fails; a stale or foreign reference is unavailable |
 | NoImplementation | `operation`, `input` | Value sent to a generator |
 | Decision packet | `Option Bool`: `some true`, `some false`, `none` | Value of a decision reply; `none` is the outcome `unknown` |
+
+Request staging is atomic as FR-030 requires: no partial result, export, binding or owned
+reference becomes visible on failure, cancellation or loss. Reconnecting starts a distinct
+connection generation and never revives an earlier connection's resources.
 
 ## Continuation states
 
 `suspended → resume_reserved → resuming → retired` (runtime contract §6). A retired token is
-never reissued in its process.
+never reissued in its process. Closing the leaf or losing its worker connection retires every
+outstanding continuation and opaque resource owned by that connection; a later reference from
+another connection is unavailable and is never answered by replay (FR-030).
 
 ## Strata
 

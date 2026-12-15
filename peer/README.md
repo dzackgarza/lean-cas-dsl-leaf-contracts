@@ -4,7 +4,12 @@ The Lean `cas-peer` executable runs this repository's published codec against a
 real child process. The Python peers use the published SDK framing functions;
 `tests/leaves/immediate.py` also uses `cas_port.serve` for the complete session.
 The scenarios test wire structure and opaque payload transport. Their echoed
-payloads make no assertion about a mathematical answer.
+payloads make no assertion about a mathematical answer. The checked-in
+executable currently speaks `cas-computation/2`; the planned sole
+`cas-computation/3` migration, including the peer and its scenario updates, is
+feature 002 T007 (with real conformance in T002/T003 and release in T006). The
+protocol version is release data fixed by the active feature and plan, not a
+constitutional constant.
 
 ## Setup and focused runs
 
@@ -31,7 +36,8 @@ To run the two peers directly from the repository root:
 
 `peer/leaves.json` is the scenario peer's example manifest. Its script and
 scenario arguments are relative to the directory containing that manifest.
-The manifest command decodes and checks the complete document; it does not
+The manifest command parses the complete document and runs `Manifest.admit`
+against the checked publication and registered route relation; it does not
 start providers or assign precedence to their registrations.
 
 ## Scenario format
@@ -98,9 +104,10 @@ reply, or failed child exits nonzero.
 
 A successful manifest result contains `status: "ok"` and the complete parsed
 `manifest`. A rejected manifest exits nonzero with `status: "error"`,
-`stratum: "malformed"`, a `message` naming the faulty field or row, and
-`registrations: []`. Parsing does not expose an earlier valid row when a
-later row is invalid.
+`registrations: []`, and a `message` naming the faulty field or row. A
+document/wire parsing failure reports `stratum: "malformed"`; a well-formed
+manifest rejected by semantic admission reports `stratum: "invalid"`. Neither
+parsing nor admission exposes an earlier valid row when a later row is invalid.
 
 Set `CAS_PEER_TRACE` to a path to retain the Python scenario peer's JSONL
 transcript independently of the driver's stderr. Each entry records its

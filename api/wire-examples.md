@@ -1,5 +1,11 @@
 # Computational wire examples
 
+**Planned core contract:** these normative requirements target the sole
+`cas-computation/3` release of [feature 002](../specs/002-core-functorial-transport/spec.md).
+The migration requires implementation and a compatible published tuple; this
+document does not assert that the current executable already implements it.
+The v2 residual-method envelope and raw-receiver alternatives are removed.
+
 This is the concrete companion to [the protocol](../CasContract/Port.lean) and
 [the declaration reference](declared-ports.json). A leaf needs these public inputs
 and its engine; it does not need to read kernel source. These are framing and
@@ -15,19 +21,19 @@ the implementation unchanged. The ready frame is informational.
 Here is a complete request for the published square-root morphism at a closed point:
 
 ```json
-{"request_id":17,"op":"mor.sets.real_sqrt","args":{"ctor":"apply","args":["mor.sets.real_sqrt",[],{"ctor":"mor.sets.real_sqrt","args":[]},{"ctor":"obj.sets.fin","args":[1]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"element","args":[{"ctor":"obj.sets.reals","args":[]},{"ctor":"numeral","args":[11]}]}]}}
+{"protocol":3,"request_id":17,"op":"mor.sets.real_sqrt","input":"obj.sets.reals","args":{"ctor":"apply","args":["mor.sets.real_sqrt",[],{"ctor":"mor.sets.real_sqrt","args":[]},{"ctor":"obj.sets.fin","args":[1]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"element","args":[{"ctor":"obj.sets.reals","args":[]},{"ctor":"numeral","args":[11]}]}]},"scope_id":"scope-17"}
 ```
 
 The connection can retain a native exact result, returning an opaque token. These
 are the successful opaque-reply and failure shapes for that request:
 
 ```json
-{"request_id":17,"status":"ok","value":{"ctor":"opaqueData","args":["native-result-17"]}}
+{"request_id":17,"status":"ok","value":{"ctor":"opaqueData","args":["native-result-17"]},"exports":[]}
 {"request_id":17,"status":"unsupported","op":"mor.sets.real_sqrt"}
 {"request_id":17,"status":"error","kind":"EngineError","message":"engine computation failed"}
 ```
 
-Inline success uses `{"request_id":17,"status":"ok","value":{"ctor":"valueData","args":[DATA]}}`,
+Inline success uses `{"request_id":17,"status":"ok","value":{"ctor":"valueData","args":[DATA]},"exports":[]}`,
 where `DATA` has the declared result form. `unsupported` is `noImplementation` and
 must name the dispatched operation. An engine failure is `unavailable`. A wrong
 request id, unknown status, invalid frame, missing component or incompatible
@@ -37,15 +43,25 @@ A closed connection before a complete reply, an interrupted length or payload, a
 a broken request pipe are `unavailable`. Complete invalid headers, invalid UTF-8/JSON,
 wrong request identities and invalid reply fields are `malformed` even if the program
 then exits. Neither outcome changes the mathematical question or restarts an opaque owner.
+There is no in-band cancel frame: cancellation, `$cas.discard`, close and worker loss
+follow feature 001 FR-030. A failed, cancelled or lost request publishes no partial
+result, export or binding; earlier valid state survives; the dead connection's opaque
+values, exports and continuations are retired and later references are unavailable
+without native access or replay; reconnecting never revives them. The protocol does not
+claim to undo an external engine's private side effects. Managed scope is the live
+connection and kernel-checked session state, not a rollback boundary for untrusted engine
+effects.
 
 Python helpers `object_field`, `point_invocation`, `presentation_invocation`, `admitted_point`,
-`constrained_point`, `operation_expression`, `construction_invocation`, `method_invocation`,
+`constrained_point`, `operation_expression`, `construction_invocation`,
 `functor_map_invocation`, `category_parameter`,
-`constructed_category`, `cartesian_map`, `construction_field`, `structured_projection_action`,
+`constructed_category`, `cartesian_map`, `construction_field`,
 `functor_parameter`, `core_object`, `core_iso`, `typed_map` and `object_product` parse public envelopes. `value_data`, `opaque_data`
 and `map_data` construct them. They establish framing, not mathematical laws.
-`action_address` and `action_identity` encode the canonical derived-action address;
-`action_invocation` and `action_map_invocation` frame its complete object/map requests.
+The old `action_address`/`action_identity`, `action_invocation` and
+`action_map_invocation` derived-address dispatch surface is not part of protocol 3.
+Formal action identities remain upstream metadata; they are not primitive
+invocation builders or a second execution language.
 `deferred_call`, `result_ref` and `deferred_data` construct a computational service
 reply; `deferred_computation` checks its framing and reference scope.
 
@@ -113,20 +129,25 @@ single point of `Y` cannot stand for that callable. The existing scalar conventi
 for the registered global-point domain remains unchanged.
 `point_invocation(request, operation)` reads the same seven fields as for pointwise use.
 
-The exact common parameters and complete-request addresses for derived maps are:
+The following ordinary callable layouts apply only when the exact selected
+family has a genuine checked primitive operation/input admission. Descriptive
+mathematical metadata alone does not supply that admission. A derived family
+uses its checked body in the common consumer and supplies an actual map to
+subsequent calls:
 
 | Declared callable | Operation and complete-request input | Ordered `apply` parameters |
 | --- | --- | --- |
 | Named morphism | Its published morphism ID | All explicit declaration parameters |
 | Registered object application | `<object id>#application` | All explicit application-declaration parameters |
 | Natural cell component | `<cell id>#component` | `[declarationParameters,receiver,inverse]` |
-| Component through a nonempty constructor path | `component:` followed by compact JSON `[cellId,constructorIds]` | `[declarationParameters,constructedReceiver,inverse]` |
 | Family-reindex cartesian map | `<reindex functor id>#cartesian` | `[functorParameters,receiver]` |
 
 Component and cartesian-map parameters preserve a nested ordered array as their
 first field; they are not flattened. Complete-request addresses must exist in the
-exported `inputForms` inventory, except for the unbounded constructed-component
-family governed by its published path grammar. A named mathematical category
+checked primitive publication/admission relation. There is no unbounded
+constructor-path component address exception. Every recursive `component:`
+native request is rejected, including canonically spelled paths with matching
+registered constructors and parameters. A named mathematical category
 uses its registered ID, such as `cat.sets`; a surface name such as `Sets` is not
 a registration address. A constructed category with no named row retains its
 full `constructedCategory` descriptor and exported category expression; no
@@ -186,7 +207,15 @@ its `element`, `operationExpression`, `point`, `operationPoint`, `pointView`,
 `admittedPoint`, composition or mediator envelopes. A request need not have
 evaluated every nested expression in a separate earlier port call. The handler
 consumes the actual supplied expression at its declared selected parameters and
-endpoints. An arrow descriptor contains parameters only; an
+endpoints. This preserves admitted ordinary symbolic mathematical values and
+callable representations; it does not admit structural transport programs as
+their data. Any functor action, comparison or structured field selection used
+to produce an argument is evaluated by the common consumer at its public
+dependent interface first. A symbolic composition of already supplied public
+maps is allowed only where the selected primitive's published value interface
+admits that representation. It cannot hide a `constructorMap`, unresolved
+`structuredProjectionAction` or creation-history lookup.
+An arrow descriptor contains parameters only; an
 `operationExpression` additionally contains its actual operands. Neither is
 retyped as the other to fit an engine API.
 
@@ -212,8 +241,9 @@ changes the independently fixed mathematical question.
 The `categoryFamilies` metadata publishes each accepted family's actual realization,
 transport, transport semantics and ordered dependent parameter schema. A reindexing functor
 publishes its full declaration signature and source and target fibre expressions. Its object
-action uses the existing functor-action descriptor; its whole-morphism action uses the existing
-`map` descriptor with that complete selected functor action. Neither action drops the base
+and map actions retain those exact public parameters. The common consumer
+evaluates a derived action's checked body; an independently declared primitive
+uses its exact admitted action interface. Neither action drops the actual base
 morphism or reconstructs it from two parameter names.
 
 For a registered reindexing action `F` along `φ : p → q` and an original receiver `X` in
@@ -231,11 +261,15 @@ The mathematical caller fixes the arrow by the accepted family transport and Mat
 `φ*X`, and its target is the original total object over `q` with value `X`. No equality of
 underlying carriers supplies those selections.
 
-Only accepted `familyReindex` functor entries derive the callable operation and input address
-`<reindex_functor_id>#cartesian`. The exported functor's `cartesian` record gives that address,
-the family identifier and the canonical action signature. Applying this arrow uses the ordinary
-seven-field `apply` request at that address, with the same descriptor as its arrow field and
-the exact source, target and generalized domain supplied by the caller. Replies use the ordinary
+The accepted `familyReindex` entry's `cartesian` record describes the family
+identifier and canonical action signature. The ordinary seven-field `apply`
+request at `<reindex_functor_id>#cartesian` is a native invocation only when
+that exact family is separately published/admitted as a genuine primitive.
+Otherwise the common consumer evaluates its checked public body and produces
+the actual cartesian map. The displayed descriptor identifies the selected
+mathematics; it does not manufacture a native port. An admitted primitive
+request keeps the same descriptor as its own selected arrow field and the
+exact source, target and generalized domain supplied by the caller. Replies use the ordinary
 `valueData`, `opaqueData` or declared map/result interface; this adds no proof or backend-defined
 category. Missing or extra descriptor fields, a mismatched reindex action, omitted declaration
 parameters or changed selected endpoints are malformed.
@@ -262,10 +296,13 @@ request has this framing (the point token already belongs to the live connection
 first = node("obj.commutative_rings.f9_x")
 second = node("obj.commutative_rings.f9_y")
 comparison_request = {
+    "protocol": 3,
     "request_id": 23,
     "op": "cmp.f9.translation",
+    "input": "cmp.f9.translation",
     "args": node("presentationApply", [], False, first, second,
                  node("opaqueData", "original-point")),
+    "scope_id": "scope-23",
 }
 ```
 
@@ -326,24 +363,36 @@ endpoint occurrences and both callable directions for later map/point framing.
 The accepted identification fixes mathematical meaning; the descriptor alone
 does not say that a backend has executed either map or that its output is correct.
 
-These are arrow descriptors and may occur in `map`, `compose`, `point`, or a
-declared callable's complete `apply` request. They introduce no new operation or
-registration address. `object_field` and `Backend.ObjectField` check the three-field
-framing only; the formal caller checks the registered field and exact endpoint types.
+These are public field-selection descriptions, not new operation or native
+registration addresses. The common consumer obtains the selected actual map
+through the field's checked public body or exact admitted primitive, including
+both directions when required. A later map/point composition consumes those
+actual maps at their selected endpoints; it does not ask a native handler to
+execute an unresolved structural selector. `object_field` and
+`Backend.ObjectField` check three-field framing only. The formal caller checks
+the registered public field and exact types, and independently constructed
+objects supporting that API expose the same fields.
 
 ## Natural cell components
 
-Every `cells` API record publishes its complete declaration, component type, source and target
-routes, invertibility, and derived `<cell id>#component` operation/input address. The component
-at a selected receiver uses the same point-application contract as other callable maps:
+Every `cells` API record publishes its complete declaration, component type,
+source/target routes and invertibility. The following request applies only to
+an independently declared primitive component whose checked publication admits
+the `<cell id>#component` operation/input address. A derived component is
+evaluated by its checked body before subsequent map application; registration
+metadata alone does not make it primitive:
 
 ```python
 component = node("cellComponent", cell_id, declaration_parameters, receiver, False)
 request = {
+    "protocol": 3,
+    "request_id": 24,
     "op": cell_id + "#component",
+    "input": cell_id + "#component",
     "args": apply(cell_id + "#component",
                   [declaration_parameters, receiver, False], component,
                   domain, source, target, point_data),
+    "scope_id": "scope-24",
 }
 reply = value_data(result_point_data)
 ```
@@ -353,8 +402,11 @@ is the object obtained by the right route. An inverse request has `True` and swa
 endpoints, and is valid only for an invertible cell. The kernel retains the actual component
 and validates its complete type before dispatch. Equal underlying carriers do not erase
 its map. Parameters and receiver can contain previously computed data; the ordinary ownership
-rule retains every opaque value's owning session. A component descriptor can also appear
-inside `typedMap`, functor `map`, and categorical `compose` data.
+rule retains every opaque value's owning session. In a genuine primitive
+component request the descriptor identifies that exact callable family. An
+unrelated primitive consuming or composing its map instead receives the actual
+computed public map or a typed reference to its current evaluation. Formal
+component/composite identities are not an executable replacement for those data.
 
 Omitting the receiver, supplying a non-Boolean orientation, naming an unregistered cell,
 selecting an inverse of a noninvertible cell, or changing either full selected endpoint is
@@ -363,46 +415,37 @@ The `cell_component` Python helper and `Backend.CellComponent` Lean helper check
 
 ### Constructor-induced components
 
-Each constructor layer uses its published `functorialAction`, `comparisonAction`,
-`identityComparison`, and `compositionComparison`. The left and right endpoints are the
-composites of the individually mapped route edges. To obtain the induced comparison,
-first invert the left route-expansion comparison, then apply `comparisonAction`, then
-apply the right route-expansion comparison. Empty routes use `identityComparison`;
-successive edges use `compositionComparison`. Repeat inside-out through the retained
-constructor path. These are the accepted declarations exported under `cellConstructors`
-in `api/declared-ports.json`; identity or composition preservation is never assumed to
-hold by definitional equality.
+Each constructor layer retains its accepted `functorialAction`,
+`comparisonAction`, `identityComparison` and `compositionComparison`.
+The formal induced comparison first inverts the left route-expansion
+comparison, applies `comparisonAction`, then applies the right expansion
+comparison; empty routes use `identityComparison` and successive edges use
+`compositionComparison`. The accepted constructor path fixes this inside-out
+composition. These are the mathematical declarations exposed by
+`cellConstructors`, not native proof fields or executable path packets.
 
-An accepted constructor's `comparisonAction` acts on the complete registered comparison.
-For a nonempty constructor path, retain that path in outermost-to-innermost order:
+The common evaluator executes the checked public-call body at the actual
+constructed receiver, orientation, declaration parameters and endpoints. It
+obtains the resulting public component map before a primitive consumes or
+applies it. The original cell's component is not silently retyped as the
+constructed component. Constructor identity/order, receiver, direction and
+dependent endpoints remain fixed by the accepted formal application.
 
-```python
-constructors = [outer_constructor_id, inner_constructor_id]
-base = node("cellComponent", cell_id, declaration_parameters, constructed_receiver, False)
-component = node("constructedCellComponent", constructors, base)
-address = component_address(cell_id, constructors)
-request = {
-    "op": address,
-    "args": apply(address, [declaration_parameters, constructed_receiver, False],
-                  component, domain, constructed_source, constructed_target, point_data),
-}
-reply = value_data(result_point_data)
-```
+Protocol 3 removes automatic `component:[cell_id, constructors]` native
+admission and the constructor-path invocation form. `component_address` and
+`constructed_cell_component` do not supply a native dispatch route. Inert
+formal component identities may describe the selected mathematics, but an
+ordinary public map value or typed reference to its current checked evaluation
+supplies the actual computational argument. Preserve independently declared
+primitive cell components and genuine public category/functor parameters at
+their exact signatures; no blanket deletion of those APIs is intended.
 
-The operation and complete-input address are `component:` followed by compact JSON
-`[cell_id, constructors]`. The nested component uses the **constructed receiver**,
-whose complete type and both endpoints are fixed by those declared comparison actions.
-It is not sent to the unconstructed cell's `<cell id>#component` port. An empty path
-uses the original four-field component and original address.
-
-Every constructor must publish the required comparison action. Changing a constructor,
-its order, a full declaration parameter, receiver, or orientation changes the declared
-request. The current constructor comparison actions consume an accepted invertible
-comparison in both orientations; a noninvertible cell is available only at its ordinary
-unconstructed component address. No graph or
-identity representation is presumed. Nested opaque data retain their owning connection.
-`constructed_cell_component`, `component_address` and `Backend.ConstructedCellComponent`
-provide framing and canonical addresses; they supply no mathematical evidence.
+For the finite core's three agreeing carrier routes, the formal owner publishes
+the actual identity morphism families through the existing morphism interface.
+Their checked bodies use identity primitives; no special component solver is
+needed. A later induced component must supply its exact accepted public body
+and publication at its mathematical owner before its native consumer is
+scheduled. A constructor path or declaration name alone does not provide it.
 
 ## Kernel-mediated deferred computations
 
@@ -417,110 +460,77 @@ irrelevance, and the [framing schema](deferred.schema.json) for the JSON structu
 
 ## Complete method requests
 
-A method registration implements the exact selected method at an admitted receiver
-form. Its complete request reuses `ConstructionInvocation`; it introduces no new
-wire tag, operation or mathematical declaration. The envelope's `ctor` is the
-method id. Its `args` contains complete residual structural-action descriptors
-in composition order, followed by the complete selected method-functor descriptor.
+A method name denotes the accepted mathematical operation or composite. The
+common kernel evaluates that composite and invokes only its independently
+declared primitive boundaries through the ordinary `op`, `input` and `args`
+request. The generated signature fixes every argument's type, order, actual
+endpoint and parameter. A descriptor documents the selected declaration; it
+does not supply mathematical structure that the source API lacks.
 
-The following variables are fixed by the public declarations and the actual
-request, independently of a leaf. They are not backend choices:
+For example, the formal free-pointing construction first invokes the public
+singleton and coproduct APIs. Their actual carrier and the injection composed
+with the public singleton point are ordinary arguments to the public pointed-set constructor. Its arrow
+action uses the public coproduct map. This example specifies a composition
+of public calls; it does not introduce a wire tag, a new mathematical
+declaration or a primitive free-pointing port.
 
-```python
-from cas_port import method_invocation
+The selected sum S(X,Y), its injections and copairing are public parameterized
+APIs. For F(f), the source map's public domain/codomain supply X/X'; the kernel
+uses S.map(f,id_1) at the declared endpoints. It never recovers injections from
+F(X). Products similarly use P(X,Y), projections and pairing at their public
+parameters; an arbitrary pointed carrier is not a stored product cone. Actual
+native endpoints follow the formal public comparisons, not identity of handles.
 
-# method_id and method_functor_id are the published linked declaration ids.
-# method_parameters contains every explicit non-proof declaration argument.
-# residual_actions contains the complete selected action descriptors, in order.
-# actual_receiver is the complete data at this registration's chosen boundary.
-method_action = node(method_functor_id, *method_parameters)
-method_args = {
-    "ctor": method_id,
-    "args": [*residual_actions, method_action],
-    "receiver": actual_receiver,
-}
-request = {"request_id": 62, "op": method_id, "args": method_args}
-operation, actions, receiver = method_invocation(
-    request["args"], method_id, method_functor_id)
-assert actions is method_args["args"]
-assert receiver is actual_receiver
-```
+Each target-constructor argument must be producible from methods guaranteed
+on the declared source domain and explicit public typed parameters. The
+request contains no ancestor package, residual action list, original
+constructor arguments or private provenance used to fill gaps. There is no
+class-inheritance interpretation. The result is an ordinary object of the
+target category, whose public API supports subsequent calls regardless of
+the construction that produced it.
 
-Each residual descriptor is the existing
-`node(functor_id, *ordered_parameters)`,
-`node("classifierForget", classifier_id, ordered_parameters)`, or
-`node("constructorMap", constructor_id, complete_inner_action)`.
-Parameters stay at their original nested positions. They may include actual
-objects, maps, scalar data or selected category/functor descriptors according to
-the declaration. A descriptor's identity alone does not replace those parameters.
-Opaque data anywhere in the receiver or descriptors retain their supplying live
-connections; the whole request carries those dependencies.
+A direct cardinality call uses the declared Core(Sets) domain and its actual
+object or arrow inputs. A native set's class name or equal carrier does not
+supply a missing isomorphism. Multiple admitted native implementations of
+that independently declared primitive share its actual typed interface;
+none accepts a residual transport route or implements a source-composite
+method envelope.
 
-For a method directly at its owner, or after the shared executor has produced the
-selected transported input, the same format has just the final descriptor. For
-example, the published cardinality method on a set has this complete request:
-
-```python
-actual_set = node("obj.sets.fin", 3)
-direct_args = {
-    "ctor": "meth.cardinality",
-    "args": [node("fun.sets.cardinality")],
-    "receiver": actual_set,
-}
-method_invocation(direct_args, "meth.cardinality", "fun.sets.cardinality")
-```
-
-This is a framing example and prescribes no cardinality reply. The one-element
-descriptor list remains although this functor has no explicit data parameters.
-The receiver is the exact chosen registration-boundary data: here the set itself.
-The published `MethodEntry.shape` determines the formal Core argument of this
-iso-invariant method; a leaf does not add `coreObject` or select another input
-form. If the independently chosen receiver form itself is Core, its complete Core
-data are retained. Equal carriers or equal-looking packets supply no replacement.
-
-An explicitly admitted source-composite registration may implement the supplied
-residual actions together with the method. A registration at the method owner's
-category instead consumes the already executed target data and an empty residual
-list. Adding a category-wide registration does not make that consumer interpret
-an unexecuted source `functorAction`, `map` or creation recipe. Exact-form and
-category-wide registrations remain peers, with ambiguity on overlap.
-
-The decoder returns the original three fields. It requires the exact dispatched
-method id, a nonempty descriptor array, the existing complete descriptor grammar,
-and a final descriptor whose id is the independently supplied method functor.
-The kernel separately checks the ordered selected route and all actual parameters,
-complete source/target dictionaries and result interface. Parsing cannot infer
-these from the receiver, and a syntactically valid reordered route still fails
-that independent check. The reply uses the selected method's existing complete
-result grammar.
-
-Uniform complete requests are primary. The kernel may explicitly permit the
-historical raw receiver form only after checking both an empty residual route and
-zero explicit computational method parameters. No parser guesses that condition
-from the packet, reconstructs parameters from opaque data, or falls back after a
-malformed complete envelope. Property and direct functor/construction requests
-keep their existing grammars.
+Scoped handles retain native values and callable lifetime. They are neither
+portable mathematical identities nor stored transport recipes. Wrong
+dependent endpoints, absent required parameters and expired scopes fail at
+their declared boundary without inferred defaults or a raw-receiver fallback.
+The [core contract tasks](../specs/002-core-functorial-transport/tasks.md)
+require the actual generated binding and real framed checks for this behavior;
+the old residual-descriptor method path does not satisfy them.
 
 ## Registered functor actions
 
-A `FunctorEntry` supplies the already formalized functor `F : C → D`. Its object
-action has operation `<id>` and its morphism action has operation `<id>#map`.
-Both accept the complete-request input `<id>#input`. Existing object-action
+A `FunctorEntry` supplies the already formalized functor `F : C → D`.
+An independently declared primitive object action uses operation `<id>` and
+a primitive morphism action uses `<id>#map`, with complete-request input
+`<id>#input` only where that exact port is checked and admitted. Derived object/map actions are evaluated by
+generic composition and require no additional primitive registration. Existing object-action
 registrations on admitted source-object and source-category forms remain valid
 peers; overlapping registrations are ambiguous. These addresses expose the two
 actions of that same declaration. They do not add a mathematical functor, define
 new laws, or imply that either action or a later target operation is implemented.
 
-The object request retains the full ordered parameter list and the actual receiver:
+For a selected action admitted as a genuine primitive, the object request
+retains the full ordered parameter list and the actual receiver. The example
+illustrates that condition; a formal functor row alone does not establish it:
 
 ```python
 functor_id = "fun.rings.multiplicative_monoid"
 parameters = []  # This published declaration has no explicit data parameters.
 X = node("obj.rings.integers")
 object_request = {
+    "protocol": 3,
     "request_id": 60,
     "op": functor_id,
+    "input": functor_id + "#input",
     "args": {"ctor": functor_id, "args": parameters, "receiver": X},
+    "scope_id": "scope-60",
 }
 ```
 
@@ -533,8 +543,9 @@ callable parameters. No parameter is reconstructed from the receiver's carrier.
 Before invoking the map action on `f : X → Y`, the shared executor executes or
 reuses `F`'s object actions at both original endpoints. Let `FX` and `FY` be those
 actual returned packets, and `f_data` the original source-category callable. The
-following is the complete whole-domain demand; each variable denotes retained
-request data, not a choice made by the map implementation:
+following is the complete whole-domain demand for an independently declared
+primitive map action; a derived action instead runs in the common evaluator.
+Each variable denotes actual public request data, not a choice made by the map implementation:
 
 ```python
 from cas_port import functor_map_invocation, map_data, opaque_data, value_data
@@ -543,10 +554,13 @@ action = node(functor_id, *parameters)
 source_arrow = map_data(X, Y, f_data)
 map_operation = functor_id + "#map"
 whole_map_request = {
+    "protocol": 3,
     "request_id": 61,
     "op": map_operation,
+    "input": functor_id + "#input",
     "args": apply(map_operation, parameters, node("map", action, source_arrow),
                   FX, FX, FY, node("identity", FX, FX)),
+    "scope_id": "scope-61",
 }
 invocation = functor_map_invocation(whole_map_request["args"], functor_id)
 assert invocation[3] is FX and invocation[4] is FX and invocation[5] is FY
@@ -569,10 +583,12 @@ exact selected images, or return the whole callable as an opaque result:
 framed_reply = {
     "request_id": 61, "status": "ok",
     "value": value_data(map_data(FX, FY, opaque_data("mapped-callable-61"))),
+    "exports": [],
 }
 opaque_reply = {
     "request_id": 61, "status": "ok",
     "value": opaque_data("mapped-callable-61"),
+    "exports": [],
 }
 ```
 
@@ -604,96 +620,72 @@ expired owner is unavailable. The formal expression stays fixed in every case.
 
 ## Derived structural actions
 
-The same object/map execution boundary applies to classifier-forget edges and
-the action of an accepted category constructor on a registered functor. The
-address identity has one of these forms:
+Classifier forgetting and the action of a category constructor on a functor
+are interpreted by the common checked-body evaluator. Their existing
+`classifierForget`/`constructorMap` identities describe the accepted formal
+actions and their public typed parameters. They are not native operation/input
+addresses, and a nested action descriptor is not an invocation argument that
+licenses a leaf to execute a transport program. Protocol 3 has no recursive
+`action:` native registration or `decodeAction`/`action_invocation` dispatch.
 
-| Identity | Meaning selected by the registry |
-| --- | --- |
-| `{"classifierForget": classifier_id}` | The registered classifier's forgetful functor. |
-| `{"constructorMap": [constructor_id, inner_identity]}` | The registered constructor's published action on the complete inner functor. |
-| `{"functor": functor_id}` | A registered functor, permitted inside `constructorMap` only. |
+For the accepted Arrow constructor acting on a public functor F, an actual
+source arrow q:X→Y supplies X, Y and q through its public APIs. The evaluator
+executes F's checked object actions at X and Y and its checked map action at q,
+then passes the actual resulting endpoints and arrow to the public target
+Arrow constructor. For a commuting square it obtains the two actual component
+maps from the public square API and executes the corresponding checked map
+actions. Every repeated occurrence uses the same selected dependent endpoints
+and any required accepted comparison. No native handler receives a saved
+constructor path, residual action list or foreign source interpretation.
 
-The object address is `action:` plus that identity's compact JSON, with no extra
-fields or alternate whitespace. Map and input addresses append `#map` and `#input`.
-A bare functor root would alias its existing operation and is rejected. The kernel
-checks every nested registry id and the constructor's actual `functorialAction`;
-an absent action is not supplied by its name or a shared carrier.
+An independently declared generic primitive may take an actual public category
+or functor parameter at its complete declared type. That is an ordinary typed
+argument, with its public operations and laws fixed upstream. It does not
+license interpreting a nested `constructorMap` recipe. The primitive has its
+own checked address and argument layout; neither its spelling nor an
+`edgeActions` metadata row manufactures a port. Missing executable closure or
+an unresolved public identity rejects before native invocation.
 
-For example, this addresses the registered Arrow constructor's action on the
-published multiplicative-monoid functor:
-
-```python
-from cas_port import action_address, action_invocation, action_map_invocation
-
-identity = {"constructorMap": [
-    "ctor.arrow", {"functor": "fun.rings.multiplicative_monoid"}]}
-object_operation = action_address(identity)
-map_operation = object_operation + "#map"
-input_form = object_operation + "#input"
-complete_action = node(
-    "constructorMap", "ctor.arrow", node("fun.rings.multiplicative_monoid"))
-object_args = {
-    "ctor": object_operation, "args": [complete_action], "receiver": X,
-}
-action_invocation(object_args, object_operation)
-map_args = apply(
-    map_operation, [complete_action],
-    node("map", complete_action, map_data(X, Y, f_data)),
-    FX, FX, FY, node("identity", FX, FX),
-)
-action_map_invocation(map_args, object_operation)
-```
-
-Here `X`, `Y`, `f_data`, `FX` and `FY` are the actual complete source objects,
-source map and already computed images fixed by the request. Arrow objects retain
-their existing source, target and defining-map record. Core objects and comparisons
-retain their existing complete wrappers. No new representation tag is introduced.
-
-For classifier forgetting the complete action is
-`node("classifierForget", classifier_id, ordered_actual_parameters)`. Constructor
-actions nest `node("constructorMap", constructor_id, inner_complete_action)` and
-ordinary functor descriptors retain their explicit parameters. The complete
-descriptor remains the object's sole invocation argument and occurs identically
-in the map invocation's parameter array and `map` field. Removing, changing or
-reordering a nested parameter changes the actual request even though its stable
-registration address stays the same.
-
-The helpers check that the complete descriptor has the address's identity and
-that both map occurrences agree exactly. They retain the original packets and
-owners; only the kernel checks the complete formal action and live sessions.
-The `edgeActions` export is a finite observed inventory. The recursive address
-family supports further registered constructor nesting without claiming an
-exhaustive list. A constructor without `functorialAction`, a wrong actual parameter
-or a different independently selected action remains rejected by its owning check.
+The actual computed object/map is the input to a subsequent target-category
+operation. An inert `functorAction` formal expression can still identify that
+mathematical application in the kernel, but is never substituted for the
+evaluated public image at a primitive boundary. Existing typed current-call
+references may name those actual results while their current public evaluation
+is being resolved. No descriptor reconstructs an image from saved history.
 
 ## Direct constructions
 
-A registered `ConstructionEntry` is applied at its full dependent parameters. It
-has one object-action address `<id>`, one map point address `<id>#map`, and one
-complete-request input `<id>#input`. Its constructed-image form `<id>` belongs to
+A registered `ConstructionEntry` is applied at its full dependent parameters.
+The object-action address `<id>`, map point address `<id>#map` and complete
+input `<id>#input` are native-callable only for independently declared primitive
+actions in the checked publication/admission. A derived construction instead
+executes its checked public-call body in the common evaluator. Its constructed-image form `<id>` belongs to
 the registered target category. The source category is the complete source of the
 selected functor; no underlying-set or per-category substitute is implicit.
 
-For example, this object-action request selects the category dictionary and the
-complete core source before asking for a computational group representation:
+For an independently declared primitive construction action, this object
+request selects the category dictionary and complete core source. It is not
+an assertion that every registered construction has a native port:
 
 ```python
 groups = node("category", "cat.groups", [])
 X = node("obj.groups.cyclic", 5)
 core_X = node("coreObject", X)
 action = node("con.automorphisms", groups)
-constructed_X = node("functorAction", action, core_X)
 object_request = {
+    "protocol": 3,
     "request_id": 29,
     "op": "con.automorphisms",
+    "input": "con.automorphisms#input",
     "args": {"ctor": "con.automorphisms", "args": [groups],
              "receiver": core_X},
+    "scope_id": "scope-29",
 }
 ```
 
-Its manifest addresses are operation `con.automorphisms`, input
-`con.automorphisms#input`. A successful reply uses `valueData(DATA)` with the
+If that exact primitive is admitted, its manifest addresses are operation
+`con.automorphisms`, input `con.automorphisms#input`. A derived action uses
+its checked body instead. A successful reply uses `valueData(DATA)` with the
 construction target's complete published representation, or an `opaqueData` token
 owned by the replying live connection. This example specifies framing only; it
 prescribes no computed group, cardinality or generators.
@@ -753,14 +745,20 @@ comparison = node(
 original = node("typedMap", node("coreObject", X), node("coreObject", Y), comparison)
 map_operation = construction_id + "#map"
 map_request = {
+    "protocol": 3,
     "request_id": 30,
     "op": map_operation,
+    "input": construction_id + "#input",
     "args": apply(map_operation, parameters, node("map", action, original),
                   domain, image_source, image_target, point_data),
+    "scope_id": "scope-30",
 }
 ```
 
-Register that map point action on `<construction id>#input`. Preserve the complete
+Register that map point action on `<construction id>#input` only if it is
+an independently declared admitted primitive. A derived construction map is
+computed by its checked public body and supplies the actual resulting map.
+Preserve the complete
 original `typedMap`: its endpoints are the two Core objects, while the enclosed
 `coreIso` retains their underlying objects and both comparison directions. The
 outer invocation's source and target are the actual construction image data.
@@ -804,11 +802,13 @@ data for independent acceptance; a helper never proves inverse laws or a group l
 | Native exact real, complex, polynomial, infinite subset or callable | Owned `opaqueData`, or a complete supported public inline form |
 
 The rational record has two data slots; proof slots are absent. Its numerator is
-an integer, its denominator a strictly positive natural, and their greatest common
-divisor is one. Zero is `[0,1]`. These are representation conditions, so `[1,0]`,
-`[2,4]`, a negative denominator or a string numerator is malformed. The generic
-scalar-literal validator checks those conditions and discards the checked literal;
-it does not certify the result of the requested computation. Structured records
+an integer, its denominator a strictly positive natural, and zero is `[0,1]`.
+Layout, scope and owner validation checks those fields and types; `[1,0]`, a
+negative denominator or a string numerator is malformed. Admission does not
+compute, reduce or normalize the value or certify the result of the requested
+computation; a computed condition is a published operation that a leaf computes.
+The generic scalar-literal validator discards the checked literal after layout,
+scope and owner checks. Structured records
 with callable, type-valued or opaque fields remain computational data and are not
 reconstructed as mathematical objects or proofs. An engine's normalized rational
 uses the existing record codec, without a new `rational` tag. Bottom is the public
@@ -859,7 +859,9 @@ declaration parameters (empty in this case). It has the same named-arrow framing
 Division's declared source is `M × Units(M)`, not `M × M`:
 
 ```python
-M = node("functorAction", node("fun.rings.multiplicative_monoid"), Qring)
+# M is the actual public image returned by the checked multiplicative-monoid
+# computation at Qring, or a typed reference to that current evaluation.
+M = actual_multiplicative_monoid_image
 units = node("obj.sets.units", M)
 source = node("objectProduct", Q, units)
 denominator = node("admittedPoint", "obj.sets.units", [M],
@@ -877,10 +879,16 @@ membership evidence or turn a raw denominator into an admitted unit.
 
 An operation row binds its surface name at its complete selected owner category.
 The name is the binding key; arity and numerical parameters belong to that one
-binding's signature. An explicit binding stops inherited lookup along that
-structural path. An incompatible arity does not authorize a different farther
-binding. Surviving inherited bindings are compared as complete operation
-families by the formal caller, as specified below. A leaf does not choose among
+binding's signature. Public-operation resolution follows declared structural
+functors and stops at the first explicit binding on each structural path.
+An incompatible arity does not authorize a different farther binding. Retain
+the complete surviving first-binding family across all paths; the formal caller
+compares those entire operation families as specified below. Agreement or an
+explicitly permitted designation must resolve that family before execution;
+otherwise the reading is ambiguous. Owner proximity, path length, registration
+order and available providers do not choose a binding. This mathematical
+selection uses public compositions, not class ancestry or saved construction
+inputs, and does not permit a residual execution descriptor on the wire. A leaf does not choose among
 them by carrier equality or engine class. These are mathematical selection
 rules applied before dispatch.
 
@@ -888,7 +896,7 @@ The resulting request still names the selected operation ID and its full
 parameters. The published `op.monoids.mul` and `op.monoids.one` take the selected
 monoid as their parameter; their source interfaces are respectively the product
 of its carrier with itself and the registered global-point source. A group
-inherits these through its selected forgetful structure. An explicitly selected
+obtains these by composing its public forgetful API with the selected monoid operations. An explicitly selected
 ring multiplication remains its ring operation binding. The unit operation
 does not declare arbitrary numeral literals for a monoid.
 
@@ -903,7 +911,7 @@ a supported selected monoid-object form or `cat.monoids`; neither operation ID
 is itself an invented input form. The generated inventories settle which
 concrete addresses exist in the selected release.
 
-#### Agreement of inherited operations
+#### Agreement of composed public operations
 
 The formal caller may establish that two surviving bindings agree by checking
 equality of their **entire universally abstracted operation families**. The
@@ -962,12 +970,13 @@ operation ID itself is not a new input form.
 `fun.additive_groups.additive_monoid` forgets the inverses of the actual selected
 additive group while retaining its addition and zero. It has no explicit
 declaration parameters. Its object-action request uses the existing functor
-request with `args: []` and the actual group as `receiver`. Its retained image
-and addition descriptor therefore have the ordinary forms:
+request with `args: []` and the actual group as `receiver` only when that
+action is independently declared primitive; otherwise its checked body computes
+the same public image. The next operation consumes the actual returned image
+or a typed reference to its current evaluation, not a `functorAction` recipe:
 
 ```python
-additive_monoid = node(
-    "functorAction", node("fun.additive_groups.additive_monoid"), selected_group)
+additive_monoid = actual_additive_monoid_image
 addition_arrow = node("op.additive_monoids.add", additive_monoid)
 ```
 
@@ -976,19 +985,24 @@ routes of that same additive group: the existing route through groups and the
 route through its additive monoid. Both components act as the identity on its
 carrier; their exact selected endpoints and route data remain present. This
 set-level comparison does not identify addition with another multiplicative
-structure. The complete component data use:
+structure. At the pinned formal source,
+[`additiveGroupCarrierComparison`](https://github.com/dzackgarza/lean-categories/blob/a1cee9e98fb3c5a0365d1179655783e808c33f6d/LeanCategories/Catalogue/Semantics/Algebra/AdditiveOperations.lean)
+is defined by identity components. The common evaluator obtains its actual
+component through the exact public checked identity body and uses that map
+at the complete selected carrier endpoints:
 
 ```python
-carrier_comparison = node(
-    "cellComponent", "cell.additive_groups.carrier", [], selected_group, False)
+carrier_comparison = actual_checked_carrier_identity_map
 ```
 
-For common `apply`, the operation and complete-request input address are
-`cell.additive_groups.carrier#component`, and the ordered parameters are
-`[[],selected_group,inverse]`. `False` has the displayed forward direction;
-`True` selects its inverse. The original generalized domain, actual argument
-and exact comparison endpoints stay in the same seven-field invocation.
-Neither this cell nor the additive operation adds a wire constructor.
+The local variable denotes the actual returned public map or a current typed
+service result resolved by the kernel before native consumption. Neither the
+cell registration nor this example admits
+`cell.additive_groups.carrier#component` as an independent native primitive.
+The original generalized domain, selected direction, actual argument and
+exact endpoints remain required when the actual map is subsequently applied.
+The existing downstream formal map child publishes the genuine component
+family/body with its owning cell; no CellId spelling executes a body.
 
 #### Automorphism multiplication convention
 
@@ -1239,12 +1253,15 @@ Each `typedMap` above uses the exact returned `apex` as its source and the actua
 corresponding request factor as its target. The reply includes both projections;
 returning just `objectProduct(X,Y)` does not implement the product operation.
 
-The complete result remains available as
-`constructionApex(limitId,diagram,completeCone)` and each actual projection as
-`constructionLeg(limitId,diagram,completeCone,index)`. The diagram and complete
-cone remain attached when an apex or projection is reused. An operation on the
-apex consumes its actual returned object representation; a composition with a
-projection consumes that stored map. An implementation registers the subsequent
+The actual cone remains a public mathematical object. Its selected apex and
+legs are obtained through the public projections identified by
+`constructionApex(limitId,diagram,completeCone)` and
+`constructionLeg(limitId,diagram,completeCone,index)`. These select fields of
+the admitted object, including an independently constructed cone; they are
+not historical instructions to replay its constructor. The common consumer
+resolves the projection and passes the actual returned apex or map to its
+next consumer. The projected value retains its own typed dependencies, not
+an attached packet of the cone's original creation inputs. An implementation registers the subsequent
 declared operation on an admitted input form or the selected category. It does
 not invent `apply` under the creating limit id. The projection example below
 shows how a later operation receives the retained map in its argument.
@@ -1253,7 +1270,9 @@ A portable apex may have projections that are owned by a live connection.
 Projecting that apex does not make its portable object data session-specific;
 the complete result still retains the connection required by those projections.
 If an apex factor or its object data itself contains an opaque token, its later
-uses retain that same owner. No projection discards the complete parent result.
+uses retain that same owner. The original complete cone remains available to its caller as an ordinary
+public value, while an apex projection does not acquire unrelated leg owners
+or retain the parent as hidden mathematical provenance.
 
 An accepted declared arrow can also fix a complete endpoint that has no named
 object row. The endpoint keeps the actual callable and an explicit selector:
@@ -1326,42 +1345,54 @@ stored map. `subobjectApex`, `subobjectInclusion`, `constructionField` and `cons
 their complete returned receivers. `limitLeg` is only a formal reference; it
 cannot replace a returned leg or establish that a computation ran.
 
-To transport a complete comparison through a foundational projection, use
-`structuredProjectionAction(constructedCategory, field)` as the action of an existing
-`map(action, comparison)` descriptor. `constructedCategory` retains the accepted constructor
-and all ordered typed arguments. `field` is exactly `source`, `target` or `inclusion`;
-surface `obj()` is encoded as `source`. The actual accepted Arrow or full-subcategory
-semantics fixes the projection functor and its type; a constructor identifier alone cannot
-authorize it. Source and target act on the corresponding components of an arrow comparison;
-inclusion retains the underlying arrow comparison. Both directions of a presented result
-remain available, with all their owners. The descriptor is not an operation address and
-supplies no naturality or inverse proof. `Backend.StructuredProjectionAction` and Python
-`structured_projection_action` check its two-field framing and declared field spellings;
-the kernel independently checks the complete selected action.
+A foundational structured projection has its existing public typed action.
+`structuredProjectionAction(constructedCategory, field)` identifies that action
+in the formal consumer: `field` is `source`, `target` or `inclusion`, and
+surface `obj()` selects `source`. The accepted Arrow/full-subcategory
+declaration fixes its complete type. The common evaluator executes the action
+on a comparison through its checked body and the source's public endpoint or
+square-component APIs. It obtains the actual component maps and both selected
+comparison directions where required; no native handler receives
+`map(structuredProjectionAction(...),comparison)` as a residual program.
 
-For example, `compose(pointArrow, constructionLeg(...))` retains a point followed
-by an actual computed projection. A subsequent declared operation or equality
-observation receives that full expression as its argument, with the original
-declared operation's address as `op`. The leaf can evaluate the projection while
-interpreting that argument, using the stored callable and its owning session.
-An arbitrary ordered data-port projection has the framing
-`constructionField(limitId, sourceDiagram, completePacket, k)`. Here `k` is a
-natural-number index into the accepted `dataConstructor`'s non-Prop ports in
-declaration order, including its object ports. A data-port index differs from a
-diagram-object index: one independent defining map can determine several cone
-legs. `constructionField` retains the complete returned cone, cocone or
-`createdCone` packet and the original source diagram, so projection preserves
-creation and presentation context. Its fixed formal field and expected type
-come from the accepted constructor; a missing port or incompatible field is
-malformed. `Backend.ConstructionField` and `construction_field` parse these four
-fields without proving a comparison or universal law. This descriptor adds no
-operation or registration address and can be consumed through the existing
-object, map and complete-result interfaces at its declared field type.
+`Backend.StructuredProjectionAction` and Python
+`structured_projection_action` frame the formal identity only. Such a selected
+functor may occur as an actual public parameter at its declared higher-order
+type, but the identity does not stand in for an evaluated map or create a
+native operation. Its public body must close over the guaranteed source APIs.
 
-`constructionLeg` itself is not an operation address; the limit id that produced
-the cone does not authorize a standalone arbitrary-map `apply` request. This
-protocol publishes no generic Hom-set application address. A separately declared
-callable's `apply` packet always keeps that callable's original operation id.
+For a point followed by a cone projection, first obtain the actual public
+projection from the admitted cone. The common consumer composes or applies
+that map using the declared public interfaces and passes the resulting actual
+typed point/map to the subsequent operation. An admitted ordinary symbolic
+callable representation may combine already supplied actual maps; it cannot
+carry an unevaluated structured projection or an old constructor invocation
+for the native handler to interpret.
+A public projection of an admitted construction object has the framing
+`constructionField(limitId, diagram, constructionObject, k)`. Here `k` names
+the declared public field in the accepted `dataConstructor`'s non-Prop port
+order, including its object ports. A field index differs from a diagram-object
+index: one public defining map can determine several cone legs. `limitId`
+selects the public construction interface, not a claim that this operation
+created the receiver. `diagram` is the actual mathematical diagram provided
+by the receiver's public API or an explicit typed argument, and
+`constructionObject` is an actual admitted cone, cocone or created-cone object.
+It is not a packet of the inputs of an earlier constructor call.
+
+The declared public projection supplies the field and fixes its dependent type.
+An independently constructed object supporting that API must admit the same
+projection, without an original invocation record or saved private
+arguments. Missing public fields or incompatible diagram/field types reject.
+`Backend.ConstructionField` and `construction_field` validate this four-field
+framing; feature 002 T002 requires the implementation to obtain the field by
+the public object API, replacing any construction-history decoder. The
+descriptor neither proves a universal law nor creates an operation address.
+
+`constructionLeg` likewise projects the actual admitted object's public leg.
+The selected limit interface does not authorize a standalone arbitrary-map
+`apply` request. This protocol publishes no generic Hom-set application
+address. A separately declared callable's application keeps that callable's
+declared operation id and actual endpoints.
 
 Prescribed subobject lifts have four ordered outputs:
 
@@ -1377,15 +1408,19 @@ non-proof argument of the selected evidence declaration in `lifts[].selection`.
 This list remains separate from the inner action's arguments: distinct choices
 `L p : MonoLift U` must remain distinguishable even when `U` is independent of `p`.
 Use `cas_port.lift_parameters(request)` to read that list, and `lift_input` for the
-unchanged ordered request fields. New packets always include the list; only the
-historical `liftInput` spelling accepts its omission as an empty list.
+ordered request fields. Every request includes the list, including an empty
+list when the selected declaration has no such parameters. Missing parameters
+are malformed; the historical omission-as-empty branch must be removed.
 
-New executions also supply actual image metadata outside the ordered `args`.
+Requests also supply their actual public image arguments outside the ordered `args`.
 Every field request has `sourceImage`: for a prescribed `liftInput`, this is the
 complete selected Arrow-image interface; for an explicit `monoLiftInput`, it is
 the image `U(X)` fixed by the retained base inclusion's target. Image slots may
-carry actual retained data or typed deferred plans under their complete public
-interfaces. Only an actual producer receipt establishes execution history.
+carry actual public values at native invocation. The common kernel may first
+resolve a current service reference for the accepted public computation, but
+must finish that evaluation at the image's actual dependent type before a
+primitive consumes the request. No stored recipe, provenance record, unresolved
+deferred plan or creation history supplies an image or its structure.
 A `forward` request may
 additionally have `comparisonImage`, fixing its actual source endpoint `U(O)`.
 If that field is omitted, the forward reply supplies its source endpoint at the
@@ -1393,8 +1428,9 @@ independently fixed formal object `U(O)`; the reply must still use the retained
 base object `K` as its target. That exact returned source is required as
 `comparisonImage` in `backward` and completed steps. It is an endpoint supplied
 by the complete forward result, not evidence of a separate object-action call.
-The image field is absent at `obj` and `hom`, whose prefixes have length zero and
-one. Both ways of supplying the image retain opaque data and their owners.
+The `comparisonImage` field is absent at `obj` and `hom`, whose prefixes have
+length zero and one; `sourceImage` remains required at those stages. Both
+permitted forward forms preserve the actual values and their resource owners.
 
 For example, a forward request with a preselected image retains its original
 five ordered arguments. Omitting its `comparisonImage` field asks the forward
@@ -1421,56 +1457,53 @@ them with the exact retained image occurrences, including their separate session
 ownership. Standalone decoding checks the independently fixed interfaces and
 packet framing without asserting that execution history.
 
-Omitting both fields selects the explicitly supported legacy recipe form. Its
-image of an object is `functorAction(action, object)`, and its transported source
-Arrow uses those endpoint descriptors with `map(action, callable)`. A metadata
-field containing `null` is malformed, as are a comparison image without its
-source image, a premature comparison image, and a missing comparison image after
-the forward result in the new form. Consumers never choose between these formats
-by comparing packet bytes or guessing whether opaque data is a recipe.
+Omitting required image fields is malformed. There is no metadata-absent fallback
+that recreates `U(O)` as `functorAction(action, object)` or constructs a source
+Arrow from remembered endpoint recipes. A `null` image, a comparison image
+without its source image, a premature comparison image, or a missing comparison
+image after the forward result also rejects. The forward result's declared
+public source endpoint is the only permitted omission case described above.
 
-`liftInput` also retains the selected lift id, complete action, source Arrow and
-base subobject. The explicit-object variant is
-`monoLiftInput(liftId, action, X, subobject(K,U(X),i), earlierOutputs)` at the same
-`<lift>#input` address. It uses the actual selected `X` without supplying an
-unrelated source Arrow. The public `lift_input` Python helper distinguishes the
-variants and returns their exact retained fields; it supplies no mathematical
-identification or proof. `X` is the source Arrow's source; `K` is the base subobject's apex.
-`U(O)` uses the preselected image or the forward reply's actual source endpoint
-in the new form and retains the
-actual `O` and full selected action in the legacy recipe form. Each step receives the
-previous step's actual object and inclusion. Completed `liftedSubobject` stores
-all four outputs of every step. Each retained `liftStep` also has the same top-level
-`parameters` list as its four field requests, so evidence-family choices absent from
-the action parameters survive later result consumption. New completed steps also
-retain both `sourceImage` and `comparisonImage`; the following forward-route
-stage uses the retained complete `sourceImage` as its source. The four outputs,
-their comparison endpoints and all image owners remain available to subsequent
-operations. A `liftFactorInput` may retain the same two metadata fields together,
-with actual object images `U(X)` and `U(O)`; its seven ordered arguments and
-separate factor port are unchanged. `createdCone` stores its selected lift, exact
-source diagram and complete computed target cone. No reply supplies a proof of
-monicity, inverse equations, commutation or universality.
+`liftInput` supplies the selected lift, action, source Arrow and base subobject
+as their actual declared mathematical parameters. The explicit-object variant
+is `monoLiftInput(liftId, action, X, subobject(K,U(X),i), earlierOutputs)` at
+the same `<lift>#input` address. It uses the actual selected `X` without an
+unrelated source Arrow. The public `lift_input` helper distinguishes these
+typed variants; it supplies no identification or proof. `X` is the source
+Arrow's public source, and `K` is the base subobject's public apex. `U(O)` is
+the preselected public image or the forward result's actual source endpoint.
+It is never reconstructed from `O` and an unexecuted saved action.
 
-For a creation packet `createdCone(L,D,C)`, `D` is the complete **source-category**
-diagram selected before applying the registered creation functor `U`. In either
-`constructionApex(limitId,D,createdCone(L,D,C))` or
-`constructionLeg(limitId,D,createdCone(L,D,C),j)`, the outer diagram is this same
-retained source diagram, not the mapped target diagram. The `limitId` still names
-the registered target limit operation that produced `C`.
+Each step receives the preceding step's actual public object and inclusion.
+A completed lifted-subobject interface exposes its object, inclusion and both
+comparison maps, together with their actual endpoints. Its selected evidence
+parameters and images are ordinary typed mathematical arguments/results;
+independently constructed values supporting that interface work equally.
+A `liftFactorInput` supplies its required public images `U(X)` and `U(O)`
+alongside its seven ordered arguments. No historical computation log or
+collection of initialization arguments is required for subsequent operations.
 
-The target cone `C` is the actual returned cone over the standardized mapped
-diagram: apply the registered `U` to `D`, then use the limit row's published
-`standardization` comparison and `dataConstructor`. Source and target objects or
-arrows must not be identified merely because their wire spellings coincide. The
-index `j` is in the declared shape of `D`. A subsequent leg projection denotes
-the source construction's leg, obtained through that selected creation action
-from the retained target fields. It does not create a canonical replacement leg.
-A consumer uses supplied complete typed-map endpoints where present; for a graph
-leg, it uses its actual domain inventory and the target endpoint prescribed by
-the mapped diagram. Missing endpoint context is not permission to infer an object
-from the graph's outputs. Each nested creation packet retains its own lift and
-source diagram, so the same rule applies at every layer.
+The existing `createdCone(L,D,C)` form denotes an admitted mathematical
+construction object with public selected lift `L`, source diagram `D` and
+target cone `C`. These are fields of that public interface, not a record of
+which constructor was called. An independently constructed object has the
+same projections. In `constructionApex(limitId,D,createdCone(L,D,C))` and
+`constructionLeg(limitId,D,createdCone(L,D,C),j)`, `D` is the actual
+source-category diagram obtained through that API. `limitId` identifies the
+declared target limit interface; it does not assert that an invocation of
+that operation produced `C`.
+
+The target cone `C` is at the standardized image diagram specified by the
+public action `U`, the limit row's `standardization` comparison and its
+`dataConstructor`. Source and target objects/arrows are not identified by
+coincident wire spellings. The index `j` has the declared shape of `D`, and
+the public creation operation supplies the actual source leg. It does not
+replace a selected leg by a default. Complete typed-map endpoints and the
+public diagram API fix each leg's domain and codomain; graph outputs alone
+cannot reconstruct missing endpoints. Nested admitted construction objects
+are consumed through these same public projections, without historical
+packets. No reply proves monicity, inverse equations, commutation or
+universality.
 
 ## Compatibility with earlier boundary reports
 
@@ -1480,7 +1513,7 @@ and correctness of a particular engine implementation are separate questions.
 
 | Earlier boundary | Public form and retained information | Implementation boundary |
 | --- | --- | --- |
-| Nonintegral rational values | Reduced `[numerator,denominator]`; denominator positive; zero `[0,1]` | A native scalar still needs encoding in that declared type. |
+| Nonintegral rational values | Positive-denominator `[numerator,denominator]`; zero `[0,1]`; reduction is a computed operation, not admission | A native scalar still needs encoding in that declared type. |
 | Irrational real or complex values | Owned `opaqueData`, or `element(selected,point(...))` using published maps such as square root, real/complex constants and the registered real-to-complex inclusion | No new scalar tag or guessed constant is created. `mor.sets.divide` uses its morphism interface on `M × Mˣ`, not an `operationExpression` address. |
 | Bottom polynomial degree | `none()` or `some(n)` at the declared `WithBot Nat` result type | An implementation must preserve bottom instead of substituting an integer sentinel. |
 | Kähler differential values | Owned native data or the complete coordinate-map point above, at the supplied target descriptor | The engine supplies the actual coordinate or differential value. |
@@ -1507,11 +1540,11 @@ a type signature alone does not choose a modulus or generator image.
 | --- | --- |
 | `typedMap(X,Y)` | Callable missing |
 | Map declares target `Z` instead of selected target `Y` | Complete endpoint changed |
-| Method request has an empty descriptor list or omits its receiver | Complete selected method request is absent |
-| Method request names another method or ends in another functor descriptor | Dispatched method or independently selected functor changed |
-| A residual descriptor is missing ordered arguments or a constructor's nested action | Complete action framing is malformed |
-| Method parameters or residual actions are reordered, replaced or omitted | Independent full selected-application check fails; grammar alone cannot recover them |
-| Raw method data with residual actions or explicit computational parameters | Outside the explicit compatibility subset; missing data must not be inferred |
+| Method request omits a declared public argument | Complete selected primitive input is absent |
+| Method request names another operation or input form | Exact dispatched interface changed |
+| An ancestry or residual transport field is supplied as constructor input | No such public mathematical argument is declared |
+| Public parameters are reordered, replaced or omitted | Dependent selected-input check fails; grammar cannot reconstruct them |
+| Raw receiver data is used to recover missing constructor parameters | No compatibility fallback or initialization-history inference is permitted |
 | Direct-construction request omits a selected category/functor parameter | Full dependent request is incomplete |
 | `coreIso` omits its backward map or reverses only one endpoint | Complete comparison framing changed |
 | Construction map supplies a bare `coreIso` as its original map | The complete original `typedMap` and its endpoints are missing |
@@ -1520,9 +1553,11 @@ a type signature alone does not choose a modulus or generator image.
 | Functor map action id differs from the dispatched `<id>#map` | Selected functor changed |
 | Functor map invocation/action parameters differ, including order or a nested opaque token | Actual selected parameter data changed |
 | Functor map omits an original `typedMap` endpoint or an outer selected image | Complete source arrow or image framing is incomplete |
-| Derived action address has a bare functor root, extra fields or noncanonical JSON spelling | No canonical derived operation address |
-| Derived action's complete descriptor differs from its address identity | Selected registered edge changed |
-| Derived map changes one occurrence of a nested actual parameter | Complete action descriptor changed |
+| Any recursive `action:` native object/map request, including a canonical identity and matching complete parameters | Removed execution grammar; reject before invocation regardless of spelling or descriptor agreement |
+| Any constructor-path `component:` native request, including a valid registered path and matching parameters | A formal induced component is not an automatic native port; reject before invocation |
+| Unevaluated structural projection/comparison or transport recipe in place of an actual public map/image | The common consumer must evaluate its checked public body before native consumption |
+| Unresolved `deferredData`, `resultRef` or `inputRef` as a native primitive argument | Current service dependencies must be resolved at their actual dependent types first |
+| An otherwise well-formed old lift request omits required source/comparison images or evidence parameters | The removed recipe branch is not a protocol3 alternative; reject before invocation |
 | Graph omits or repeats an actual domain key | Incomplete total callable |
 | Matrix row omits a column | Incomplete inner callable |
 | `opaqueData("")` | Empty token |
@@ -1554,6 +1589,7 @@ registration and the following complete packet:
 
 ```json
 {"ctor":"liftFactorInput","parameters":["<ordered selected evidence arguments>"],
+ "sourceImage":"<actual U(X)>","comparisonImage":"<actual U(O)>",
  "args":["<lift id>","<selected action>","<actual X>",
   "<complete base subobject>",["<O>","<typed hom>","<typed forward>","<typed backward>"],
   "<typed g: U(Y) → K>","<typed f: Y → X>"]}
@@ -1566,11 +1602,18 @@ acceptance obligations. This operation does not add a fifth lift field. Its
 full dependent type is exported as the lift's separate `factor` metadata.
 
 `LiftFactorInput.decode` and Python `lift_factor_input` validate the seven-field
-packet, exact operation, complete base and four typed prior outputs. Composed
+argument list, exact operation, complete base and four typed prior outputs;
+the shared image decoder also requires the actual `sourceImage` and
+`comparisonImage` at this completed factor stage. Missing images do not
+reconstruct a recipe. Composed
 lifts execute the inner factor first, then feed that actual arrow into the
 outer factor's base-map slot under the canonical `MonoLift.factor_comp` law.
 The original four-field outputs and session ownership survive both requests.
-Internally derived cone and action inputs may be typed deferred plans. A complete
-factor implementation may use the public kernel service or private implementation
-reuse without installing or invoking every internal `U#obj` and `U#map` through
-the kernel. This does not change its seven ordered arguments.
+The common consumer evaluates derived cone/action inputs or resolves their
+current public service calls at the actual dependent types before native
+invocation. The delivered factor request contains its seven actual ordered
+arguments and required actual image fields, never a deferred or structural
+execution program. A factor implementation may return the unchanged
+leaf-to-kernel service reply or reuse implementation code privately without
+installing every internal `U#obj` and `U#map` as ports. This does not supply a
+missing public source argument or change the selected input/result interface.

@@ -1,4 +1,9 @@
-# Feature Specification: Released contract, protocol 2
+# Feature Specification: Core contract, protocol 3 migration
+
+The [core transport feature](../002-core-functorial-transport/spec.md)
+adds the mandatory constructor-composition gate and exact implementation
+children. Its work precedes substantive mathematical domain expansion; all
+original protocol and value-form obligations below remain required.
 
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
@@ -50,9 +55,11 @@ request, returns a deferred program, suspends, resumes with one result slot and 
 4. **Given** a manifest with a field `priority`, a missing `registrations` array or a preferred
    route with an empty route, **When** it is decoded, **Then** decoding fails as malformed and
    names the field.
-5. **Given** a registration at a category inside the route of an inherited method, **When** it
-   receives a method request, **Then** the request carries the receiver, one descriptor for each
-   residual action and then the method-functor descriptor.
+5. **Given** a registration at a category used by a public method composition, **When** it
+   receives a primitive method request, **Then** every declared argument is the actual
+   output of a public source API or an explicit public typed parameter. The generic kernel
+   evaluates the accepted composition; no residual transport descriptors or construction
+   history supply a target constructor's inputs.
 6. **Given** a registration of a functor's map action, **When** it receives a request, **Then**
    the request carries the complete source arrow and both already computed image endpoints.
 
@@ -118,6 +125,9 @@ both admitted; a manifest with both registrations is admitted and the selection 
 | A `resultRef` to itself or a later node | `malformed` | `api/kernel-service.md` |
 | A child of a `deferredData` program with no realization | The parent request has `noImplementation` naming the child operation | Runtime contract §6; kernel T022 |
 | A child failure other than no implementation, or child loss | The suspension chain retires; no substitute result | Runtime contract §6 |
+| A failed, cancelled or worker-lost request | No partial result, export or binding is published; earlier valid managed state survives | FR-030; C13 |
+| Closing or replacing a leaf connection | Its opaque values, exports and continuations are retired; later or foreign references fail `unavailable` without native access or replay | FR-030; C13 |
+| A mixed-engine composition | Actual typed values and public comparisons cross the boundary; foreign handles, private layouts and provider conversion are rejected | FR-031; feature 002 T008/C10 |
 | A decision request answered by a value that is not an `Option Bool` packet | `malformed` | FR-012 |
 | A `status` other than `ok`, `suspended`, `unsupported` or `error` | `malformed` | Runtime contract §8 |
 | A lost reply after a resume is sent | The resume right is consumed; no resend | Runtime contract §6, §7 |
@@ -130,14 +140,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
   newline, and one JSON value. Standard output of a leaf carries frames only; standard error is
   diagnostic. *Kernel consumer: T017.*
 - **FR-002 — Negotiation.** A leaf MUST first write exactly
-  `{"op":"ready","protocol":2,"contract":"cas-computation/2","features":[...],"backend":...,"backend_version":...}`
+  `{"op":"ready","protocol":3,"contract":"cas-computation/3","features":[...],"backend":...,"backend_version":...}`
   with the features `scoped-values/2`, `deferred/2`, `suspend-resume/2` and
   `export-capture-frames/2`. Extra feature strings are ignored; extra fields are malformed. The
-  kernel sends `{"op":"hello","protocol":2,"contract":"cas-computation/2"}` and the leaf
+  kernel sends `{"op":"hello","protocol":3,"contract":"cas-computation/3"}` and the leaf
   acknowledges with the same fields and `"status":"ok"`. Before the acknowledgement only
   negotiation or shutdown may occur. Shutdown closes the leaf's input stream and reaps the
   process; it is not an additional framed message. A missing or incompatible negotiation is `unavailable` with
-  reason `incompatible_protocol`. No v1 frame, field or downgrade exists. *T017.*
+  reason `incompatible_protocol`. No v1/v2 negotiation, legacy field or downgrade exists. Unchanged feature strings retain their own facility versions. *T017.*
 - **FR-003 — Requests.** An ordinary request MUST have exactly `protocol`, `request_id`, `op`,
   `input`, `args` and `scope_id`. Request IDs are nonnegative, increase on a connection and are
   never reused. `op` and `input` are admitted published addresses; `args` keeps the complete
@@ -151,9 +161,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
   malformed. An empty `preferredRoutes` array declares no preference. Each preferred route has
   `name`, `receiver` and a nonempty `route` of structural edge labels; a route that is not a
   surviving route rejects the registration; conflicting admitted
-  preferences are not ranked (constitution RC6). A manifest is admitted all or none: one invalid
-  registration rejects the manifest, the decoder names that registration, and no registration of
-  the manifest is admitted (issue #1). *T017, T028.*
+  prefers them (constitution RC6). The parser reports structural/wire failures as `malformed`;
+  a well-formed manifest rejected by semantic admission reports `invalid`, names the invalid
+  registration with its `registrations[index]: ` diagnostic, and is admitted all or none: no
+  registration of the manifest is admitted (issue #1). *T017, T028.*
 - **FR-005 — Exact references.** `inputRef(path)` addresses the original request at a complete
   prepared role by string fields and nonnegative indices. `resultRef(index)` addresses an earlier
   completed node of the same deferred group, never itself, a later node or an out-of-range node.
@@ -217,7 +228,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
   result layout and subsequent uses. Constructors of categories stay in a separate list. The
   generated files are never edited by hand. Publish the selected category/family interface version,
   parameters, supported input domains and exact registration addresses; versioning must not alter
-  mathematical meaning. *Kernel T001–T004.*
+  mathematical meaning. The callable publication/admission must distinguish genuine
+  independently declared primitives from derived action identities. A recursive action or
+  constructor path does not create a native registration; derived bodies evaluate through
+  the common checked interpreter into actual primitive arguments. Generated signatures are
+  faithful projections of accepted formal declarations; no wire schema, version label,
+  codec or backend convention defines, narrows or reinterprets mathematics. A missing
+  formal declaration or comparison goes to lean-categories before generation.
+  *Kernel T001–T004.*
 - **FR-015 — Structural flag.** Each functor row of the generated catalogue MUST carry
   `structural` as a first-class boolean field, read from the lean-categories row, beside its
   source and target. The flag is not only inside `registeredMetadata`. *T028; computational
@@ -226,16 +244,29 @@ both admitted; a manifest with both registrations is admitted and the selection 
   access to a category's signatures and build its constructor, call and result packets from the
   generated interface, with explicit dependent descriptors where Python types cannot express a
   dependency. It defines no wire codec and chooses no realization. *T028.*
-- **FR-017 — Inherited methods along a route.** A registration at the source category of an
-  inherited method, or at a category inside its route, MUST receive the receiver with one
-  descriptor for each residual action and then the method-functor descriptor
-  (`CasContract/Port.lean`, method invocation). *Kernel consumers: T061, T026 ("Released contract
-  rules with no implementation").*
-- **FR-018 — Functor map requests.** The request of a functor's map action MUST carry the complete
-  source arrow, every ordered functor parameter and both already computed image endpoints; the
-  reply is admitted at those images (`api/manifest.md`). *Kernel consumers: T042, T061, T322.*
-- **FR-019 — Public documents without legacy or route rules.** The `api/` documents MUST state
-  only the protocol-2 forms; they MUST hold no legacy recipe framing, no raw-receiver permission,
+- **FR-017 — Public composition at the method boundary.** A derived method denotes
+  the accepted composite of public source operations and the target operation. The common
+  kernel evaluates that composite and invokes its declared primitives with actual typed
+  arguments. A target constructor receives only inputs producible by APIs guaranteed on the
+  source domain and explicit public typed parameters. No residual-action package, ancestor
+  payload, remembered initialization fields or raw-receiver compatibility form supplies
+  missing arguments. Remove the residual method-envelope form, its decoder/dispatcher
+  route and the historical raw receiver allowance. Multiple native implementations of
+  an independently declared primitive may share that same interface; there is no
+  source-composite transport registration. Feature 002 T001–T005 supplies the
+  constructor/composition obligations and T007–T008 the complete generic binding and
+  mixed-engine conformance; within the contract the common consumer evaluates checked
+  bodies and only independently admitted primitives with actual typed arguments cross
+  the native boundary. *Core feature 002 T001–T005, T007–T008.*
+- **FR-018 — Functor map requests.** An independently declared primitive functor map
+  request MUST carry the complete source arrow, every ordered public functor parameter and
+  both already computed image endpoints; its reply is admitted at those images
+  (`api/manifest.md`). A derived map action executes its checked public-call body in the
+  common kernel, then supplies actual public arguments to the required primitives. A
+  `constructorMap`/`functorAction` expression alone is not a computed image or permission
+  for a recursive native transport handler. *Kernel consumers: T042, T061, T322.*
+- **FR-019 — Public documents without legacy forms or route heuristics.** The `api/` documents MUST state
+  only the planned protocol-3 forms; they MUST hold no legacy recipe framing, no raw-receiver permission,
   no nearest-binding or route-length rule, no admission condition that needs a computation, no
   undefined "producer receipt" and no restated catalogue mathematics. *T028.*
 - **FR-020 — Protocol peer.** The repository MUST publish a protocol peer: a kernel-side driver
@@ -246,13 +277,19 @@ both admitted; a manifest with both registrations is admitted and the selection 
   file and SDK module that a leaf author needs, with the setup command of the SDK environment.
   No published file names kernel internals, the acceptance corpus or expected answers. *T028,
   the kernel category tasks.*
-- **FR-022 — Releases.** Complete and release the common typed protocol with the first actual
-  finite Sets/Cardinals computation through the direct checked Lean client. The release locks the
-  matching lean-categories revision, generated interface, codecs and usable native binding, and is
-  published and pinned by the consumer. Exercise actual construction, cardinality, retained-value
-  continuation, empty manifest, malformed reply, process failure and close/restart, alongside the
-  contract tests for the advertised protocol facilities. No surface parser or full catalogue is
-  a prerequisite. Extend category interfaces on that contract as their actual domains demand;
+- **FR-022 — Releases.** Establish the common typed candidate with the first actual finite
+  Sets/Cardinals computation and constructor-bearing finite/pointed witness through the direct
+  checked Lean client. These initial candidate calls do not wait for a surface parser or full
+  catalogue. Preserve actual construction, cardinality, retained-value continuation, empty
+  manifest, malformed reply, process failure and close/restart, alongside every advertised
+  protocol facility. The final core release additionally requires cas-dsl T168's public-session
+  witness and baseline freeze, the independent second representation and unchanged-consumer
+  extension trials, and T017's generated public language interface/help. Feature002 T007 supplies
+  the complete generic v3 binding and T008 establishes the mixed-engine public conformance boundary;
+  T006 then publishes the tested formal/contract tuple; leaves089 T006 publishes its compatible native
+  revision; cas-dsl T172 pins and checks the complete tuple. The release locks the matching
+  lean-categories revision, generated interface, codecs and usable native binding. Extend later
+  category interfaces only after the core gate and under their exact domain dependencies;
   release incompatible changes explicitly rather than silently changing the wire grammar.
 - **FR-023 — SDK logging.** The SDK MUST log to standard error each received and sent frame (by
   request ID, `op` and status), each handler start and end, and each export, suspension, resume and
@@ -296,8 +333,36 @@ both admitted; a manifest with both registrations is admitted and the selection 
   (`api/language-interface.json`, `api/language-help.md`), including data-only and preferred-route
   interfaces, generated from the accepted catalogue and actual cas-dsl public language interface.
   Link them from `api/kernel-service.md` and `api/README.md`. No private kernel paths or acceptance
-  answers are published. The surface-language-dependent export follows the first direct-runtime
-  release; it does not gate the first real computation.
+  answers are published. This export follows the first direct-runtime candidate computation
+  and cas-dsl T168's actual public surface. It completes before feature002 T006 publishes the
+  final core contract; it does not gate the first candidate call.
+- **FR-030 — Managed-state atomicity, cancellation, stale resources and worker loss.** Each
+  request operates on managed checked state. Success atomically publishes its result, exports,
+  checked bindings and owned resource references; failure, cancellation, malformed reply or
+  interruption discards every partial result, export, binding and staged reference and leaves
+  earlier valid state and resources intact. A failed, cancelled or
+  lost request publishes no result. The protocol has no in-band cancellation message:
+  cancellation and process loss occur by kernel-side abandonment, `$cas.discard` of the
+  request's exports, or closing the leaf's input stream and reaping the process. Closing or
+  replacing a leaf retires all opaque values, exports and continuation tokens that it owned.
+  A stale, foreign or post-close reference is rejected as `unavailable` before native access,
+  and reconnecting never revives it. A failed or lost continuation retires its chain; the
+  kernel never retries, replays or substitutes a result. These guarantees cover only the
+  contract's managed state: an untrusted engine's internal or external side effects are not
+  assumed undone by cancellation, failure or process termination. *Kernel consumers: T170,
+  T173; Core feature 002 T003/T005/T007/T008.*
+- **FR-031 — Cross-engine public transfer.** A composition using more than one
+  computational engine passes actual objects, morphisms, comparisons and defining maps
+  only through declared public typed encodings, observations and admissions at their
+  dependent endpoints. No foreign scoped handle, private memory or layout, saved
+  constructor recipe or provider-specific conversion crosses. The kernel evaluates the
+  declared public composition and does not become an engine-specific translator. Both
+  native owners must actually execute admitted calls and return the retained values;
+  acceptance checks the defining-map and compatibility equations and subsequent use of
+  returned maps, not scalar-only agreement, echoed arguments, handle passing, two
+  homogeneous runs or a single-engine fallback. Core feature 002 T004/T008 and the fixed
+  C10 mixed-engine map continuation instantiate this requirement. *Core feature 002
+  T004/T008.*
 ### Key Entities
 
 - **Manifest**: backends and registrations of one leaf package, with preferred routes.
@@ -319,9 +384,16 @@ both admitted; a manifest with both registrations is admitted and the selection 
 
 - **SC-001**: Tier 1 contract tests run in under five minutes on the research container after the
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
-- **SC-002**: Every tier 1 run writes one log under `tests/logs/` and one timing record per test
-  to `tests/timing/records.jsonl`, with run, revision, environment and input. Raw logs and timing
-  files stay outside Git; use retained summaries only when they inform actual work.
+- **SC-002**: Preserve one raw log per tier1 run under `tests/logs/` and one local capture
+  per test under `tests/timing/records.jsonl`, with run, revision, environment and input.
+  These untracked diagnostics do not replace the normalized durable history required by
+  the sole [feedback specification](../000-feedback-loop/spec.md). T036 integrates the
+  shared QC T009 selected-core recorder/publication release at the actual local callers
+  before the first actual preparation or check, covering
+  setup/build/fixture/construction/nested work and ordinary publication
+  from day one; T003 reuses that integration for the full protocol harness. T035 retains
+  full-profile followthrough under that same specification;
+  no full-profile completion is required by feature002's core release.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no

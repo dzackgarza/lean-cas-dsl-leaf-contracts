@@ -8,6 +8,14 @@ shared codecs, dispatch and handle/lifetime support. Each policy below has a sta
 identifier, a class of contribution, a defective contribution and its replacement. A new lesson
 gets the next free identifier in its category. Identifiers are never reused.
 
+Specification ownership is cross-repository: lean-categories owns mathematical
+definitions and checked comparisons; cas-dsl owns the common architecture,
+kernel and independent acceptance; this repository owns the exact typed
+contract, wire grammar, codecs and lifetime/failure behavior. Generated
+interfaces project accepted formal declarations; they do not define or narrow
+mathematics. A concrete protocol version is release data fixed by the active
+feature and approved plan.
+
 ## Protocol (PRO)
 
 **PRO001 — One protocol, no legacy form (RC8).** Defective: a document keeps a "legacy recipe
@@ -48,13 +56,49 @@ leaf computes.
 directly, or replaces the framed connection with an in-memory stub. Replacement: the test starts
 the leaf process and the protocol peer and exchanges length-framed JSON over their pipes.
 
-**TST002 — Measure actual work (RC17, RC18).** Defective: logging and timing
-records become prerequisites to mathematical or contract delivery. Replacement:
-keep useful raw logs outside Git and compact evidence-backed measurements of
-actual costs.
+**TST002 — Measure actual work (RC17, RC18).** Defective: ignored parent timers
+are treated as durable history, or constituent measurements are deferred until
+a performance issue. Replacement: follow the sole
+[feedback specification](specs/000-feedback-loop/spec.md), consuming the shared
+selected-core recorder/publication route before the first actual checks. Keep
+raw transport logs separate, publish observed normalized history through the
+normal workflow, and use actual costs to repair slow feedback without a new
+runtime target or local recorder.
 
 ## Documents (DOC)
 
 **DOC001 — State the present rule (RC1).** Defective: a document explains how an earlier form
 came to be replaced. Replacement: the document states the present rule; git history keeps the
 earlier form.
+
+## Constructor composition (CMP)
+
+**CMP001 — Source APIs produce target inputs.** A public target constructor
+consumes outputs of the declared source's public APIs at their exact types.
+For every claimed domain, each used source operation is guaranteed there.
+An adapter never recovers missing structure from class ancestry, stored
+initialization arguments, a residual descriptor package or private provenance.
+Bind the ordinary API composition under [feature 002](specs/002-core-functorial-transport/spec.md).
+
+**CMP002 — Core before category expansion.** Complete the core boundary and
+native witness with cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before
+prioritizing substantive downstream mathematics. Assign the named local
+tasks to a separate contract implementer; mathematical and native work is
+implemented by separate workers at their receiving repositories.
+
+**CMP003 — Project accepted declarations; invent no mathematics.** Defective:
+a wire schema, version label, codec or generated JSON file defines, narrows,
+strengthens or reinterprets a mathematical operation, or a hand-maintained
+port table competes with accepted formal publication. Replacement: derive the
+typed interface, primitive addresses and dependent signatures from the accepted
+formal declarations and publication/admission relation; report missing
+mathematical definitions and comparisons to lean-categories before generation.
+
+**CMP004 — Managed state is atomic; external effects are not rolled back.**
+Defective: a failed, cancelled or worker-lost request publishes a partial
+result, export or binding, revives a stale reference, or promises to undo an
+untrusted engine's internal or external side effects. Replacement: follow
+FR-030 of [feature 001](specs/001-released-contract-v2/spec.md), publish
+managed state atomically, retire resources with their owning connection, reject
+stale/foreign references, never replay lost work, and state only the managed
+protocol guarantee.

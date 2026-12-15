@@ -1,10 +1,34 @@
 # The typed leaf contract of cas-dsl
 
+## Core-first work order
+
+[Core transport feature 002](specs/002-core-functorial-transport/spec.md) and its
+[tasks](specs/002-core-functorial-transport/tasks.md) supply the first mandatory
+boundary milestone. Establish constructor-bearing public-API composition with
+the native finite witnesses and generic kernel before substantive category
+expansion. Cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) is the release gate
+for that expansion. The original released-contract feature
+(`001-released-contract-v2`) retains task ownership;
+feature 002 identifies its exact finite clauses and the coordinated migration
+to sole `cas-computation/3`. This is required implementation, not a claim that
+the current binding already negotiates that protocol.
+
+A functor uses only the public operations guaranteed on its declared source
+domain to produce the inputs of public target constructors. The contract
+carries those actual typed arguments and results. It supplies no inheritance,
+ancestral payload, retained initialization recipe or residual transport packet.
+Scoped handles manage native resources; they are not mathematical transport.
+
 This repository owns the published, language-neutral computational interface
 between the [cas-dsl Lean kernel](https://github.com/dzackgarza/cas-dsl) and
 independent category implementations. The [constitution](.specify/memory/constitution.md)
-and the [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md)
-govern this architecture.
+states the common programme boundaries and this contract owner's local durable
+rules. lean-categories owns all mathematics; cas-dsl owns generic selection,
+checked execution and independent acceptance; this repository owns only the
+typed invocation, data, failure and lifetime protocol. Its generated interfaces
+are faithful projections of accepted formal declarations, and its concrete
+protocol version and wire grammar belong to the active feature and approved plan,
+not to the constitution.
 
 A leaf implements a category or parameterized category family. An operation
 registration is a computational port of that interface. One backend executable

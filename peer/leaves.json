@@ -11,7 +11,7 @@
   ],
   "registrations": [
     {
-      "operation": "meth.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "scenario-peer",
       "preferredRoutes": [],
@@ -19,7 +19,7 @@
         "kind": "atom",
         "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     }
   ]
 }
