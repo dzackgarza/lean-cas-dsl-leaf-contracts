@@ -192,6 +192,7 @@ specs/001-released-contract-v2/
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/protocol-2.md
+├── initial-form-demand.dot
 ├── checklists/requirements.md
 └── tasks.md
 ```
@@ -230,6 +231,50 @@ leaves089 T001–T003, and T008 establishes the mixed-engine C10 boundary. That
 feature's T006 publication never waits for these broader domains. Each completed child
 publishes its compatible revision under T020's existing release policy;
 T021/T020 aggregate closure does not block an independently complete form.
+
+### Consumer-specific initial demand source
+
+[initial-form-demand.dot](initial-form-demand.dot) is the machine-readable prerequisite
+relation for the initial finite workload. Its selected consumer is the one joint
+T019/002 T006 release. An edge points from a prerequisite to its dependent. It adds
+no scheduler or completion state: the ordinary task checkboxes and real results at the
+named compatible tuple still decide completion. The accepted
+[cas-dsl core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/3330c8ff58dbdf2e736c4fc6a6d47bdd254c6ba2/specs/001-categorical-research-language/core-dependencies.dot)
+remains the authority for the external core prerequisites it references.
+
+Producer edges carry `relation="layout"`, `binding`, `native` or `conformance`.
+Contract and native producers are whole existing assignments. A bounded finite clause is
+evidence granularity, not an independently executable task fragment. Form-to-consumer
+edges additionally carry `demand_layers`: T015 requires `layout,binding`; T018 requires
+`layout,binding,native`; the joint release requires all four layers for each initial
+clause. Missing evidence selects the whole named producer at its own ordinary guards.
+Completed evidence admits the dependent instead of reselecting its producer.
+
+Every task/producer node names its `repository`, `feature`, `task_ids`,
+`assignment_granularity`, `authority_state`, `source_revision` and `source_locator`.
+The joint release additionally uses qualified task IDs. A missing
+`authority_state` is an admission refusal with its own `authority_source`, never an empty
+value resolved by implication. No issue is inferred for feature 002 or native089.
+
+Every form-clause node names its existing `fr025_item`, `obligation_owner`,
+`remaining_full_form_owner`, `clause`, `domain`, `formal_layout`, `layout_validator`,
+`scope_owner_validator`, `tuple_formal`, `tuple_contract`, `tuple_native`, all four
+producer identifiers, all four evidence predicates and `evidence_record`. The initial
+clauses are exactly item 7 (finite product apex/legs/mediator), item 8 (global-point
+arrows) and item 9 (selected intermediate objects of finite composition). Each must
+show its layout predicate, generic binding predicate and applicable accepted and
+malformed frame predicates on one compatible tuple. The current initial clauses do not
+close T031/T032/T033, T021 or issue #14; T020 and all other T023–T034 obligations remain.
+
+Parse the graph with `dot -Tcanon ... -o /dev/null`, check it with `acyclic -n`, and use
+native `gvpr` traversal for prerequisite and attribute inspection. Later dependent
+admission must read actual layout and accepted/malformed results at that same tuple,
+but only for the selected consumer's declared `demand_layers`. T018's native revision
+comes from the native089 producer qualification record, not contract002 T002/T003.
+Contract-conformance records bind only the joint release, whose final identity uses the
+T018 fresh-checkout qualification record. T015 never requires that later qualification
+or any native/conformance record. Accepting this planning source neither executes a
+producer nor supplies its result.
 
 ## Shared feedback owner
 
