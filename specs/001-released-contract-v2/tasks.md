@@ -534,7 +534,8 @@ Implement the named case by replaying one actual generated primitive request and
 
 - [ ] T013 [US1] Public documents (FR-017, FR-018, FR-019; D3, D7–D11). Delete the legacy recipe
   framing, the raw-receiver permission and the three legacy wire forms; add `exports` to every
-  example reply; delete the nearest-binding rule and link C6 and FR-004; remove the greatest
+  example reply; delete the nearest-binding rule and link the kernel selection rule that CAT002
+  cites and FR-004; remove the greatest
   common divisor condition from the scalar-literal admission rule; replace "producer receipt" by
   the kernel's retained occurrence of the executed action; replace restated catalogue mathematics
   by links to generated rows; state FR-017 and FR-018 with one example each. Write the test that

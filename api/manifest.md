@@ -57,7 +57,7 @@ For example, the intended finite cardinality action on the registered Fin family
 | Preferred route | `receiver` | String | Yes | Registered category id of the object the name is read on. |
 | Preferred route | `route` | Nonempty array of strings | Yes | Ordered structural edge labels from `receiver` to the category that owns the selected binding. |
 
-A preferred route (constitution C6) is registration data, not a mathematical
+A preferred route (constitution RC6) is registration data, not a mathematical
 claim. When the name has several surviving bindings on an object of `receiver`
 that agree by no definitional equality or accepted comparison cell, it names the
 binding reached along `route`, and the reading records it. Each preference has a

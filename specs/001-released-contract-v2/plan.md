@@ -48,7 +48,7 @@ revision.
 | RC2 | FR-014 and FR-016 publish the category as the unit; registrations stay ports. |
 | RC3 | Generated files come from `just export-api`; FR-015 changes the exporter, not the JSON; FR-025 generates each value form from accepted declarations and the protocol grammar. |
 | RC4 | FR-009, FR-010 give the no-implementation answer in both services by which a leaf asks. |
-| RC5, RC6 | FR-004 keeps equal standing and the C6 preferred route; no priority field. |
+| RC5, RC6 | FR-004 keeps equal standing and the declared preferred route; no priority field. |
 | RC7 | FR-011 fixes seven strata; FR-012 makes `unknown` the `none` value of a decision reply, an outcome of its own. |
 | RC8 | Disagreements D1–D3 remove the v1 and legacy forms. |
 | RC9 | FR-021 and SC-003 check the public-only path. |
@@ -148,7 +148,7 @@ and execution contract govern the fixes; historical task references identify pro
 | D5 | A deferred child with no implementation is a "Computational gap" without a named parent outcome (`api/kernel-service.md:222`) | The parent gets `noImplementation` naming the child operation (runtime §6; kernel T022) | State the rule in `api/kernel-service.md` | T009 |
 | D6 | No `noImplementation` slot; the SDK sends only proxies to a resumed generator (`cas_session.py` at `a0417b0`) | Reserved slot `{"ctor":"noImplementation","args":["<op>","<input>"]}`; a leaf reply containing it is malformed (runtime §6; kernel T023) | Add `NoImplementation`, the reserved-constructor check and the decoder case | T010 |
 | D7 | The example reply of `api/kernel-service.md` on `main` lacks `exports` | A reply has exactly `request_id`, `status`, `value`, `exports` (runtime §4.2) | Add `exports` to every example | T013 |
-| D8 | A nearest-binding rule for inherited operations (`api/wire-examples.md:880-881`) | No route by owner or route length; C6 agreement or preferred route (kernel C6) | Delete the rule; link C6 and FR-004 | T013 |
+| D8 | A nearest-binding rule for inherited operations (`api/wire-examples.md:880-881`) | No route by owner or route length; C6 agreement or preferred route (kernel C6) | Delete the rule; link the kernel selection rule that CAT002 cites and FR-004 | T013 |
 | D9 | A scalar-literal validator whose conditions include a greatest common divisor (`api/wire-examples.md:807-811`) | The kernel computes nothing (kernel C22) | Admission checks layout, scope and owner; the condition is removed from the wire rule | T013 |
 | D10 | An undefined "producer receipt" that establishes execution (`api/kernel-service.md:110-111`; `api/wire-examples.md:1388`) | Receipts are kernel-internal records (runtime §2) | Replace by "the kernel's retained occurrence of the executed action" | T013 |
 | D11 | Restated catalogue mathematics pinned to two lean-categories revisions (`api/wire-examples.md:949`, `:1007`) | The interface is generated (kernel C23) | Replace with links to generated rows | T013 |
