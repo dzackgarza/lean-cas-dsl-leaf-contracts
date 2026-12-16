@@ -43,7 +43,10 @@ to the exporter, a regeneration with `just export-api`, and a link to the genera
 
 **CAT002 — No route rule in the contract (RC5, RC6).** Defective: a document says that an
 inherited operation uses the nearest binding, or the shortest route. Replacement: selection is
-the kernel's (C6 agreement or a declared preferred route); the document links that rule.
+the kernel's: stop at the first binding on each structural path, then require agreement of the
+complete surviving family or a declared designation ([kernel constitution III](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md#iii-composition-preserves-selected-mathematical-data);
+[kernel plan](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan.md#constructor-and-evaluation-rule)).
+The document links that rule.
 
 **CAT003 — No computation in validation (RC4).** Defective: an admission rule for a literal
 requires the contract or the kernel to compute a greatest common divisor. Replacement:
