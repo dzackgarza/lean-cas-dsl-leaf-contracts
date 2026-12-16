@@ -6,6 +6,7 @@
 supplies the mathematical APIs and derivations; [cas-dsl](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate)
 supplies generic interpretation and independent acceptance; [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/089-core-transport-witnesses/spec.md)
 supplies native computations.
+Authority: [#16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
 
 ## User Scenarios & Testing
 
