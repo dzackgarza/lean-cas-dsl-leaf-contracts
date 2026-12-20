@@ -1,6 +1,6 @@
 # Tasks for [Core contract, protocol 3 migration](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/1)
 
-This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the tasks of this repository that precede it: the tasks that its description names as inputs or as earlier work, and the tasks that precede it through a task of another repository in the [checked core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/a733e94c91436a0536306de3338f32952aab20d6/specs/001-categorical-research-language/core-dependencies.dot). Prerequisites at other repositories stay in the description and in that graph. Run `speckit-flow assign dzackgarza/lean-cas-dsl-leaf-contracts` in this checkout: it gives the first ready unit and its start command.
+This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the tasks of this repository that precede it: the tasks that its description names as inputs or as earlier work, and the tasks that precede it through a task of another repository in the [checked core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/a733e94c91436a0536306de3338f32952aab20d6/specs/001-categorical-research-language/core-dependencies.dot). Prerequisites at other repositories stay in the description and in that graph, except the two providers routed by the local routing tasks below: T037 routes [ai feature000 T004](https://github.com/dzackgarza/ai/issues/84) and T038 routes [ai-review-ci feature000 T009](https://github.com/dzackgarza/ai-review-ci/issues/573); each routing task is listed by its bare local ID in the prerequisites of the task that consumes its delivered result. Run `speckit-flow assign dzackgarza/lean-cas-dsl-leaf-contracts` in this checkout: it gives the first ready unit and its start command.
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md), [contracts/protocol-2.md](contracts/protocol-2.md),
@@ -75,7 +75,7 @@ Paths: justfile, tests/conftest.py, .github/workflows/ci.yml, tests/contract/tes
 
 - [ ] T036 id = "T036"
     order = 0
-    prerequisites = ["T022"]
+    prerequisites = ["T022","T037","T038"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
@@ -796,6 +796,37 @@ Implement the named focused case using the released shared interface and current
     goals = []
     description = "Adopt the complete shared timing recorder and publication route in the existing contract feedback owners. **After:** local T003's real protocol harness, [ai feature000 T001–T003](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md) and [ai-review-ci feature000 T001–T012](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md). Separate ai and ai-review-ci implementers publish the complete shared contract, recorder/reader, native-profile coverage and fresh-checkout handoff there. Consume their exact released revisions through the existing `justfile`, `tests/conftest.py`, hook and CI boundaries. Retain T003's real process/frame tests, raw diagnostic captures, selectors and native outcomes. Record all actual exercised tests, setup, builds, fixtures, constructions and nested computations, including Lean/Lake and Python work, through the same public recorder. Private preparation remains outside focused/hook checks. **Files**: `justfile`, `tests/conftest.py`, `.github/workflows/ci.yml`, `records/timing/`, `specs/000-feedback-loop/spec.md`, `specs/001-released-contract-v2/spec.md`, `specs/001-released-contract-v2/quickstart.md`, `README.md`. **Full milestone:** run the actual existing focused, protocol, hook and CI paths on their intended inputs; include a failed/interrupted run and a real nested setup/build/construction run, without replacing a native runner or changing its outcome. **Acceptance:** each event retains run/parent/child identity, source revision and dirty input, environment/tool versions, operation/input, duration and result. Publish normalized history in `records/timing/` through the ordinary authorized workflow at a declared evidence cut; a fresh checkout can compare the complete recorded runs without ignored local files or expired artifacts. Preserve later publication-hook observations as durable pending records and never rerun measurements merely to publish them. Raw transport logs and local capture files remain separate and untracked. No recorder commits or pushes autonomously. **Consumer:** cas-dsl feature001 T056's full delivery integration; its separate implementer consumes this published contract/AI/QC revision tuple. Completion requires the whole shared history acceptance, not only a parent timer or the original pytest JSONL."
     acceptance = "The complete requirement in the description."
+
+### Unit 37: T037
+
+Paths: (none in this repository)
+
+**Acceptance**: [ai feature000 T004](https://github.com/dzackgarza/ai/issues/84), the native Git checkpoint that publishes the finalized timing records of a repository with `speckit.nativeGit`, is delivered on dzackgarza/ai main, and its revision is this task's evidence.
+
+- [ ] T037 id = "T037"
+    order = 36
+    prerequisites = []
+    requirements = []
+    evidence = {"pending":"Published ai feature000 T004 revision on dzackgarza/ai main."}
+    goals = []
+    description = "Route [ai feature000 T004](https://github.com/dzackgarza/ai/issues/84), the native Git checkpoint that publishes the finalized timing records of a repository with `speckit.nativeGit`, to its implementer. T036 consumes it before its first selected-core feedback invocation can record and publish. Accepted on the delivered result: ai T004 is delivered on dzackgarza/ai main, and that revision is this task's evidence."
+    acceptance = "The complete requirement in the description."
+
+### Unit 38: T038
+
+Paths: (none in this repository)
+
+**Acceptance**: [ai-review-ci feature000 T009](https://github.com/dzackgarza/ai-review-ci/issues/573), the released shared publication and current-core recorder tuple, is delivered on dzackgarza/ai-review-ci main, and its revision is this task's evidence.
+
+- [ ] T038 id = "T038"
+    order = 37
+    prerequisites = []
+    requirements = []
+    evidence = {"pending":"Published ai-review-ci feature000 T009 revision on dzackgarza/ai-review-ci main."}
+    goals = []
+    description = "Route [ai-review-ci feature000 T009](https://github.com/dzackgarza/ai-review-ci/issues/573), the released shared publication and current-core recorder tuple, to its implementer. T036 consumes its published compatible command/native-event, reader and durable-publication interface before its first selected-core feedback invocation. Accepted on the delivered result: QC T009 is delivered on dzackgarza/ai-review-ci main, and that revision is this task's evidence."
+    acceptance = "The complete requirement in the description."
+
 <!-- itree-task-document:v1:end -->
 
 ## Dependencies and consumers
