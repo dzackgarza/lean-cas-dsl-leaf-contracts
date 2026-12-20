@@ -161,7 +161,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   malformed. An empty `preferredRoutes` array declares no preference. Each preferred route has
   `name`, `receiver` and a nonempty `route` of structural edge labels; a route that is not a
   surviving route rejects the registration; conflicting admitted
-  prefers them (constitution RC6). The parser reports structural/wire failures as `malformed`;
+  preferences are not ranked (constitution RC6). The parser reports structural/wire failures as `malformed`;
   a well-formed manifest rejected by semantic admission reports `invalid`, names the invalid
   registration with its `registrations[index]: ` diagnostic, and is admitted all or none: no
   registration of the manifest is admitted (issue #1). *T017, T028.*
