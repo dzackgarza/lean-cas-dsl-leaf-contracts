@@ -801,6 +801,8 @@ Implement the named focused case using the released shared interface and current
 
 Paths: (none in this repository)
 
+**Focused working-step check:** `rev=$(gh api repos/dzackgarza/ai/commits/main --jq .sha); gh api "repos/dzackgarza/ai/contents/specs/000-feedback-loop/tasks.md?ref=$rev" --jq .content | base64 -d | grep -F -- '- [x] T004 id = "T004"'` — prints the delivered ai feature000 T004 record at dzackgarza/ai `main`; record `rev` as this task's evidence.
+
 **Acceptance**: [ai feature000 T004](https://github.com/dzackgarza/ai/issues/84), the native Git checkpoint that publishes the finalized timing records of a repository with `speckit.nativeGit`, is delivered on dzackgarza/ai main, and its revision is this task's evidence.
 
 - [ ] T037 id = "T037"
@@ -815,6 +817,8 @@ Paths: (none in this repository)
 ### Unit 38: T038
 
 Paths: (none in this repository)
+
+**Focused working-step check:** `rev=$(gh api repos/dzackgarza/ai-review-ci/commits/main --jq .sha); gh api "repos/dzackgarza/ai-review-ci/contents/specs/000-feedback-loop/tasks.md?ref=$rev" --jq .content | base64 -d | grep -F -- '- [x] T009 id = "T009"'` — prints the delivered ai-review-ci feature000 T009 record at dzackgarza/ai-review-ci `main`; record `rev` as this task's evidence.
 
 **Acceptance**: [ai-review-ci feature000 T009](https://github.com/dzackgarza/ai-review-ci/issues/573), the released shared publication and current-core recorder tuple, is delivered on dzackgarza/ai-review-ci main, and its revision is this task's evidence.
 
