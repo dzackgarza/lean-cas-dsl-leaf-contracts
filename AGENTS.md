@@ -22,6 +22,10 @@ Read this repository's [constitution](.specify/memory/constitution.md) and the
 They govern every feature and implementation plan. INTENT.md is historical
 source material, not a competing specification.
 
+## Owner requirements
+
+The [register of owner requirements](https://github.com/dzackgarza/cas-dsl/blob/main/docs/owner-requirements.md) in cas-dsl states what the project owner requires of this repository and of the other three cas-dsl repositories. Read it before you plan, specify or review work here. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected.
+
 ## Purpose
 
 This repository publishes the language-neutral typed boundary between the
