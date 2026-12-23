@@ -8,13 +8,14 @@ the untracked `python/cas_interfaces.py`); lean-cas-dsl `main` and its feature
 
 ## R1. Where the work lands
 
-**Decision**: tasks T003–T018 and T021 commit on `integration/kernel-v1-20261106` (Lean `v4.33.0`); T019
-releases `v2.0.0` there at kernel F; T020 merges into `main` with the kernel port of #90 and
-releases `v2.0.1` from `main`.
-**Source**: kernel `AGENTS.md`, "Source location"; kernel T352 (the #90 port) and T105.
-**Reason**: the consuming kernel tasks run on the kernel branch, which builds on Lean `v4.33.0`
-and requires this package through Lake. A `main` revision on the research-image toolchain does
-not build there.
+**Decision**: after publishing the inherited integration implementation, merge its history into
+the existing `main` checkout and implement T003–T018 and T021 there at the consuming kernel's
+Lean `v4.33.0` tuple. T019 releases `v2.0.0` at kernel F. T022 and the kernel port of #90 remain
+required before T020 releases `v2.0.1` from `main`.
+**Source**: user's 2026-11-28 main-workflow continuation; kernel T352 and T105; constitution RC10.
+**Reason**: the kernel now continues on `main` while retaining its compatible development tuple.
+Preserving and merging history avoids reapplying the inherited implementation. The published
+research-image acceptance is unchanged and remains a separate delivery obligation.
 
 ## R2. One protocol
 
@@ -125,7 +126,7 @@ kernel engineers use it for kernel T017–T023 and T027. Scenario values are opa
 
 ## R13. Release
 
-**Decision**: `v2.0.0` is the integration-branch commit of T019 after its regeneration;
+**Decision**: `v2.0.0` is the active `main` commit of T019 after its regeneration;
 `pyproject.toml` version `2.0.0`. `v2.0.1` is the `main` commit of T020; it changes pins and
 generated provenance, not the protocol.
 **Source**: constitution RC10 (a release is cut on the branch whose toolchain its consumer
@@ -195,4 +196,3 @@ the manifest of `521bc14` names `5d0d3c0c77`, not the head); commits `521bc14` a
 manifest follows the lean-categories lock); kernel issue #90 (the Lean repositories of the
 programme follow the one Mathlib of the image; a checkout whose pin disagrees fails the image's
 check).
-

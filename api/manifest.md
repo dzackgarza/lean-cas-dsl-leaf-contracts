@@ -4,8 +4,10 @@ A leaf package contains `leaves.json` at its root. This document is the complete
 JSON interface read by `CasContract.Registration`; no kernel source is needed to
 declare or launch a backend.
 
-The [JSON Schema](manifest.schema.json) describes the same field types for editor
-validation. Catalogue admission is the separate semantic check described below.
+The [JSON Schema](manifest.schema.json) describes the exact fields and their types
+for editor validation. The contract parser also checks backend-name uniqueness
+and registration references across the complete document. Catalogue admission
+is the separate semantic check described below.
 For example:
 
 ```json
@@ -21,7 +23,10 @@ For example:
     {
       "operation": "meth.cardinality",
       "input": "obj.sets.fin",
-      "backend": "example-engine"
+      "backend": "example-engine",
+      "preferredRoutes": [],
+      "category": {"kind": "atom", "id": "cat.sets"},
+      "version": 0
     }
   ]
 }
@@ -31,25 +36,55 @@ For example:
 
 | Location | Field | JSON type | Required | Meaning |
 | --- | --- | --- | --- | --- |
-| Root | `backends` | Array of backend objects | No; defaults to `[]` | Programs available to this leaf package. |
-| Root | `registrations` | Array of registration objects | No; defaults to `[]` | Computational registrations to be checked against the public catalogue. |
+| Root | `backends` | Array of backend objects | Yes | Programs available to this leaf package. |
+| Root | `registrations` | Array of registration objects | Yes | Computational registrations to be checked against the public catalogue. |
 | Backend | `name` | String | Yes | Local backend identity referenced by registrations. Use a distinct name for each program. |
 | Backend | `command` | String | Yes | Executable to start. An executable name is found through the process environment; an explicit path may also be supplied. |
-| Backend | `args` | Array of strings | No; defaults to `[]` | Ordered arguments passed verbatim to the executable. |
+| Backend | `args` | Array of strings | Yes | Ordered arguments passed verbatim to the executable; use `[]` for no arguments. |
 | Registration | `operation` | String | Yes | Exact public operation or derived callable-port address. |
 | Registration | `input` | String | Yes | Exact public input-form address accepted by that operation. |
 | Registration | `backend` | String | Yes | `name` of a backend in this same manifest. |
+| Registration | `preferredRoutes` | Array of preferred-route objects | Yes | Declared preferred routes of this registration; use `[]` for no preference. |
+| Registration | `category` | Structural category expression | Yes | Exact published interface template, including actual constructor and family arguments. |
+| Registration | `version` | Nonnegative integer | Yes | Published supported domain of that interface; not a priority. |
+| Preferred route | `name` | String | Yes | Surface name of a registered family, read on an object of `receiver`. |
+| Preferred route | `receiver` | String | Yes | Registered category id of the object the name is read on. |
+| Preferred route | `route` | Nonempty array of strings | Yes | Ordered structural edge labels from `receiver` to the category that owns the selected binding. |
 
-Only these fields carry meaning. Additional fields are ignored, including fields
-named `priority`, `capabilities`, `result`, `timeout`, `cwd` or `env`. They cannot
-change admission, select mathematical structure, alter a result representation,
-or override another registration. A missing optional array differs from `null`:
-`null` is not an array and is malformed. Numeric command arguments must be written
-as strings. Missing required fields and fields of the wrong JSON type are malformed.
+A preferred route (constitution C6) is registration data, not a mathematical
+claim. When the name has several surviving bindings on an object of `receiver`
+that agree by no definitional equality or accepted comparison cell, it names the
+binding reached along `route`, and the reading records it. Each preference has a
+nonempty route; an empty `route` is malformed. An empty `preferredRoutes` array
+declares no preference. A preference asserts no agreement between the bindings.
+The route must be one of the surviving routes, or
+the registration is rejected. It applies while its registration is admitted;
+two admitted preferences with the same `name` and `receiver` and different
+routes are not ranked, and the reading stays ambiguous.
 
-The manifest parser reads these fields; admission then checks that each operation
-and form exists, that the operation accepts the form, and that the named backend
-is declared. The generated [declared API reference](README.md) publishes those
+The category field encodes the actual formal CategoryExpr, using the closed
+[structural grammar](../specs/001-released-contract-v2/data-model.md#structural-category-interface-identity).
+The parser decodes that grammar into the catalogue type. It does not decide
+which identifiers or parameter sorts are admitted; semantic admission checks
+the actual catalogue and exact category/version/operation/input combination.
+An expression printed with Lean reprStr is not a category identity.
+
+Every field in the table is required. Arrays have no implicit default: supply
+`[]` where an empty array is permitted. Unknown fields are malformed at the root
+and in each backend, registration and preferred-route object, including fields
+named `priority`, `result`, `timeout`, `cwd` or `env`. Missing fields, `null`
+in place of an array, and fields of the wrong JSON type are malformed. Numeric
+command arguments must be written as strings.
+
+Backend names must be unique within the manifest, and each registration's
+`backend` must name a declared backend. Duplicate names and undeclared references
+are malformed. Parsing and admission are all-or-none: an invalid later
+registration rejects the complete manifest and admits none of its earlier
+registrations. A diagnostic names the invalid field or indexed row.
+
+The manifest parser checks the complete structure and backend references;
+catalogue admission then checks that each operation and form exists and that
+the operation accepts the form. The generated [declared API reference](README.md) publishes those
 addresses. A syntactically valid registration may therefore still be rejected.
 An unrecognized address does not create a new operation or form.
 
@@ -79,11 +114,18 @@ The optional `CAS_SAGE_PYTHON` and `CAS_GAP_PYTHON` selectors identify engine Py
 interpreters where configured by the host; the backend must explicitly use them
 if it launches an engine subprocess. They do not expand inside manifest strings.
 
-The process first writes the length-framed `ready` announcement described in
-[CasContract/Port.lean](../CasContract/Port.lean). It then reads requests and writes
-replies on the same live standard-input/standard-output connection. Standard
+The process first writes the exact protocol-2 `ready` announcement, then
+acknowledges the kernel's `hello` with the same `cas-computation/2` contract
+before computation starts. The [connection grammar](python-sdk.md#connection)
+fixes the required fields, feature set and optional routine-observation
+negotiation. An incompatible protocol or missing required feature is
+`unavailable` with `incompatible_protocol`; an unknown, missing or type-invalid
+control field is `malformed`. Either failure prevents any computation request.
+The [Python SDK](python-sdk.md) supplies this handshake and its declared runtime
+dependencies. The process then reads requests and writes replies on the same live
+standard-input/standard-output connection. Standard
 output contains protocol frames only; diagnostics can go to standard error.
-Announcement capabilities do not add registrations. A program is started when
+A program is started when
 an admitted registration first needs it, and its connection may own opaque data
 that later requests reuse.
 
@@ -103,7 +145,10 @@ A frozen independent consumer is an interoperability diagnostic, not a restricti
 on leaf internals. Native adaptations or shared code cannot stand in for a required
 generic kernel construction/operation service.
 
-One backend may implement many registrations. The `op` of each request is the
+One backend may implement many registrations. Each ordinary request contains
+exactly `protocol`, `request_id`, `op`, `input`, `args` and `scope_id`.
+`protocol` is `2`; request IDs are nonnegative integers that strictly increase
+on the connection. The `op` of each request is the
 exact admitted operation address, while `args` retains that operation's complete
 public input representation. The request does not contain the manifest's backend
 name or a second replacement operation name. See [wire examples](wire-examples.md)
@@ -187,6 +232,24 @@ both actual endpoints. An inverse direction is available only for a cell declare
 invertible. This registration does not cover another cell or turn a comparison
 into an identity based on shared carriers. See the exported `cells` inventory and
 [natural cell component protocol](wire-examples.md#natural-cell-components).
+
+A limit's raw operation and native universal-data family are distinct. The actual
+`LimitCone.isLimit` or `ColimitCocone.isColimit` field yields
+`<limit id>#isLimit` or `<colimit id>#isColimit`; its complete input appends
+`#input`. The full native role and actual earlier cone are required by the
+[universal-data protocol](wire-examples.md#native-universal-data). A realization
+profile targeting that limit may admit its raw operation and those exact native
+universal fields; it does not admit arbitrary suffixes such as `#leg`, `#apex`
+or `#map`.
+
+An accepted creates-limits lift publishes its complete `LiftsToLimit` computation
+only under its registered lift id, with complete input `<lift id>#input`. Its
+native fields are part of that complete result interface, not independently
+registered creation-subfield operations. The exact target presentation, original
+evidence, accepted comparison, actual target cone/universal data and source owner
+remain in its complete input context. A profile targeting this creation lift
+admits that exact root operation. Use the generated `lifts[].creation` signatures
+and the [complete creation protocol](wire-examples.md#complete-creation-families).
 
 Exact-form and category-wide registrations have equal standing. If both are
 applicable to one invocation, that invocation is ambiguous; manifest order and

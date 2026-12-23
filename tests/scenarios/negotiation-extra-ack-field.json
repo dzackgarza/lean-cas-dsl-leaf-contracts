@@ -1,0 +1,14 @@
+{
+  "negotiation": {
+    "stratum": "malformed",
+    "contains": "proof"
+  },
+  "ack": {
+    "op": "hello",
+    "protocol": 2,
+    "contract": "cas-computation/2",
+    "status": "ok",
+    "proof": "claimed"
+  },
+  "steps": []
+}

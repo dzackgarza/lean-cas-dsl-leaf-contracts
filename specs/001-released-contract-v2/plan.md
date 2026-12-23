@@ -7,20 +7,21 @@
 ## Summary
 
 Release `cas-computation/2` with its SDK and a generated category-indexed interface. The
-protocol-2 material exists on `integration/kernel-v1-20261106` (revision `a0417b0`) and in an
-unpublished local worktree. This plan publishes it, completes every frame and rule that the
+protocol-2 material was preserved and published on `integration/kernel-v1-20261106`
+(`db5fd5d`, descending from `a0417b0`). This plan merges that history into `main`, completes every frame and rule that the
 kernel tasks consume, adds the generated category view with structural flags, removes legacy
 and route rules from the public documents, adds contract tests with a real leaf process and a
-real protocol peer, releases `v2.0.0` at kernel F, and merges the result into `main` as
-`v2.0.1` at kernel T105.
+real protocol peer, releases `v2.0.0` at kernel F, and ports the result for the research-image
+delivery release `v2.0.1` at kernel T105.
 
 ## Technical Context
 
 **Language/Version**: Lean 4 (`CasContract`, `peer/Driver.lean`); Python 3.12 or later (SDK).
-**Toolchain pins**: the integration branch builds on Lean `v4.33.0` and the Mathlib of the
-kernel branch; `main` builds on the toolchain of the research image (`lean-toolchain` at
-`ef3771d`: `leanprover/lean4:v4.36.0-rc2`, lean-categories main lock), and follows the image
-(FR-026).
+**Toolchain pins**: current implementation on `main` uses the consuming kernel's compatible
+Lean `v4.33.0`, lean-categories `8c35703b104aca1700b9fb40d1af4164ca31a55d` and Mathlib
+`db584cd6d46c92f209a44c0f1c829460d327499d`. T022 retains the required move to the toolchain
+and Mathlib recorded by the research image; its full build and `import Mathlib` acceptance
+remain required before delivery (FR-026).
 **Primary Dependencies**: lean-categories (catalogue rows read by the exporter); `pydantic`
 (SDK frame models, locked in `uv.lock`); `pytest` (contract tests, dev dependency).
 **Storage**: committed files only: generated `api/*.json`, `tests/logs/`, `tests/timing/`.
@@ -56,21 +57,17 @@ Gate result: pass. No violation needs a justification.
 
 ## Source location
 
-The kernel branch `integration/kernel-v1-20261106` of lean-cas-dsl builds on Lean `v4.33.0` and
-locks this repository at `a0417b0` of the branch of the same name. The kernel tasks that consume
-this feature (T017–T023, T027, T028, T042, T061, T100, T101, T113, T302, T322) run on that kernel branch before its port
-to the research image (kernel issue #90, completed at kernel T352). Source: kernel `AGENTS.md`,
-"Source location"; kernel `tasks.md`, T105.
+The user's 2026-11-28 workstream continuation directs both kernel and required contract
+implementation onto their existing `main` checkouts, preserving the existing compatible tuple
+and history. T001 publishes the inherited integration implementation. T002 merges that history
+into authoritative `main` without creating a branch or replaying the work; the newer governing
+documents remain in place. Tasks T003–T018 and T021 then land on `main` and the kernel pins
+the published revisions it consumes.
 
-Decision: the contract work of tasks T003–T018 and T021 is committed on
-`integration/kernel-v1-20261106` of this repository, which the kernel branch consumes. The
-governing documents (constitution, `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `specs/`) are
-the same on both branches; an edit to one is committed on both. Task T019 releases `v2.0.0` on
-that branch at kernel F, after kernel T100 and T101, as the release of the publication of kernel
-T028, for the leaf work of the computational milestones, the kernel category tasks. Task T020 merges
-the branch into `main` on the toolchain of `main` with the kernel port of #90 (kernel T352) and
-releases `v2.0.1` on `main`, the delivery release. Source: the kernel rule that both kernel branches carry the same governing
-documents; the delivery-inputs policy (latest main at delivery).
+T019 still releases `v2.0.0` at kernel F after kernel T100 and T101. T022 and the kernel's
+T352 image port remain required for T020's `v2.0.1` delivery release at kernel T105. Moving the
+source location does not waive those port checks or claim the compatible development tuple
+is the published image tuple.
 
 ## Requirement map
 
@@ -98,7 +95,7 @@ Each row names the files that change and the generator of each generated file.
 | FR-023 | `python/cas_session.py` (logger to standard error) | — |
 | FR-026 | `lean-toolchain`, `lake-manifest.json` on `main` | `lake-manifest.json`: `lake update lean_categories` |
 | FR-027 | the 14 paths of the local worktree and `python/cas_interfaces.py`, on `integration/kernel-v1-20261106` | — |
-| FR-028 | `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` on `integration/kernel-v1-20261106` | — |
+| FR-028 | merge preserved integration history into `main`; retain `.specify/`, `.claude/skills/speckit-*`, `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, `specs/` | — |
 | FR-029 | `tools/export_api.py`, `api/kernel-service.md`, `api/README.md` | `api/language-interface.json`, `api/language-help.md`: `just export-api KERNEL` |
 | FR-025 | `tools/export_declared_ports.lean` (layout of each declared object from its declaration), `api/wire-examples.md`, `api/kernel-service.md`, `python/cas_interfaces.py` (value builders from the generated layouts) | `api/declared-ports.json`: `just export-api KERNEL` |
 | Tests (RC12–RC18) | `tests/contract/*.py`, `tests/leaves/*.py`, `tests/scenarios/*.json`, `tests/conftest.py`, `justfile`, `.github/workflows/ci.yml`, `pyproject.toml` | `tests/logs/*.log`, `tests/timing/records.jsonl`: each test run |
@@ -154,15 +151,15 @@ task that makes it.
 
 ## Merge and release
 
-1. T001 publishes `a0417b0` and the local worktree changes on the integration branch; T022
-   moves `main` to the Mathlib revision and toolchain of the research image (FR-026).
-2. T003–T018 and T021 land on the integration branch; the kernel branch consumes each revision.
-3. T019, at kernel F: `just export-api` against the built kernel branch, the unchanged output
-   committed, `pyproject.toml` version `2.0.0`, tag `v2.0.0`. The kernel branch pins it.
-4. T020, after kernel T352 and before kernel T105: merge into `main`; `lean-toolchain` and
-   lean-categories take the values of `main`; `lake update` regenerates `lake-manifest.json`;
+1. T001 publishes `a0417b0` and the local worktree changes on the integration branch; T002
+   merges the preserved history and governing documents into `main`.
+2. T003–T018 and T021 land on `main` at the compatible tuple; the kernel consumes each revision.
+3. T019, at kernel F: `just export-api` against the built kernel, the unchanged output
+   committed, `pyproject.toml` version `2.0.0`, tag `v2.0.0`. The kernel pins it.
+4. T020, after T022 and kernel T352 and before kernel T105: `lean-toolchain` and
+   Mathlib take the values recorded by the research image; `lake update` regenerates `lake-manifest.json`;
    every module builds; tier 1 passes; `just export-api` against the ported kernel; tag `v2.0.1`.
-   Pull request #11 is the record of this merge. Kernel T105 pins `v2.0.1` in kernel `main`.
+   Pull request #11 records the completed integration and port. Kernel T105 pins `v2.0.1` in kernel `main`.
 
 ## Project Structure
 

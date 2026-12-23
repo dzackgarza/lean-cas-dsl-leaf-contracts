@@ -236,9 +236,9 @@ both admitted; a manifest with both registrations is admitted and the selection 
   file and SDK module that a leaf author needs, with the setup command of the SDK environment.
   No published file names kernel internals, the acceptance corpus or expected answers. *T028,
   the kernel category tasks.*
-- **FR-022 — Releases.** At kernel F the integration branch commit with regenerated catalogue
-  MUST be tagged `v2.0.0`, which the kernel branch pins and leaf work consumes. At kernel T105 the
-  protocol-2 material MUST be merged into `main`, build on the toolchain and Mathlib of `main`,
+- **FR-022 — Releases.** At kernel F the current `main` commit with regenerated catalogue
+  MUST be tagged `v2.0.0`, which the kernel pins and leaf work consumes. At kernel T105 the
+  protocol-2 material MUST build on the research-image toolchain and Mathlib required by T022,
   have its catalogue regenerated from that locked state, and be tagged `v2.0.1`, which kernel
   `main` pins. *T028 (at F), the kernel category tasks, T105.*
 - **FR-023 — SDK logging.** The SDK MUST log to standard error each received and sent frame (by
@@ -274,14 +274,16 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `lake build` passes, and `import Mathlib` elaborates through `lake env lean`. Mathlib reaches the
   workspace through the `lean_categories` requirement at `main`, whose lakefile requires `mathlib`
   at `master` (research R18). When a new image moves Mathlib, `main` moves with it. *Issue #12;
-  kernel T105, which pins `main` of this repository.*
+  kernel T105, which pins `main` of this repository.* Until the T022 delivery port, ongoing
+  contract implementation on `main` retains the consuming kernel's compatible Lean 4.33.0
+  tuple; this does not complete T022 or change its image-build acceptance.
 - **FR-027 — Published locks.** Every revision of this repository that a lean-cas-dsl branch locks
   MUST exist on GitHub (constitution RC10). *Kernel T017.*
-- **FR-028 — Governing documents on both branches.** The constitution, `AGENTS.md`, `README.md`,
-  `CONTRIBUTING.md`, `.specify/` and `specs/` MUST be the same on `main` and on
-  `integration/kernel-v1-20261106`, apart from the lines that the protocol-2 material of the
-  branch requires in `AGENTS.md` and `README.md` (plan, "Source location"). *Every task of the
-  integration branch.*
+- **FR-028 — Governing documents on the active source.** The preserved integration history
+  MUST be merged into `main`, retaining the current constitution, `AGENTS.md`, `README.md`,
+  `CONTRIBUTING.md`, `.specify/` and `specs/`. All further contract implementation and governing
+  document maintenance occur on `main` (plan, "Source location"). The existing integration
+  branch remains a published preservation checkpoint. *Every contract task.*
 - **FR-029 — Language interface and help.** The exporter MUST write `api/language-interface.json`
   and `api/language-help.md` from the kernel command `#cas_export_interface`, with the data-only
   and preferred-route interfaces, and `api/kernel-service.md` and `api/README.md` MUST link them.

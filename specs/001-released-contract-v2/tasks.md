@@ -16,17 +16,21 @@ returns. A task of this file that the kernel or a leaf needs is done by that wor
 contract role of this repository. A task is done when its check passes; the check follows the
 check-route rule of lean-cas-dsl `CONTRIBUTING.md` (SPEC004).
 
-Tasks T003–T018 and T021 are committed on `integration/kernel-v1-20261106` ([plan, source
+Tasks T003–T018 and T021 are committed on the existing `main` checkout ([plan, source
 location](plan.md#source-location)). Each frame task changes the Lean codec, the SDK, the public
 document, both protocol peers and the contract test of that frame in one change; a codec without
 its test is not complete (constitution RC13). The contract tests run after `just setup`.
+
+When the kernel needs one of these inputs, execute that input's dependency closure in the
+contract role first. The user's 2026-11-28 continuation retains the compatible development
+tuple; T022 remains the full research-image port required before T020 and kernel T105.
 
 Format: `- [ ] ID [P?] [Story] description`. **Files**, **Check**, **Acceptance**, **Consumer**
 and **After** follow each task.
 
 ## Phase 1: Setup
 
-- [ ] T001 Publish the protocol-2 state that the kernel branch locks (FR-027). In the checkout
+- [X] T001 Publish the protocol-2 state that the kernel branch locks (FR-027). In the checkout
   `~/.local/share/docker/volumes/sage-repos/_data/v1-integration-20261106/lean-cas-dsl-leaf-contracts`
   (head `a0417b0`), read the diff of its 14 modified paths and the untracked
   `python/cas_interfaces.py` against this plan; commit them on `integration/kernel-v1-20261106`
@@ -38,15 +42,20 @@ and **After** follow each task.
   checkout prints nothing.
   **Acceptance**: GitHub resolves `a0417b0`. **Consumer**: kernel T017 (its lock exists).
   **After**: none.
-- [ ] T002 Carry the governing documents and this feature to the integration branch (FR-028):
-  apply the commits of `main` that add `.specify/`, `.claude/skills/speckit-*`, the constitution,
-  `CONTRIBUTING.md`, the edits of `AGENTS.md` and `README.md`, and `specs/001-released-contract-v2/`.
-  **Files**: those paths.
-  **Check**: `git diff main integration/kernel-v1-20261106 -- .specify/memory AGENTS.md
-  CONTRIBUTING.md specs` shows only lines that the branch's protocol-2 material requires in
-  `AGENTS.md` and `README.md`.
-  **Acceptance**: the governing documents are the same on both branches. **Consumer**: every
-  later task. **After**: T001.
+  **Evidence (2026-11-28)**: published `db5fd5d24beeb1b34e624e0c5e13a246cef11cfd` descends
+  from `a0417b0`; the integration worktree is clean. All 15 staged originals and the full `.tmp`
+  tree are retained with verified SHA-256 hashes in its Git task preservation area. Comment-only
+  source cleanup preserved executable token streams and Python ASTs; notices remain in `NOTICE.md`.
+- [ ] T002 Merge the published integration history into the existing authoritative `main`
+  checkout while retaining its newer governing documents (FR-028). Continue implementation and
+  governing-document maintenance there at the compatible tuple, as directed on 2026-11-28.
+  **Files**: the preserved source history, `.specify/`, `.claude/skills/speckit-*`, the constitution,
+  `CONTRIBUTING.md`, `AGENTS.md`, `README.md`, and `specs/001-released-contract-v2/`.
+  **Check**: `git merge-base --is-ancestor db5fd5d main` passes; the retained specification,
+  plan and tasks agree on the active source and unchanged delivery-port acceptance.
+  **Acceptance**: `main` contains the complete preserved implementation and current governing
+  documents; no source work was replayed and no new branch was created.
+  **Consumer**: every later task. **After**: T001.
 - [ ] T022 Move `main` to the Mathlib revision and the toolchain that the research image records
   (FR-026; research R18; issue #12). On `main`, set `lean-toolchain` to the toolchain of the image
   and run `lake update lean_categories`; repair in this repository each module that the new
@@ -294,8 +303,8 @@ and **After** follow each task.
   **Acceptance**: `just test` passes on the tagged commit. **Consumer**: the kernel category tasks
   and lean-cas-dsl-leaves 001 T003 (the release at kernel F).
   **After**: T018; kernel F, which holds kernel T100 and T101.
-- [ ] T020 Merge into `main` and release `v2.0.1` (FR-022). Merge the integration branch into
-  `main`; keep `lean-toolchain` and the lean-categories requirement of `main`; run `lake update`;
+- [ ] T020 Complete the image port on `main` and release `v2.0.1` (FR-022). Retain the preserved
+  integration history merged by T002; use the T022 image toolchain and Mathlib; run `lake update`;
   build every module and `cas-peer`; run tier 1; run `just export-api` against the kernel ported
   by #90 and commit the unchanged output; tag `v2.0.1`; push; close pull request #11 with a comment
   that names the merge commit.
@@ -305,7 +314,7 @@ and **After** follow each task.
   of `main` (SC-006, the existence of the second commit).
   **Acceptance**: the `v2.0.1` commit holds the regenerated output of the ported kernel.
   **Consumer**: kernel T105, which pins `v2.0.1` in kernel `main` (SC-006, second part).
-  **After**: T019; kernel T352 (the port of #90).
+  **After**: T019, T022; kernel T352 (the port of #90).
 
 ## Dependencies
 

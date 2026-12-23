@@ -1,0 +1,43 @@
+{
+  "backends": [
+    {
+      "name": "first",
+      "command": "python3",
+      "args": [
+        "peer/protocol_peer.py",
+        "tests/scenarios/peer-roundtrip.json"
+      ]
+    },
+    {
+      "name": "second",
+      "command": "python3",
+      "args": [
+        "peer/protocol_peer.py",
+        "tests/scenarios/peer-roundtrip.json"
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "operation": "meth.cardinality",
+      "input": "obj.sets.fin",
+      "backend": "first",
+      "preferredRoutes": [],
+      "category": {
+        "kind": "atom",
+        "id": "cat.sets"
+      },
+      "version": 0
+    },
+    {
+      "operation": "meth.cardinality",
+      "backend": "second",
+      "preferredRoutes": [],
+      "category": {
+        "kind": "atom",
+        "id": "cat.sets"
+      },
+      "version": 0
+    }
+  ]
+}

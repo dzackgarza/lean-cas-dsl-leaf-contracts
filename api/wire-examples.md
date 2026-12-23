@@ -5,29 +5,78 @@ This is the concrete companion to [the protocol](../CasContract/Port.lean) and
 and its engine; it does not need to read kernel source. These are framing and
 parameter-order examples, not acceptance assertions or expected mathematical answers.
 
-## Requests, replies and failures
+## Framing and negotiation
 
 Each JSON frame has its UTF-8 **byte** length in ASCII decimal, a newline, then
 the payload. Signs, whitespace, decimal points and non-ASCII digits are not valid
 length characters. `0`, `false`, `[]` and `{}` in `args` are distinct and reach
-the implementation unchanged. The ready frame is informational.
+the implementation unchanged.
+
+Before computation, the process sends exactly this announcement shape:
+
+```json
+{"op":"ready","protocol":2,"contract":"cas-computation/2",
+ "features":["scoped-values/2","deferred/2","suspend-resume/2","export-capture-frames/2"],
+ "backend":"example-engine","backend_version":"diagnostic version"}
+```
+
+The kernel sends the base hello:
+
+```json
+{"op":"hello","protocol":2,"contract":"cas-computation/2"}
+```
+
+The process acknowledges before receiving any ordinary request:
+
+```json
+{"op":"hello","status":"ok","protocol":2,"contract":"cas-computation/2"}
+```
+
+Every shown field is required. The announcement's `features` is a string
+array, `protocol` is the natural number `2`, and the other announcement
+fields are strings. The four feature strings shown are required. An additional
+feature string is accepted and creates no operation or registration. If
+`routine-observations/1` is advertised, the kernel may request
+`"routine_observations":true` in its hello; the process echoes that field in
+its acknowledgement. That is the only optional hello/acknowledgement field.
+The [SDK connection contract](python-sdk.md#routine-observations) describes
+the corresponding additional successful-reply field.
+
+A structurally valid negotiation naming an incompatible protocol or contract,
+or missing a required feature such as `suspend-resume/2`, is `unavailable`
+with `incompatible_protocol`. An unknown, missing or type-invalid control field
+is `malformed`. Neither outcome sends an ordinary request. Backend name and
+version remain diagnostics; negotiation does not select a registration.
+
+## Requests, replies and failures
+
+An ordinary request has exactly `protocol`, `request_id`, `op`, `input`,
+`args` and `scope_id`. `protocol` is `2`; `request_id` is a nonnegative
+integer and strictly increases on its connection, with gaps permitted.
+`op`, `input` and `scope_id` are nonempty strings. The first two are the
+exact published operation and admitted input-form addresses; the last identifies
+the request's scope. The complete `args` packet has no implicit default.
+Extra or omitted fields and values of the wrong JSON type are malformed.
+The examples below are separate session excerpts using the base negotiation;
+negotiated routine observations add their required `routines` field to
+successful computation replies.
 
 Here is a complete request for the published square-root morphism at a closed point:
 
 ```json
-{"request_id":17,"op":"mor.sets.real_sqrt","args":{"ctor":"apply","args":["mor.sets.real_sqrt",[],{"ctor":"mor.sets.real_sqrt","args":[]},{"ctor":"obj.sets.fin","args":[1]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"element","args":[{"ctor":"obj.sets.reals","args":[]},{"ctor":"numeral","args":[11]}]}]}}
+{"protocol":2,"request_id":17,"op":"mor.sets.real_sqrt","input":"mor.sets.real_sqrt","scope_id":"scope-17","args":{"ctor":"apply","args":["mor.sets.real_sqrt",[],{"ctor":"mor.sets.real_sqrt","args":[]},{"ctor":"obj.sets.fin","args":[1]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"obj.sets.reals","args":[]},{"ctor":"element","args":[{"ctor":"obj.sets.reals","args":[]},{"ctor":"numeral","args":[11]}]}]}}
 ```
 
 The connection can retain a native exact result, returning an opaque token. These
 are the successful opaque-reply and failure shapes for that request:
 
 ```json
-{"request_id":17,"status":"ok","value":{"ctor":"opaqueData","args":["native-result-17"]}}
+{"request_id":17,"status":"ok","value":{"ctor":"opaqueData","args":["native-result-17"]},"exports":[{"token":"native-result-17","captures":[]}]}
 {"request_id":17,"status":"unsupported","op":"mor.sets.real_sqrt"}
 {"request_id":17,"status":"error","kind":"EngineError","message":"engine computation failed"}
 ```
 
-Inline success uses `{"request_id":17,"status":"ok","value":{"ctor":"valueData","args":[DATA]}}`,
+Inline success uses `{"request_id":17,"status":"ok","value":{"ctor":"valueData","args":[DATA]},"exports":[]}`,
 where `DATA` has the declared result form. `unsupported` is `noImplementation` and
 must name the dispatched operation. An engine failure is `unavailable`. A wrong
 request id, unknown status, invalid frame, missing component or incompatible
@@ -262,8 +311,11 @@ request has this framing (the point token already belongs to the live connection
 first = node("obj.commutative_rings.f9_x")
 second = node("obj.commutative_rings.f9_y")
 comparison_request = {
+    "protocol": 2,
     "request_id": 23,
     "op": "cmp.f9.translation",
+    "input": "cmp.f9.translation",
+    "scope_id": "scope-23",
     "args": node("presentationApply", [], False, first, second,
                  node("opaqueData", "original-point")),
 }
@@ -424,7 +476,8 @@ method id. Its `args` contains complete residual structural-action descriptors
 in composition order, followed by the complete selected method-functor descriptor.
 
 The following variables are fixed by the public declarations and the actual
-request, independently of a leaf. They are not backend choices:
+request, independently of a leaf. They are not backend choices. `input_form`
+is the admitted input address of this registration:
 
 ```python
 from cas_port import method_invocation
@@ -439,7 +492,10 @@ method_args = {
     "args": [*residual_actions, method_action],
     "receiver": actual_receiver,
 }
-request = {"request_id": 62, "op": method_id, "args": method_args}
+request = {
+    "protocol": 2, "request_id": 62, "op": method_id,
+    "input": input_form, "scope_id": "scope-62", "args": method_args,
+}
 operation, actions, receiver = method_invocation(
     request["args"], method_id, method_functor_id)
 assert actions is method_args["args"]
@@ -518,8 +574,11 @@ functor_id = "fun.rings.multiplicative_monoid"
 parameters = []  # This published declaration has no explicit data parameters.
 X = node("obj.rings.integers")
 object_request = {
+    "protocol": 2,
     "request_id": 60,
     "op": functor_id,
+    "input": functor_id + "#input",
+    "scope_id": "scope-60",
     "args": {"ctor": functor_id, "args": parameters, "receiver": X},
 }
 ```
@@ -543,8 +602,11 @@ action = node(functor_id, *parameters)
 source_arrow = map_data(X, Y, f_data)
 map_operation = functor_id + "#map"
 whole_map_request = {
+    "protocol": 2,
     "request_id": 61,
     "op": map_operation,
+    "input": functor_id + "#input",
+    "scope_id": "scope-61",
     "args": apply(map_operation, parameters, node("map", action, source_arrow),
                   FX, FX, FY, node("identity", FX, FX)),
 }
@@ -569,10 +631,12 @@ exact selected images, or return the whole callable as an opaque result:
 framed_reply = {
     "request_id": 61, "status": "ok",
     "value": value_data(map_data(FX, FY, opaque_data("mapped-callable-61"))),
+    "exports": [{"token": "mapped-callable-61", "captures": []}],
 }
 opaque_reply = {
     "request_id": 61, "status": "ok",
     "value": opaque_data("mapped-callable-61"),
+    "exports": [{"token": "mapped-callable-61", "captures": []}],
 }
 ```
 
@@ -685,8 +749,11 @@ core_X = node("coreObject", X)
 action = node("con.automorphisms", groups)
 constructed_X = node("functorAction", action, core_X)
 object_request = {
+    "protocol": 2,
     "request_id": 29,
     "op": "con.automorphisms",
+    "input": "con.automorphisms#input",
+    "scope_id": "scope-29",
     "args": {"ctor": "con.automorphisms", "args": [groups],
              "receiver": core_X},
 }
@@ -753,8 +820,11 @@ comparison = node(
 original = node("typedMap", node("coreObject", X), node("coreObject", Y), comparison)
 map_operation = construction_id + "#map"
 map_request = {
+    "protocol": 2,
     "request_id": 30,
     "op": map_operation,
+    "input": construction_id + "#input",
+    "scope_id": "scope-30",
     "args": apply(map_operation, parameters, node("map", action, original),
                   domain, image_source, image_target, point_data),
 }
@@ -1471,6 +1541,93 @@ leg, it uses its actual domain inventory and the target endpoint prescribed by
 the mapped diagram. Missing endpoint context is not permission to infer an object
 from the graph's outputs. Each nested creation packet retains its own lift and
 source diagram, so the same rule applies at every layer.
+
+## Native universal data
+
+The raw registered limit operation returns its declared `cone` or `cocone` data.
+Its native universal record has a separate derived family:
+
+| Native presentation field | Operation | Complete input |
+| --- | --- | --- |
+| `LimitCone.isLimit` | `<limit id>#isLimit` | `<limit id>#isLimit#input` |
+| `ColimitCocone.isColimit` | `<colimit id>#isColimit` | `<colimit id>#isColimit#input` |
+
+These are the actual non-Prop native records. Their `IsLimit.lift` and
+`IsColimit.desc` fields remain callable computations; the laws in their other
+fields remain independently formal. A leaf supplies data under the original
+interface and does not prove that its cone or mediator is universal.
+
+Invocation uses the existing `dependentContext` record. Its `parameters`
+contains the original declaration's computational positions in native order,
+including implicit inputs. Proof positions stay in the exported native schema.
+Its `bindings` contains the actual completed cone at the original preceding
+native source slot. `prepared_role` keeps the full path from the original
+presentation, such as `CategoryTheory.Limits.LimitCone.isLimit/CategoryTheory.Limits.IsLimit.lift`.
+The action's arguments and native layouts follow the ordinary dependent record
+protocol. The first computational field aliases the universal family address,
+so it does not reuse the distinct raw-cone operation.
+
+The published `limits[].universal` records include the full original signature,
+universe parameters, native field path and preceding-field table. Two completed
+cones with identical declaration parameters remain distinct inputs. A delayed
+universal family captures the actual cone; later calls use that capture and its
+original owners. No generic `#leg`, `#apex` or `#map` address is introduced.
+
+### Complete creation families
+
+An independently registered creates-limits lift exposes its full native
+`LiftsToLimit` result under the lift id. Its complete input is `<lift id>#input`.
+That one computation returns the whole native record. Every native field path
+remains in the result metadata, but no independent creation-subfield registration
+is admitted. Subsequent projection/application uses the actual stored fields or
+exports from that same completion. A public field continuation first obtains this
+complete result and then selects its retained native path. The source lift,
+target presentation, evidence and standardization remain fixed before dispatch.
+
+The existing dependent packet retains this exact parameter prefix:
+
+```python
+parameters = [
+    actual_target_cone,
+    actual_target_universal,
+    original_selected_owner,
+    complete_source_diagram,
+    *original_capture_values,
+]
+```
+
+The first two are the unchanged actual target `Cone` and `IsLimit` data.
+`original_selected_owner` is an explicit scoped value whose original native
+source retains this construction. The source diagram is the original complete
+constructor packet, with its original declared fields. Capture values follow
+all computational argument positions, including implicit positions, of the
+original evidence application, standardization application and target
+presentation application, in that order and without deduplication. Full proof
+slots remain in the source schemas. The registered whole-result invocation has
+`prepared_role = ""`, `bindings = []`, and `arguments = []`; the actual cone and
+universal data are supplied once in `parameters`. Subsequent native fields and
+applications consume the stored complete result rather than registering another
+creation operation.
+
+The generic exported template describes the exact native comparison telescope.
+At a selected request, the original target diagram and accepted comparison are
+captured source context. A provider does not select a comparison or supply
+separately computed standardized `c′` and `t′` intermediates. The prescribed
+native composition remains the meaning of the fixed request, whose actual
+inputs are the original target cone and universal record.
+
+The complete result retains `LiftableCone.liftedCone`,
+`LiftableCone.validLift` and `LiftsToLimit.makesLimit`. The comparison's two
+directions and the source universal mediator remain computational fields, with
+their original endpoints and captures. They are stored actual data or owned
+native exports under the ordinary projection/application protocol. Native law
+fields do not become backend proof obligations.
+
+The existing `createdCone(lift, sourceDiagram, targetCone)` packet continues to
+retain the exact selected lift, source diagram and target cone. The
+`CreatedCone`/`created_cone` helpers check that three-field envelope and keep
+nested data unchanged. The packet alone does not supply a new source selection,
+a replacement target result, or a universal-property proof.
 
 ## Compatibility with earlier boundary reports
 
