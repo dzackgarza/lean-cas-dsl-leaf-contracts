@@ -284,7 +284,7 @@ class _Gateway:
             return False
         if address[0] != "inputRef":
             return reference in self.allowed
-        # The kernel additionally checks that this is a complete prepared typed position.
+                                                                                         
         value = self.arguments
         for step in address[1]:
             if isinstance(step, str) and isinstance(value, dict) and step in value:
@@ -298,7 +298,7 @@ class _Gateway:
     def reference(self, value: Proxy) -> dict[str, JsonValue]:
         if not self.live or _active.get() is not self or value not in self.bindings:
             raise ValueError("the proxy is expired or was not retained by this continuation")
-        # Return a copy: mutating caller data cannot rewrite the retained correspondence.
+                                                                                         
         return _json.validate_json(_json.dump_json(self.bindings[value]))
 
     def proxy(self, reference: JsonValue) -> Proxy:
@@ -347,8 +347,8 @@ def _routine(handler: Callable[..., object], role: Literal["entrypoint", "delega
         try:
             path = Path(code.co_filename).resolve(strict=True)
             before = path.read_bytes()
-            # A code object identifies the actual callable's source location;
-            # use it rather than following a decorator's __wrapped__ target.
+                                                                             
+                                                                            
             lines, line = inspect.getsourcelines(code)
             if path.read_bytes() == before:
                 source = {"path": str(path), "first_line": line,

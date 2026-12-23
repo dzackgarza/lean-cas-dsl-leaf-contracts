@@ -107,7 +107,8 @@ availability or acceptance of its computations.
 
 ## Connection
 
-The process writes this frame before it reads an invocation:
+The process writes an announcement with exactly the six fields below before it
+reads an invocation:
 
 ```json
 {"op":"ready","protocol":2,"contract":"cas-computation/2",
@@ -116,15 +117,41 @@ The process writes this frame before it reads an invocation:
  "backend":"diagnostic name","backend_version":"diagnostic version"}
 ```
 
-The kernel sends `{"op":"hello","protocol":2,"contract":"cas-computation/2"}`.
-The SDK acknowledges with the same fields and `"status":"ok"`. Computation
-starts after that acknowledgement. Frames use an ASCII decimal UTF-8 byte length,
-a newline and the complete JSON payload. Standard output carries frames;
-standard error carries diagnostics.
+The announcement requires `op:"ready"`, the natural number `protocol:2`,
+`contract:"cas-computation/2"`, a string array `features`, and string diagnostics
+`backend` and `backend_version`. The four required feature strings are
+`scoped-values/2`, `deferred/2`, `suspend-resume/2` and
+`export-capture-frames/2`. Additional feature strings are accepted; they do not
+add an operation or registration.
+
+The base hello has exactly
+`{"op":"hello","protocol":2,"contract":"cas-computation/2"}`.
+Its acknowledgement has exactly
+`{"op":"hello","status":"ok","protocol":2,"contract":"cas-computation/2"}`.
+The optional routine-observation extension adds the field described below to
+both frames. Computation starts only after the complete acknowledgement.
+
+A structurally valid announcement or acknowledgement that names an incompatible
+protocol or contract, or an announcement lacking a required feature such as
+`suspend-resume/2`, is `unavailable` with diagnostic `incompatible_protocol`.
+Unknown fields, missing required fields and fields with the wrong JSON type
+are `malformed` in every control record. Neither failure sends an ordinary
+request or falls back to another wire grammar.
+
+Frames use an ASCII decimal UTF-8 byte length, a newline and the complete JSON
+payload. The length counts bytes, including multibyte characters, rather than
+Unicode characters. Standard output carries frames; standard error carries
+diagnostics.
 
 An ordinary invocation has exactly `protocol`, `request_id`, `op`, `input`,
-`args` and `scope_id`. Request IDs increase on the connection. The operation and
-input are published addresses. Without negotiated routine observations, a successful immediate response has exactly
+`args` and `scope_id`. `protocol` is the integer `2`. `request_id` is a
+nonnegative integer, strictly larger than every earlier request ID on this
+connection; gaps are allowed, while repeats and decreases are rejected.
+`op`, `input` and `scope_id` are nonempty strings. The operation and input
+are published addresses, and `scope_id` identifies the current request scope.
+`args` is the complete JSON argument packet and has no implicit default.
+An unknown or omitted request field is malformed; it is not ignored or
+reconstructed. Without negotiated routine observations, a successful immediate response has exactly
 `request_id`, `status`, `value` and `exports`. `status` is `ok`. An unsupported
 operation returns `request_id`, `status:"unsupported"` and the exact `op`.
 A handler exception returns `request_id`, `status:"error"`, `kind` and `message`.
@@ -257,4 +284,3 @@ requests. The acknowledgement is
 `{"request_id":75,"status":"ok","disposed":true}`. Disposal is idempotent.
 A consumed continuation token cannot resume again. Tokens are never reissued
 during this process lifetime. Clean EOF closes remaining suspended generators.
-

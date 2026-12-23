@@ -9,8 +9,8 @@ open Lean Meta Elab Command CasCatalogue CasCompiler
 set_option pp.explicit true
 set_option pp.universes true
 set_option pp.fullNames true
-/-- Native record fields retain proof positions and complete types. Computational
-addresses follow the released record-field rule within the supplied exact owner. -/
+                                                                                 
+                                                                                   
 private partial def nativeRecordDocuments (declarations : IO.Ref (Array Name))
     (owner input : String) (parameters : Array Expr) (value : Expr)
     (path : Array Name) (publishFields : Bool := true) : TermElabM (Array Json) := do

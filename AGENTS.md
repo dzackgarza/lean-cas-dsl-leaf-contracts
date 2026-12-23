@@ -208,6 +208,10 @@ Module roots: `CasContract.*` (namespaces `CasCatalogue`, shared with the kernel
 reference implementation of the port protocol is `python/cas_port.py`; the kernel puts it on every
 program's `PYTHONPATH`.
 
-Every `require` tracks `main`. `just test-ci` builds on Mathlib's prebuilt cache and runs the
-kernel-axiom audit of this repository's own code (`AxiomAudit.lean`); the commit and push tiers
-compile nothing.
+Every `require` tracks `main`. Contract implementation continues on the existing `main`
+checkout at the consuming kernel's compatible tuple; the active feature retains its separate
+T022 research-image port and delivery acceptance. `just setup` installs locked Python
+dependencies and builds the protocol peer. `just test` and the push tier execute the real
+contract tests without rebuilding. `just test-ci` builds on Mathlib's prebuilt cache and runs
+the kernel-axiom audit of this repository's own code (`AxiomAudit.lean`); the commit tier compiles
+nothing. See the active feature's source-location decision.

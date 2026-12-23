@@ -1,28 +1,36 @@
-# Lean QC delegates to ~/ai-review-ci/justfiles/lean.just. The commit and push
-# tiers are static scans; CI builds on Mathlib's prebuilt cache and runs the
-# kernel-axiom audit.
-
-# List available recipes.
 default:
     @just --list
 
-# Scan staged Lean source.
+setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f /.dockerenv ]]; then
+      exec env DOCKER_HOST="${DOCKER_HOST:-unix:///run/user/$(id -u)/docker.sock}" "$HOME/bin/docker" exec -i -w "{{justfile_directory()}}" sage-research just setup
+    fi
+    uv sync --frozen
+    lake build cas-peer
+
+test:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -f /.dockerenv ]]; then
+      exec env DOCKER_HOST="${DOCKER_HOST:-unix:///run/user/$(id -u)/docker.sock}" "$HOME/bin/docker" exec -i -w "{{justfile_directory()}}" sage-research just test
+    fi
+    uv run --frozen --no-sync pytest tests/contract
+
 test-commit:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-commit
 
-# Static Lean scans before push.
 test-push:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-push
+    @just test
 
-# Build and run the full Lean gate.
 test-ci:
     @just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
 
-# Kernel-axiom audit, consumed by lean.just's lean-axiom-audit.
 [private]
 _lean-axiom-audit:
     @lake build AxiomAudit
 
-# Export all public declaration types and actual admission addresses from a built kernel checkout.
 export-api kernel:
     @python3 tools/export_api.py "{{kernel}}"

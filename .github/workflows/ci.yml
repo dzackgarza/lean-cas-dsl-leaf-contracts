@@ -11,6 +11,8 @@ jobs:
   test:
     name: Run repository QC
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/dzackgarza/sage:develop
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -33,4 +35,7 @@ jobs:
         with:
           just-version: 1.58.0
       - name: Run repository QC
-        run: just test-ci
+        run: |
+          just setup
+          just test
+          just test-ci
