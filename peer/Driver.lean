@@ -1,5 +1,6 @@
 import CasContract.Port
 import CasContract.Failure
+import CasContract.Supplier
 
 open Lean CasCatalogue CasCatalogue.Backend
 
@@ -86,13 +87,47 @@ private def runScenario (path command : String) (arguments : List String) : IO J
     try discard child.wait catch _ => pure ()
     throw error
 
-def main (arguments : List String) : IO UInt32 := do
+unsafe def main (arguments : List String) : IO UInt32 := do
   try
     let result ← match arguments with
       | ["manifest", path] => do
         let document ← readDocument path
-        discard <| decoded (Manifest.parse document)
-        pure <| Json.mkObj [("status", toJson "ok"), ("manifest", document)]
+        let manifest ← decoded (Manifest.parse document)
+        let state ← runtimeState
+        let ports ← decoded (publishedPorts state)
+        match Manifest.admit manifest ports (publicationRoute state) with
+        | .error reason =>
+          IO.println <| (Json.mkObj [("status", toJson "error"), ("stratum", toJson "invalid"),
+            ("message", toJson reason), ("registrations", Json.arr #[])]).compress
+          return 1
+        | .ok admitted =>
+          let rows := admitted.map fun pair =>
+            let method := pair.2.payload.method
+            let functor := pair.2.payload.functor
+            Json.mkObj [
+              ("operation", toJson pair.1.operation), ("input", toJson pair.1.input),
+              ("backend", toJson pair.1.backend), ("version", toJson pair.1.version),
+              ("surface", toJson method.name), ("method", toJson method.id.raw),
+              ("shape", toJson (match method.shape with
+                | .object => "object" | .isoInvariant => "isoInvariant")),
+              ("factoringThrough", toJson method.functor.raw),
+              ("callable", toJson functor.declaration.toString),
+              ("realization", toJson functor.realization.toString),
+              ("domain", toJson (CategoryIdentity.encode functor.source).compress),
+              ("result", toJson (CategoryIdentity.encode functor.target).compress),
+              ("inputForm", toJson pair.1.input),
+              ("inputDeclaration", toJson pair.2.payload.input.declaration.toString),
+              ("inputCategory", toJson pair.2.payload.input.category.raw),
+              ("refinedBy", toJson (match pair.2.payload.restriction with
+                | some r => r.refinedBy | none => "")),
+              ("refinementRoute", toJson (match pair.2.payload.restriction with
+                | some r => r.route.toList | none => ([] : List String))),
+              ("identification", toJson (match pair.2.payload.restriction with
+                | some r => r.identification.toString | none => "")),
+              ("resultLiteral", toJson (match pair.2.payload.resultLiteral with
+                | some name => name.toString | none => ""))]
+          pure <| Json.mkObj [("status", toJson "ok"), ("manifest", document),
+            ("registrations", .arr rows)]
       | "run" :: scenario :: "--" :: command :: args => runScenario scenario command args
       | _ => throw <| IO.userError "usage: cas-peer manifest PATH | cas-peer run SCENARIO -- LEAF_COMMAND ..."
     IO.println result.compress

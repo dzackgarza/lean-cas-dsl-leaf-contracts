@@ -19,7 +19,7 @@
   ],
   "registrations": [
     {
-      "operation": "meth.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "first",
       "preferredRoutes": [],
@@ -27,10 +27,10 @@
         "kind": "atom",
         "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     },
     {
-      "operation": "meth.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
       "backend": "second",
       "preferredRoutes": [],
@@ -38,7 +38,7 @@
         "kind": "atom",
         "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     }
   ]
 }

@@ -4,38 +4,83 @@ name: CI
     branches:
       - main
   pull_request: null
-  workflow_dispatch: null
+  workflow_dispatch:
+    inputs:
+      resolve_lock:
+        description: Verify the candidate lock by running Lake's dependency update
+        type: boolean
+        default: false
 permissions:
   contents: read
+  packages: read
+env:
+  RESEARCH_IMAGE: ghcr.io/dzackgarza/sage:develop
 jobs:
   test:
-    name: Run repository QC
+    name: Run repository QC in the shared research image
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/dzackgarza/sage:develop
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Free the runner's disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - name: Clone QC infrastructure
         run: git clone --depth 1 https://github.com/dzackgarza/ai-review-ci.git "$HOME/ai-review-ci"
-      - name: Install ripgrep
-        run: sudo apt-get update && sudo apt-get install -y ripgrep
-      - name: Install uv
-        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
-      - name: Install Lean and restore cache
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          auto-config: 'false'
-          build: 'false'
-          test: 'false'
-          lint: 'false'
-          use-mathlib-cache: 'true'
-      - name: Install just
-        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3
-        with:
-          just-version: 1.58.0
-      - name: Run repository QC
+      - name: Resolve and pull the published research image
+        env:
+          GHCR_TOKEN: ${{ github.token }}
         run: |
-          just setup
-          just test
-          just test-ci
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          digest="$(docker manifest inspect "$RESEARCH_IMAGE" | jq -er '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64") | .digest] | select(length == 1) | .[0]')"
+          image="ghcr.io/dzackgarza/sage@$digest"
+          docker pull "$image"
+          echo "RESEARCH_IMAGE=$image" >> "$GITHUB_ENV"
+          df -h /
+      - name: Run repository QC and SC-007
+        env:
+          RESOLVE_LOCK: ${{ inputs.resolve_lock }}
+        run: |
+          docker run --rm --env RESEARCH_IMAGE --env RESOLVE_LOCK --env QC_ENFORCEMENT=correctness \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
+            --mount "type=bind,source=$HOME/ai-review-ci,target=/root/ai-review-ci,readonly" \
+            --workdir /workspace "$RESEARCH_IMAGE" /bin/bash -euc '
+              git config --global --add safe.directory /workspace
+              cat /opt/lean-image.json
+              image_field() {
+                python3 -c "import json, sys; print(json.load(open(\"/opt/lean-image.json\"))[sys.argv[1]])" "$1"
+              }
+              mathlib_revision() {
+                python3 -c "import json; print(next(p[\"rev\"] for p in json.load(open(\"lake-manifest.json\"))[\"packages\"] if p[\"name\"] == \"mathlib\"))"
+              }
+              normalize_lock() {
+                python3 -c "import json; d=json.load(open(\"lake-manifest.json\")); d[\"packages\"].sort(key=lambda p: p[\"name\"]); print(json.dumps(d, sort_keys=True, indent=2))"
+              }
+              project="$(image_field project)"
+              revision="$(image_field revision)"
+              toolchain="$(image_field toolchain)"
+              test "$(cat lean-toolchain)" = "$toolchain"
+              test "$(git -C "$project" rev-parse HEAD)" = "$revision"
+              test "$(mathlib_revision)" = "$revision"
+              mkdir -p .lake/packages
+              ln -s "$project" .lake/packages/mathlib
+              packages="$(python3 -c "import json, sys; print(*[p[\"name\"] for p in json.load(open(sys.argv[1]))[\"packages\"] if p[\"type\"] == \"git\"])" "$project/lake-manifest.json")"
+              for package in $packages; do
+                ln -s "$project/.lake/packages/$package" ".lake/packages/$package"
+              done
+              if [ "$RESOLVE_LOCK" = true ]; then
+                normalize_lock > /tmp/candidate-lock.json
+                lake update lean_categories
+                normalize_lock > /tmp/resolved-lock.json
+                diff -u /tmp/candidate-lock.json /tmp/resolved-lock.json
+                test "$(cat lean-toolchain)" = "$toolchain"
+              fi
+              just test-ci
+              test "$(realpath .lake/packages/mathlib)" = "$(realpath "$project")"
+              test "$(git -C "$project" rev-parse HEAD)" = "$revision"
+              test "$(mathlib_revision)" = "$revision"
+              printf "import Mathlib\n" > /tmp/ResearchImageImport.lean
+              lake env lean /tmp/ResearchImageImport.lean
+              echo "SC-007: build and import passed on $RESEARCH_IMAGE, Mathlib $revision, $toolchain"
+            '

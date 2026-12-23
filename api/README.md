@@ -1,35 +1,21 @@
 # Declared computational API
 
-`declared-ports.json` is generated documentation of the public declarations in the
+**Planned core contract:** these normative requirements target the sole
+`cas-computation/3` release of [feature 002](../specs/002-core-functorial-transport/spec.md).
+The migration requires implementation and a compatible published tuple; this
+document does not assert that the current executable already implements it.
+The v2 residual-method envelope and raw-receiver alternatives are removed.
+
+The checked-in `declared-ports.json` and `extension-ports.json` document
+actual public formal declarations at their structural owners. Check their
+provenance publicationKind: a declaration-only snapshot does not certify
+any supported computational version or released runtime. The reference is
+generated from the
 `lean-categories` catalogue. It supplies concrete registration addresses and complete
 parameterized signatures alongside the generic wire protocol in
 [CasContract/Port.lean](../CasContract/Port.lean). It contains no backend implementation,
 mathematical definition body, expected answer, or evidence of backend correctness. The kernel
 reads the upstream registry directly; it must not read this document to decide meaning.
-
-The `categoryInterfaces` view (version `categoryInterfaceVersion: 1`) groups
-complete rows by their independently declared owner or endpoint expression.
-Each entry has its typed `(kind, id)`, original name, all owner roles, original
-registered metadata and complete declarations. Two different row kinds may
-share an id; neither is discarded. Named categories retain their native
-signatures and realizations. Derived expressions retain their full parameters
-and selected structure. Polymorphic families with no fixed owner remain in
-`genericEntries`; no carrier or preferred backend supplies an owner.
-
-The view includes the original object, functor, construction, cell and lift
-metadata at that category. Every declaration signature retains its ordered
-dependent parameters, binder visibility, proof status, universe parameters,
-full result type and documentation. `datatypes` and `typeAliases` describe the
-native type closure, including laws, choices and callable fields. They define
-no JSON codec. Constructors of categories remain separately published in
-`categoryConstructors`.
-
-`cas_port.load_interfaces(path)` provides direct category, constructor, call
-and scoped-result access through the [Python SDK](python-sdk.md#category-interfaces).
-An author does not assemble a category from global row arrays. Regeneration
-includes later accepted rows through the same index and SDK. This view is
-documentation and a computational interface; filtering the aggregate does not
-establish a narrower dependency build or availability of a backend.
 
 [`extension-ports.json`](extension-ports.json) publishes the default catalogue together
 with the six modules listed in its `provenance.additionalImports`, including finite
@@ -37,7 +23,40 @@ orders, two-element subsets, integer square bounds, cyclic quotients and scalar/
 extensions. To reproduce it, use the already built source revisions in its provenance
 with the exporter below, repeat `--import` for every listed module, and select a
 separate `--output` path. Its recorded revisions identify the producer checkouts;
-this publication supplies declaration metadata and admission addresses only.
+this publication supplies actual declaration metadata. Only a checked-port
+publication supplies admitted versioned computational addresses.
+
+## Mathematical types and representations
+
+The [category-local mathematical APIs](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+specify mathematical operations and the first supported category versions.
+The accepted Lean declarations supply the actual types, not a parallel
+collection of scalar or structured result types invented by the protocol.
+The [mathematical foundations](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md)
+are the authority for the higher-categorical ambient universe, objects, morphisms,
+mapping objects, classifier fibres, selected structures and ordinary realizations.
+The contract does not restate or define them; an object, point, morphism,
+intrinsic construction, selected presentation, invariant and computational
+representation remain distinct at their formal owner's declared types.
+
+An admitted signature determines the meaning and accepted encodings of every
+argument and result. An integer or other native value can encode many different
+mathematical values; the formal declaration fixes its type, dependent endpoints
+and comparisons, not the provider's storage. Every operation retains its actual
+arity or index object and coherent operation structure. Native routines,
+including variadic routines, realize the accepted composition only on their
+declared computational domain. Selected structures, intrinsic operations,
+presentations, observations and restricted realizations remain distinct; the
+formal owner defines their domains, maps and comparisons. Functor actions and
+selected constructions retain all their actual typed objects, arrows and
+parameters.
+
+Use the generated signatures to bind native CAS values and transport
+representations to their selected mathematical types. A handle or
+serialized representation keeps that type through subsequent calls.
+Register the actual accepted mathematical interfaces, and distinguish
+successful mathematical results from invocation failures and undecided
+propositions.
 
 [Computational wire examples](wire-examples.md) supplies complete request/reply
 framing and parameter order, scalar and matrix forms, infinite subsets and
@@ -57,14 +76,15 @@ specifies symbolic expression inputs and reuse of actual computational answers.
 All nested opaque dependencies retain their live session; a formal description
 does not replace returned data or turn it into a portable value.
 
-The [complete method request](wire-examples.md#complete-method-requests) uses the
-existing construction envelope with the method id, actual chosen receiver, each
-residual structural action's complete descriptor and the final method-functor
-descriptor. All selected parameters remain present even when the receiver is
-opaque. The method's input registration describes its receiver boundary; a
-category-wide registration does not discard the envelope or take over unrelated
-unexecuted actions. The generic method decoder checks framing without selecting
-the mathematics.
+The [complete method request](wire-examples.md#complete-method-requests) invokes
+an already declared primitive with its actual public typed arguments. The
+generic kernel evaluates the formal composite that produces those arguments.
+Every target-constructor input comes from APIs guaranteed by the declared
+source domain or an explicit public typed parameter. Neither an opaque receiver
+nor a residual route descriptor supplies missing structure. There is no
+inheritance traversal, ancestor payload or stored constructor recipe. Scoped
+native handles preserve callable resource lifetime only. The required binding
+implementation is tracked by [core feature 002](../specs/002-core-functorial-transport/tasks.md).
 
 [Backend and registration manifests](manifest.md) specifies the complete `leaves.json`
 schema, backend command arguments, process environment and input matching rules.
@@ -83,6 +103,16 @@ whose complete schema is the exact selected edge's declared source, including
 explicit nonstructural actions. This metadata does not add resolution edges or
 identify categories by carrier equality. Registration uses the exported `operation` and
 `input` addresses, not the Lean declaration name.
+
+Object-constructor families have actual generated primitive addresses and
+dependent input/result layouts through their existing `ObjectEntry` owner.
+The formal `.object ObjectId` computation-reference extension supplies their
+checked identity; it does not create a second object registry. The same
+exporter and admission relation publish and check those addresses. A constructor
+such as the selected finite sum/product or pointed-object constructor cannot
+be relabelled as an `OperationEntry` morphism family or `ConstructionEntry`
+functor family to fit an old binding. These are feature 002 T001/T002
+implementation requirements of the planned release.
 
 `entries` includes every registered row, its public registration metadata and the
 signatures/docstrings of all declarations it names. This includes methods and
@@ -111,8 +141,15 @@ records; the actual `#application` addresses are generated by admission.
 
 Operation entries retain their complete owner, surface name, arity and selected
 declaration. The surface name alone selects the explicit binding at an owner;
-its signature determines the arity and parameters. Inherited lookup stops at
-that binding along each structural path. Surviving bindings may agree through
+its signature determines the arity and parameters. Public-operation resolution
+follows the declared structural functors and stops at the first explicit binding
+on each structural path. Retain the complete family of those first bindings;
+a farther binding on a stopped path never competes, even when the first binding's
+arity is incompatible. This is mathematical selection through public API
+composition, not class ancestry or saved-construction traversal. Before execution,
+the surviving family must agree or have an explicitly permitted designation;
+otherwise the reading is ambiguous. Owner proximity, path length, registration
+order and available providers cannot choose a binding. Surviving bindings may agree through
 a checked equality of their whole operation families, universally abstracted
 over the full source category, selected structures, source object and all
 declaration/route parameters before selecting objects or applying operands.
@@ -120,7 +157,7 @@ Required endpoint comparisons and original routes remain in that interpretation.
 Definitional equality of those complete typed families is discharged by checked
 reflexivity; it needs no extra registry row. Otherwise the same full equation
 requires an existing accepted comparison, and absence leaves ambiguity.
-The [operation-agreement guide](wire-examples.md#agreement-of-inherited-operations)
+The [operation-agreement guide](wire-examples.md#agreement-of-composed-public-operations)
 states the public rule and its limits. Agreement is interpretation-side evidence,
 never a leaf proof field or a priority order for computational registrations.
 A leaf implements the operation and selected data supplied by the kernel.
@@ -135,6 +172,15 @@ The row retains the target's
 signatures, the closed `planApplication`, and its whole-family `correctnessType`.
 The exporter checks the original upstream derivation before describing it. Proof
 bodies and executable plans are not wire fields supplied by a leaf.
+The object-family reference uses the same registered ObjectId owner as a
+public constructor. Execution reads the upstream checked Lean body, keeping
+its typed prerequisite slots and exact registered public computational heads
+after transparent helper expansion. The prefix alone is not an exhaustive
+call list. Remaining private/unregistered computational leaves reject before
+native invocation; a signature or serialized plan description is not a
+substitute for that checked body. Preserve its law-bearing family types and
+actual selected objects/maps. Only the resulting genuine primitive calls
+cross the native boundary, not a functorial derivation program.
 
 Prerequisite order is the plan's argument order. Neither row order nor that argument
 order establishes a preferred implementation. These alternatives describe mathematics
@@ -148,8 +194,10 @@ may implement a primitive without also registering every operation derived from 
 The additive owner `op.additive_monoids.add`, structural functor
 `fun.additive_groups.additive_monoid`, and invertible cell
 `cell.additive_groups.carrier` use the existing operation, functor and cell
-metadata. Their signatures, exact routes and component operation/input address
-are exported through the same inventories. The
+metadata. Their complete mathematical signatures and exact routes remain
+exported. The carrier cell's accepted component body is the identity map;
+the common evaluator obtains that actual public map through its checked body.
+The cell identifier does not itself admit a native component port. The
 [additive wire guide](wire-examples.md#additive-operations-and-their-carrier-comparison)
 gives their complete parameters and framing without requiring kernel source.
 
@@ -168,13 +216,18 @@ give the framing and its Python/Lean helpers.
 signatures. Categories also retain their complete category expressions and realizations.
 `categoryFamilies` publishes each ordered dependent parameter schema, actual realization,
 transport declaration and transport semantics. A registered reindexing functor's `cartesian`
-metadata names its derived complete callable address and the canonical cartesian-lift action;
-the signature retains the actual base morphism. The
+metadata describes its canonical cartesian-lift action and actual base
+morphism. A callable native address is published only for an independently
+declared primitive admitted at that exact signature. A derived cartesian
+action instead uses its checked public-call body in the common evaluator. The
 [family-action wire section](wire-examples.md#family-reindexing-and-cartesian-arrows) gives
 the three-field cartesian-map descriptor and its ordinary application/result framing.
 `constructions` also records each direct construction's surface name,
-registered target, full dependent declaration, complete-request input, object-action
-operation and map-point operation. `objectActionType` and `mapActionType` are the
+registered target and full dependent declaration. Complete-request input,
+object-action and map-point native addresses require exact independently
+declared primitive admission; formal construction metadata alone supplies no
+port. Derived actions retain their checked public bodies. `objectActionType`
+and `mapActionType` are the
 closed types of that exact functor's object and morphism projections, abstracted over
 all declaration parameters. They preserve the complete source domain and chosen
 category/functor dictionaries; no per-category specialization is invented.
@@ -189,9 +242,12 @@ The `resultType` is the same public signature with only its result type head
 normalized to expose aliases.
 
 `cells` publishes each registered natural transformation and its component type,
-with exact source/target routes, invertibility, and the derived complete component
-operation/input address. Its selected receiver is an actual argument, not an
-inferred carrier; inverse orientation is available only when formally registered.
+with exact source/target routes and invertibility. A component operation/input
+address is native-callable only when separately published as an admitted
+primitive. Otherwise the common evaluator obtains the genuine component from
+its exact checked public body, preserving the owning cell and selected
+endpoints. Its receiver is an actual argument, not an inferred carrier;
+inverse orientation is available only when formally registered.
 
 `typeAliases` additionally covers public Type-valued declarations occurring in the
 reference. The exporter applies each declaration to its complete generic parameters
@@ -200,8 +256,12 @@ its referenced datatype constructors. This exposes existing public types hidden 
 aliases without evaluating operational computations or proof propositions. An
 opaque or unreduced type has `representation: "abstract"` and a null
 `normalizedType`; no constructors are guessed. These fields are type reference
-metadata, not additional wire encodings. No operational declaration value,
-constructor body or proof is exported, reconstructed or certified.
+metadata, not additional wire encodings. This type-reference metadata export
+does not export, reconstruct or certify operational values, constructor bodies
+or proofs. That restriction concerns this metadata operation; it does not
+restrict the upstream checked derivation publication consumed by the common
+evaluator. Those checked bodies remain the authoritative source of derived
+public computations, and are not native wire programs.
 
 Wire shapes are fixed by `CasContract/Port.lean`: named objects and ordered
 parameters, constructor data slots, callable graphs or owned opaque callables,
@@ -212,17 +272,45 @@ dictionaries, complete core comparison data, and `typedMap` replies. The signatu
 formal types; the protocol fixes their computational encoding. A well-framed wrong
 answer remains possible.
 
-Lift requests retain their five ordered fields and additionally publish the full
-`sourceImage` interface as actual data or a typed deferred plan. The forward
-request may supply `comparisonImage` or obtain it
-from the forward reply's complete source endpoint at the fixed `U(O)` interface.
-The backward request requires that image. Completed
-`liftStep` and factor contexts retain both images. Python `lift_images` reads this
-metadata independently of `lift_input`'s unchanged tuple and `lift_parameters`'s
-ordered evidence arguments. Packets omitting both image fields use the documented
-legacy recipe form; present metadata never becomes proof of an action's result.
+Lift requests delivered to a native primitive supply complete declared public
+arguments and actual `sourceImage` values. During the current computation the
+kernel may resolve its existing typed service references at those dependent
+interfaces. It must finish that resolution before native invocation; an image
+slot in the delivered request is not a deferred plan or structural-action recipe.
+The unchanged leaf-to-kernel deferred request and suspension services remain
+available for actual public computations, with their existing reference scopes.
+The forward request may supply `comparisonImage` or obtain it from the complete
+forward result's public source endpoint at the fixed `U(O)` interface. The
+backward request requires that image. Completed `liftStep` and factor contexts
+expose both actual images through their declared public interfaces.
+Python `lift_images` reads these fields independently of `lift_input`'s ordered
+arguments and `lift_parameters`'s ordered evidence parameters. Missing required
+images or parameters are malformed: there is no metadata-absent recipe
+that reconstructs an image from an action and a remembered source object.
+Present fields never prove an action's result or substitute for a public API.
 See [the lift wire examples](wire-examples.md) for stage ordering and complete
 Arrow versus object image data.
+
+The protocol's managed state follows feature 001 FR-030. There is no in-band
+cancellation frame: cancellation, discard, close and worker loss occur at the
+protocol boundary. A failed, cancelled, malformed or worker-lost request
+publishes no partial result, export, binding or owned reference; earlier valid
+state survives; closing or replacing the leaf retires every opaque value,
+export and continuation it owned; and a stale, foreign or post-close reference
+is unavailable before native access, with no replay on reconnection. These
+guarantees cover managed contract state only, not the internal or external side
+effects of an untrusted engine. The contract projects accepted formal
+declarations and never defines, narrows or reinterprets mathematical meaning;
+the common kernel evaluates checked derivations and only genuine independently
+admitted primitives with actual typed arguments cross the native boundary. When
+a composition uses multiple engines, actual objects, morphisms, comparisons and
+defining maps cross only through declared public typed encodings, observations
+and admissions at their dependent endpoints; no foreign scoped handle, private
+memory or layout, constructor-history replay or provider-specific translation
+crosses, and the kernel does not become an engine-specific translator. Acceptance
+checks the defining-map and compatibility equations and subsequent map use, not
+scalar-only agreement, echoed arguments, handle passing or homogeneous fallback
+(feature 001 FR-031; feature 002 T008/C10).
 
 The [constrained-point envelope](wire-examples.md#constrained-points) retains the actual
 constructor name, original generalized domain, original data-field type, complete selected
@@ -253,86 +341,51 @@ revisions to reproduce the final integration build. Additive mathematical
 extension snapshots use the same procedure and a separate output path.
 
 The reusable exporter is [tools/export_declared_ports.lean](../tools/export_declared_ports.lean).
-It imports only `LeanCategories.Catalogue`, reads the public registry and public
+It imports the catalogue and the common category-identity codec, reads the public registry and public
 declaration types/docstrings, and writes the path in `CAS_DECLARED_PORTS_OUTPUT`
 (default `declared-ports.json`). Run it with `lake env lean` in an environment with
 the current upstream catalogue already built. This documentation export does not
 run an implementation or acceptance suite.
 
-The companion [tools/export_admission_addresses.lean](../tools/export_admission_addresses.lean)
-is a read-only adapter run in the kernel environment, not a contract dependency. It
-reads the current `CasRuntime.ManifestAdmission` operation lookups and the original
-registered forms. Released application, lift, construction, cartesian-map, cell and
-image addresses retain their original spelling; lift fields come from their checked
-native projections. Its output records admitted operations separately from
-`missingAdmissions`, which lists declared ports absent from the selected kernel.
-Each fixed-category form retains its complete `categoryExpression` and its registered
-`category` ID when one exists. A dependent complete request additionally retains
-`nativeContext`: the original declaration, ordered universe parameters, full signature
-and lossless native type graph. When several source schemas share an input address,
-`categoryExpressions` and `nativeContexts` preserve all of them; singular fields are
-present only when unique. No declaration order chooses a parameterized category.
-A polymorphic construction with no fixed category
-uses that complete context with `category: null` and `categoryExpression: null`.
-A derived fixed category without a named row keeps its full expression and
-`category: null`; no named category is invented.
-Constructor-induced component addresses form an unbounded family over finite constructor
-paths, so they are specified by the public
-[component-address grammar](wire-examples.md#constructor-induced-components) and the exported
-`cells` and `cellConstructors`, rather than enumerated in the finite address arrays.
-The adapter does not run
-implementations, rank capabilities, choose routes or certify answers.
-Before publishing the snapshot, the Python exporter checks every concrete port
-published for lifts, constructions, cells and cartesian maps against those actual
-admission inventories. Any missing admission, operation, input form or complete
-category/dependent context rejects the export and preserves the previous snapshot.
-
-Regenerate the single reference with `just export-api /absolute/path/to/lean-cas-dsl`
-when that checkout's manifest and default package directories identify the built
-sources. For an explicitly selected source combination or toolchain, invoke the
-same exporter directly:
+The declaration export is independent of the successor kernel. From the
+built contract checkout, run:
 
 ```sh
-python3 tools/export_api.py /absolute/path/to/lean-cas-dsl \
-  --mathematics /absolute/path/to/lean-categories \
-  --packages /absolute/path/to/lake-packages.json \
-  --lake /absolute/path/to/toolchain/bin/lake \
-  --lean /absolute/path/to/toolchain/bin/lean
+just export-api
 ```
 
-`--packages` accepts Lake's package override JSON (a `version` and `packages`
-array); use `type: "path"` entries with existing directories for locally selected
-sources. Relative package paths have Lake's usual kernel-directory base.
-`--mathematics` checks that the selected `lean_categories` directory is the stated
-checkout, preventing unrelated source from being used as provenance. The selected
-`cas_leaf_contracts` package must have the same commit as this exporter checkout.
-The executable options are optional; their defaults are `lake` and `lean`.
+The default workspace is this contract. Select the compatible, already
+built mathematical checkout and its dependencies with the existing
+`--packages` override option when needed. An extension snapshot uses
+`--import` for each of its actual catalogue modules and a separate
+`--output`. Every actual structural owner has its formal entries in
+`categoryInterfaces`, irrespective of whether its computational versions
+have been established. In a declaration-only publication, `versions` is
+empty; this is a reference to accepted mathematical declarations, not
+a claim that an executable interface or backend has been released.
 
-For an additive mathematical extension, repeat `--import Fully.Qualified.Module`
-for its already built public catalogue modules. Both declaration and admission
-exports import the same modules. Use `--output /absolute/path/to/extension-api.json`
-to write a separate catalogue without changing this contract snapshot or either
-exporter source. The mathematical checkout must contain those committed modules,
-and the selected build must include them. The resulting provenance records the
-module list and both generated probe digests as well as the ordinary source
-revisions. New metadata does not add wire encodings or change the protocol.
+Establish the first concrete typed port descriptions at the contract
+boundary from the actual accepted formal declarations and their
+selected restrictions and complete dependent result layouts. The contract
+does not define mathematical meanings or select a backend. The first
+checked Lean client consumes those same typed records; the full surface
+kernel is not a prerequisite. A committed publication probe may run in
+the contract workspace (for shared port descriptions) or in the compatible
+consumer workspace:
 
-Before exporting, commit the source combination and build `CasCatalogue.Admission`
-and its dependencies with that same package selection and toolchain. The exporter
-requires clean source checkouts (the generated `api/declared-ports.json` is exempt),
-a kernel manifest, and all selected dependencies already present. A default Git
-package must already match its manifest revision; a different local selection needs
-a path override. The exporter does not build or check freshness of compiled
-artifacts, so rebuilding after any source change is a prerequisite.
+```sh
+just export-api /path/to/built/workspace --admission-probe /path/to/built/workspace/tools/export_interfaces.lean
+```
 
-Both existing Lean exporters run through `lake env lean`, using temporary path
-entries for the selected directories so Lake cannot fetch or switch Git packages.
-The wrapper checks revisions, clean sources and input digests before publishing,
-and replaces the snapshot only after both fresh exports succeed with unchanged
-sources and configuration. A failed export leaves the previous snapshot intact.
-
-The declaration export loads Lean's server-data section (`-DElab.inServer=true`)
-so imported public declaration docstrings are included. Ordinary batch module
-imports omit that metadata; a null field must not silently stand in for the
-published description of a selected presentation. This does not change module
-visibility or the mathematical declarations selected for export.
+The optional probe calls CasCatalogue.InterfacePort.publication on the
+same resolved port descriptions consumed by Manifest.admit, and writes
+the JSON at CAS_ADMISSION_ADDRESSES_OUTPUT. The path above is illustrative:
+it must name an actual committed probe. This checked publication supplies
+the exact category/version/operation/input relation and typed signatures.
+The operations and inputForms arrays are search projections of the
+admitted pairs, never a cross-product or an independent authority.
+Unknown versions, inputs and operations are not supplied by a formal
+declaration alone. Both publication modes record the selected workspace,
+mathematics, protocol and dependency revisions, actual toolchain and
+exporter digest; the output is atomically replaced only after the
+selected exports succeed with unchanged sources.

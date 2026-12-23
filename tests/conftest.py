@@ -111,6 +111,16 @@ def leaf_python() -> str:
     return sys.executable
 
 
+@pytest.fixture(scope="session")
+def lean_path() -> str:
+    """The Lean search path Lake gives the build, so the peer loads the catalogue."""
+    result = subprocess.run(
+        ["lake", "env", "printenv", "LEAN_PATH"], cwd=ROOT, text=True,
+        capture_output=True, check=True,
+    )
+    return result.stdout.strip()
+
+
 @pytest.fixture
 def run_peer(request: pytest.FixtureRequest):
     def run(*arguments: str | Path, env: dict[str, str] | None = None, timeout: float = 20):
@@ -119,6 +129,7 @@ def run_peer(request: pytest.FixtureRequest):
             pytest.fail("cas-peer is absent; run the explicit just setup command before contract tests")
         command = [str(executable), *(str(argument) for argument in arguments)]
         process_env = os.environ.copy()
+        process_env["LEAN_PATH"] = request.getfixturevalue("lean_path")
         process_env["PYTHONPATH"] = str(ROOT / "python") + os.pathsep + process_env.get("PYTHONPATH", "")
         if env:
             process_env.update(env)

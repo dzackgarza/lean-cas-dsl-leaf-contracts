@@ -42,9 +42,9 @@ def source_revision(path: Path, target: Path) -> str:
     return source
 
 
-def package_selection(kernel: Path, packages: Path | None):
+def package_selection(workspace: Path, packages: Path | None):
     """Resolve existing directories; never ask Lake to materialize Git inputs."""
-    manifest_path = kernel / "lake-manifest.json"
+    manifest_path = workspace / "lake-manifest.json"
     configuration = {}
 
     def read_configuration(path: Path):
@@ -54,7 +54,7 @@ def package_selection(kernel: Path, packages: Path | None):
 
     manifest = read_configuration(manifest_path)
     entries = {entry["name"]: entry for entry in manifest["packages"]}
-    implicit = kernel / manifest.get("lakeDir", ".lake") / "package-overrides.json"
+    implicit = workspace / manifest.get("lakeDir", ".lake") / "package-overrides.json"
     for override in [implicit, packages]:
         if override is None or (override == implicit and not override.exists()):
             continue
@@ -64,7 +64,7 @@ def package_selection(kernel: Path, packages: Path | None):
     local_entries = []
     for name, entry in entries.items():
         if entry["type"] == "path":
-            directory = kernel / entry["dir"]
+            directory = workspace / entry["dir"]
         elif entry["type"] == "git":
             packages_dir = manifest.get("packagesDir")
             if not packages_dir:
@@ -72,8 +72,7 @@ def package_selection(kernel: Path, packages: Path | None):
                     "manifest has no packagesDir; select existing directories "
                     "with --packages"
                 )
-
-            git_directory = kernel / packages_dir / name.removeprefix("«").removesuffix("»")
+            git_directory = workspace / packages_dir / name.removeprefix("«").removesuffix("»")
             if revision(git_directory) != entry["rev"]:
                 raise RuntimeError(
                     f"{name} is not at its manifest revision; select the built "
@@ -86,8 +85,6 @@ def package_selection(kernel: Path, packages: Path | None):
         if not directory.is_dir():
             raise RuntimeError(f"package is not a directory: {directory}")
         directories[name] = directory
-
-
         local_entries.append({
             key: value for key, value in entry.items()
             if key not in {"url", "rev", "inputRev", "subDir", "dir", "type"}
@@ -96,70 +93,67 @@ def package_selection(kernel: Path, packages: Path | None):
 
 
 def executable(value: str) -> str:
-
     return str(Path(value).resolve(strict=True)) if os.sep in value else value
 
 
-def validate_addresses(document: dict) -> None:
-    """Every published concrete computation must have its actual admitted addresses.
+def validate_addresses(document: dict, *, admitted: bool) -> None:
+    """Group actual catalogue owners and, when supplied, checked ports."""
+    if document.get("categoryInterfaceVersion") != 1:
+        raise ValueError("missing category-interface format version")
+    groups = {}
 
-    Declaration metadata and the read-only admission export are independent inputs.
-    Formal lifts with no computation have no ports to check. Constructor-path
-    component families are described by their grammar, not a finite enumeration.
-    """
-    missing = document.get("missingAdmissions", [])
-    if missing:
-        raise RuntimeError(
-            "published source interfaces are absent from current kernel admission: "
-            + "; ".join(f"{row['operation']}: {row['reason']}" for row in missing)
-        )
-    operations = {row["operation"] for row in document["operations"]}
-    forms = {row["input"] for row in document["inputForms"]}
-    ports = []
-    for row in document.get("lifts", []):
-        ports.extend(row["ports"])
-        if row.get("factor") is not None:
-            ports.append(row["factor"])
-    for kind in ("constructions", "functors", "edgeActions"):
-        for row in document.get(kind, []):
-            ports.extend({"operation": row[key], "input": row["input"]}
-                         for key in ("objectOperation", "mapOperation"))
-    ports.extend(document.get("cells", []))
-    ports.extend(row["cartesian"] for row in document.get("functors", [])
-                 if row.get("cartesian") is not None)
-    for port in ports:
-        for key, inventory in (("operation", operations), ("input", forms)):
-            if port[key] not in inventory:
-                raise RuntimeError(
-                    f"published {key} address is absent from admission export: {port[key]}"
-                )
-    for form in document["inputForms"]:
-        contexts = form.get("nativeContexts") or [form.get("nativeContext")]
-        complete = []
-        for context in contexts:
-            context = context or {}
-            native = context.get("nativeType") or {}
-            roots, nodes = native.get("roots"), native.get("nodes")
-            complete.append(
-                isinstance(context.get("declaration"), str) and bool(context["declaration"])
-                and isinstance(context.get("signature"), str) and bool(context["signature"])
-                and isinstance(context.get("universeParameters"), list)
-                and isinstance(roots, list) and len(roots) == 1
-                and isinstance(nodes, list) and type(roots[0]) is int
-                and 0 <= roots[0] < len(nodes)
-            )
-        categories = form.get("categoryExpressions") or [form.get("categoryExpression")]
-        fixed_context = bool(categories) and all(isinstance(value, str) and value for value in categories)
-        dependent_context = bool(complete) and all(complete)
-        declared_native = bool(form.get("nativeContexts") or form.get("nativeContext"))
-        if ((not fixed_context and not dependent_context)
-                or (declared_native and not dependent_context) or form.get("category") == ""):
-            raise RuntimeError(
-                f"input form lost its complete category context: {form['input']}"
-            )
+    def group(expression: dict) -> dict:
+        if not isinstance(expression, dict):
+            raise ValueError("a category identity must be structural")
+        key = json.dumps(expression, sort_keys=True)
+        return groups.setdefault(key, {"expression": expression, "versions": [], "entries": []})
+
+    seen_categories = set()
+    seen_ports = set()
+    for interface in document["categoryInterfaces"]:
+        expression = interface["expression"]
+        key = json.dumps(expression, sort_keys=True)
+        if key in seen_categories:
+            raise ValueError(f"duplicate published category: {key}")
+        seen_categories.add(key)
+        versions = group(expression)["versions"]
+        seen_versions = set()
+        for version in interface["versions"]:
+            number = version["version"]
+            if type(number) is not int or number < 0 or number in seen_versions:
+                raise ValueError("invalid or duplicate category version")
+            seen_versions.add(number)
+            if not version["ports"]:
+                raise ValueError("a published computational version must contain ports")
+            versions.append(version)
+            for port in version["ports"]:
+                operation, input_form = port["operation"], port["input"]
+                if not all(isinstance(x, str) and x for x in (operation, input_form)):
+                    raise ValueError("invalid operation/input address")
+                address = (key, number, operation, input_form)
+                if address in seen_ports:
+                    raise ValueError(f"duplicate published port: {address}")
+                seen_ports.add(address)
+                signature = port["signature"]
+                if not isinstance(signature, dict) or not signature:
+                    raise ValueError(f"missing checked port signature: {address}")
+    if admitted and not seen_ports:
+        raise ValueError("the checked computational interface has no published ports")
+    if not admitted and seen_ports:
+        raise ValueError("declaration-only export contains computational ports")
+
+    for entry in document["entries"]:
+        owners = {json.dumps(owner["expression"], sort_keys=True): owner["expression"]
+                  for owner in entry["owners"]}
+        for expression in owners.values():
+            group(expression)["entries"].append(entry)
+    document["categoryInterfaces"] = [groups[key] for key in sorted(groups)]
+    document["operations"] = [{"operation": name} for name in sorted({key[2] for key in seen_ports})]
+    document["inputForms"] = [{"input": name} for name in sorted({key[3] for key in seen_ports})]
+    document["genericEntries"] = [entry for entry in document["entries"] if not entry["owners"]]
 
 
-def main(kernel: Path, *, mathematics: Path | None = None,
+def main(workspace: Path, *, admission_probe: Path | None = None, mathematics: Path | None = None,
          packages: Path | None = None, lake: str = "lake", lean: str = "lean",
          additional_imports: tuple[str, ...] = (), output: Path | None = None) -> None:
     contract = Path(__file__).resolve().parent.parent
@@ -169,8 +163,12 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", module) is None:
             raise ValueError(f"invalid additional dotted module name: {module}")
     declarations = contract / "tools/export_declared_ports.lean"
-    addresses = contract / "tools/export_admission_addresses.lean"
-    selected, configuration, local_entries = package_selection(kernel, packages)
+    addresses = admission_probe.resolve(strict=True) if admission_probe else None
+    if addresses is not None and (
+        not addresses.is_relative_to(workspace) or addresses.suffix != ".lean"
+    ):
+        raise ValueError("the admission probe must be a Lean source in the selected workspace")
+    selected, configuration, local_entries = package_selection(workspace, packages)
     selected_mathematics = selected["lean_categories"]
     if mathematics is not None and mathematics != selected_mathematics:
         raise RuntimeError(
@@ -178,25 +176,26 @@ def main(kernel: Path, *, mathematics: Path | None = None,
             "packages; supply a matching --packages path entry"
         )
     mathematics = selected_mathematics
-    protocol = selected["cas_leaf_contracts"]
+    protocol = contract if workspace == contract else selected["cas_leaf_contracts"]
     sources = {path: source_revision(path, target)
-               for path in {kernel, contract, *selected.values()}}
+               for path in {workspace, contract, *selected.values()}}
     if sources[protocol] != sources[contract]:
         raise RuntimeError(
             "selected cas_leaf_contracts revision differs from this exporter "
             "checkout; supply the matching built contract with --packages"
         )
-    source_digests = {
-        path: digest(path) for path in
-        [declarations, addresses, kernel / "CasCatalogue/Admission.lean",
-         kernel / "CasRuntime/ManifestAdmission.lean"]
-    }
+    source_digests = {declarations: digest(declarations)}
+    if addresses is not None:
+        source_digests[addresses] = digest(addresses)
     with tempfile.TemporaryDirectory(prefix="cas-declared-api-") as directory:
         scratch = Path(directory)
         declaration_probe = scratch / declarations.name
-        address_probe = scratch / addresses.name
+        address_probe = scratch / "admission.lean"
         generated_digests = {}
-        for source, probe in [(declarations, declaration_probe), (addresses, address_probe)]:
+        probes = [(declarations, declaration_probe)]
+        if addresses is not None:
+            probes.append((addresses, address_probe))
+        for source, probe in probes:
             content = source.read_text(encoding="utf-8")
             if additional_imports:
                 if not content.startswith("module\n"):
@@ -208,18 +207,12 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         local_packages = scratch / "packages.json"
         local_packages.write_text(json.dumps({"version": "1.2.0", "packages": local_entries}))
         command = [lake, f"--packages={local_packages}", "env", lean]
-        subprocess.run([*command, str(address_probe)], cwd=kernel,
-                       env={**os.environ, "CAS_ADMISSION_ADDRESSES_OUTPUT":
-                            str(scratch / "addresses.json")}, check=True)
         provenance = {
             "mathematicsRevision": sources[mathematics],
             "protocolRevision": sources[protocol],
             "exporterSha256": source_digests[declarations],
         }
-
-
-
-        subprocess.run([*command, "-DElab.inServer=true", str(declaration_probe)], cwd=kernel,
+        subprocess.run([*command, "-DElab.inServer=true", str(declaration_probe)], cwd=workspace,
                        env={**os.environ,
                             "CAS_DECLARED_PORTS_MATH_REVISION": provenance["mathematicsRevision"],
                             "CAS_DECLARED_PORTS_PROTOCOL_REVISION": provenance["protocolRevision"],
@@ -229,20 +222,36 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         result = json.loads((scratch / "declarations.json").read_text())
         if result["provenance"] != provenance:
             raise RuntimeError("declaration export did not preserve the selected provenance")
-        result.update(json.loads((scratch / "addresses.json").read_text()))
-        validate_addresses(result)
+        if addresses is None:
+            result.update({"categoryInterfaceVersion": 1, "categoryInterfaces": []})
+        else:
+            subprocess.run([*command, str(address_probe)], cwd=workspace,
+                           env={**os.environ, "CAS_ADMISSION_ADDRESSES_OUTPUT":
+                                str(scratch / "addresses.json")}, check=True)
+            admission = json.loads((scratch / "addresses.json").read_text())
+            if set(admission) != {"categoryInterfaceVersion", "categoryInterfaces"}:
+                raise ValueError("expected only the checked category-interface publication")
+            result.update(admission)
+            result["provenance"].update({
+                "admissionSource": str(addresses.relative_to(workspace)),
+                "admissionSourceSha256": source_digests[addresses],
+                "addressExporterSha256": source_digests[addresses],
+            })
+        validate_addresses(result, admitted=addresses is not None)
         result["provenance"].update({
-            "kernelRevision": sources[kernel],
-            "admissionSourceSha256": source_digests[kernel / "CasCatalogue/Admission.lean"],
-            "runtimeAdmissionSourceSha256": source_digests[kernel / "CasRuntime/ManifestAdmission.lean"],
-            "addressExporterSha256": source_digests[addresses],
+            "publicationKind": "declarations" if addresses is None else "checked-ports",
+            "workspaceRevision": sources[workspace],
+            "toolchain": subprocess.check_output(
+                [*command, "--version"], cwd=workspace, text=True).strip(),
+            "dependencies": {name: sources[path] for name, path in selected.items()},
         })
         if additional_imports:
             result["provenance"].update({
                 "additionalImports": list(additional_imports),
                 "declarationProbeSha256": generated_digests[declaration_probe],
-                "addressProbeSha256": generated_digests[address_probe],
             })
+            if addresses is not None:
+                result["provenance"]["addressProbeSha256"] = generated_digests[address_probe]
         for path, expected in (configuration | source_digests).items():
             if digest(path) != expected:
                 raise RuntimeError(f"input changed during export: {path}; rerun export")
@@ -251,7 +260,6 @@ def main(kernel: Path, *, mathematics: Path | None = None,
         for path, expected in sources.items():
             if source_revision(path, target) != expected:
                 raise RuntimeError(f"source revision changed during export: {path}; rerun export")
-
         target.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent,
                                          prefix=".declared-ports-", delete=False) as output:
@@ -267,7 +275,10 @@ def main(kernel: Path, *, mathematics: Path | None = None,
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kernel", type=Path, help="existing, already built kernel checkout")
+    parser.add_argument("workspace", nargs="?", type=Path, default=Path(__file__).resolve().parent.parent,
+                        help="built contract checkout (default), or a compatible consumer")
+    parser.add_argument("--admission-probe", type=Path,
+                        help="optional committed Lean export of the shared checked ports")
     parser.add_argument("--mathematics", type=Path,
                         help="existing checkout matching the selected lean_categories package")
     parser.add_argument("--packages", type=Path, help="external Lake package override JSON file")
@@ -279,7 +290,8 @@ if __name__ == "__main__":
     parser.add_argument("--lean", default="lean", help="Lean executable (default: lean in Lake's environment)")
     args = parser.parse_args()
     try:
-        main(args.kernel.resolve(strict=True),
+        main(args.workspace.resolve(strict=True),
+             admission_probe=args.admission_probe.resolve(strict=True) if args.admission_probe else None,
              mathematics=args.mathematics.resolve(strict=True) if args.mathematics else None,
              packages=args.packages.resolve(strict=True) if args.packages else None,
              lake=executable(args.lake), lean=executable(args.lean),

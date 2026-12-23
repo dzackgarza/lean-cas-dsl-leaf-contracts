@@ -1,5 +1,6 @@
 .lake/
 __pycache__/
-.venv/
-.pytest_cache/
-*.pyc
+tests/logs/
+tests/timing/
+tests/__pycache__/
+tests/contract/__pycache__/

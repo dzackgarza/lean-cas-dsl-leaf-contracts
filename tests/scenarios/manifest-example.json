@@ -1,7 +1,7 @@
 {
   "backends": [
     {
-      "name": "peer",
+      "name": "first",
       "command": "python3",
       "args": [
         "peer/protocol_peer.py",
@@ -11,15 +11,15 @@
   ],
   "registrations": [
     {
-      "operation": "meth.cardinality",
+      "operation": "cardinality",
       "input": "obj.sets.fin",
-      "backend": "peer",
+      "backend": "first",
       "preferredRoutes": [],
       "category": {
         "kind": "atom",
         "id": "cat.sets"
       },
-      "version": 0
+      "version": 1
     }
   ]
 }

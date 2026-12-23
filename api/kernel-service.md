@@ -1,63 +1,21 @@
 # Kernel-mediated computational services
 
-The [native Python SDK](python-sdk.md) specifies v2 negotiation, scoped graph
-calls, native exports and adaptive generator suspension.
-
-## Generated language and selected interfaces
-
-`CasTools.InterfaceExport` exports the public registry selected by a Lean module
-as a machine-readable document and inert Markdown help. In a built kernel
-environment, create a module containing only the public mathematics imports you
-want to describe:
-
-```lean
-module
-import LeanCategories.Catalogue
-import CasTools.InterfaceExport
-
-#cas_export_interface "language-interface.json" help "language-interface.md"
-```
-
-Run it with `lake env lean -DElab.inServer=true ExportInterface.lean`. The server
-data option loads the public declaration documentation. Both output paths must
-be new and distinct. Additional public mathematics imports extend the same
-checked registry; no implementation or private assertion input is needed.
-
-The `cas-language-interface/1` document retains every accepted registry row,
-its stable identifier, original module and all fields of the independently
-owned row type. A row is identified by its `kind` and `id` together: a named
-category and its opaque-interface row may share the category identifier and
-both remain present. Declaration names use the exact native `Name` encoding. Indexed
-functor expressions retain their complete native expression graph, including
-intermediate categories. The declaration table includes full native signatures,
-universe parameters, authored documentation and record fields. Its `native`
-table retains the corresponding declaration types and values without evaluating
-them; constants referring to public dependencies remain references to those
-dependencies. The export records the loaded direct imports and their artifacts.
-
-The same document describes the actual `Manifest`, `Registration` and
-`PreferredRoute` types and the public data-only port records. Use the
-[manifest specification](manifest.md) for JSON framing and the
-[declared ports](README.md) for generated category signatures, admitted
-addresses and SDK access helpers. A preferred route selects an existing
-surviving binding; it supplies no comparison, law or mathematical definition.
-Formal laws and allowed choice data remain attached to the independently
-declared native interfaces. A well-shaped computational reply does not prove
-those laws.
-
-For a value in a live notebook, inspection returns the already committed
-`details` descriptor: its selected source context, complete type and parameters,
-candidate operations and routes, retained result data and actual invocation
-provenance. Availability is separate from applicability. This instance descriptor
-is prepared during authorized execution and read without running a provider,
-proof procedure or formatter. Regenerating public help or reading inspection
-does not install an implementation, choose a route or accept a mathematical
-answer.
+**Planned core contract:** these normative requirements target the sole
+`cas-computation/3` release of [feature 002](../specs/002-core-functorial-transport/spec.md).
+The migration requires implementation and a compatible published tuple; this
+document does not assert that the current executable already implements it.
+The v2 residual-method envelope and raw-receiver alternatives are removed.
 
 A leaf handler may compute through published constructors and operations without
 choosing their implementations. It returns a deferred program directly as the
 normal successful reply's `value`. The shared kernel service interprets that
-program before ordinary computational result decoding.
+program before ordinary computational result decoding. This direction is
+leaf-to-kernel: the service asks for ordinary published public computations
+with complete typed arguments. It does not carry an upstream checked Lean
+derivation body or authorize a native handler to interpret a structural
+transport program. The common consumer resolves each selected public
+computation and every current reference; only genuine admitted primitive
+calls with actual typed arguments are delivered to native implementations.
 
 `deferredData`, `resultRef` and `inputRef` are computational control forms. They create no
 mathematical constructor, operation, category, equality or proof. The formal
@@ -72,7 +30,6 @@ multiplicative-monoid action:
 {
   "request_id": 70,
   "status": "ok",
-  "exports": [],
   "value": {
     "ctor": "deferredData",
     "args": [
@@ -88,7 +45,8 @@ multiplicative-monoid action:
       ],
       {"ctor": "resultRef", "args": [1]}
     ]
-  }
+  },
+  "exports": []
 }
 ```
 
@@ -97,7 +55,7 @@ data must satisfy the original call's independently fixed result interface. It
 does not establish that the returned construction equals the object originally
 requested. A well-framed wrong answer remains possible.
 
-The equivalent Python builders retain supplied packets:
+The equivalent Python builders preserve the supplied public arguments:
 
 ```python
 from cas_port import deferred_call, deferred_data, result_ref
@@ -133,37 +91,37 @@ resolution.
 
 | Published family | Required retained data |
 | --- | --- |
-| Methods | Construction-invocation envelope with the exact method id, chosen receiver, ordered complete residual-action descriptors and final method-functor descriptor; the declared result interface. |
+| Object-constructor primitives | Genuine generated ObjectId address and its full dependent arguments/results from the public ObjectEntry declaration; no morphism/functor-family relabelling or constructor-history recovery. |
+| Methods | Exact selected primitive operation and its complete declared public arguments, computed by the accepted composite; the declared result interface. No residual transport payload. |
 | Properties | Exact registered declaration, selected receiver/form and the property's existing complete request and result interface. |
 | Element operations, named morphisms, object applications and binders | Complete `apply` data where prescribed: original generalized domain, argument, whole callable, parameters and endpoints. |
 | Functor and direct-construction object/map actions | Actual source object or complete original source arrow, full functor parameters, and both selected image endpoints around a map action. |
-| Classifier-forget and constructor-induced edge actions | Canonical recursive action identity, complete nested parameter descriptor, actual source and image data. |
-| Natural-cell components, including constructor-induced components | Selected cell, constructor path, parameters, direction, receiver and endpoints. |
+| Classifier-forget and constructor-induced actions | Checked-body evaluation in the common kernel, with exact public identities and actual parameters; only resulting independently declared primitive calls cross the native boundary. No recursive action-address invocation. |
+| Natural-cell components | A genuine independently declared primitive component uses its exact public signature and actual parameters/endpoints. Derived and constructor-induced components evaluate through checked public-call bodies; constructor paths are formal identities, not native execution programs. |
 | Cartesian reindex maps | Registered family action, original base morphism, full parameters and receiver. |
 | Presentation comparisons | Selected comparison, direction, complete parameters, actual endpoints and original point data. |
 | Ordinary limits and colimits | Full registered diagram constructor and ordered defining maps; complete declared construction result data. |
 | Prescribed lift fields and factors | Selected lift/evidence parameters, complete source/action/base data, actual source and comparison images, prior actual outputs and defining/factor maps. |
 
-The [complete method request](wire-examples.md#complete-method-requests) keeps its
-whole selected computation visible. A node uses the existing method operation id
-and admitted input form; its `args` is
-`{"ctor":method_id,"args":[residual_action_1,...,method_functor],"receiver":actual_input}`.
-Every descriptor includes all ordered explicit data parameters. At a fully
-transported method-owner input, the residual list is empty and the final functor
-descriptor remains. The receiver keeps the chosen registration form; the method's
-published shape fixes any formal Core wrapping without adding a wire wrapper.
-An explicitly admitted source-composite implementation owns its supplied residual
-actions. An unrelated target-category implementation receives their actual results
-through the shared executor.
+The [complete method request](wire-examples.md#complete-method-requests)
+contains the selected primitive's ordinary declared arguments. The common
+kernel executes source public APIs and passes their actual typed outputs to
+the public target constructor or operation. Each used source operation must
+be guaranteed on the declared domain. Object and arrow actions use those same
+public interfaces; their parameters and actual endpoints are never guessed
+from the receiver, its class ancestry, initialization history or a carried
+transport package. A derived definition needs no extra forwarding port.
 
 The top-level lift `sourceImage` and `comparisonImage` slots may contain the same
 typed service references as other operands. The kernel resolves each reference
 at the already selected image interface and retains that exact occurrence's
 session ownership. A prescribed `sourceImage` resolves to a complete transported
 Arrow interface; explicit-object and factor requests use the object image fixed
-by the retained base inclusion. Image slots can carry actual data or typed deferred
-plans under the full public interface. Only an actual retained producer receipt
-establishes that an action was executed. `comparisonImage`
+by the supplied base inclusion. Current service references are resolved by
+the kernel before it delivers a primitive request; that request contains the
+actual image value at the full selected interface, never an unresolved plan.
+The actual public computation supplies the result. No provenance record
+supplies mathematical structure. `comparisonImage`
 is optional in the forward request. When omitted there, the complete forward
 reply supplies its source at the fixed `U(O)` interface, while its target must
 match the retained base object. The returned source then becomes the required
@@ -171,28 +129,43 @@ comparison image for backward and completed factor contexts.
 The selected action and existing outputs fix these formal roles before the data
 are read. These metadata slots preserve selected image occurrences; they do not create new
 operations, supply inverse laws, or identify mathematical objects through JSON
-equality. Metadata-absent requests retain the documented legacy recipe framing.
+equality. Missing required arguments are rejected; there is no metadata-absent recipe form
+or fallback.
 
-A factor's internally derived cone and action inputs may be typed deferred plans.
-A complete factor implementation can use the public kernel service or private
-implementation reuse; it need not install or invoke every internal `U#obj` or
-`U#map` through the kernel. Its seven ordered input arguments and selected full
-interfaces are unchanged.
+The common consumer evaluates a factor's derived cone/action inputs through
+their checked public bodies or current public service calls. It resolves the
+results at their actual dependent types before a native primitive consumes
+them. A native factor receives all seven ordered arguments and required image
+fields as actual typed public values. A factor implementation may itself
+return the unchanged leaf-to-kernel deferred service reply, or reuse native
+implementation code privately, without installing every internal `U#obj` or
+`U#map` as another port. Neither choice supplies an absent source argument,
+changes a selected interface, or permits a residual native execution program.
 
-References inside those descriptor parameters are resolved with their original
-typed dependencies, just like references in the receiver. A kernel may explicitly
-permit legacy raw receiver data only after checking an empty residual route and
-no explicit computational method parameters. This is not a parser fallback or
-permission to reconstruct absent parameters from the receiver.
+References inside public arguments are resolved at their declared dependent
+types. No raw-receiver compatibility form recovers absent parameters. A native
+object created outside the DSL constructor must support the same guaranteed
+source API before it can be used in the composition.
 
 Use the compatible exported declarations and admission addresses for each concrete
-call. Object, category and ordinary constructor descriptors can be typed input or
-result data without being executable operation addresses themselves.
+call. A typed object/category descriptor alone is not an executable address.
+An object-constructor primitive is executable only at its genuine generated
+address and complete layout from the checked ObjectEntry declaration. The
+same publication/admission owner supplies that address; no descriptor-name
+inference or parallel constructor table is permitted.
 
 This protocol does not claim that every generic kernel path is implemented merely
-because constructor or functor examples pass. A required uncovered
-declaration-to-invocation path remains kernel work. A missing native implementation
-remains a computational gap. Neither changes mathematical availability.
+because constructor or functor examples pass. A required uncovered declaration-to-invocation path remains kernel work. A missing native
+implementation remains a computational gap. Neither changes mathematical availability.
+The contract owns the faithful projection and admission of the resulting primitive
+boundaries, not a second evaluator: the kernel evaluates the complete checked body
+including dependent arguments, intermediate results, substitution, projections and
+grounded prerequisite closure, rejecting unsupported expression forms, unresolved aliases
+or unregistered private computational leaves before native dispatch. Selection of an
+operation follows the first explicit bindings on structural paths and their surviving-family
+agreement or declared designation, with no provider order, priority or availability rule.
+Only genuine admitted primitive calls with actual typed arguments cross the wire; derived
+action/component requests and unregistered private leaves are rejected before invocation.
 
 ## Typed dependencies and exact endpoints
 
@@ -224,8 +197,12 @@ frames. They denote complete results, not arbitrary field projections. Existing
 published construction-field and defining-map interfaces remain the way to select
 such data.
 
-For example, after object-action calls at `X` and `Y` occupy nodes zero and one,
-the whole map call can retain those selected image results:
+For example, after the selected public object-action calls at `X` and `Y`
+occupy nodes zero and one, a leaf-to-kernel service call can reference those
+selected image results. The public map interface must exist in the compatible
+publication; its spelling is not a native-port assertion. The kernel evaluates
+a derived action's checked body, or invokes its genuine admitted primitive,
+only after reference resolution:
 
 ```python
 from cas_port import map_data
@@ -243,7 +220,7 @@ map_call = deferred_call(map_operation, functor_id + "#input", node(
 References resolve to actual results **with their typed dependencies**. Copying
 only their JSON is insufficient. The kernel checks every referenced value at its
 declared role, including parameters and complete endpoints. It retains the actual
-computational provenance and supplying live session. Equal JSON does not merge
+typed occurrence and supplying live session. Equal JSON does not merge
 independently owned results, and a final result supplied by backend B does not
 acquire the returning leaf A's owner.
 
@@ -270,19 +247,13 @@ the dynamic index bound; the decoders additionally enforce backward-only referen
 They do not prove registry membership, parameter types, functor laws, result
 equality, live-session validity or computational correctness.
 
-The optional `routine-observations/1` negotiation documented in
-[the Python SDK](python-sdk.md#routine-observations) permits only the exact
-`routines` data field on successful or suspended control replies.
-A receiver validates that field separately and retains it under the
-actual supplying request and connection. It does not participate in
-mathematical admission, registration selection or owner authority.
-
 | Case | Required treatment |
 | --- | --- |
 | Missing/extra control fields, self/forward/out-of-range reference or malformed reserved reference | Malformed service program. |
 | Unknown or inadmissible operation/input pairing, or wrong parameter/role/endpoint after resolution | Reject the computational request; do not reinterpret the original mathematical question. |
 | Valid published request with no implementation or compatible bridge | Computational gap. |
-| Foreign, expired or lost opaque owner | Unavailable computation. |
+| Foreign, expired, stale or lost opaque owner | Unavailable computation; reject before native access, never replay or revive. |
+| Failed, cancelled or worker-lost request | Atomically publish no partial result, export or binding; earlier valid managed state survives; external engine side effects are not assumed undone (feature 001 FR-030). |
 | Well-framed but mathematically wrong returned data | Retain as untrusted computational data for independent checking. |
 
 The constructor-centered implementation model lets a producer request existing
