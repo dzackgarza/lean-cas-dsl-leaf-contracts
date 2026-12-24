@@ -24,8 +24,8 @@ mathematical dependencies. Preserve every advertised protocol facility and issue
 ## Technical Context
 
 **Language/Version**: Lean 4 (`CasContract`, `peer/Driver.lean`); Python 3.12 or later (SDK).
-**Toolchain pins**: one compatible tuple recorded by the research image and pinned accepted
-lean-categories revision (FR-026).
+**Toolchain pins**: one compatible tuple, the toolchain and Mathlib of the pinned accepted
+lean-categories revision, built in the research image (FR-026).
 **Primary Dependencies**: lean-categories (catalogue rows read by the exporter); `pydantic`
 (SDK frame models, locked in `uv.lock`); `pytest` (contract tests, dev dependency).
 **Storage**: commit generated public `api/*.json`; retain raw transport logs and local

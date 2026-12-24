@@ -99,7 +99,7 @@ The tasks here are child obligations of the named existing implementation owners
 | T003 | After the real leaf primitives, establishes callable/reference/result/failure conformance for those T006–T008 clauses with returned maps. |
 | T004 | 001 T016/T018: complete public documentation and public-only finite author path |
 | T005 | Extension regeneration and the same invocation/lifetime clauses, without additional mathematical value forms |
-| T006 | All advertised protocol facilities in 001 T003–T018, including T017 after cas-dsl T168; compatible image T022; finite constructor/point/map/endpoint forms of T021; T008's mixed-engine C10 evidence. Other named T021 mathematical domains remain after the core gate |
+| T006 | All advertised protocol facilities in 001 T003–T018, including T017 after cas-dsl T168; the FR-026 build in the research image on the pinned tuple (001 T022); finite constructor/point/map/endpoint forms of T021; T008's mixed-engine C10 evidence. Other named T021 mathematical domains remain after the core gate |
 
 Completing the initial finite clauses is not completing 001 T014 or T021 on their broader domains. The first candidate computation does not wait for the entire protocol test matrix. T006 completes that existing advertised matrix before publication; no smaller protocol dialect or omitted facility is introduced.
 
