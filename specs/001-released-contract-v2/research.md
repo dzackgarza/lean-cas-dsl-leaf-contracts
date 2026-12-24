@@ -309,17 +309,19 @@ of an issue. All ten forms remain due; only their actual dependencies precede a 
 **Source**: issue #14 (evidence with the lean-categories rows at `3bc32d03`); constitution RC1,
 RC3, RC8; kernel spec FR-125; lean-cas-dsl-leaves `DEFECTS.md`, last three sections.
 
-## R18. `main` on the Mathlib of the research image
+## R18. `main` on the Mathlib of the pinned lean-categories revision
 
-**Decision**: `main` follows the research image (FR-026, task T022). `lean-toolchain` names the
-toolchain that the image records. Mathlib reaches the workspace through `require lean_categories
-... @ "main"`, whose lakefile requires `mathlib` at `master`; `lake update lean_categories` moves
-`lake-manifest.json` to the Mathlib revision that lean-categories `main` locks, which follows the
-image (lean-categories #142, closed 2026-11-13). The lakefile gets no direct `require mathlib`:
-the typed category codec imports the formal catalogue syntax (R15), and
-the declaration exporter imports the actual catalogue through lean-categories.
-**Source**: issue #12 and its comment of 2026-11-12 (`import Mathlib` elaborates in the image;
-the manifest of `521bc14` names `5d0d3c0c77`, not the head); commits `521bc14` and `ef3771d` (the
-manifest follows the lean-categories lock); kernel issue #90 (the Lean repositories of the
-programme follow the one Mathlib of the image; a checkout whose pin disagrees fails the image's
-check).
+**Decision**: `main` builds in the research image on the toolchain and the Mathlib of the
+lean-categories revision that `lakefile.lean` names at a full commit (FR-026; feature 002 CT-10,
+task T020). Mathlib reaches the workspace through `require lean_categories ... @ "<commit>"`;
+`lake update lean_categories` moves `lake-manifest.json` to the Mathlib revision that this
+lean-categories revision locks, and `lake exe cache get` fetches its build. The revision changes
+only by a task that names the new one. The lakefile gets no direct `require mathlib`: the typed
+category codec imports the formal catalogue syntax (R15), and the declaration exporter imports the
+actual catalogue through lean-categories. CI runs `just test-ci` in the image on that pinned tuple,
+as lean-categories 9411e36fc12f88821f7fba2804f69616d6590661 `.github/workflows/ci.yml` does.
+**Source**: issue #12; cas-dsl roadmap v1.3 (one Lean toolchain in all repositories); feature 002
+records/v1.1.md section T020; lean-categories 9411e36 `lean-toolchain` and `lake-manifest.json`.
+**Rejected**: following the image's toolchain and Mathlib through `@ "main"`, because the manifest
+then moves with every image and with lean-categories `main`, and the formalization and the contract
+no longer share one Mathlib.

@@ -54,7 +54,7 @@ revision.
 | RC7 | FR-011 fixes seven strata; FR-012 makes `unknown` the `none` value of a decision reply, an outcome of its own. |
 | RC8 | Disagreements D1–D3 remove the v1 and legacy forms. |
 | RC9 | FR-021 and SC-003 check the public-only path. |
-| RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the latest Mathlib of the image. |
+| RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the toolchain and Mathlib of the pinned lean-categories revision. |
 | RC12–RC13 | Contract tests run real processes over real pipes; no mock. |
 | RC14 | `CONTRIBUTING.md` holds the lessons of the disagreements below. |
 | RC17–RC19 | The sole feedback specification governs T036's actual day-one QC T009 adoption and T035's full-profile followthrough; FR-023 retains separate raw SDK diagnostics. |

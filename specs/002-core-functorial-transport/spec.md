@@ -303,15 +303,17 @@ acceptance remains the consumer's authority.
   build, because Lake changes a resolved dependency only through `lake update`
   and Mathlib otherwise builds from source (Lake README, section "Adding
   Dependencies", lean4 a51ccb8d23b0a62ac85e171f60ac65e896a2f9db
-  `src/lake/README.md`; Mathlib README lines 58, 97-98 and 106-107, mathlib4
+  `src/lake/README.md`; `reuseManifest` in `src/lake/Lake/Load/Resolve.lean` of
+  lean4 v4.37.0, which keeps a manifest entry only when it is neither inherited
+  nor named in the update; Mathlib README lines 58 and 106-107, mathlib4
   b9095a9f31018f31a400966fcb15703a24e3623b). A source file changes with the
   revision only where the build reports an error, a deprecated name or a linter
-  warning; no wire form, public declaration name or scenario changes. At
+  warning; no present wire form, public declaration name or scenario changes. At
   milestone v1.1a the revision is lean-categories
   9411e36fc12f88821f7fba2804f69616d6590661, whose toolchain is
   `leanprover/lean4:v4.37.0` and whose Mathlib is
-  d9b52be35d67acc443d5524b8c8766ce6c777716; the packages `BrauerGroup` and
-  `checkdecls`, which an older lean-categories brought in, leave the manifest.
+  d9b52be35d67acc443d5524b8c8766ce6c777716, and the manifest holds no
+  `BrauerGroup` or `checkdecls` package.
   A branch require was rejected because it lets the manifest drift from the
   formalization's Mathlib; vendoring was rejected because the pin solves the
   problem without it.

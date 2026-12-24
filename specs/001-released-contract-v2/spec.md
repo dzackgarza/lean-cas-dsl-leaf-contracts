@@ -318,13 +318,14 @@ both admitted; a manifest with both registrations is admitted and the selection 
   - a closed point $1 \to X$ in a morphism position is a morphism packet, and the `compose`
     envelope carries the selected intermediate object of the composite.
   No form is a leaf-chosen encoding (constitution RC1, RC8). *T028, T185; the lean-cas-dsl-leaves category specs.*
-- **FR-026 — `main` builds in the research image.** `main` MUST build inside the research image
-  (`ghcr.io/dzackgarza/sage:develop`) on the Mathlib revision and the toolchain that the image
-  records: `lean-toolchain` names that toolchain, `lake-manifest.json` names that Mathlib revision,
-  `lake build` passes, and `import Mathlib` elaborates through `lake env lean`. Mathlib reaches the
-  workspace through the `lean_categories` requirement at `main`, whose lakefile requires `mathlib`
-  at `master` (research R18). When a new image moves Mathlib, `main` moves with it. *Issue #12;
-  cas-dsl T001–T003.*
+- **FR-026 — `main` builds in the research image on the pinned tuple.** `main` MUST build inside
+  the research image (`ghcr.io/dzackgarza/sage:develop`) on the toolchain and the Mathlib revision
+  of the lean-categories revision that `lakefile.lean` names at a full commit: `lean-toolchain`
+  names that toolchain, `lake-manifest.json` names that Mathlib revision, `lake build` passes, and
+  `import Mathlib` elaborates through `lake env lean`. Mathlib reaches the workspace through the
+  `lean_categories` requirement (research R18). The revision, and with it the toolchain and
+  Mathlib, changes only by a task that names the new revision (feature 002 CT-10). *Issue #12;
+  cas-dsl T001–T003; cas-dsl roadmap v1.3.*
 - **FR-027 — Published locks.** Every revision of this repository that cas-dsl consumes MUST be
   published, compatible with the shared Lean/Mathlib tuple, and pinned in the consumer.
 - **FR-028 — Authoritative work.** Recover applicable existing implementation material from the
@@ -406,7 +407,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   and actual first real leaf pass FR-022 on that shared tuple.
 - **SC-007**: In a container made from the research image, `lake build` and `lake env lean` with
   `import Mathlib` pass on `main`, and `lake-manifest.json` of `main` names the Mathlib revision
-  that the image records.
+  that the manifest of the pinned lean-categories revision names.
 
 ## Assumptions
 

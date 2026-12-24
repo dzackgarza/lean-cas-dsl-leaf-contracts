@@ -9,16 +9,16 @@ Inspect: `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .ve
 Acceptance: just test-ci
 
 ### Unit 1: T020
-Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, AxiomAudit.lean, specs/002-core-functorial-transport/tasks.md
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, AxiomAudit.lean, .github/workflows/ci.yml, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
 - [ ] T020 id = "T020"
     order = 0
     prerequisites = []
-    requirements = ["SC-003"]
+    requirements = ["SC-003", "CT-10"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020."
-    acceptance = "```console\n$ cat lean-toolchain\nleanprover/lean4:v4.37.0\n$ grep -c 'BrauerGroup' lake-manifest.json\n0\n$ just setup && just test\n...\n36 passed in ...\n$ just test-ci; echo $?\n...\n0\n```"
+    acceptance = "```console\n$ cat lean-toolchain\nleanprover/lean4:v4.37.0\n$ grep -c 'BrauerGroup' lake-manifest.json\n0\n$ jq -r '.packages[] | select(.name==\"mathlib\").rev' lake-manifest.json\nd9b52be35d67acc443d5524b8c8766ce6c777716\n$ just setup && just test\n...\n64 passed in ...\n$ lake build CasContract AxiomAudit cas-peer; echo $?\n...\n0\n$ QC_ENFORCEMENT=correctness just test-ci; echo $?\n...\n0\n```"
 
 ## Milestone v1.1b: A broken scenario or a stale interface export is refused locally
 Deliverable: Commit and push recipes that run the shared Lean tiers and then the checks that only this repository has.
@@ -35,7 +35,7 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Run the contract tests and the export check in the local tiers. Role: integration. Agent: weaker. Proves: a contract author sees a protocol error at the commit. Full text: [records/v1.1.md](records/v1.1.md), section T011."
-    acceptance = "In a scratch clone that has been prepared with `just setup`:\n```console\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n```\n`git restore --staged --worktree .` undoes the change, and `just test-push` then exits 0. After a scratch commit that replaces `api/declared-ports.json` by the output of `jq 'del(.functors)'` on it, `just _contract-push` prints `api/declared-ports.json is not the export of this commit; run: just export-api` and exits 1."
+    acceptance = "In a scratch clone that has been prepared with `just setup`, `just test-file CasContract/RegistrationTests.lean; echo $?` prints `0` last, and `just test-file tests/contract/test_peer.py` prints `2 passed`. Then:\n```console\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n```\n`git restore --staged --worktree .` undoes the change, and `just test-push` then exits 0. After a scratch commit that replaces `api/declared-ports.json` by the output of `jq 'del(.functors)'` on it, `just _contract-push` prints `api/declared-ports.json is not the export of this commit; run: just export-api` and exits 1."
 
 ## Milestone v1.3: Requests for finite and pointed sets, and a reference leaf
 Deliverable: The exported requests for finite sets, sums, products and pointed sets, the protocol `cas-computation/3` in both bindings, and a reference leaf that answers a recorded scenario and refuses a wrong caller.
