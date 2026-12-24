@@ -1,89 +1,69 @@
 # Development feedback for the computational contract
 
-**Status:** required specification; this document does not claim the missing
-shared recorder/publication capability is implemented.
+**Status:** required specification. Items 1 and 2 hold in version 1. The shared
+recorder of items 3 to 7 is adopted by milestone v2.13, after version 1.
 **Authority:** the [contract constitution](../../.specify/memory/constitution.md)
 RC12–RC19 and the shared [workflow runbook](https://github.com/dzackgarza/ai/blob/7c57ecc7b8669ebaa945657e5e60df0f0761d3fb/spec-kit/workflows/README.md) sections
 *Feedback-loop specification* and *Timing history*.
-**Task ownership:** the released-contract feature owns the real harness
-([feature001 T003](../001-released-contract-v2/tasks.md)) and its first-core
-selected-core recorder adoption ([T036](../001-released-contract-v2/tasks.md)),
-which completes actual local caller integration before the first preparation or
-check. Feature001 T003 reuses that integration and retains the complete
-harness acceptance. T035 receives the full-profile followthrough at its actual
-planning boundary. This is the repository's sole feedback specification;
-product specifications and quickstarts refer here rather than defining another
-timing policy or recorder.
+**Tasks:** the recorder is adopted by T037, T038, T036, T600 and T035 of
+[feature 001](../001-released-contract-v2/tasks.md), milestone v2.13. The tests
+before a commit and a push and the recipe for one file are T011 of
+[feature 002](../002-core-functorial-transport/tasks.md). This feature has no
+task list of its own. This is the only feedback specification of the
+repository; product specifications and quickstarts refer here and define no
+other timing policy or recorder.
 
-## Existing source and required correction
+## Present state
 
-The contract's existing plan selects the actual Lean protocol peer, Python SDK
-leaf processes and pytest scenarios. That plan's setup command is `just setup`
-(`uv sync --frozen`, `lake build cas-peer`); `just test` invokes
-`uv run --frozen pytest tests/contract`. T003 already requires real framed
-processes, a log per run and one local timing record per test. Preserve that
-entire acceptance. The raw `tests/logs/` and `tests/timing/records.jsonl`
-captures are diagnostic inputs and remain untracked.
-
-The inspected shared [hook recorder](https://github.com/dzackgarza/ai-review-ci/blob/6bd914e6a2c7f584deeeb0be93c8eadd45a1c755/scripts/hook-timing.py) writes a
-whole-hook duration under the common Git directory, without a source revision
-or publication operation. The existing [pytest recorder](https://github.com/dzackgarza/ai-review-ci/blob/6bd914e6a2c7f584deeeb0be93c8eadd45a1c755/tool-artifacts/pytest_plugins/qc_test_history.py)
-records HEAD, a dirty boolean and summed test phases. The shared
-[README](https://github.com/dzackgarza/ai-review-ci/blob/6bd914e6a2c7f584deeeb0be93c8eadd45a1c755/README.md) explicitly keeps those histories outside Git and
-uses expiring CI artifacts. These source capabilities do not establish the
-run/input identity, constituent work coverage and fresh-checkout durability
-required by the binding runbook. No old local timer is treated as evidence that
-the required first-core route already works.
+The peer program `cas-peer`, the Python programs of `tests/leaves/` and the
+scenarios of `tests/scenarios/` exist. `just setup` runs `uv sync --frozen` and
+`lake build cas-peer`; `just test` runs `uv run --frozen pytest tests/contract`.
+A run leaves one raw log under `tests/logs/` and one line per test in
+`tests/timing/records.jsonl`. Both are local diagnostic files and are not
+committed. They do not contain the parent and child runs, and a fresh clone does
+not have them. No old local file is treated as a record in the shared format.
 
 ## Required feedback and checks
 
-1. The workflow-owned focused loop uses the released shared exact-file/exact-case selector on
-   the real framed peer/SDK path. It rejects absent, empty or ambiguous
-   selections; preserves stdout, stderr, exit status and selected inputs; and
-   uses the shared 60-second default/process-group timeout. Preparation stays
-   outside this loop and the hooks. Preserve the existing complete tier1
-   criterion of under five minutes after setup; no new product-runtime target
-   or optimization gate is introduced.
-2. Staged/outgoing hooks use the existing shared input/base contract and tier
-   budgets. CI reports the actual protocol checks it ran. Neither a peer
-   scenario nor this repository's result is an oracle for a leaf's mathematical
-   answers; independent mathematical acceptance remains at cas-dsl.
-3. Before the first actual core feedback invocation, consume the published
-   [AI feature000 T001](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md) contract and
-   [QC feature000 T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md) core-ready revision. T009's producer
-   prerequisites are QC T001/T002/T003/T006/T008. Separately allocated AI/QC
-   implementers complete them using their own existing native fixtures; they
-   do not depend on future contract/leaf/CAS implementation. Static planning
-   and independent API work may proceed while those producers are implemented.
-4. T036 adopts that shared recorder/reader/publication interface at the actual
-   `justfile`, `tests/conftest.py`, peer, hook and CI boundaries before the first
-   preparation or check; T003 reuses the adopted integration for the full
-   protocol harness. Capture every
-   actual selected Lean/Lake and Python/uv/pytest feedback run from its first
-   execution, including environment preparation, builds, fixture setup,
-   construction, primitive/map invocation, returned-map continuation and nested
-   public service/engine work. Linked native trials use the existing
-   Python/Sage/libgap path, including GAP/CAP preparation and computations.
-   Preserve native runner/result ownership. Do not implement a second recorder
-   or defer constituent events until a performance problem is diagnosed.
-5. Each actual event retains run/parent/child context, source revision and dirty
-   input identity, environment/tool versions, selected operation/input,
-   duration and outcome under the shared schema. Include failures,
-   interruptions and concurrent runs. A parent duration cannot stand in for
-   unobserved constituent work; never fabricate measurements or rerun work
-   merely to publish its history.
-6. Normal authorized workflow publication carries finalized normalized records
-   in `records/timing/` at a declared finite evidence cut. A fresh checkout must
-   retain those complete events without ignored captures or expired CI
-   artifacts. Publication-hook events after that cut remain durable pending
-   observations for the next publication. The recorder never commits or
-   pushes. Raw transport diagnostics remain separate from normalized history.
-7. The complete all-profile shared obligation remains due under
-   [QC T010](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md) and [AI T002–T003](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md). T035 consumes
-   their complete released tuple through the same local owners, preserving
-   T003's first-core coverage. Unselected Bun/Rust/Julia/docs-only adapters and
-   that full-profile handoff neither wait for nor block cas-dsl T172; the real
-   selected-profile T009 capability is required for the first core runs.
+1. During work a task runs `just test-file FILE` for one Lean or Python file,
+   or pytest for one named case. The limit is 60 seconds. A run that reaches
+   the limit has no result: it prints this and is neither a success nor a
+   failure of the file. Preparation (`just setup`) stays outside this loop and
+   outside the hooks. All contract tests together take less than five minutes
+   after the preparation (SC-001 of feature 001).
+2. The checks before a commit and a push use the shared input and base contract
+   and its time limits. CI reports the protocol checks it ran. No peer
+   scenario and no result of this repository decides whether a mathematical
+   answer of a leaf is right; the mathematical acceptance belongs to cas-dsl.
+3. Milestone v2.13 uses the recorder and the reader released by
+   [ai-review-ci 000 T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)
+   and the publication by the native Git stage of
+   [ai 000 T004](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md).
+   These two tasks are its prerequisites in the task list. They use their own
+   fixtures and wait for no task of this repository. Runs before the adoption
+   leave the local files only. No record is made up for them later, and no
+   mathematical task waits for the recorder.
+4. From the adoption on, every run of the selected routes is recorded at its
+   caller: the recipes of `justfile`, `tests/conftest.py`, the peer program, the
+   hooks and CI. This includes preparation, builds, fixtures and nested
+   processes. The recorder does not change the output or the exit status. This
+   repository has no second recorder.
+5. A record has the run with its parent and children, the source revision and
+   the state of the working tree, the environment and the tool versions, the
+   operation and its input, the duration and the result, in the shared
+   format. Failed, interrupted and concurrent runs are recorded. The duration
+   of a parent does not replace that of a child that was not observed. No
+   measurement is made up, and no work is repeated only to publish its history.
+6. The commit stage of the workflow copies the finished records into
+   `records/timing/`. A fresh clone then has these records without ignored files
+   and without expired CI artifacts. Records of the publishing stage itself stay
+   pending and are published with the next commit. The recorder never commits or
+   pushes.
+7. T035 extends the record to the remaining recipes and processes of this
+   repository. It uses the same release, ai-review-ci 000 T009. The profiles
+   for Bun, Rust, Julia and documents of
+   [ai-review-ci 000 T010](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)
+   concern no caller of this repository and are not awaited.
 
 ## Independent authority over every feedback invocation
 
@@ -98,20 +78,20 @@ scoring. The existing workflow/QC isolation and evaluator access controls
 must actually enforce this boundary; an instruction not to run a command
 is not sufficient. Preserve all original timing events at the workflow-owned
 producer, including first preparation, failures and nested calls. The shared
-AI/QC feedback release must provide these capabilities before local use; the
-owner directives in ai#102/#119/#120/#134 supersede any earlier direct
-focused-check wording. No new evaluator or recorder is owned by this repository.
+AI/QC feedback release provides these capabilities (ai#102, ai#119, ai#120,
+ai#134). No new evaluator or recorder is owned by this repository.
+
+This section concerns the independent acceptance of a computation. The contract
+tests under `tests/contract/` and the Lean tests of `CasContract` are part of the
+published contract. The task that adds a service writes its tests, and its
+worker runs them.
 
 ## Completion evidence and slow-loop triage
 
-The initial receiving task must exercise the actual prepared Lean peer and
-Python SDK processes, focused selector, staged/outgoing hooks and current-core
-CI on two source/input revisions. Include a real nested call and a failed or
-interrupted run. Check preserved native outcomes, constituent context and
-fresh-checkout readability at the declared cut. This verifies the complete
-selected-core capability and does not close the shared all-profile task.
-T036 owns the first-core local adoption at the actual callers; T003 owns the
-complete protocol harness; T035 retains full-profile followthrough.
+T600 of feature 001 checks the adopted recorder on two revisions with different
+sources: one test through pytest, the commit hook, the push hook and the CI
+recipe, together with a nested run, a failed run and an interrupted run. It reads
+the published records from a fresh clone. T035 closes this feature.
 
 For any observed timing problem, measure first and keep a triage burndown
 table before optimizing anything. Its required columns are operation,

@@ -2,14 +2,11 @@
 
 > **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
 
-The [core transport feature](../002-core-functorial-transport/spec.md)
-adds the mandatory constructor-composition gate and exact implementation
-children. Its work precedes substantive mathematical domain expansion; all
-original protocol and value-form obligations below remain required.
+This feature states the requirements of the protocol `cas-computation/3`. They are met by the tasks of several features. The frames, sessions and the first published revision belong to the [core transport feature](../002-core-functorial-transport/spec.md), exact values and described inputs to [feature 003](../003-slice-ports/spec.md), and the claims of a manifest to [feature 004](../004-claims/spec.md); these are version 1. The [tasks of this feature](tasks.md) are the milestones v2.13 to v2.15: the timing records, the services that version 1 does not use, and the public documents. The value forms of a category belong to the feature of its version. The table in [plan.md](plan.md#requirements-and-their-tasks) names the owner of each requirement.
 
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
-**Status**: Planned
+**Status**: v0.1 is delivered; v2.13 to v2.15 are planned and follow version 1
 Authority: [#1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/1)
 **Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC19), the current
 [kernel constitution][KC] and [execution contract][KR]. The archived kernel is historical evidence,
@@ -17,10 +14,9 @@ not a consumer to implement or a source of current task dependencies. Older C-nu
 references in retained protocol requirements below refer to historical provenance, not current gates.
 
 **Input**: the actual mathematical interfaces and category-version domains selected by cas-dsl,
-starting with the finite Sets/Cardinals workload (kernel T001–T004 and its selected dependencies).
-The contract, first real leaf and initial direct Lean client are developed together. Freeze and
-release the common contract before extending the DSL or building a general kernel. Complete every
-specified protocol facility and the ten value forms of issue #14 at the domains that demand them.
+starting with the finite sets and their cardinal numbers. Every specified service of the protocol is
+completed here; the ten value forms of issue #14 are tasks of features 006 to 009, at the domains that
+need them.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -34,7 +30,7 @@ kernel for an operation of another category and receives either its result or th
 no-implementation outcome, and continues under its own control logic.
 
 **Why this priority**: every computed answer of the programme comes from category
-implementations (kernel C22, C23). The computational milestones start from this release.
+implementations (kernel C22, C23), and an implementation sees nothing but this contract.
 
 **Independent Test**: from a clean checkout of a release commit, with no kernel source on the
 host, the quickstart example implementation of a category starts, negotiates, answers a
@@ -44,7 +40,7 @@ request, returns a deferred program, suspends, resumes with one result slot and 
 **Acceptance Scenarios**:
 
 1. **Given** the generated interface, **When** the author calls
-   `cas_interfaces.load_interfaces(...).category("cat.sets")`, **Then** it returns the object and
+   `cas_interfaces.load_interfaces(...).category({"kind": "atom", "id": "cat.sets"})`, **Then** it returns the object and
    morphism constructors, operations at their actual domains, immediate functor actions with
    their structural flags, and complete dependent signatures of `cat.sets`, without reading any
    kernel file.
@@ -54,8 +50,8 @@ request, returns a deferred program, suspends, resumes with one result slot and 
    names that operation and input, and its next reply is admitted.
 3. **Given** a handler that returns a reply containing the constructor `noImplementation`,
    **When** the SDK writes the reply, **Then** the SDK raises before writing and no frame is sent.
-4. **Given** a manifest with a field `priority`, a missing `registrations` array or a preferred
-   route with an empty route, **When** it is decoded, **Then** decoding fails as malformed and
+4. **Given** a manifest of either format with a field `priority`, a missing array of its format or
+   an empty route, **When** it is decoded, **Then** decoding fails as malformed and
    names the field.
 5. **Given** a registration at a category used by a public method composition, **When** it
    receives a primitive method request, **Then** every declared argument is the actual
@@ -113,7 +109,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
 
 1. **Given** two registrations of one operation at one input form, **When** both are admitted,
    **Then** the contract defines no order, priority or retry between them.
-2. **Given** a provider that answers well-framed wrong data, **When** the reply is admitted,
+2. **Given** the same two manifests and one request, **When** `cas-peer call` makes the call,
+   **Then** the first two give the value of their one backend, and the manifest with both ends
+   with `ambiguousRealization`.
+3. **Given** a provider that answers well-framed wrong data, **When** the reply is admitted,
    **Then** no stratum names it wrong; the data is retained for independent assessment.
 
 ### Edge Cases
@@ -154,7 +153,12 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `input`, `args` and `scope_id`. Request IDs are nonnegative, increase on a connection and are
   never reused. `op` and `input` are admitted published addresses; `args` keeps the complete
   operation-specific grammar. *T017.*
-- **FR-004 — Manifest.** `leaves.json` MUST have exactly the root arrays `backends` and
+- **FR-004 — Manifest.** A manifest `leaves.json` has format 3 or format 2. A manifest of format 3
+  has the field `version` with the value 3 and makes claims; its eight fields, its admission and its
+  messages are specified in [docs/claims.md](../../docs/claims.md) and
+  [feature 004](../004-claims/spec.md). A manifest without the field `version` has format 2. It stays
+  admitted and makes no claims. The rest of this requirement states format 2, and the entries of
+  `backends` and `registrations`, which both formats share. A manifest of format 2 MUST have exactly the root arrays `backends` and
   `registrations`. A backend has `name`, `command` and `args`; a registration has `operation`,
   `input`, `backend`, `preferredRoutes`, `category` and `version`. `category` is the structurally encoded category-interface template specified in the data model (the actual CategoryExpr, not a printed Lean expression or an unqualified kind/id pair);
   `version` is a nonnegative integer identifying the published supported domain for that category.
@@ -174,7 +178,8 @@ both admitted; a manifest with both registrations is admitted and the selection 
   graph controls are `$cas.project` with `value`, `field` and `$cas.apply` with `value`,
   `arguments`. No raw foreign token crosses a scope. *T018.*
 - **FR-006 — Replies and whole-response admission.** A successful immediate reply MUST have
-  exactly `request_id`, `status:"ok"`, `value` and `exports`. Each newly introduced token occurs
+  exactly `protocol`, `request_id`, `status:"ok"`, `value` and `exports`, where `protocol` is 3 as in
+  every frame after the opening exchange. Each newly introduced token occurs
   once in `exports` with its ordered captures. The kernel validates the entire joint result,
   scopes, exports and owners before it stages any field; an omitted mandatory field is
   `malformed`, never a default or an inferred choice. Structural admission establishes no law
@@ -187,14 +192,15 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `argument_layouts` and `result_layout`. The SDK binds captures in an invocation-local frame that
   expires on return, error or suspension. *T020.*
 - **FR-008 — Discard.** `$cas.discard` MUST have exactly `protocol`, `request_id`, `op` and
-  `discard_request_id`; the acknowledgement is `{"request_id":…,"status":"ok","disposed":true}`.
+  `discard_request_id`; the acknowledgement is
+  `{"protocol":3,"request_id":…,"status":"ok","disposed":true}`.
   It revokes only the leases and continuations that the discarded request introduced. *T021.*
 - **FR-009 — Deferred programs.** A leaf MAY return `{"ctor":"deferredData","args":[calls,template]}`
   as the `value` of an ordinary reply. Each call has exactly `op`, `input`, `args`, or is a graph
   control. References are backward only. A literal nested `deferredData` is malformed. A child
   whose operation has no eligible realization gives the parent request the `noImplementation`
   outcome that names the child operation. *T022.*
-- **FR-010 — Adaptive suspension and resume.** A suspended reply MUST have exactly `request_id`,
+- **FR-010 — Adaptive suspension and resume.** A suspended reply MUST have exactly `protocol`, `request_id`,
   `status:"suspended"`, `continuation`, `captures`, `calls` (finite, nonempty) and `exports`. The
   resume has exactly `protocol`, `request_id`, `op:"$cas.resume"`, `continuation`, `scope_id`,
   `captures` and `results`; capture `i` is slot `i`, child `j` is slot `c+j`. A child with no
@@ -207,7 +213,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `semanticAmbiguity`, `noImplementation`, `ambiguousRealization`, `unavailable`, `malformed` and
   `internal`. A leaf `status:"error"` with `kind` and `message` maps to `unavailable`;
   `status:"unsupported"` with the exact `op` maps to `noImplementation` for that operation; an
-  untagged defect of an implementation is `internal`; unknown or mismatched statuses, fields,
+  exception without a tag in the program of the caller is `internal`; unknown or mismatched statuses, fields,
   scopes or captures are `malformed`. *T027.*
 - **FR-012 — Decision replies.** A decision request is a property request, or a request of a
   morphism whose target is the truth-value object $\Omega$ (`obj.sets.truth_values`). The value
@@ -219,10 +225,15 @@ both admitted; a manifest with both registrations is admitted and the selection 
   third truth value (kernel C6) and is distinct from every stratum (kernel C13), so that
   `assert P = unknown` holds on it. No `status` value is added. Any other value of a decision
   reply is `malformed`. *T302, T113.*
-- **FR-013 — Routine observations.** The optional feature `routine-observations/1` MUST keep the
-  exact grammar of `api/python-sdk.md`: the kernel requests it in `hello` only when advertised,
-  and each successful, deferred or suspended reply then carries `routines`. Observations are
-  inert data with no authority. *T100.*
+- **FR-013 — Routine observations.** The feature `routine-observations/1` is optional. The kernel
+  requests it in `hello` only when the leaf advertised it, and each successful, deferred or suspended
+  reply then MUST have the field `routines`, a list. An entry has exactly the fields `role`, `module`,
+  `qualified_name`, `code_sha256`, `source` and `documentation`. `role` is `"entrypoint"` for the
+  handler or `"delegated"` for a call of `invoke_routine`. `module` and `qualified_name` are nonempty
+  strings. `code_sha256` is `null` or 64 lowercase hexadecimal digits. `source` is `null` or has exactly
+  `path` (a nonempty string), `first_line` (a positive integer), `sha256` (64 lowercase hexadecimal
+  digits) and `text` (a nonempty string). `documentation` is `null` or a string. Another entry is
+  `malformed`. Without the request the field is absent. Observations are inert data with no authority. *T100.*
 - **FR-014 — Generated category-indexed interface.** The exporter MUST publish, for each
   category: object constructors, morphism constructors, operations at their actual domains,
   immediate functor object and morphism actions, and for each the complete ordered dependent
@@ -268,31 +279,31 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `constructorMap`/`functorAction` expression alone is not a computed image or permission
   for a recursive native transport handler. *Kernel consumers: T042, T061, T322.*
 - **FR-019 — Public documents without legacy forms or route heuristics.** The `api/` documents MUST state
-  only the planned protocol-3 forms; they MUST hold no legacy recipe framing, no raw-receiver permission,
+  only the forms of protocol 3; they MUST hold no legacy recipe framing, no raw-receiver permission,
   no nearest-binding or route-length rule, no admission condition that needs a computation, no
-  undefined "producer receipt" and no restated catalogue mathematics. *T028.*
+  undefined "producer receipt" and no restated catalogue mathematics. One condition with a
+  computation is excepted: an exact value of [feature 003](../003-slice-ports/spec.md) is admitted only
+  in its normal form, for `{"rat": [n, d]}` with positive `d` and greatest common divisor 1, so that
+  equal values have equal forms. *T028.*
 - **FR-020 — Protocol peer.** The repository MUST publish a protocol peer: a kernel-side driver
-  (`lake exe cas-peer`) that runs a scenario of prescribed frames against a leaf process, and a
+  (`.lake/build/bin/cas-peer`) that runs a scenario of prescribed frames against a leaf process, and a
   leaf-side peer (`peer/protocol_peer.py`, `peer/leaves.json`) that replies from a scenario file.
+  The driver can also make a call as a caller does (`cas-peer call`): it selects a backend by the claims
+  of a manifest, performs deferred programs, answers suspensions and reports the kind of a failure.
   Neither computes a mathematical value. *Kernel checks of T017–T023, T027.*
 - **FR-021 — Public-only completeness.** `api/README.md` MUST index every document, generated
   file and SDK module that a leaf author needs, with the setup command of the SDK environment.
   No published file names kernel internals, the acceptance corpus or expected answers. *T028,
   the kernel category tasks.*
-- **FR-022 — Releases.** Establish the common typed candidate with the first actual finite
-  Sets/Cardinals computation and constructor-bearing finite/pointed witness through the direct
-  checked Lean client. These initial candidate calls do not wait for a surface parser or full
-  catalogue. Preserve actual construction, cardinality, retained-value continuation, empty
-  manifest, malformed reply, process failure and close/restart, alongside every advertised
-  protocol facility. The final core release additionally requires cas-dsl T168's public-session
-  witness and baseline freeze, the independent second representation and unchanged-consumer
-  extension trials, and T017's generated public language interface/help. Feature002 T007 supplies
-  the complete generic v3 binding and T008 establishes the mixed-engine public conformance boundary;
-  T006 then publishes the tested formal/contract tuple; leaves089 T006 publishes its compatible native
-  revision; cas-dsl T172 pins and checks the complete tuple. The release locks the matching
-  lean-categories revision, generated interface, codecs and usable native binding. Extend later
-  category interfaces only after the core gate and under their exact domain dependencies;
-  release incompatible changes explicitly rather than silently changing the wire grammar.
+- **FR-022 — Releases.** The first published revision is that of
+  [feature 002](../002-core-functorial-transport/spec.md) T006. It has the exported requests of version 1,
+  the frames and sessions of protocol 3, and the tests with an actual engine: construction, a
+  computed cardinal number, a value that is kept and used again, an empty manifest, a malformed reply,
+  a lost process, and closing and starting again. The language interface and its help are published by
+  cas-dsl (FR-029). T020 of this feature publishes the revision with the services of v2.13 to v2.15.
+  A published revision locks the matching revision of lean-categories, the generated interface and the
+  dependencies. A later category extends the interface by the contract tasks of its version. An
+  incompatible change is released as such and never changes the grammar silently.
 - **FR-023 — SDK logging.** The SDK MUST log to standard error each received and sent frame (by
   request ID, `op` and status), each handler start and end, and each export, suspension, resume and
   disposal (constitution RC17).
@@ -332,13 +343,11 @@ both admitted; a manifest with both registrations is admitted and the selection 
   historical integration branch and local work into the current development line; preserve valid
   code and resolve conflicting requirements against the current constitution. Do not maintain the
   archived kernel branch as a parallel delivery target.
-- **FR-029 — Language interface and help.** Publish the public language interface and help
-  (`api/language-interface.json`, `api/language-help.md`), including data-only and preferred-route
-  interfaces, generated from the accepted catalogue and actual cas-dsl public language interface.
-  Link them from `api/kernel-service.md` and `api/README.md`. No private kernel paths or acceptance
-  answers are published. This export follows the first direct-runtime candidate computation
-  and cas-dsl T168's actual public surface. It completes before feature002 T006 publishes the
-  final core contract; it does not gate the first candidate call.
+- **FR-029 — Language interface and help.** cas-dsl owns the names of the language, their help
+  texts and their spellings, and publishes them. This repository publishes what they refer to: the
+  obligations, the regions and the routes in `api/obligations/`, `api/regions/` and `api/routes/`
+  (feature 004). It has no second table of names, and no file of `api/` contains a help text of the
+  language. No private kernel paths or acceptance answers are published.
 - **FR-030 — Managed-state atomicity, cancellation, stale resources and worker loss.** Each
   request operates on managed checked state. Success atomically publishes its result, exports,
   checked bindings and owned resource references; failure, cancellation, malformed reply or
@@ -387,24 +396,19 @@ both admitted; a manifest with both registrations is admitted and the selection 
 
 - **SC-001**: Tier 1 contract tests run in under five minutes on the research container after the
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
-- **SC-002**: Preserve one raw log per tier1 run under `tests/logs/` and one local capture
-  per test under `tests/timing/records.jsonl`, with run, revision, environment and input.
-  These untracked diagnostics do not replace the normalized durable history required by
-  the sole [feedback specification](../000-feedback-loop/spec.md). T036 integrates the
-  shared QC T009 selected-core recorder/publication release at the actual local callers
-  before the first actual preparation or check, covering
-  setup/build/fixture/construction/nested work and ordinary publication
-  from day one; T003 reuses that integration for the full protocol harness. T035 retains
-  full-profile followthrough under that same specification;
-  no full-profile completion is required by feature002's core release.
+- **SC-002**: Each run of the contract tests leaves one raw log under `tests/logs/` and one local
+  line per test in `tests/timing/records.jsonl`, with run, revision, environment and input. These files
+  are not committed. From milestone v2.13 on the runs are also recorded with the shared recorder and
+  published in `records/timing/`, as the [feedback specification](../000-feedback-loop/spec.md) states.
+  Runs before v2.13 leave the local files only, and no mathematical task waits for the recorder.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no
   `api/` document contains a rule of FR-019.
 - **SC-005**: For each functor row of `api/declared-ports.json`, the field `structural` exists and
   equals the lean-categories row at the pinned revision.
-- **SC-006**: The published release and pinned cas-dsl manifest agree and the direct Lean client
-  and actual first real leaf pass FR-022 on that shared tuple.
+- **SC-006**: The commit that adds `docs/releases/contract-services.md` is on `main` of the remote, and the
+  revision of this repository that `lakefile.lean` of cas-dsl names exists on the remote.
 - **SC-007**: In a container made from the research image, `lake build` and `lake env lean` with
   `import Mathlib` pass on `main`, and `lake-manifest.json` of `main` names the Mathlib revision
   that the manifest of the pinned lean-categories revision names.
@@ -412,11 +416,12 @@ both admitted; a manifest with both registrations is admitted and the selection 
 ## Assumptions
 
 - The kernel's runtime contract and tasks are the source of the kernel-side behaviour; this
-  repository does not implement kernel selection, admission or execution.
+  repository does not implement the kernel. The reading of a manifest and the selection by claims are
+  functions of the library `CasContract`, which the kernel and `cas-peer` both use.
 - The catalogue exporter is `tools/export_api.py` with the adapters
   `tools/export_declared_ports.lean` and the shared checked publication probe of this
-  repository. Generate catalogue data from the pinned actual lean-categories environment; generate
-  surface help from the real public language interface when available (research R10).
+  repository. Generate catalogue data from the pinned actual lean-categories environment; the help
+  of the language is generated in cas-dsl (FR-029).
 - Reuse the Python SDK for the first Sage-backed leaf; the contract is language-neutral.
   Other leaf engines use their suitable bindings; no mandatory provider language or host runtime.
 

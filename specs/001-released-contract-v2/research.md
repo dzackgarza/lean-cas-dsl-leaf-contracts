@@ -1,24 +1,14 @@
 # Research: Released contract, protocol 2
 
-**Historical source decisions.** This file preserves the original protocol-2
-research and source locators. The accepted [core transport design](../002-core-functorial-transport/research.md)
-supersedes R2's version choice and any residual-method or construction-history
-interpretation: the planned sole release is `cas-computation/3`, with genuine
-generated public primitive constructor addresses and actual dependent API
-arguments. The [current specification](spec.md) and [core specification](../002-core-functorial-transport/spec.md)
-state the required future behavior; no implementation completion is asserted.
-R12's local raw captures remain historical inputs. The sole
-[feedback specification](../000-feedback-loop/spec.md) applies the stronger
-shared day-one/durable-history rule to current SC-002: existing T036 adopts
-the complete selected-core producer at actual local callers before first
-checks; T003 reuses it for the full harness; T035 retains full-profile
-followthrough. No ignored local log is a publication claim.
-All ten original R17 value-form obligations remain due. T021 and proposed
-contract children T023–T034 must receive their exact formal/native dependencies
-and complete owner-local decomposition in [tasks.md](tasks.md) at the following
-planning gate. This specification does not claim those new task rows already
-exist. The old task references below
-remain source history rather than current whole-feature prerequisites.
+**Record of investigations.** This file keeps the investigations of November and
+December 2026 with their sources. It assigns no work, and a task number in it
+is that of a former plan. Where an entry differs from [spec.md](spec.md),
+[plan.md](plan.md) or [tasks.md](tasks.md), these files hold. In particular the
+protocol is `cas-computation/3` and not version 2 (R2), a manifest has format 2
+or format 3 (R4), the names and the help of the language belong to cas-dsl
+(R10), the recorder is adopted by milestone v2.13 (R12, R14), the releases are
+those of FR-022 (R13), and the value forms belong to the categories that need
+them (R17, [replaced-tasks.md](replaced-tasks.md#value-forms)).
 
 Each entry states a decision, its source and its reason. Source state read on 2026-11-25:
 this repository `main` `ef3771d`, integration branch head `dcb9a15` and local commit `a0417b0`;
