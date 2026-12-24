@@ -1,5 +1,7 @@
 # Quickstart validation: Planned core contract, protocol 3
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 Execute this validation after feature 002 T007 implements the complete generic
 protocol-3 binding and peer and T002 establishes real native conformance. Use
 the compatible checked candidate during the joint trial; T006 publishes the

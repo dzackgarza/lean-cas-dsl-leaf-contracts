@@ -84,7 +84,7 @@ initialization arguments, a residual descriptor package or private provenance.
 Bind the ordinary API composition under [feature 002](specs/002-core-functorial-transport/spec.md).
 
 **CMP002 — Core before category expansion.** Complete the core boundary and
-native witness with cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before
+native witness with cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core) before
 prioritizing substantive downstream mathematics. Assign the named local
 tasks to a separate contract implementer; mathematical and native work is
 implemented by separate workers at their receiving repositories.

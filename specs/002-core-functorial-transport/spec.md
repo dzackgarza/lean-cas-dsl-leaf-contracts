@@ -3,7 +3,7 @@
 **Status:** required implementation, not an implementation-completion claim.
 **Priority:** the core milestone precedes substantive category expansion.
 **Owners:** this repository supplies bindings and invocation; [lean-categories](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/spec.md)
-supplies the mathematical APIs and derivations; [cas-dsl](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate)
+supplies the mathematical APIs and derivations; [cas-dsl](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core)
 supplies generic interpretation and independent acceptance; [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/089-core-transport-witnesses/spec.md)
 supplies native computations.
 Authority: [#16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
@@ -286,13 +286,21 @@ acceptance remains the consumer's authority.
   continuation in the final-baseline section is the required acceptance
   control.
 
+- **CT-09 — Reference leaf.** `cas-peer serve SCENARIO` is the leaf side of a
+  recorded dialogue. It answers a caller that follows the contract and stops with
+  a stated reason at a wrong negotiation, an undeclared operation or input, a
+  released value and a repeated refused request. It needs no computer algebra
+  system, and its answers are not evidence for the mathematics of an engine.
+
 ## Relation to released-contract feature 001
 
 [Feature 001](../001-released-contract-v2/spec.md) owns the existing protocol,
 codecs, release obligations and all existing tasks, including the downstream
 value-form children T023–T034. This feature adds the constructor-composition
 requirement and its cross-repository witness; it does not duplicate or waive
-those tasks. Its [plan](plan.md) assigns each existing obligation once. In
+those tasks. The timing recorder of feature 001, its tasks T003, T035, T036, T037
+and T038, is in version 2 of the project and precedes no task of this feature.
+Its [plan](plan.md) assigns each existing obligation once. In
 particular all advertised protocol facilities remain due, while the remaining
 specialized mathematical value domains do not delay the first core
 computation.
@@ -301,6 +309,20 @@ Complete cas-dsl T172 before prioritizing broad algebra, modules, symbolic
 calculus, lattices or geometry. The finite witness is not completion of the
 full existing Sets or PointedSets category version.
 
+## Order
+
+The milestones have the same numbers in all repositories of the project. A letter after the number marks the parts that this repository pushes separately. The record of each task is in `records/<milestone>.md`.
+
+| Milestone | Tasks | Content |
+| --- | --- | --- |
+| v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
+| v1.1b | T011 | The contract tests and the export check in the local recipes. |
+| v1.3 | T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
+| v1.15 | T003 | Lifetime of kept values and transfer between backends. |
+| v1.16 | T004, T008 | A second backend from the public files, and one computation on two engines. |
+| v1.17 | T005 | The export after the diagonal and the arrows of pointed sets. |
+| v1.18a | T006 | The published release. |
+| v1.18b | T009 | The two later extensions through the unchanged contract. |
 
 ## Success Criteria
 
@@ -324,14 +346,11 @@ native/contract owners must implement their interfaces. This specification
 does not assume their completion or treat generated declarations as evidence
 of native correctness. Existing full-version requirements are preserved.
 
-## Development feedback dependency
+## Development feedback
 
-The sole [feedback specification](../000-feedback-loop/spec.md) governs the
-actual first runs, their existing bounds and their shared durable history.
-Existing T036 integrates QC feature000 T009's complete selected-core
-recorder/publication tuple at the actual local callers before executing core
-feedback; T003 reuses that integration; no ignored parent timer or later
-all-profile task substitutes for that capability. The separate mathematical
-acceptance still belongs to cas-dsl. T035 supplies full-profile followthrough
-using the same owner and does not add a product-runtime threshold or a second
-recorder.
+The [feedback specification](../000-feedback-loop/spec.md) governs the local
+checks. `just test-file FILE` and `just test-commit` stop at their time limits and
+then print "No result", which is not a failure and is never evidence. The full
+checks run before a push and in CI. The recorder for the times of these runs,
+feature 001 T036 with its predecessors and T035, belongs to version 2 of the
+project; no task of this feature waits for it.

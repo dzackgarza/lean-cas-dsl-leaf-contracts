@@ -1,5 +1,7 @@
 # Implementation Plan: Core contract, protocol 3 migration
 
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
+
 [Core transport feature 002](../002-core-functorial-transport/plan.md)
 owns the exact core-first child schedule at these implementation owners.
 The first real interface must demonstrate source-public-API inputs to target
@@ -223,7 +225,7 @@ Existing T021 retains the full acceptance of issue14's ten data kinds.
 Owner-local T023–T034 divide its independently deliverable scalar, degree,
 differential, matrix, subset, binder, product, point and map/application forms.
 Their actual formal constructor/map/release children and native version
-consumers are linked in [tasks.md](tasks.md#phase-6-complete-downstream-value-form-children).
+consumers are linked in [replaced-tasks.md](replaced-tasks.md#value-forms).
 All these full downstream children wait for cas-dsl T172. Core feature002
 T001/T007 supplies the initial signatures and complete generic binding;
 T002/T003 establish the real finite constructor/point/map conformance after
