@@ -216,7 +216,7 @@ Budget: 2h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Export the diagonal and the arrow category without a new request. Role: contract. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: derived mathematics reaches a backend as requests that the backend already serves. Full text: [records/v1.17.md](records/v1.17.md), section T005."
-    acceptance = "- `git diff --exit-code HEAD~1 -- api/ CasContract/` prints nothing after the commit.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` exits 0 with 6 passed tests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `git diff --exit-code HEAD~1 -- api/ CasContract/` prints nothing after the commit.\n- The list of the primitive requests in the export equals that at the commit of T008.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` exits 0 with 6 passed tests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 ## Milestone v1.18a: The published contract of the core
 Deliverable: One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.

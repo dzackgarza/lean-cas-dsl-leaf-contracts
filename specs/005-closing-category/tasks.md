@@ -42,6 +42,6 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Compare the interface with the catalogue and write the scenarios of its laws. Role: contract. Items: `087.injection`, `087.to-sets`, `087.core-inclusion`, `087.disjoint-union`, `087.core-triangle`, `087.cardinality`, `087.cardinality-triangle`, `087.k-subsets`, `087.k-subsets-inclusion`, `087.two-subsets-comparison`, `087.partial-inverse`, `087.count-injections`. Agent: weaker. Proves: a new category reaches the author of a leaf by an export. Full text: [records/v1.19.md](records/v1.19.md), section T001."
-    acceptance = "- `ls tests/scenarios/laws/087.*/*.json | wc -l` prints `12`.\n- `git diff --name-only HEAD~1 -- api | wc -l` prints `0`.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_mono_sets.py` ends with `4 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `ls tests/scenarios/laws/087.*/*.json | wc -l` prints `12`.\n- `git diff --name-only HEAD~1 -- api | wc -l` prints `0`.\n- `git diff --name-only <commit of 002 T009> -- CasContract peer python tools` prints nothing. This is a check of this task and no test, because later features change these directories.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_mono_sets.py` ends with `3 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 <!-- itree-task-document:v1:end -->

@@ -287,7 +287,8 @@ both admitted; a manifest with both registrations is admitted and the selection 
   equal values have equal forms. *T028.*
 - **FR-020 — Protocol peer.** The repository MUST publish a protocol peer: a kernel-side driver
   (`.lake/build/bin/cas-peer`) that runs a scenario of prescribed frames against a leaf process, and a
-  leaf-side peer (`peer/protocol_peer.py`, `peer/leaves.json`) that replies from a scenario file.
+  leaf-side peer (`peer/protocol_peer.py`, `peer/leaves.json`) that replies from a scenario file. A second
+  leaf side, `cas-peer serve`, checks in addition what its caller sends (feature 002 T010).
   The driver can also make a call as a caller does (`cas-peer call`): it selects a backend by the claims
   of a manifest, performs deferred programs, answers suspensions and reports the kind of a failure.
   Neither computes a mathematical value. *Kernel checks of T017–T023, T027.*

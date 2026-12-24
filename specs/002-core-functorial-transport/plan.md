@@ -76,9 +76,11 @@ The milestones have the same numbers in all repositories of the project. A lette
 
 ## Existing implementation work reused
 
+The numbers of feature 001 below T022 in this table are those of its former task list. [Its replaced tasks](../001-released-contract-v2/replaced-tasks.md) name the present task of each one.
+
 | Existing owner task | Continuing responsibility | Relationship to this feature |
 | --- | --- | --- |
-| 001 T003 (recorder part), T035–T038 | Timing records of the local runs | Version 2 of the project; no task of this feature waits for them |
+| 001 T035–T038, T600, T606 (T003 of the former list) | Timing records of the local runs | Version 2 of the project; no task of this feature waits for them |
 | 001 T001–T002, T022 | Preserve valid implementation and compatible toolchain | Foundation for all local tasks; no reset of dirty work |
 | 001 T003–T013 | Real peers, frames, references, exports, errors, suspension and documentation | Supply common invocation/lifetime behavior used by T002–T005; preserve full advertised acceptance |
 | 001 T014–T016 | Generated exact ports, reusable binding and public-only guidance | Implement T001–T004 extensions here in those owners; no second exporter or SDK |

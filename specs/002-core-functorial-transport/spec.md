@@ -327,8 +327,8 @@ acceptance remains the consumer's authority.
 codecs, release obligations and all existing tasks, including the downstream
 value-form children T023–T034. This feature adds the constructor-composition
 requirement and its cross-repository witness; it does not duplicate or waive
-those tasks. The timing recorder of feature 001, its tasks T003, T035, T036, T037
-and T038, is in version 2 of the project and precedes no task of this feature.
+those tasks. The timing recorder of feature 001, its tasks T037, T038, T036, T600,
+T606 and T035, is in version 2 of the project and precedes no task of this feature.
 Its [plan](plan.md) assigns each existing obligation once. In
 particular all advertised protocol facilities remain due, while the remaining
 specialized mathematical value domains do not delay the first core

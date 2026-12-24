@@ -5,8 +5,8 @@ recorder of items 3 to 7 is adopted by milestone v2.13, after version 1.
 **Authority:** the [contract constitution](../../.specify/memory/constitution.md)
 RC12–RC19 and the shared [workflow runbook](https://github.com/dzackgarza/ai/blob/7c57ecc7b8669ebaa945657e5e60df0f0761d3fb/spec-kit/workflows/README.md) sections
 *Feedback-loop specification* and *Timing history*.
-**Tasks:** the recorder is adopted by T037, T038, T036, T600 and T035 of
-[feature 001](../001-released-contract-v2/tasks.md), milestone v2.13. The tests
+**Tasks:** the recorder is adopted by T037, T038, T036, T600, T606 and
+T035 of [feature 001](../001-released-contract-v2/tasks.md), milestone v2.13. The tests
 before a commit and a push and the recipe for one file are T011 of
 [feature 002](../002-core-functorial-transport/tasks.md). This feature has no
 task list of its own. This is the only feedback specification of the
@@ -44,9 +44,10 @@ not have them. No old local file is treated as a record in the shared format.
    leave the local files only. No record is made up for them later, and no
    mathematical task waits for the recorder.
 4. From the adoption on, every run of the selected routes is recorded at its
-   caller: the recipes of `justfile`, `tests/conftest.py`, the peer program, the
-   hooks and CI. This includes preparation, builds, fixtures and nested
-   processes. The recorder does not change the output or the exit status. This
+   caller: the recipes of `justfile`, `tests/conftest.py`, the hooks and CI.
+   This includes preparation, builds, fixtures and nested processes. The
+   processes that a test starts, `cas-peer` and the programs that it starts, are
+   recorded by the observer of descendant processes of the same release. The recorder does not change the output or the exit status. This
    repository has no second recorder.
 5. A record has the run with its parent and children, the source revision and
    the state of the working tree, the environment and the tool versions, the
@@ -88,10 +89,11 @@ worker runs them.
 
 ## Completion evidence and slow-loop triage
 
-T600 of feature 001 checks the adopted recorder on two revisions with different
-sources: one test through pytest, the commit hook, the push hook and the CI
-recipe, together with a nested run, a failed run and an interrupted run. It reads
-the published records from a fresh clone. T035 closes this feature.
+T600 of feature 001 prepares a history of two revisions with different sources:
+one test through pytest, the commit hook, the push hook and the CI recipe,
+together with a failed run and an interrupted run. T606 reads the published
+records from a fresh clone and checks them. T036 tests a nested run. T035 closes
+this feature.
 
 For any observed timing problem, measure first and keep a triage burndown
 table before optimizing anything. Its required columns are operation,

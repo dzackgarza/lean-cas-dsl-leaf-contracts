@@ -97,7 +97,7 @@ The outcome of a failure is `CallFailure` with the kind, a subject and a message
 
 ### Timing records
 
-The recorder, its reader and the publication are releases of other repositories (ai-review-ci 000 T009 and ai 000 T004). This repository calls them at five places: the recipes of `justfile`, `tests/conftest.py`, the hooks, the CI recipe and the peer program. T600 and T606 test the complete way on a clone with a local remote, so that the test pushes nothing to the real remote.
+The recorder, its reader and the publication are releases of other repositories (ai-review-ci 000 T009 and ai 000 T004). This repository calls them at four places: the recipes of `justfile`, `tests/conftest.py`, the hooks and the CI recipe. `cas-peer` calls no recorder: the observer of descendant processes, which is part of the release of ai-review-ci, records `cas-peer` and the programs that it starts (T035). T600 and T606 test the complete way on a clone with a local remote, so that the test pushes nothing to the real remote.
 
 ### Documents
 
