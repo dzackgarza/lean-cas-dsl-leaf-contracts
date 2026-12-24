@@ -2876,8 +2876,8 @@ Budget: 1.75h
     description = "Publish the obligations of Modules up to isomorphism and their invariants (030-core-modules-r). Role: contract. Items: `030.isomorphism`, `030.isomorphism-decision`, `030.choose-isomorphism`, `030.action-by-functors`, `030.rank`, `030.number-of-generators`, `030.fitting-ideal`. The exported rows state the mathematics; the entries are in the category file [030-core-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/030-core-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v2.94: Submodules and monomorphisms (2 of 4); Left modules over a ring (6 of 9); Modules up to isomorphism and their invariants (2 of 3)
-Deliverable: the obligation pages and the wire scenarios of 7 obligations of `028-subobjects-modules-r` and `025-modules-r`
+## Milestone v2.94: Submodules and monomorphisms (2 of 4)
+Deliverable: the obligation pages and the wire scenarios of 4 obligations of `028-subobjects-modules-r`
 Inspect: open `api/obligations/028.bottom-top.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/028.bottom-top/example.json` holds the request and the answer of the example: Sub(M) has one element iff M=0
 Acceptance: just test-push
 
@@ -2886,7 +2886,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T20212 id = "T20212"
     order = 214
-    prerequisites = ["dzackgarza/lean-categories#278:T20362", "dzackgarza/lean-categories#278:T20364"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20362"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2905,45 +2905,45 @@ Budget: 1h
     description = "Publish the obligations of Submodules and monomorphisms (028-subobjects-modules-r). Role: contract. Items: `028.membership`, `028.order`, `028.bottom-top`, `028.lattice`. The exported rows state the mathematics; the entries are in the category file [028-subobjects-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/028-subobjects-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-### Unit 217: T20214
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.75h
-- [ ] T20214 id = "T20214"
-    order = 216
-    prerequisites = ["T20213"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Left modules over a ring (025-modules-r). Role: contract. Items: `025.simple`, `025.composition-series`, `025.length`. The exported rows state the mathematics; the entries are in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-## Milestone v2.95: Ideals of a ring R (4 of 5); Submodules and monomorphisms (3 of 4); Submodules up to isomorphism of pairs (1 of 2)
-Deliverable: the obligation pages and the wire scenarios of 6 obligations of `047-ideals-r`, `028-subobjects-modules-r` and `029-core-subobjects-modules-r`
+## Milestone v2.95: Ideals of a ring R (4 of 5); Submodules and monomorphisms (3 of 4); Quotient modules and epimorphisms (1 of 3)
+Deliverable: the obligation pages and the wire scenarios of 6 obligations of `047-ideals-r`, `028-subobjects-modules-r` and `048-quotients-modules-r`
 Inspect: open `api/obligations/047.product.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/047.product/example.json` holds the request and the answer of the example: (2,x)(3,x)=(6,x) in ℤ[x]
 Acceptance: just test-push
 
-### Unit 218: T20215
+### Unit 217: T20214
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T20215 id = "T20215"
-    order = 217
-    prerequisites = ["dzackgarza/lean-categories#278:T20366", "dzackgarza/lean-categories#278:T20367", "dzackgarza/lean-categories#278:T20369"]
+- [ ] T20214 id = "T20214"
+    order = 216
+    prerequisites = ["dzackgarza/lean-categories#278:T20364", "dzackgarza/lean-categories#278:T20365", "dzackgarza/lean-categories#278:T20369"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.95. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.95, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 219: T20216
+### Unit 218: T20215
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
 Budget: 1h
+- [ ] T20215 id = "T20215"
+    order = 217
+    prerequisites = ["T20214"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of Ideals of a ring R (047-ideals-r). Role: contract. Items: `047.product`, `047.radical`, `047.is-prime`, `047.is-maximal`. The exported rows state the mathematics; the entries are in the category file [047-ideals-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/047-ideals-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 219: T20216
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.25h
 - [ ] T20216 id = "T20216"
     order = 218
     prerequisites = ["T20215"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Ideals of a ring R (047-ideals-r). Role: contract. Items: `047.product`, `047.radical`, `047.is-prime`, `047.is-maximal`. The exported rows state the mathematics; the entries are in the category file [047-ideals-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/047-ideals-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Submodules and monomorphisms (028-subobjects-modules-r). Role: contract. Items: `028.product-with-ideal`. The exported rows state the mathematics; the entries are in the category file [028-subobjects-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/028-subobjects-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 220: T20217
@@ -2955,65 +2955,65 @@ Budget: 0.25h
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Submodules and monomorphisms (028-subobjects-modules-r). Role: contract. Items: `028.product-with-ideal`. The exported rows state the mathematics; the entries are in the category file [028-subobjects-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/028-subobjects-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Quotient modules and epimorphisms (048-quotients-modules-r). Role: contract. Items: `048.quotient`. The exported rows state the mathematics; the entries are in the category file [048-quotients-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/048-quotients-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
+## Milestone v2.96: Submodules up to isomorphism of pairs (1 of 2); Left modules over a ring (6 of 9); Finitely presented modules (1 of 2); and 2 more categories
+Deliverable: the obligation pages and the wire scenarios of 7 obligations of `029-core-subobjects-modules-r`, `025-modules-r` and `finitely-presented-modules-r`
+Inspect: open `api/obligations/029.isomorphism.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/029.isomorphism/example.json` holds the request and the answer of the example: The swap carries Z x 0 to 0 x Z in Z^2
+Acceptance: just test-push
+
 ### Unit 221: T20218
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T20218 id = "T20218"
     order = 220
-    prerequisites = ["T20217"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Submodules up to isomorphism of pairs (029-core-subobjects-modules-r). Role: contract. Items: `029.isomorphism`. The exported rows state the mathematics; the entries are in the category file [029-core-subobjects-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/029-core-subobjects-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-## Milestone v2.96: Quotient modules and epimorphisms (1 of 2); Modules with a chosen element (1 of 2); Vector spaces over a division ring (1 of 2)
-Deliverable: the obligation pages and the wire scenarios of 2 obligations of `048-quotients-modules-r` and `vector-spaces-k`
-Inspect: open `api/obligations/vector-spaces-k.basis-exists.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/vector-spaces-k.basis-exists/example.json` holds the request and the answer of the example: (1,1),(1,2) in Q^2
-Acceptance: just test-push
-
-### Unit 222: T20219
-Paths: lakefile.lean, lake-manifest.json, api/**
-Budget: 0.25h
-- [ ] T20219 id = "T20219"
-    order = 221
-    prerequisites = ["dzackgarza/lean-categories#278:T20373", "dzackgarza/lean-categories#278:T20376", "dzackgarza/lean-categories#278:T20378"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20372", "dzackgarza/lean-categories#278:T20375", "dzackgarza/lean-categories#278:T20379"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.96. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.96, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 223: T20220
+### Unit 222: T20219
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
 Budget: 0.25h
+- [ ] T20219 id = "T20219"
+    order = 221
+    prerequisites = ["T20218"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of Submodules up to isomorphism of pairs (029-core-subobjects-modules-r). Role: contract. Items: `029.isomorphism`. The exported rows state the mathematics; the entries are in the category file [029-core-subobjects-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/029-core-subobjects-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 223: T20220
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 1h
 - [ ] T20220 id = "T20220"
     order = 222
     prerequisites = ["T20219"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Quotient modules and epimorphisms (048-quotients-modules-r). Role: contract. Items: `048.quotient`. The exported rows state the mathematics; the entries are in the category file [048-quotients-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/048-quotients-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Left modules over a ring (025-modules-r). Role: contract. Items: `025.simple`, `025.composition-series`, `025.length`, `025.coherent`. The exported rows state the mathematics; the entries are in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 224: T20221
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.25h
+Budget: 0.5h
 - [ ] T20221 id = "T20221"
     order = 223
     prerequisites = ["T20220"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Vector spaces over a division ring (vector-spaces-k). Role: contract. Items: `vector-spaces-k.basis-exists`. The exported rows state the mathematics; the entries are in the category file [vector-spaces-k](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/vector-spaces-k.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Finitely presented modules (finitely-presented-modules-r). Role: contract. Items: `finitely-presented-modules-r.with-presentation`, `finitely-presented-modules-r.inclusion`. The exported rows state the mathematics; the entries are in the category file [finitely-presented-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finitely-presented-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v2.97: Finitely presented modules (1 of 2); Modules with a chosen finite presentation (1 of 2); Finitely generated modules (2 of 3)
-Deliverable: the obligation pages and the wire scenarios of 5 obligations of `finitely-presented-modules-r` and `presentations-r`
-Inspect: open `api/obligations/finitely-presented-modules-r.with-presentation.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/finitely-presented-modules-r.with-presentation/example.json` holds the request and the answer of the example: Z/2 as coker(2), and as coker(2,0;0,1)
+## Milestone v2.97: Modules with a chosen element (1 of 2); Vector spaces over a division ring (1 of 2)
+Deliverable: the obligation pages and the wire scenarios of 1 obligation of `vector-spaces-k`
+Inspect: open `api/obligations/vector-spaces-k.basis-exists.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/vector-spaces-k.basis-exists/example.json` holds the request and the answer of the example: (1,1),(1,2) in Q^2
 Acceptance: just test-push
 
 ### Unit 225: T20222
@@ -3021,7 +3021,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T20222 id = "T20222"
     order = 224
-    prerequisites = ["dzackgarza/lean-categories#278:T20380", "dzackgarza/lean-categories#278:T20386"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20382", "dzackgarza/lean-categories#278:T20384"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3030,44 +3030,44 @@ Budget: 0.25h
 
 ### Unit 226: T20223
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
+Budget: 0.25h
 - [ ] T20223 id = "T20223"
     order = 225
     prerequisites = ["T20222"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Finitely presented modules (finitely-presented-modules-r). Role: contract. Items: `finitely-presented-modules-r.with-presentation`, `finitely-presented-modules-r.inclusion`. The exported rows state the mathematics; the entries are in the category file [finitely-presented-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finitely-presented-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Vector spaces over a division ring (vector-spaces-k). Role: contract. Items: `vector-spaces-k.basis-exists`. The exported rows state the mathematics; the entries are in the category file [vector-spaces-k](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/vector-spaces-k.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-### Unit 227: T20224
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.75h
-- [ ] T20224 id = "T20224"
-    order = 226
-    prerequisites = ["T20223"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Modules with a chosen finite presentation (presentations-r). Role: contract. Items: `presentations-r.presentation`, `presentations-r.to-modules`, `presentations-r.tietze-moves`. The exported rows state the mathematics; the entries are in the category file [presentations-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/presentations-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-## Milestone v2.98: Commutative rings (3 of 4); Linear maps as objects (2 of 3); Modules over varying rings (1 of 2); and 3 more categories
-Deliverable: the obligation pages and the wire scenarios of 4 obligations of `022-commutative-rings`, `071-modules-over-rings-ext` and `026-modules-total`
-Inspect: open `api/obligations/022.prime-element.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/022.prime-element/example.json` holds the request and the answer of the example: −7 is prime in ℤ, 5=(2+i)(2−i) is not prime in ℤ[i]
+## Milestone v2.98: Modules with a chosen finite presentation (1 of 2); Finitely generated modules (2 of 3); Commutative rings (3 of 4)
+Deliverable: the obligation pages and the wire scenarios of 5 obligations of `presentations-r` and `022-commutative-rings`
+Inspect: open `api/obligations/presentations-r.presentation.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/presentations-r.presentation/example.json` holds the request and the answer of the example: d = [6] presents ℤ/6
 Acceptance: just test-push
 
-### Unit 228: T20225
+### Unit 227: T20224
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T20225 id = "T20225"
-    order = 227
-    prerequisites = ["dzackgarza/lean-categories#278:T20387", "dzackgarza/lean-categories#278:T20389", "dzackgarza/lean-categories#278:T20390", "dzackgarza/lean-categories#278:T20393", "dzackgarza/lean-categories#278:T20394"]
+- [ ] T20224 id = "T20224"
+    order = 226
+    prerequisites = ["dzackgarza/lean-categories#278:T20390", "dzackgarza/lean-categories#278:T20391"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.98. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.98, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
+
+### Unit 228: T20225
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.75h
+- [ ] T20225 id = "T20225"
+    order = 227
+    prerequisites = ["T20224"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of Modules with a chosen finite presentation (presentations-r). Role: contract. Items: `presentations-r.presentation`, `presentations-r.to-modules`, `presentations-r.tietze-moves`. The exported rows state the mathematics; the entries are in the category file [presentations-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/presentations-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 229: T20226
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
@@ -3081,17 +3081,22 @@ Budget: 0.5h
     description = "Publish the obligations of Commutative rings (022-commutative-rings). Role: contract. Items: `022.prime-element`, `022.frobenius`. The exported rows state the mathematics; the entries are in the category file [022-commutative-rings](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/022-commutative-rings.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
+## Milestone v2.99: Linear maps as objects (2 of 3); Modules over varying rings (1 of 2); Modules over varying rings (2 of 3); and 2 more categories
+Deliverable: the obligation pages and the wire scenarios of 2 obligations of `071-modules-over-rings-ext` and `026-modules-total`
+Inspect: open `api/obligations/071.morphism.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/071.morphism/example.json` holds the request and the answer of the example: (Z->Z/3, Z/3 tensor Z/6=Z/3->Z/3)
+Acceptance: just test-push
+
 ### Unit 230: T20227
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T20227 id = "T20227"
     order = 229
-    prerequisites = ["T20226"]
-    requirements = ["FR-002", "FR-003"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20393", "dzackgarza/lean-categories#278:T20394", "dzackgarza/lean-categories#278:T20397", "dzackgarza/lean-categories#278:T20398"]
+    requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Modules over varying rings (071-modules-over-rings-ext). Role: contract. Items: `071.morphism`. The exported rows state the mathematics; the entries are in the category file [071-modules-over-rings-ext](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/071-modules-over-rings-ext.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+    description = "Set the formal revision to milestone v2.99. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.99, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
 ### Unit 231: T20228
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
@@ -3102,106 +3107,106 @@ Budget: 0.25h
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
+    description = "Publish the obligations of Modules over varying rings (071-modules-over-rings-ext). Role: contract. Items: `071.morphism`. The exported rows state the mathematics; the entries are in the category file [071-modules-over-rings-ext](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/071-modules-over-rings-ext.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 232: T20229
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.25h
+- [ ] T20229 id = "T20229"
+    order = 231
+    prerequisites = ["T20228"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
     description = "Publish the obligations of Modules over varying rings (026-modules-total). Role: contract. Items: `026.isomorphism`. The exported rows state the mathematics; the entries are in the category file [026-modules-total](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/026-modules-total.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v2.99: Modules with an endomorphism (1 of 2)
+## Milestone v2.100: Modules with an endomorphism (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 2 obligations of `endomorphism-modules`
 Inspect: open `api/obligations/endomorphism-modules.from-endomorphism.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/endomorphism-modules.from-endomorphism/example.json` holds the request and the answer of the example: (ℤ², (x,y) ↦ (y,x))
 Acceptance: just test-push
 
-### Unit 232: T20229
+### Unit 233: T20230
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T20229 id = "T20229"
-    order = 231
-    prerequisites = ["dzackgarza/lean-categories#278:T20398"]
-    requirements = ["FR-001"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Set the formal revision to milestone v2.99. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.99, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
-
-### Unit 233: T20230
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
 - [ ] T20230 id = "T20230"
     order = 232
-    prerequisites = ["T20229"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Modules with an endomorphism (endomorphism-modules). Role: contract. Items: `endomorphism-modules.from-endomorphism`, `endomorphism-modules.characteristic-presentation`. The exported rows state the mathematics; the entries are in the category file [endomorphism-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/endomorphism-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-## Milestone v2.100: Ideals with a chosen generating family (2 of 3)
-Deliverable: the obligation pages and the wire scenarios of 4 obligations of `generated-ideals`
-Inspect: open `api/obligations/generated-ideals.free-cover-map.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/generated-ideals.free-cover-map/example.json` holds the request and the answer of the example: For (2,3) over ℤ, q(x,y)=2x+3y and q(−1,1)=1
-Acceptance: just test-push
-
-### Unit 234: T20231
-Paths: lakefile.lean, lake-manifest.json, api/**
-Budget: 0.25h
-- [ ] T20231 id = "T20231"
-    order = 233
-    prerequisites = ["dzackgarza/lean-categories#278:T20400"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20402"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.100. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.100, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 235: T20232
+### Unit 234: T20231
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 1h
-- [ ] T20232 id = "T20232"
-    order = 234
-    prerequisites = ["T20231"]
+Budget: 0.5h
+- [ ] T20231 id = "T20231"
+    order = 233
+    prerequisites = ["T20230"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Ideals with a chosen generating family (generated-ideals). Role: contract. Items: `generated-ideals.free-cover-map`, `generated-ideals.syzygies`, `generated-ideals.cover-ideal-comparison`, `generated-ideals.sum-product-generators`. The exported rows state the mathematics; the entries are in the category file [generated-ideals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/generated-ideals.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Modules with an endomorphism (endomorphism-modules). Role: contract. Items: `endomorphism-modules.from-endomorphism`, `endomorphism-modules.characteristic-presentation`. The exported rows state the mathematics; the entries are in the category file [endomorphism-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/endomorphism-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v2.101: Integral domains (1 of 2); GCD domains (1 of 2); Matrices over a ring R (4 of 6); and 5 more categories
-Deliverable: the obligation pages and the wire scenarios of 12 obligations of `groebner-ideals`, `integral-domains`, `gcd-domains`, `bezout-domains`, `normalized-gcd-domains`, `principal-ideal-domains` and 1 more
-Inspect: open `api/obligations/groebner-ideals.buchberger-criterion.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/groebner-ideals.buchberger-criterion/example.json` holds the request and the answer of the example: S(x²−y,xy−1)=x−y² for {x²−y,xy−1}, which is nonzero, so this is not a basis
+## Milestone v2.101: Ideals with a chosen generating family (2 of 3)
+Deliverable: the obligation pages and the wire scenarios of 4 obligations of `generated-ideals`
+Inspect: open `api/obligations/generated-ideals.free-cover-map.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/generated-ideals.free-cover-map/example.json` holds the request and the answer of the example: For (2,3) over ℤ, q(x,y)=2x+3y and q(−1,1)=1
 Acceptance: just test-push
 
-### Unit 236: T20233
+### Unit 235: T20232
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T20233 id = "T20233"
-    order = 235
-    prerequisites = ["dzackgarza/lean-categories#278:T20401", "dzackgarza/lean-categories#278:T20403", "dzackgarza/lean-categories#278:T20405", "dzackgarza/lean-categories#278:T20406", "dzackgarza/lean-categories#278:T20407", "dzackgarza/lean-categories#278:T20408", "dzackgarza/lean-categories#278:T20410"]
+- [ ] T20232 id = "T20232"
+    order = 234
+    prerequisites = ["dzackgarza/lean-categories#278:T20404"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.101. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.101, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 237: T20234
+### Unit 236: T20233
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.25h
-- [ ] T20234 id = "T20234"
-    order = 236
-    prerequisites = ["T20233"]
+Budget: 1h
+- [ ] T20233 id = "T20233"
+    order = 235
+    prerequisites = ["T20232"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Ideals of polynomial rings with a chosen monomial order and Gröbner basis (groebner-ideals). Role: contract. Items: `groebner-ideals.buchberger-criterion`. The exported rows state the mathematics; the entries are in the category file [groebner-ideals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/groebner-ideals.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Ideals with a chosen generating family (generated-ideals). Role: contract. Items: `generated-ideals.free-cover-map`, `generated-ideals.syzygies`, `generated-ideals.cover-ideal-comparison`, `generated-ideals.sum-product-generators`. The exported rows state the mathematics; the entries are in the category file [generated-ideals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/generated-ideals.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+## Milestone v2.102: Integral domains (1 of 2); GCD domains (1 of 2); Matrices over a ring R (4 of 6); and 5 more categories
+Deliverable: the obligation pages and the wire scenarios of 12 obligations of `groebner-ideals`, `integral-domains`, `gcd-domains`, `bezout-domains`, `normalized-gcd-domains`, `principal-ideal-domains` and 1 more
+Inspect: open `api/obligations/groebner-ideals.buchberger-criterion.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/groebner-ideals.buchberger-criterion/example.json` holds the request and the answer of the example: S(x²−y,xy−1)=x−y² for {x²−y,xy−1}, which is nonzero, so this is not a basis
+Acceptance: just test-push
+
+### Unit 237: T20234
+Paths: lakefile.lean, lake-manifest.json, api/**
+Budget: 0.25h
+- [ ] T20234 id = "T20234"
+    order = 236
+    prerequisites = ["dzackgarza/lean-categories#278:T20405", "dzackgarza/lean-categories#278:T20407", "dzackgarza/lean-categories#278:T20409", "dzackgarza/lean-categories#278:T20410", "dzackgarza/lean-categories#278:T20411", "dzackgarza/lean-categories#278:T20412", "dzackgarza/lean-categories#278:T20414"]
+    requirements = ["FR-001"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Set the formal revision to milestone v2.102. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.102, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
 ### Unit 238: T20235
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.75h
+Budget: 0.25h
 - [ ] T20235 id = "T20235"
     order = 237
     prerequisites = ["T20234"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Integral domains (integral-domains). Role: contract. Items: `integral-domains.is-integral-domain`, `integral-domains.associates-and-divisibility-order`, `integral-domains.irreducible-element`. The exported rows state the mathematics; the entries are in the category file [integral-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integral-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Ideals of polynomial rings with a chosen monomial order and Gröbner basis (groebner-ideals). Role: contract. Items: `groebner-ideals.buchberger-criterion`. The exported rows state the mathematics; the entries are in the category file [groebner-ideals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/groebner-ideals.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 239: T20236
@@ -3213,31 +3218,31 @@ Budget: 0.75h
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of GCD domains (gcd-domains). Role: contract. Items: `gcd-domains.gcd`, `gcd-domains.content`, `gcd-domains.gcd-of-polynomials`. The exported rows state the mathematics; the entries are in the category file [gcd-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/gcd-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Integral domains (integral-domains). Role: contract. Items: `integral-domains.is-integral-domain`, `integral-domains.associates-and-divisibility-order`, `integral-domains.irreducible-element`. The exported rows state the mathematics; the entries are in the category file [integral-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integral-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 240: T20237
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
+Budget: 0.75h
 - [ ] T20237 id = "T20237"
     order = 239
     prerequisites = ["T20236"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Bézout domains (bezout-domains). Role: contract. Items: `bezout-domains.is-bezout`, `bezout-domains.bezout-identity`. The exported rows state the mathematics; the entries are in the category file [bezout-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/bezout-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of GCD domains (gcd-domains). Role: contract. Items: `gcd-domains.gcd`, `gcd-domains.content`, `gcd-domains.gcd-of-polynomials`. The exported rows state the mathematics; the entries are in the category file [gcd-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/gcd-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 241: T20238
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.25h
+Budget: 0.5h
 - [ ] T20238 id = "T20238"
     order = 240
     prerequisites = ["T20237"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of GCD domains with a chosen unit-normal form (normalized-gcd-domains). Role: contract. Items: `normalized-gcd-domains.normal-form`. The exported rows state the mathematics; the entries are in the category file [normalized-gcd-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/normalized-gcd-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Bézout domains (bezout-domains). Role: contract. Items: `bezout-domains.is-bezout`, `bezout-domains.bezout-identity`. The exported rows state the mathematics; the entries are in the category file [bezout-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/bezout-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 242: T20239
@@ -3249,7 +3254,7 @@ Budget: 0.25h
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Principal ideal domains (principal-ideal-domains). Role: contract. Items: `principal-ideal-domains.is-pid`. The exported rows state the mathematics; the entries are in the category file [principal-ideal-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/principal-ideal-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of GCD domains with a chosen unit-normal form (normalized-gcd-domains). Role: contract. Items: `normalized-gcd-domains.normal-form`. The exported rows state the mathematics; the entries are in the category file [normalized-gcd-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/normalized-gcd-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 243: T20240
@@ -3261,150 +3266,162 @@ Budget: 0.25h
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
+    description = "Publish the obligations of Principal ideal domains (principal-ideal-domains). Role: contract. Items: `principal-ideal-domains.is-pid`. The exported rows state the mathematics; the entries are in the category file [principal-ideal-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/principal-ideal-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 244: T20241
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.25h
+- [ ] T20241 id = "T20241"
+    order = 243
+    prerequisites = ["T20240"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
     description = "Publish the obligations of Euclidean domains (euclidean-domains). Role: contract. Items: `euclidean-domains.is-euclidean`. The exported rows state the mathematics; the entries are in the category file [euclidean-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/euclidean-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v2.102: Euclidean domains with chosen function and division (1 of 2); Unique factorisation domains (1 of 2); Fields (4 of 6)
+## Milestone v2.103: Euclidean domains with chosen function and division (1 of 2); Unique factorisation domains (1 of 2); Fields (4 of 6)
 Deliverable: the obligation pages and the wire scenarios of 10 obligations of `euclidean-domains-with-function`, `unique-factorization-domains` and `023-fields`
 Inspect: open `api/obligations/euclidean-domains-with-function.division.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/euclidean-domains-with-function.division/example.json` holds the request and the answer of the example: x³ by x²+1: q=x, r=−x; −7 by 2: floor (−4,1), truncated (−3,−1)
 Acceptance: just test-push
 
-### Unit 244: T20241
+### Unit 245: T20242
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T20241 id = "T20241"
-    order = 243
-    prerequisites = ["dzackgarza/lean-categories#278:T20411", "dzackgarza/lean-categories#278:T20414"]
-    requirements = ["FR-001"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Set the formal revision to milestone v2.102. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.102, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
-
-### Unit 245: T20242
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
 - [ ] T20242 id = "T20242"
     order = 244
-    prerequisites = ["T20241"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Euclidean domains with chosen function and division (euclidean-domains-with-function). Role: contract. Items: `euclidean-domains-with-function.function`, `euclidean-domains-with-function.division`. The exported rows state the mathematics; the entries are in the category file [euclidean-domains-with-function](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/euclidean-domains-with-function.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-### Unit 246: T20243
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.75h
-- [ ] T20243 id = "T20243"
-    order = 245
-    prerequisites = ["T20242"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Unique factorisation domains (unique-factorization-domains). Role: contract. Items: `unique-factorization-domains.is-ufd`, `unique-factorization-domains.factorisation`, `unique-factorization-domains.polynomial-factorisation`. The exported rows state the mathematics; the entries are in the category file [unique-factorization-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/unique-factorization-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-### Unit 247: T20244
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 1.25h
-- [ ] T20244 id = "T20244"
-    order = 246
-    prerequisites = ["T20243"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Fields (023-fields). Role: contract. Items: `023.splitting-field`, `023.algebraic-closure`, `023.separable-and-perfect`, `023.normal-and-galois`, `023.inclusion-factor-field`. The exported rows state the mathematics; the entries are in the category file [023-fields](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/023-fields.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-## Milestone v2.103: The integers and their residue rings (2 of 4); Finite fields (1 of 2)
-Deliverable: the obligation pages and the wire scenarios of 19 obligations of `integer-ring` and `finite-fields`
-Inspect: open `api/obligations/integer-ring.to-euclidean.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/integer-ring.to-euclidean/example.json` holds the request and the answer of the example: gcd(−4,6)=2, −7=4·(−2)+1
-Acceptance: just test-push
-
-### Unit 248: T20245
-Paths: lakefile.lean, lake-manifest.json, api/**
-Budget: 0.25h
-- [ ] T20245 id = "T20245"
-    order = 247
-    prerequisites = ["dzackgarza/lean-categories#278:T20417", "dzackgarza/lean-categories#278:T20420"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20415", "dzackgarza/lean-categories#278:T20418"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.103. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.103, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 249: T20246
+### Unit 246: T20243
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 2h
-- [ ] T20246 id = "T20246"
-    order = 248
-    prerequisites = ["T20245"]
+Budget: 0.5h
+- [ ] T20243 id = "T20243"
+    order = 245
+    prerequisites = ["T20242"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of The integers and their residue rings (integer-ring), part 1 of 2. Role: contract. Items: `integer-ring.to-euclidean`, `integer-ring.is-prime`, `integer-ring.primes`, `integer-ring.prime-search`, `integer-ring.integer-roots`, `integer-ring.prime-power-test`, `integer-ring.integer-logarithm`, `integer-ring.digits`. The exported rows state the mathematics; the entries are in the category file [integer-ring](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integer-ring.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Euclidean domains with chosen function and division (euclidean-domains-with-function). Role: contract. Items: `euclidean-domains-with-function.function`, `euclidean-domains-with-function.division`. The exported rows state the mathematics; the entries are in the category file [euclidean-domains-with-function](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/euclidean-domains-with-function.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-### Unit 250: T20247
+### Unit 247: T20244
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
 Budget: 0.75h
-- [ ] T20247 id = "T20247"
-    order = 249
-    prerequisites = ["T20246"]
+- [ ] T20244 id = "T20244"
+    order = 246
+    prerequisites = ["T20243"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of The integers and their residue rings (integer-ring), part 2 of 2. Role: contract. Items: `integer-ring.factorisation-methods`, `integer-ring.residue-sets`, `integer-ring.square-guards`. The exported rows state the mathematics; the entries are in the category file [integer-ring](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integer-ring.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Unique factorisation domains (unique-factorization-domains). Role: contract. Items: `unique-factorization-domains.is-ufd`, `unique-factorization-domains.factorisation`, `unique-factorization-domains.polynomial-factorisation`. The exported rows state the mathematics; the entries are in the category file [unique-factorization-domains](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/unique-factorization-domains.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-### Unit 251: T20248
+### Unit 248: T20245
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 2h
-- [ ] T20248 id = "T20248"
-    order = 250
-    prerequisites = ["T20247"]
+Budget: 1.25h
+- [ ] T20245 id = "T20245"
+    order = 247
+    prerequisites = ["T20244"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Finite fields (finite-fields). Role: contract. Items: `finite-fields.existence-and-uniqueness`, `finite-fields.presentation`, `finite-fields.to-finite-sets`, `finite-fields.embeddings-and-lattice`, `finite-fields.multiplicative-generator`, `finite-fields.conway-polynomials`, `finite-fields.discrete-logarithm`, `finite-fields.squares-and-powers`. The exported rows state the mathematics; the entries are in the category file [finite-fields](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-fields.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Fields (023-fields). Role: contract. Items: `023.splitting-field`, `023.algebraic-closure`, `023.separable-and-perfect`, `023.normal-and-galois`, `023.inclusion-factor-field`. The exported rows state the mathematics; the entries are in the category file [023-fields](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/023-fields.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v2.104: The integers and their residue rings (3 of 4); Polynomial rings with chosen variables (3 of 5)
-Deliverable: the obligation pages and the wire scenarios of 3 obligations of `integer-ring` and `polynomial-rings`
-Inspect: open `api/obligations/integer-ring.legendre-symbol.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/integer-ring.legendre-symbol/example.json` holds the request and the answer of the example: (2/7)=1 (3²=2), (3/7)=−1
+## Milestone v2.104: The integers and their residue rings (2 of 4); Finite fields (1 of 2)
+Deliverable: the obligation pages and the wire scenarios of 19 obligations of `integer-ring` and `finite-fields`
+Inspect: open `api/obligations/integer-ring.to-euclidean.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/integer-ring.to-euclidean/example.json` holds the request and the answer of the example: gcd(−4,6)=2, −7=4·(−2)+1
 Acceptance: just test-push
 
-### Unit 252: T20249
+### Unit 249: T20246
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T20249 id = "T20249"
-    order = 251
-    prerequisites = ["dzackgarza/lean-categories#278:T20421", "dzackgarza/lean-categories#278:T20422"]
+- [ ] T20246 id = "T20246"
+    order = 248
+    prerequisites = ["dzackgarza/lean-categories#278:T20421", "dzackgarza/lean-categories#278:T20424"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v2.104. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.104, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 253: T20250
+### Unit 250: T20247
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
+Budget: 2h
+- [ ] T20247 id = "T20247"
+    order = 249
+    prerequisites = ["T20246"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of The integers and their residue rings (integer-ring), part 1 of 2. Role: contract. Items: `integer-ring.to-euclidean`, `integer-ring.is-prime`, `integer-ring.primes`, `integer-ring.prime-search`, `integer-ring.integer-roots`, `integer-ring.prime-power-test`, `integer-ring.integer-logarithm`, `integer-ring.digits`. The exported rows state the mathematics; the entries are in the category file [integer-ring](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integer-ring.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 251: T20248
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.75h
+- [ ] T20248 id = "T20248"
+    order = 250
+    prerequisites = ["T20247"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of The integers and their residue rings (integer-ring), part 2 of 2. Role: contract. Items: `integer-ring.factorisation-methods`, `integer-ring.residue-sets`, `integer-ring.square-guards`. The exported rows state the mathematics; the entries are in the category file [integer-ring](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integer-ring.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 252: T20249
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 2h
+- [ ] T20249 id = "T20249"
+    order = 251
+    prerequisites = ["T20248"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of Finite fields (finite-fields). Role: contract. Items: `finite-fields.existence-and-uniqueness`, `finite-fields.presentation`, `finite-fields.to-finite-sets`, `finite-fields.embeddings-and-lattice`, `finite-fields.multiplicative-generator`, `finite-fields.conway-polynomials`, `finite-fields.discrete-logarithm`, `finite-fields.squares-and-powers`. The exported rows state the mathematics; the entries are in the category file [finite-fields](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-fields.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+## Milestone v2.105: The integers and their residue rings (3 of 4); Polynomial rings with chosen variables (3 of 5)
+Deliverable: the obligation pages and the wire scenarios of 3 obligations of `integer-ring` and `polynomial-rings`
+Inspect: open `api/obligations/integer-ring.legendre-symbol.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/integer-ring.legendre-symbol/example.json` holds the request and the answer of the example: (2/7)=1 (3²=2), (3/7)=−1
+Acceptance: just test-push
+
+### Unit 253: T20250
+Paths: lakefile.lean, lake-manifest.json, api/**
+Budget: 0.25h
 - [ ] T20250 id = "T20250"
     order = 252
-    prerequisites = ["T20249"]
+    prerequisites = ["dzackgarza/lean-categories#278:T20425", "dzackgarza/lean-categories#278:T20426"]
+    requirements = ["FR-001"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Set the formal revision to milestone v2.105. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 015 v2.105, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
+
+### Unit 254: T20251
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.5h
+- [ ] T20251 id = "T20251"
+    order = 253
+    prerequisites = ["T20250"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Publish the obligations of The integers and their residue rings (integer-ring). Role: contract. Items: `integer-ring.legendre-symbol`, `integer-ring.kronecker-symbol`. The exported rows state the mathematics; the entries are in the category file [integer-ring](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/integer-ring.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-### Unit 254: T20251
+### Unit 255: T20252
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
 Budget: 0.25h
-- [ ] T20251 id = "T20251"
-    order = 253
-    prerequisites = ["T20250"]
+- [ ] T20252 id = "T20252"
+    order = 254
+    prerequisites = ["T20251"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

@@ -134,8 +134,8 @@ Budget: 0.25h
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ## Milestone v3.5: Finite sets (3 of 4); Partially ordered sets (5 of 5)
-Deliverable: the obligation pages and the wire scenarios of 16 obligations of `005-finite-sets` and `008-partial-orders`
-Inspect: open `api/obligations/005.skeleton.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/005.skeleton/example.json` holds the request and the answer of the example: [2] and [3] are not isomorphic in the skeleton
+Deliverable: the obligation pages and the wire scenarios of 17 obligations of `005-finite-sets` and `008-partial-orders`
+Inspect: open `api/obligations/005.uniform-element.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/005.uniform-element/example.json` holds the request and the answer of the example: n=3, b=2: the blocks 00,01,10 return x_0,x_1,x_2, and 11 asks for the next block
 Acceptance: just test-push
 
 ### Unit 11: T30011
@@ -152,14 +152,14 @@ Budget: 0.25h
 
 ### Unit 12: T30012
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
+Budget: 0.75h
 - [ ] T30012 id = "T30012"
     order = 11
     prerequisites = ["T30011"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Finite sets (005-finite-sets). Role: contract. Items: `005.skeleton`, `005.extremum-by`. The exported rows state the mathematics; the entries are in the category file [005-finite-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/005-finite-sets.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Finite sets (005-finite-sets). Role: contract. Items: `005.uniform-element`, `005.skeleton`, `005.extremum-by`. The exported rows state the mathematics; the entries are in the category file [005-finite-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/005-finite-sets.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 13: T30013
@@ -2213,7 +2213,7 @@ Budget: 1h
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ## Milestone v3.44: Left modules over a ring (8 of 9)
-Deliverable: the obligation pages and the wire scenarios of 15 obligations of `025-modules-r`
+Deliverable: the obligation pages and the wire scenarios of 14 obligations of `025-modules-r`
 Inspect: open `api/obligations/025.semisimple.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/025.semisimple/example.json` holds the request and the answer of the example: Z/6 is semisimple over Z and Z/4 is not
 Acceptance: just test-push
 
@@ -2243,19 +2243,19 @@ Budget: 2h
 
 ### Unit 170: T30170
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 1.75h
+Budget: 1.5h
 - [ ] T30170 id = "T30170"
     order = 169
     prerequisites = ["T30169"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Left modules over a ring (025-modules-r), part 2 of 2. Role: contract. Items: `025.pure-submodule`, `025.uniform-dimension`, `025.is-injective-module`, `025.character-module`, `025.generator`, `025.double-centralizer`, `025.injective-hull`. The exported rows state the mathematics; the entries are in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Left modules over a ring (025-modules-r), part 2 of 2. Role: contract. Items: `025.pure-submodule`, `025.uniform-dimension`, `025.is-injective-module`, `025.character-module`, `025.generator`, `025.double-centralizer`. The exported rows state the mathematics; the entries are in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ## Milestone v3.45: Left modules over a ring (9 of 9); Submodules and monomorphisms (4 of 4)
-Deliverable: the obligation pages and the wire scenarios of 11 obligations of `025-modules-r` and `028-subobjects-modules-r`
-Inspect: open `api/obligations/025.is-flat.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/025.is-flat/example.json` holds the request and the answer of the example: Q is flat and not projective over Z
+Deliverable: the obligation pages and the wire scenarios of 12 obligations of `025-modules-r` and `028-subobjects-modules-r`
+Inspect: open `api/obligations/025.injective-hull.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/025.injective-hull/example.json` holds the request and the answer of the example: E(Z)=Q and E(Z/p)=Z[1/p]/Z
 Acceptance: just test-push
 
 ### Unit 171: T30171
@@ -2263,7 +2263,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30171 id = "T30171"
     order = 170
-    prerequisites = ["dzackgarza/lean-categories#279:T30241", "dzackgarza/lean-categories#279:T30242"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30242", "dzackgarza/lean-categories#279:T30243"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2272,14 +2272,14 @@ Budget: 0.25h
 
 ### Unit 172: T30172
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 1.75h
+Budget: 2h
 - [ ] T30172 id = "T30172"
     order = 171
     prerequisites = ["T30171"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Left modules over a ring (025-modules-r). Role: contract. Items: `025.is-flat`, `025.free-resolution`, `025.ext`, `025.tor`, `025.homological-dimensions`, `025.regular-sequence-and-depth`, `025.radical`. The exported rows state the mathematics; the entries are in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Left modules over a ring (025-modules-r). Role: contract. Items: `025.injective-hull`, `025.is-flat`, `025.free-resolution`, `025.ext`, `025.tor`, `025.homological-dimensions`, `025.regular-sequence-and-depth`, `025.radical`. The exported rows state the mathematics; the entries are in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 173: T30173
@@ -2304,7 +2304,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30174 id = "T30174"
     order = 173
-    prerequisites = ["dzackgarza/lean-categories#279:T30245", "dzackgarza/lean-categories#279:T30247", "dzackgarza/lean-categories#279:T30249", "dzackgarza/lean-categories#279:T30250", "dzackgarza/lean-categories#279:T30251"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30246", "dzackgarza/lean-categories#279:T30248", "dzackgarza/lean-categories#279:T30250", "dzackgarza/lean-categories#279:T30251", "dzackgarza/lean-categories#279:T30252"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2369,7 +2369,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30179 id = "T30179"
     order = 178
-    prerequisites = ["dzackgarza/lean-categories#279:T30252", "dzackgarza/lean-categories#279:T30254", "dzackgarza/lean-categories#279:T30255", "dzackgarza/lean-categories#279:T30257", "dzackgarza/lean-categories#279:T30259", "dzackgarza/lean-categories#279:T30260"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30253", "dzackgarza/lean-categories#279:T30256", "dzackgarza/lean-categories#279:T30258", "dzackgarza/lean-categories#279:T30260", "dzackgarza/lean-categories#279:T30261"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2422,7 +2422,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30183 id = "T30183"
     order = 182
-    prerequisites = ["dzackgarza/lean-categories#279:T30264", "dzackgarza/lean-categories#279:T30265", "dzackgarza/lean-categories#279:T30266", "dzackgarza/lean-categories#279:T30267", "dzackgarza/lean-categories#279:T30268"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30265", "dzackgarza/lean-categories#279:T30266", "dzackgarza/lean-categories#279:T30267", "dzackgarza/lean-categories#279:T30268", "dzackgarza/lean-categories#279:T30269"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2478,7 +2478,7 @@ Budget: 0.25h
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ## Milestone v3.49: Projective modules; Flat and faithfully flat modules; Finitely generated modules (3 of 3); and 2 more categories
-Deliverable: the obligation pages and the wire scenarios of 6 obligations of `projective-modules-r`, `flat-modules-r` and `058-finitely-generated-modules`
+Deliverable: the obligation pages and the wire scenarios of 7 obligations of `projective-modules-r`, `flat-modules-r` and `058-finitely-generated-modules`
 Inspect: open `api/obligations/projective-modules-r.projective-module.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/projective-modules-r.projective-module/example.json` holds the request and the answer of the example: Image of an idempotent endomorphism of R^(X)
 Acceptance: just test-push
 
@@ -2487,7 +2487,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30188 id = "T30188"
     order = 187
-    prerequisites = ["dzackgarza/lean-categories#279:T30271", "dzackgarza/lean-categories#279:T30273", "dzackgarza/lean-categories#279:T30274", "dzackgarza/lean-categories#279:T30275", "dzackgarza/lean-categories#279:T30276"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30272", "dzackgarza/lean-categories#279:T30274", "dzackgarza/lean-categories#279:T30275", "dzackgarza/lean-categories#279:T30276", "dzackgarza/lean-categories#279:T30277"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2508,14 +2508,14 @@ Budget: 0.5h
 
 ### Unit 190: T30190
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.5h
+Budget: 0.75h
 - [ ] T30190 id = "T30190"
     order = 189
     prerequisites = ["T30189"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Flat and faithfully flat modules (flat-modules-r). Role: contract. Items: `flat-modules-r.flat-module`, `flat-modules-r.faithfully-flat`. The exported rows state the mathematics; the entries are in the category file [flat-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/flat-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Flat and faithfully flat modules (flat-modules-r). Role: contract. Items: `flat-modules-r.flat-module`, `flat-modules-r.faithfully-flat`, `flat-modules-r.flat-cover`. The exported rows state the mathematics; the entries are in the category file [flat-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/flat-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ### Unit 191: T30191
@@ -2530,8 +2530,8 @@ Budget: 0.5h
     description = "Publish the obligations of Finitely generated modules (058-finitely-generated-modules). Role: contract. Items: `058.surjective-endomorphism`, `058.dedekind-structure`. The exported rows state the mathematics; the entries are in the category file [058-finitely-generated-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/058-finitely-generated-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v3.50: Modules with an endomorphism (2 of 2); Modules of finite length; Artinian modules; and 2 more categories
-Deliverable: the obligation pages and the wire scenarios of 10 obligations of `endomorphism-modules`, `fg-abelian-groups`, `finite-length-modules-r` and `artinian-modules-r`
+## Milestone v3.50: Modules with an endomorphism (2 of 2); Finitely generated abelian groups (2 of 2); Modules of finite length (1 of 2); and 1 more category
+Deliverable: the obligation pages and the wire scenarios of 9 obligations of `endomorphism-modules`, `fg-abelian-groups` and `finite-length-modules-r`
 Inspect: open `api/obligations/endomorphism-modules.jordan-chevalley.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/endomorphism-modules.jordan-chevalley/example.json` holds the request and the answer of the example: J_2(3) = 3·1_2+J_2(0)
 Acceptance: just test-push
 
@@ -2540,7 +2540,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30192 id = "T30192"
     order = 191
-    prerequisites = ["dzackgarza/lean-categories#279:T30278", "dzackgarza/lean-categories#279:T30279", "dzackgarza/lean-categories#279:T30285", "dzackgarza/lean-categories#279:T30286"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30279", "dzackgarza/lean-categories#279:T30280", "dzackgarza/lean-categories#279:T30284"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2583,45 +2583,45 @@ Budget: 1h
     description = "Publish the obligations of Modules of finite length (finite-length-modules-r). Role: contract. Items: `finite-length-modules-r.finite-length-module`, `finite-length-modules-r.duality`, `finite-length-modules-r.approximations`, `finite-length-modules-r.tilting-module`. The exported rows state the mathematics; the entries are in the category file [finite-length-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-length-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-### Unit 196: T30196
-Paths: api/**, CasContract/**, tests/scenarios/laws/**
-Budget: 0.25h
-- [ ] T30196 id = "T30196"
-    order = 195
-    prerequisites = ["T30195"]
-    requirements = ["FR-002", "FR-003"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Publish the obligations of Artinian modules (artinian-modules-r). Role: contract. Items: `artinian-modules-r.artinian-module`. The exported rows state the mathematics; the entries are in the category file [artinian-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/artinian-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
-    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
-
-## Milestone v3.51: Injective modules
-Deliverable: the obligation pages and the wire scenarios of 3 obligations of `injective-modules-r`
+## Milestone v3.51: Injective modules; Artinian modules; Modules of finite length (2 of 2)
+Deliverable: the obligation pages and the wire scenarios of 5 obligations of `injective-modules-r` and `artinian-modules-r`
 Inspect: open `api/obligations/injective-modules-r.self-injective-rings.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/injective-modules-r.self-injective-rings/example.json` holds the request and the answer of the example: Z/4 over itself is injective
 Acceptance: just test-push
 
-### Unit 197: T30197
+### Unit 196: T30196
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
-- [ ] T30197 id = "T30197"
-    order = 196
-    prerequisites = ["dzackgarza/lean-categories#279:T30288"]
+- [ ] T30196 id = "T30196"
+    order = 195
+    prerequisites = ["dzackgarza/lean-categories#279:T30289", "dzackgarza/lean-categories#279:T30291"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the formal revision to milestone v3.51. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 016 v3.51, run `just export-api`, and commit the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0."
 
-### Unit 198: T30198
+### Unit 197: T30197
 Paths: api/**, CasContract/**, tests/scenarios/laws/**
 Budget: 0.75h
+- [ ] T30197 id = "T30197"
+    order = 196
+    prerequisites = ["T30196"]
+    requirements = ["FR-002", "FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Publish the obligations of Injective modules (injective-modules-r). Role: contract. Items: `injective-modules-r.injective-module`, `injective-modules-r.divisible`, `injective-modules-r.self-injective-rings`. The exported rows state the mathematics; the entries are in the category file [injective-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/injective-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
+
+### Unit 198: T30198
+Paths: api/**, CasContract/**, tests/scenarios/laws/**
+Budget: 0.5h
 - [ ] T30198 id = "T30198"
     order = 197
     prerequisites = ["T30197"]
     requirements = ["FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Publish the obligations of Injective modules (injective-modules-r). Role: contract. Items: `injective-modules-r.injective-module`, `injective-modules-r.divisible`, `injective-modules-r.self-injective-rings`. The exported rows state the mathematics; the entries are in the category file [injective-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/injective-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
+    description = "Publish the obligations of Artinian modules (artinian-modules-r). Role: contract. Items: `artinian-modules-r.artinian-module`, `artinian-modules-r.attached-primes`. The exported rows state the mathematics; the entries are in the category file [artinian-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/artinian-modules-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
 ## Milestone v3.52: Matrices over a ring R (5 of 6)
@@ -2634,7 +2634,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30199 id = "T30199"
     order = 198
-    prerequisites = ["dzackgarza/lean-categories#279:T30294"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30297"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2663,7 +2663,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30201 id = "T30201"
     order = 200
-    prerequisites = ["dzackgarza/lean-categories#279:T30300", "dzackgarza/lean-categories#279:T30301", "dzackgarza/lean-categories#279:T30302"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30303", "dzackgarza/lean-categories#279:T30304", "dzackgarza/lean-categories#279:T30305"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2692,7 +2692,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30203 id = "T30203"
     order = 202
-    prerequisites = ["dzackgarza/lean-categories#279:T30307"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30310"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2733,7 +2733,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30206 id = "T30206"
     order = 205
-    prerequisites = ["dzackgarza/lean-categories#279:T30312"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30315"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2774,7 +2774,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30209 id = "T30209"
     order = 208
-    prerequisites = ["dzackgarza/lean-categories#279:T30317"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30320"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2815,7 +2815,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30212 id = "T30212"
     order = 211
-    prerequisites = ["dzackgarza/lean-categories#279:T30322"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30325"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2856,7 +2856,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30215 id = "T30215"
     order = 214
-    prerequisites = ["dzackgarza/lean-categories#279:T30325"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30328"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2897,7 +2897,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30218 id = "T30218"
     order = 217
-    prerequisites = ["dzackgarza/lean-categories#279:T30329", "dzackgarza/lean-categories#279:T30331"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30332", "dzackgarza/lean-categories#279:T30334"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2962,7 +2962,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30223 id = "T30223"
     order = 222
-    prerequisites = ["dzackgarza/lean-categories#279:T30337"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30340"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3003,7 +3003,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30226 id = "T30226"
     order = 225
-    prerequisites = ["dzackgarza/lean-categories#279:T30342"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30345"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3044,7 +3044,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30229 id = "T30229"
     order = 228
-    prerequisites = ["dzackgarza/lean-categories#279:T30344"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30347"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3073,7 +3073,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30231 id = "T30231"
     order = 230
-    prerequisites = ["dzackgarza/lean-categories#279:T30349"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30352"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3114,7 +3114,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30234 id = "T30234"
     order = 233
-    prerequisites = ["dzackgarza/lean-categories#279:T30354"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30357"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3155,7 +3155,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30237 id = "T30237"
     order = 236
-    prerequisites = ["dzackgarza/lean-categories#279:T30358", "dzackgarza/lean-categories#279:T30359"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30361", "dzackgarza/lean-categories#279:T30362"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3196,7 +3196,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30240 id = "T30240"
     order = 239
-    prerequisites = ["dzackgarza/lean-categories#279:T30364"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30367"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3237,7 +3237,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30243 id = "T30243"
     order = 242
-    prerequisites = ["dzackgarza/lean-categories#279:T30369"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30372"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3278,7 +3278,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30246 id = "T30246"
     order = 245
-    prerequisites = ["dzackgarza/lean-categories#279:T30375"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30378"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3331,7 +3331,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30250 id = "T30250"
     order = 249
-    prerequisites = ["dzackgarza/lean-categories#279:T30377", "dzackgarza/lean-categories#279:T30378", "dzackgarza/lean-categories#279:T30380", "dzackgarza/lean-categories#279:T30382"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30380", "dzackgarza/lean-categories#279:T30381", "dzackgarza/lean-categories#279:T30383", "dzackgarza/lean-categories#279:T30385"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3396,7 +3396,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30255 id = "T30255"
     order = 254
-    prerequisites = ["dzackgarza/lean-categories#279:T30383", "dzackgarza/lean-categories#279:T30384", "dzackgarza/lean-categories#279:T30389"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30386", "dzackgarza/lean-categories#279:T30387", "dzackgarza/lean-categories#279:T30392"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3461,7 +3461,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30260 id = "T30260"
     order = 259
-    prerequisites = ["dzackgarza/lean-categories#279:T30393"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30396"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3502,7 +3502,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30263 id = "T30263"
     order = 262
-    prerequisites = ["dzackgarza/lean-categories#279:T30398"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30401"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3543,7 +3543,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30266 id = "T30266"
     order = 265
-    prerequisites = ["dzackgarza/lean-categories#279:T30401", "dzackgarza/lean-categories#279:T30402", "dzackgarza/lean-categories#279:T30403", "dzackgarza/lean-categories#279:T30404"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30404", "dzackgarza/lean-categories#279:T30405", "dzackgarza/lean-categories#279:T30406", "dzackgarza/lean-categories#279:T30407"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3596,7 +3596,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30270 id = "T30270"
     order = 269
-    prerequisites = ["dzackgarza/lean-categories#279:T30405", "dzackgarza/lean-categories#279:T30409", "dzackgarza/lean-categories#279:T30410"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30408", "dzackgarza/lean-categories#279:T30412", "dzackgarza/lean-categories#279:T30413"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3661,7 +3661,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30275 id = "T30275"
     order = 274
-    prerequisites = ["dzackgarza/lean-categories#279:T30417"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30420"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3702,7 +3702,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30278 id = "T30278"
     order = 277
-    prerequisites = ["dzackgarza/lean-categories#279:T30422"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30425"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3743,7 +3743,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30281 id = "T30281"
     order = 280
-    prerequisites = ["dzackgarza/lean-categories#279:T30426", "dzackgarza/lean-categories#279:T30428", "dzackgarza/lean-categories#279:T30429", "dzackgarza/lean-categories#279:T30430"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30429", "dzackgarza/lean-categories#279:T30431", "dzackgarza/lean-categories#279:T30432", "dzackgarza/lean-categories#279:T30433"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3808,7 +3808,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30286 id = "T30286"
     order = 285
-    prerequisites = ["dzackgarza/lean-categories#279:T30435"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30438"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3849,7 +3849,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30289 id = "T30289"
     order = 288
-    prerequisites = ["dzackgarza/lean-categories#279:T30439", "dzackgarza/lean-categories#279:T30440", "dzackgarza/lean-categories#279:T30441", "dzackgarza/lean-categories#279:T30442"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30442", "dzackgarza/lean-categories#279:T30443", "dzackgarza/lean-categories#279:T30444", "dzackgarza/lean-categories#279:T30445"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3914,7 +3914,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30294 id = "T30294"
     order = 293
-    prerequisites = ["dzackgarza/lean-categories#279:T30444", "dzackgarza/lean-categories#279:T30445", "dzackgarza/lean-categories#279:T30448", "dzackgarza/lean-categories#279:T30450"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30447", "dzackgarza/lean-categories#279:T30448", "dzackgarza/lean-categories#279:T30451", "dzackgarza/lean-categories#279:T30453"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3967,7 +3967,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30298 id = "T30298"
     order = 297
-    prerequisites = ["dzackgarza/lean-categories#279:T30456"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30459"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4008,7 +4008,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30301 id = "T30301"
     order = 300
-    prerequisites = ["dzackgarza/lean-categories#279:T30459", "dzackgarza/lean-categories#279:T30463"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30462", "dzackgarza/lean-categories#279:T30466"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4061,7 +4061,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30305 id = "T30305"
     order = 304
-    prerequisites = ["dzackgarza/lean-categories#279:T30468"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30471"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4102,7 +4102,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30308 id = "T30308"
     order = 307
-    prerequisites = ["dzackgarza/lean-categories#279:T30471", "dzackgarza/lean-categories#279:T30472", "dzackgarza/lean-categories#279:T30474"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30474", "dzackgarza/lean-categories#279:T30475", "dzackgarza/lean-categories#279:T30477"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4155,7 +4155,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30312 id = "T30312"
     order = 311
-    prerequisites = ["dzackgarza/lean-categories#279:T30477", "dzackgarza/lean-categories#279:T30478", "dzackgarza/lean-categories#279:T30479", "dzackgarza/lean-categories#279:T30482", "dzackgarza/lean-categories#279:T30483"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30480", "dzackgarza/lean-categories#279:T30481", "dzackgarza/lean-categories#279:T30482", "dzackgarza/lean-categories#279:T30485", "dzackgarza/lean-categories#279:T30486"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4244,7 +4244,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30319 id = "T30319"
     order = 318
-    prerequisites = ["dzackgarza/lean-categories#279:T30484", "dzackgarza/lean-categories#279:T30489"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30487", "dzackgarza/lean-categories#279:T30492"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4297,7 +4297,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30323 id = "T30323"
     order = 322
-    prerequisites = ["dzackgarza/lean-categories#279:T30491"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30494"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4326,7 +4326,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30325 id = "T30325"
     order = 324
-    prerequisites = ["dzackgarza/lean-categories#279:T30496"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30499"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4367,7 +4367,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30328 id = "T30328"
     order = 327
-    prerequisites = ["dzackgarza/lean-categories#279:T30501"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30504"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4408,7 +4408,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30331 id = "T30331"
     order = 330
-    prerequisites = ["dzackgarza/lean-categories#279:T30502", "dzackgarza/lean-categories#279:T30507"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30505", "dzackgarza/lean-categories#279:T30510"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4461,7 +4461,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30335 id = "T30335"
     order = 334
-    prerequisites = ["dzackgarza/lean-categories#279:T30511"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30514"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4502,7 +4502,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30338 id = "T30338"
     order = 337
-    prerequisites = ["dzackgarza/lean-categories#279:T30516"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30519"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4543,7 +4543,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.25h
 - [ ] T30341 id = "T30341"
     order = 340
-    prerequisites = ["dzackgarza/lean-categories#279:T30520", "dzackgarza/lean-categories#279:T30521", "dzackgarza/lean-categories#279:T30523", "dzackgarza/lean-categories#279:T30524"]
+    prerequisites = ["dzackgarza/lean-categories#279:T30523", "dzackgarza/lean-categories#279:T30524", "dzackgarza/lean-categories#279:T30526", "dzackgarza/lean-categories#279:T30527"]
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
