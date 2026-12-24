@@ -15,7 +15,8 @@ references in retained protocol requirements below refer to historical provenanc
 
 **Input**: the actual mathematical interfaces and category-version domains selected by cas-dsl,
 starting with the finite sets and their cardinal numbers. Every specified service of the protocol is
-completed here, and the ten value forms of issue #14 at the domains that need them.
+completed here; the ten value forms of issue #14 are tasks of features 006 to 009, at the domains that
+need them.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -39,7 +40,7 @@ request, returns a deferred program, suspends, resumes with one result slot and 
 **Acceptance Scenarios**:
 
 1. **Given** the generated interface, **When** the author calls
-   `cas_interfaces.load_interfaces(...).category("cat.sets")`, **Then** it returns the object and
+   `cas_interfaces.load_interfaces(...).category({"kind": "atom", "id": "cat.sets"})`, **Then** it returns the object and
    morphism constructors, operations at their actual domains, immediate functor actions with
    their structural flags, and complete dependent signatures of `cat.sets`, without reading any
    kernel file.
@@ -212,7 +213,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `semanticAmbiguity`, `noImplementation`, `ambiguousRealization`, `unavailable`, `malformed` and
   `internal`. A leaf `status:"error"` with `kind` and `message` maps to `unavailable`;
   `status:"unsupported"` with the exact `op` maps to `noImplementation` for that operation; an
-  untagged defect of an implementation is `internal`; unknown or mismatched statuses, fields,
+  exception without a tag in the program of the caller is `internal`; unknown or mismatched statuses, fields,
   scopes or captures are `malformed`. *T027.*
 - **FR-012 — Decision replies.** A decision request is a property request, or a request of a
   morphism whose target is the truth-value object $\Omega$ (`obj.sets.truth_values`). The value
@@ -406,7 +407,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `api/` document contains a rule of FR-019.
 - **SC-005**: For each functor row of `api/declared-ports.json`, the field `structural` exists and
   equals the lean-categories row at the pinned revision.
-- **SC-006**: `docs/releases/contract-services.md` names a commit of `main` that the remote has, and the
+- **SC-006**: The commit that adds `docs/releases/contract-services.md` is on `main` of the remote, and the
   revision of this repository that `lakefile.lean` of cas-dsl names exists on the remote.
 - **SC-007**: In a container made from the research image, `lake build` and `lake env lean` with
   `import Mathlib` pass on `main`, and `lake-manifest.json` of `main` names the Mathlib revision

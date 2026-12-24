@@ -10,7 +10,7 @@
 The protocol `cas-computation/3` has one specification and four features that implement it. Version 1 implements what the first computations need: the frames and sessions (feature 002), exact values (feature 003) and claims (feature 004). This feature adds the rest after version 1, in three milestones:
 
 1. **v2.13**, tasks T037, T038, T036, T600, T035: every run of this repository leaves a record in the shared format, and the records are published in `records/timing/`.
-2. **v2.14**, tasks T008, T603, T601, T009, T010, T011, T012: the function `CasContract.call` and the command `cas-peer call` take a request from a manifest to a value or to one of seven kinds of failure; deferred programs, suspension, answers to yes/no questions and routine observations are added to this path, each with its scenarios.
+2. **v2.14**, tasks T008, T603, T604, T601, T009, T010, T011, T012: the function `CasContract.call` and the command `cas-peer call` take a request from a manifest to a value or to one of seven kinds of failure; deferred programs, suspension, answers to yes/no questions and routine observations are added to this path, each with its scenarios.
 3. **v2.15**, tasks T013, T602, T014, T015, T016, T020: the public documents state the present protocol and each of their examples is replayed by a test; the export of a category and its Python helpers are complete; one revision is published.
 
 No task of this feature computes a mathematical value. The programs in `tests/leaves/` return prescribed data.
@@ -51,14 +51,14 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | FR-006, FR-007, FR-008 | 002 T007 and T003 |
 | FR-009 | T009 |
 | FR-010 | T010 |
-| FR-011 | T008, T603, T601 |
+| FR-011 | T008, T603, T604, T601 |
 | FR-012 | T011 |
 | FR-013, FR-023 | T012 |
 | FR-014, FR-015 | first export: 002 T001; complete export: T014 |
 | FR-016 | T015 |
 | FR-017, FR-018 | 002 T001, T002 and T005; statement in the public documents: T013; helpers: T015 |
 | FR-019 | T013, T602 |
-| FR-020 | `run` and `manifest`: delivered; the leaf that checks its caller: 002 T010; `call`: T603, T009, T010, T011 |
+| FR-020 | `run` and `manifest`: delivered; the leaf that checks its caller: 002 T010; `call`: T603, T604, T009, T010, T011 |
 | FR-021 | 002 T004; index: T016 |
 | FR-022, FR-027 | first published revision: 002 T006; revision with the services: T020 |
 | FR-025 | the contract tasks of the categories, features 006 to 009; [replaced-tasks.md](replaced-tasks.md#value-forms) lists the items |
@@ -79,12 +79,12 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 
 ### The path of a call
 
-`CasContract.call` (T603) is the one path from a manifest and a request to an outcome. It is a function of the library, and `cas-peer call`, the Lean tests and the kernel use it. Its argument `send` is the only access to a process.
+`CasContract.call` (T603) is the one path from a manifest and a request to an outcome. It is a function of the library, and `cas-peer call` (T604), the Lean tests and the kernel use it. Its argument `send` is the only access to a process. Its argument and result `CallState` is what a caller keeps between two requests: the tokens that each backend has issued, under the names `t0`, `t1`, …, and the next request number of each backend.
 
 1. `LeafManifest.parse` and `ClaimManifest.admit` (feature 004) read and admit the manifest. A failure is `malformed` or `invalid`.
-2. A request that names a pair of routes and not a functor needs an answer for this pair. Without one the outcome is `semanticAmbiguity`.
-3. `readObject`, `cellOf` and `select` (feature 004) give one backend, `ambiguousRealization` or `noImplementation`.
-4. `send` passes the frame. A lost process or an `error` reply is `unavailable`.
+2. A request that names a pair of routes and not a functor needs one meaning for this pair. If the published answer is that both routes have their own name, or if there is no answer, the outcome is `semanticAmbiguity`.
+3. The names of tokens in the request are looked up. A name that no reply has introduced is a defect of the caller. Then `readObject`, `cellOf` and `select` (feature 004) give one backend, `ambiguousRealization` or `noImplementation`.
+4. A token that another backend issued is `unavailable`. Otherwise the frame gets the next request number of the backend, and `send` passes it. A lost process or an `error` reply is `unavailable`.
 5. `Reply.classify` (T008) reads the reply. A reply of another form is `malformed`. A wrong value in the right form is no failure of the protocol.
 6. The value of a reply may be a deferred program (T009), and a reply may be a suspension (T010). Each call in them starts again at step 3 with the same manifest.
 7. The value of a yes/no question is decoded to `yes`, `no` or `unknown` (T011).
@@ -109,7 +109,8 @@ Each file is written by the task in the last column. "peer" is the command that 
 | Test file | Program of the leaf | Peer | What it checks | Task |
 | --- | --- | --- | --- | --- |
 | `CasContract/FailureTests.lean` | none; reply frames in the file | — | FR-011: the kind and the subject for each form of a reply, and the seven kinds | T008, T601 |
-| `tests/contract/test_failures.py` | `tests/leaves/failing.py` | `cas-peer call` | FR-011: the seven kinds from actual inputs | T603, T601 |
+| `CasContract/CallTests.lean` | none; `send` returns prescribed replies | — | FR-011, FR-020: the state of a caller: request numbers, names of tokens, a token of another backend | T603 |
+| `tests/contract/test_failures.py` | `tests/leaves/failing.py` | `cas-peer call` | FR-011: the seven kinds from actual inputs | T604, T601 |
 | `tests/contract/test_deferred.py` | `tests/leaves/deferred.py` | `cas-peer call` | FR-009: references to earlier results; a call without a claim | T009 |
 | `tests/contract/test_suspension.py` | `tests/leaves/suspending.py` | `cas-peer call` | FR-010: slots, a second suspension, `NoImplementation` | T010 |
 | `tests/contract/test_decision.py` | `tests/leaves/predicate.py` | `cas-peer call` | FR-012: the three packets; every other value is malformed | T011 |
@@ -153,7 +154,7 @@ specs/001-released-contract-v2/
 ├── research.md, initial-form-demand.dot      (records; they assign no work)
 └── checklists/requirements.md
 
-CasContract/{Port,Failure,Call,Interface,FailureTests}.lean
+CasContract/{Port,Failure,Call,Interface,FailureTests,CallTests}.lean
 python/{cas_port,cas_session,cas_interfaces}.py
 api/{README,manifest,kernel-service,python-sdk,wire-examples}.md
 api/{declared,extension}-ports.json, api/deferred.schema.json
