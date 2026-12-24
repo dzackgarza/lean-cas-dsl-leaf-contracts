@@ -36,7 +36,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | RC8 | T013 deletes the remarks on earlier frames. There is one protocol. |
 | RC9 | T016 checks that the index is complete; feature 002 T004 checks the work of an author from the published files alone. |
 | RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the toolchain and Mathlib of the pinned lean-categories revision. |
-| RC12, RC13 | Every scenario starts a real process and uses real pipes. The Lean tests of `call` pass a function in place of the pipe and use the same reply frames. |
+| RC12, RC13 | Every scenario and every Lean test of `call` starts a real process and uses real pipes. |
 | RC14 | T013 and T016 write the present rules into the public documents. |
 | RC17–RC19 | The log on standard error is T012. The recorder is adopted in v2.13, as the [feedback specification](../000-feedback-loop/spec.md) states. |
 
@@ -80,7 +80,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 
 ### The path of a call
 
-`CasContract.call` (T603) is the one path from a manifest and a request to an outcome. It is a function of the library, and `cas-peer call` (T604) and the Lean tests use it. The kernel has its own reading of a manifest and its own selection (cas-dsl 001), which follow the same published rules. Its argument `send` is the only access to a process. Its argument and result `CallState` is what a caller keeps between two requests: the tokens that each backend has issued, under the names `t0`, `t1`, …, and the next request number of each backend.
+`CasContract.call` (T603) is the one path from a manifest and a request to an outcome. It is a function of the library, and `cas-peer call` (T604) and the Lean tests use it. The kernel uses the same functions `LeafManifest.parse`, `ClaimManifest.admit` and `selectObject` of the library (cas-dsl 001, record v1.11). It does not use `CasContract.call`, because it also evaluates published bodies and extensions. Its argument `send` is the only access to a process. Its argument and result `CallState` is what a caller keeps between two requests: the tokens that each backend has issued, under the names `t0`, `t1`, …, and the next request number of each backend.
 
 1. `LeafManifest.parse` and `ClaimManifest.admit` (feature 004) read and admit the manifest; `Manifest.admit` admits one of format 2, which has only registrations. A failure is `malformed` or `invalid`.
 2. A request that names a pair of routes and not a functor needs one meaning for this pair. If the published answer is that both routes have their own name, or if there is no answer, the outcome is `semanticAmbiguity`.
@@ -109,8 +109,8 @@ Each file is written by the task in the last column. "peer" is the command that 
 
 | Test file | Program of the leaf | Peer | What it checks | Task |
 | --- | --- | --- | --- | --- |
-| `CasContract/FailureTests.lean` | none; reply frames in the file | — | FR-011: the kind and the subject for each form of a reply, and the seven kinds | T008, T601 |
-| `CasContract/CallTests.lean` | none; `send` returns prescribed replies | — | FR-011, FR-020: the state of a caller: request numbers, names of tokens, a token of another backend | T603 |
+| `CasContract/FailureTests.lean` | `tests/leaves/scripted.py` for `call` (T601); none for `Reply.classify`, which reads one frame (T008) | the test itself | FR-011: the kind and the subject for each form of a reply, and the seven kinds | T008, T601 |
+| `CasContract/CallTests.lean` | `tests/leaves/scripted.py`, which replies with the frames that a file prescribes | the test itself | FR-011, FR-020: the state of a caller: request numbers, names of tokens, a token of another backend | T603 |
 | `tests/contract/test_failures.py` | `tests/leaves/failing.py` | `cas-peer call` | FR-011: the seven kinds from actual inputs | T604, T601 |
 | `tests/contract/test_deferred.py` | `tests/leaves/deferred.py` | `cas-peer call` | FR-009: references to earlier results; parts of the request; a call without a claim | T009 |
 | `tests/contract/test_suspension.py` | `tests/leaves/suspending.py` | `cas-peer call` | FR-010: slots, a second suspension, `NoImplementation` | T010 |

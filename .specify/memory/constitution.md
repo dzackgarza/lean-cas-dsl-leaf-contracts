@@ -372,7 +372,9 @@ specified in cas-dsl's feature, plan and acceptance artifacts.
 RC18 formerly required the shared recorder from the first feedback run. The
 recorder is adopted by milestone v2.13 of the roadmap of cas-dsl, after version
 1, and no mathematical task waits for it. RC18 now names this milestone. What a
-record contains and how it is published are unchanged.
+record contains and how it is published are unchanged. Runs before that
+milestone are no longer recorded, which RC18 formerly required, so the major
+version advances to 6.
 
 ### Amendment of 2026-12-15
 
@@ -401,6 +403,6 @@ in that specification and the owning AI/QC artifacts, not in this
 constitution. Raw transport captures remain outside Git. Neither requirement
 creates a second recorder or a new runtime threshold.
 
-**Version**: 5.1.1 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-24
+**Version**: 6.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-24
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

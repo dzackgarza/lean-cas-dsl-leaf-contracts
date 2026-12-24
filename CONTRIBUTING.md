@@ -31,7 +31,7 @@ rejects the frame or manifest as malformed and names the field.
 works because the `ready` frame lists `suspend-resume/2`. Replacement: a contract test drives a
 real suspension and resume between a leaf process and the protocol peer.
 
-**PRO004 — Reserved constructors belong to the kernel (RC4).** Defective: a leaf reply contains
+**PRO004 — Reserved constructors belong to the caller (RC4).** Defective: a leaf reply contains
 `{"ctor":"noImplementation",...}` and the SDK sends it. Replacement: the SDK rejects the reply
 before it is written; only the caller of the backend, which is the kernel or `cas-peer call`, writes that constructor, in a resume slot.
 

@@ -24,7 +24,7 @@ malformed (constitution RC8). The kernel's [runtime contract][KR] governs.
 | --- | --- | --- |
 | ready | leaf → kernel | FR-002 |
 | hello | kernel → leaf | FR-002, FR-013 |
-| hello ack | leaf → kernel | FR-002 |
+| hello ack | leaf → kernel | FR-002, FR-013 |
 | request | kernel → leaf | FR-003 |
 | invoke export | kernel → leaf | FR-007 |
 | resume | kernel → leaf | FR-010 |
@@ -44,7 +44,7 @@ malformed (constitution RC8). The kernel's [runtime contract][KR] governs.
 | `scopeRef(slot)` | kernel and leaf | FR-005, FR-010 |
 | `opaqueData(token)` | leaf | FR-006, FR-007 |
 | `deferredData(calls, template)` | leaf | FR-009 |
-| `noImplementation(op, input)` | kernel only | FR-010 |
+| `noImplementation(op, input)` | caller of a backend (the kernel or `cas-peer call`) | FR-010 |
 | `some(true)`, `some(false)`, `none` | leaf | FR-012 |
 | value forms of issue #14 | leaf and kernel | FR-025 |
 

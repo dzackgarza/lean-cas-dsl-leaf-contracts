@@ -4,7 +4,7 @@
 
 This repository is the only connection between the kernel of [cas-dsl](https://github.com/dzackgarza/cas-dsl) and the programs that compute, the leaves. The mathematics comes from [lean-categories](https://github.com/dzackgarza/lean-categories). The interface that a leaf implements is generated here from its registry. The leaves are in [lean-cas-dsl-leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves).
 
-- **Who works here:** the contract role. The integration role updates pins and publishes releases.
+- **Who works here:** the contract role. The integration role updates the pin of lean-categories.
 - **What it reads:** the registry rows of lean-categories and the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). It reads neither the kernel, nor the tests, nor a leaf.
 - **What crosses the contract:** from the formal side, obligations with laws, regions and routes; from a leaf, claims and answers for parallel routes; during a computation, typed requests, typed answers, failures and handles. Nothing else crosses: no proof, no confidence value, no status, no name of a backend in a mathematical statement.
 - **Who relies on it:** a leaf author writes a leaf from the directory `api/` and [docs/claims.md](docs/claims.md) alone; the kernel uses the Lean library `CasContract`.

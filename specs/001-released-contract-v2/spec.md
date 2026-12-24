@@ -143,8 +143,8 @@ both admitted; a manifest with both registrations is admitted and the selection 
 - **FR-002 — Negotiation.** A leaf MUST first write exactly
   `{"op":"ready","protocol":3,"contract":"cas-computation/3","features":[...],"backend":...,"backend_version":...}`
   with the features `scoped-values/2`, `deferred/2`, `suspend-resume/2` and
-  `export-capture-frames/2`. Extra feature strings are ignored; extra fields are malformed. The
-  kernel sends `{"op":"hello","protocol":3,"contract":"cas-computation/3"}` and the leaf
+  `export-capture-frames/2`. Extra feature strings are ignored; extra fields are malformed, except the
+  field of FR-013 in `hello` and in its acknowledgement. The kernel sends `{"op":"hello","protocol":3,"contract":"cas-computation/3"}` and the leaf
   acknowledges with the same fields and `"status":"ok"`. Before the acknowledgement only
   negotiation or shutdown may occur. Shutdown closes the leaf's input stream and reaps the
   process; it is not an additional framed message. A missing or incompatible negotiation is `unavailable` with
@@ -226,8 +226,11 @@ both admitted; a manifest with both registrations is admitted and the selection 
   `assert P = unknown` holds on it. No `status` value is added. Any other value of a decision
   reply is `malformed`. *T302, T113.*
 - **FR-013 — Routine observations.** The feature `routine-observations/1` is optional. The kernel
-  requests it in `hello` only when the leaf advertised it, and each successful, deferred or suspended
-  reply then MUST have the field `routines`, a list. An entry has exactly the fields `role`, `module`,
+  requests it in `hello` only when the leaf advertised it. The request is the additional field
+  `"routine_observations": true` of `hello`. The leaf acknowledges it with the same additional field
+  and the value `true`. If the leaf did not advertise the feature, neither frame has the field. After
+  the request each successful, deferred or suspended
+  reply MUST have the field `routines`, a list. An entry has exactly the fields `role`, `module`,
   `qualified_name`, `code_sha256`, `source` and `documentation`. `role` is `"entrypoint"` for the
   handler or `"delegated"` for a call of `invoke_routine`. `module` and `qualified_name` are nonempty
   strings. `code_sha256` is `null` or 64 lowercase hexadecimal digits. `source` is `null` or has exactly
