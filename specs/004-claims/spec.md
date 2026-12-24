@@ -30,7 +30,7 @@ A claim says nothing about objects outside of `P`. If `F` is the left Kan extens
 - **FR-003** A manifest is admitted as a whole or refused with one of the fourteen codes, a position and a message. Admission starts no backend and does not state that a claim is true.
 - **FR-004** Coverage of maps is stated separately from coverage of objects. A map between objects of two claims is not covered.
 - **FR-005** The residual of an obligation is computed by one library function from the manifest and the published rows, as defined in [residual.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/architecture/residual.md). The program `cas-peer` and the kernel use this function.
-- **FR-006** An object that no published fact places inside or outside a region is `undetermined`. It is never treated as covered.
+- **FR-006** An object that no published fact places inside or outside a region is `undetermined` for this region. It is given to a claim only if the claim contains every cell in which the published facts allow the object to lie; so a claim without a restriction contains it, and a claim restricted to this region never does.
 - **FR-007** The selection of a claim for an object returns only claims whose region contains the object. This is a theorem about the selection function.
 - **FR-008** In format 3 a domain is expressed by regions, and every version number is 0. The three addresses of format 2 whose versions 1 and 2 stand for finite and countable sets stay admitted in format 2 and get no successors.
 - **FR-009** Files exported below `api/` describe obligations, regions and routes in mathematical language, and the commit check fails if they are out of date.

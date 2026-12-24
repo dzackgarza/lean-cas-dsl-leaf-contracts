@@ -205,8 +205,8 @@ both admitted; a manifest with both registrations is admitted and the selection 
   resume has exactly `protocol`, `request_id`, `op:"$cas.resume"`, `continuation`, `scope_id`,
   `captures` and `results`; capture `i` is slot `i`, child `j` is slot `c+j`. A child with no
   eligible realization holds `{"ctor":"noImplementation","args":["<op>","<input>"]}` with the
-  child's `op` and `input`; the chain continues. `noImplementation` is reserved: only the kernel
-  writes it, and a leaf reply that contains it is `malformed`. The SDK sends the generator a
+  child's `op` and `input`; the chain continues. `noImplementation` is reserved: only the caller
+  of a backend (the kernel or `cas-peer call`) writes it, and a leaf reply that contains it is `malformed`. The SDK sends the generator a
   `cas_session.NoImplementation(operation, input)` value at that position. A continuation token
   is one-use. *T023.*
 - **FR-011 — Failure strata.** `CasContract.Failure` MUST have exactly the strata `invalid`,

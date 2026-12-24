@@ -127,9 +127,9 @@ A request must reach your backend only for an object in the claimed region. The 
 | `{"carried": "<region>"}` | the object was built with the property as part of its data, for example as an object of the category of finite sets |
 | `{"decided": "<obligation>"}` | another obligation, of kind `decision`, computes whether the object is in the region. Some claim of the manifest must cover it on the whole source |
 
-`byForm` is the usual value. For a claim with `"inside": []` nothing is to be decided.
+`byForm` is the usual value. For a claim with `"inside": []` and without `forms` nothing is to be decided: it contains also a map or an object that another request returned and whose data your program keeps.
 
-If no fact exists for a constructor, the object cannot be placed. A statement about it is refused, and the audit prints the state `undetermined` with the missing fact. Your program is not started to find out, and a failure of your program is never taken as an answer to this question.
+If no fact exists for a constructor, the object cannot be placed in this region. Your backend still receives the object if your claim contains it in either case. If the answer depends on the missing fact, the statement is refused, and the audit prints the state `undetermined` with the missing fact. Your program is not started to find out, and a failure of your program is never taken as an answer to this question.
 
 A backend does not test whether it is responsible for an object. It does check that the data of a request have the declared form, and answers `malformed` otherwise.
 

@@ -42,7 +42,7 @@ Budget: 4h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Place an object in a region and select the claim that contains it. Role: contract. Items: `046.product-traversal`, `001.product`. Agent: frontier. Proves: a backend receives only objects of the region that it claims. Full text: [records/v1.11.md](records/v1.11.md), section T002."
-    acceptance = "- `just test-file CasContract/PlacementTests.lean` exits 0.\n- `#print axioms CasCatalogue.select_claim_contains` in a scratch file prints only names among `propext`, `Classical.choice`, `Quot.sound`.\n- `just test` and `just test-commit` exit 0."
+    acceptance = "- `just test-file CasContract/PlacementTests.lean` exits 0.\n- `#print axioms CasCatalogue.select_claim_contains` and `#print axioms CasCatalogue.selectCells_claim` in a scratch file print only names among `propext`, `Classical.choice`, `Quot.sound`.\n- `just test` and `just test-commit` exit 0."
 
 ### Unit 4: T003
 Paths: CasContract.lean, CasContract/Coverage.lean, CasContract/CoverageTests.lean, peer/Audit.lean, peer/Driver.lean, peer/README.md, tests/claims/audit/**, tests/contract/test_coverage.py

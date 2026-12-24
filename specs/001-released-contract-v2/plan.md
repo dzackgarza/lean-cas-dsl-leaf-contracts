@@ -84,7 +84,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 
 1. `LeafManifest.parse` and `ClaimManifest.admit` (feature 004) read and admit the manifest; `Manifest.admit` admits one of format 2, which has only registrations. A failure is `malformed` or `invalid`.
 2. A request that names a pair of routes and not a functor needs one meaning for this pair. If the published answer is that both routes have their own name, or if there is no answer, the outcome is `semanticAmbiguity`.
-3. The names of tokens in the request are looked up. A name that no reply has introduced is a defect of the caller. Then `readObject`, `cellOf` and `select` (feature 004) give one backend, `ambiguousRealization` or `noImplementation`.
+3. The names of tokens in the request are looked up. A name that no reply has introduced is a defect of the caller. Then `readObject` and `selectObject` (feature 004) give one backend, `ambiguousRealization` or `noImplementation`. `readObject` puts an unknown term in the place of a value that a backend keeps; `selectObject` gives `undetermined`, and so the kind `noImplementation`, only if the answer depends on a region that the visible parts do not decide.
 4. A token that another backend issued is `unavailable`. Otherwise the frame gets the next request number of the backend, and `send` passes it. A lost process or an `error` reply is `unavailable`.
 5. `Reply.classify` (T008) reads the reply. A reply of another form is `malformed`. A wrong value in the right form is no failure of the protocol.
 6. The value of a reply may be a deferred program (T009), and a reply may be a suspension (T010). Each call in them starts again at step 3 with the same manifest. A reference in a call is first replaced by the value that it names. The controls `$cas.project` and `$cas.apply` (T605) are evaluated by the caller: the first takes a field of a value and sends nothing, and the second becomes the ordinary request `mor.sets.apply`.
@@ -116,7 +116,7 @@ Each file is written by the task in the last column. "peer" is the command that 
 | `tests/contract/test_suspension.py` | `tests/leaves/suspending.py` | `cas-peer call` | FR-010: slots, a second suspension, `NoImplementation` | T010 |
 | `tests/contract/test_graph_controls.py` | `tests/leaves/controls.py` | `cas-peer call` | FR-005, FR-009: a field of a value; the application of a map | T605 |
 | `tests/contract/test_decision.py` | `tests/leaves/predicate.py` | `cas-peer call` | FR-012: the three packets; every other value is malformed | T011 |
-| `tests/contract/test_routines.py` | `tests/leaves/immediate.py` | `cas-peer run` | FR-013, FR-023: the entries of `routines`; the log on standard error | T012 |
+| `tests/contract/test_routines.py` | `tests/leaves/immediate.py`, `tests/leaves/failing.py` | `cas-peer run`, `cas-peer call`; one case starts the program itself | FR-013, FR-023: the entries of `routines`; the log on standard error | T012 |
 | `tests/contract/test_document_examples.py` | `peer/protocol_peer.py` | `cas-peer run`, `cas-peer manifest` | FR-019: every example of `api/*.md` | T602 |
 | `tests/contract/test_interfaces.py` | `tests/leaves/sets_category.py` | `cas-peer run` | FR-014 to FR-018: the export of `cat.sets` and its helpers | T014, T015 |
 | `tests/contract/test_public_index.py` | — | — | FR-021: the index of `api/README.md` | T016 |
