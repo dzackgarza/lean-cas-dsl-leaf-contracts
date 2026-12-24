@@ -1,0 +1,19 @@
+{
+  "negotiation": {
+    "stratum": "malformed",
+    "contains": "backend_version"
+  },
+  "ready": {
+    "op": "ready",
+    "protocol": 2,
+    "contract": "cas-computation/2",
+    "features": [
+      "scoped-values/2",
+      "deferred/2",
+      "suspend-resume/2",
+      "export-capture-frames/2"
+    ],
+    "backend": "scenario peer ℤ😀"
+  },
+  "steps": []
+}
