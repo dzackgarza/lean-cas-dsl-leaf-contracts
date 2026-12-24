@@ -30,7 +30,7 @@ Each of these tasks declared the form of one kind of value. The form is now writ
 | T003 | 002 T010 and T011 |
 | T004 | 002 T007 |
 | T005 | [004](../004-claims/spec.md) T001 and T002 |
-| T006 | 002 T007 and T003 |
+| T006 | 002 T007 and T003 for the frames; T009, T010 and T605 of this feature for the references and the controls |
 | T007 | 002 T007 and T003 |
 | T017 | 002 T006, which publishes the exported obligations and routes of 004 T004; the names, the help texts and the spellings of the language are in cas-dsl |
 | T018 | 002 T004, whose test runs a second backend that is written from the public files only, and 002 T006 |

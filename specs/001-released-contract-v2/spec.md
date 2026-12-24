@@ -121,7 +121,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
 | --- | --- | --- |
 | A frame with extra control field | `malformed` | Runtime contract §3, §8 |
 | A `ready` frame with an extra feature string | Accepted; the string is ignored | Runtime contract §3 |
-| A second resume of one continuation | `malformed`; the token is one-use | Runtime contract §6 |
+| A second resume of one continuation | The leaf answers `error`, which is `unavailable`; the token is one-use | Runtime contract §6 |
 | An empty child group in a suspension | `malformed` | Runtime contract §6 |
 | A `resultRef` to itself or a later node | `malformed` | `api/kernel-service.md` |
 | A child of a `deferredData` program with no realization | The parent request has `noImplementation` naming the child operation | Runtime contract §6; kernel T022 |

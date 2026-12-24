@@ -116,7 +116,7 @@ In `api/` the files `declared-ports.json` and `extension-ports.json` and the dir
 | 1 | [003-slice-ports](specs/003-slice-ports/): wire forms and scenarios for enumerated sets, products, modules with a basis | v1.6, v1.8, v1.14, v1.17 |
 | 1 | [004-claims](specs/004-claims/): manifest format 3, the residual, the audit command, the exported obligations, regions and routes, the answers of a leaf for parallel routes | v1.11, v1.12 |
 | 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
-| 2 | [001-released-contract-v2](specs/001-released-contract-v2/): the timing records (T037, T038, T036, T600, T035), the remaining services of the protocol (T008, T603, T604, T601, T009 to T012), the public documents and the helpers (T013, T602, T014 to T016, T020) | v2.13, v2.14, v2.15 |
+| 2 | [001-released-contract-v2](specs/001-released-contract-v2/): the timing records (T037, T038, T036, T600, T606, T035), the remaining services of the protocol (T008, T603, T604, T601, T009, T010, T605, T011, T012), the public documents and the helpers (T013, T602, T014 to T016, T020) | v2.13, v2.14, v2.15 |
 | 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.1 and later |
 
 Feature [000-feedback-loop](specs/000-feedback-loop/) states the requirements for the timing records; its tasks are those of v2.13 in [001-released-contract-v2](specs/001-released-contract-v2/). No mathematical task depends on them.

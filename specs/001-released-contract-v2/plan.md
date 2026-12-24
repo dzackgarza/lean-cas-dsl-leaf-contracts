@@ -9,8 +9,8 @@
 
 The protocol `cas-computation/3` has one specification and four features that implement it. Version 1 implements what the first computations need: the frames and sessions (feature 002), exact values (feature 003) and claims (feature 004). This feature adds the rest after version 1, in three milestones:
 
-1. **v2.13**, tasks T037, T038, T036, T600, T035: every run of this repository leaves a record in the shared format, and the records are published in `records/timing/`.
-2. **v2.14**, tasks T008, T603, T604, T601, T009, T010, T011, T012: the function `CasContract.call` and the command `cas-peer call` take a request from a manifest to a value or to one of seven kinds of failure; deferred programs, suspension, answers to yes/no questions and routine observations are added to this path, each with its scenarios.
+1. **v2.13**, tasks T037, T038, T036, T600, T606, T035: every run of this repository leaves a record in the shared format, and the records are published in `records/timing/`.
+2. **v2.14**, tasks T008, T603, T604, T601, T009, T010, T605, T011, T012: the function `CasContract.call` and the command `cas-peer call` take a request from a manifest to a value or to one of seven kinds of failure; deferred programs, suspension, answers to yes/no questions and routine observations are added to this path, each with its scenarios.
 3. **v2.15**, tasks T013, T602, T014, T015, T016, T020: the public documents state the present protocol and each of their examples is replayed by a test; the export of a category and its Python helpers are complete; one revision is published.
 
 No task of this feature computes a mathematical value. The programs in `tests/leaves/` return prescribed data.
@@ -18,7 +18,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 ## Technical context
 
 - **Languages**: Lean 4 (`CasContract`, `peer/Driver.lean`) and Python 3.12 or later (the SDK in `python/`).
-- **Pins**: the toolchain and Mathlib of the pinned revision of lean-categories, built in the research image (FR-026). No open task of this feature changes a pin, `lean-toolchain`, `lakefile.lean` or a lock file; T600 changes `pyproject.toml` for a test marker only.
+- **Pins**: the toolchain and Mathlib of the pinned revision of lean-categories, built in the research image (FR-026). No open task of this feature changes a pin, `lean-toolchain`, `lakefile.lean` or a lock file; T606 changes `pyproject.toml` for a test marker only.
 - **Dependencies**: lean-categories (the registry rows that the exporter reads), `pydantic` (frame models of the SDK), `pytest` (tests). No dependency is added.
 - **Storage**: the generated public files under `api/` and the published records under `records/timing/` are committed. `tests/logs/` and `tests/timing/` are local.
 - **Platform**: Linux, in the research container.
@@ -46,10 +46,11 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 
 | Requirement | Tasks |
 | --- | --- |
-| FR-001, FR-002, FR-003, FR-005 | 002 T007 |
+| FR-001, FR-002, FR-003 | 002 T007 |
 | FR-004 | format 2: delivered; format 3: 004 T001, T002, T003, T005, T006; the public document: T013 |
+| FR-005 | the frames: 002 T007; `resultRef` and `inputRef`: T009; `scopeRef`: T010; `$cas.project` and `$cas.apply`: T605 |
 | FR-006, FR-007, FR-008 | 002 T007 and T003 |
-| FR-009 | T009 |
+| FR-009 | T009, T605 |
 | FR-010 | T010 |
 | FR-011 | T008, T603, T604, T601 |
 | FR-012 | T011 |
@@ -58,7 +59,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | FR-016 | T015 |
 | FR-017, FR-018 | 002 T001, T002 and T005; statement in the public documents: T013; helpers: T015 |
 | FR-019 | T013, T602 |
-| FR-020 | `run` and `manifest`: delivered; the leaf that checks its caller: 002 T010; `call`: T603, T604, T009, T010, T011 |
+| FR-020 | `run` and `manifest`: delivered; the leaf that checks its caller: 002 T010; `call`: T603, T604, T009, T010, T605, T011 |
 | FR-021 | 002 T004; index: T016 |
 | FR-022, FR-027 | first published revision: 002 T006; revision with the services: T020 |
 | FR-025 | the contract tasks of the categories, features 006 to 009; [replaced-tasks.md](replaced-tasks.md#value-forms) lists the items |
@@ -68,7 +69,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | FR-030 | 002 T007 and T003 |
 | FR-031 | 002 T008 |
 | SC-001 | every task runs its tests in the checks before a commit; T020 runs all of them |
-| SC-002 | delivered for the local files; T037, T038, T036, T600, T035 |
+| SC-002 | delivered for the local files; T037, T038, T036, T600, T606, T035 |
 | SC-003 | 002 T004; with the services of v2.14: T015 |
 | SC-004 | T013, T602 |
 | SC-005 | T014 |
@@ -79,14 +80,14 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 
 ### The path of a call
 
-`CasContract.call` (T603) is the one path from a manifest and a request to an outcome. It is a function of the library, and `cas-peer call` (T604), the Lean tests and the kernel use it. Its argument `send` is the only access to a process. Its argument and result `CallState` is what a caller keeps between two requests: the tokens that each backend has issued, under the names `t0`, `t1`, …, and the next request number of each backend.
+`CasContract.call` (T603) is the one path from a manifest and a request to an outcome. It is a function of the library, and `cas-peer call` (T604) and the Lean tests use it. The kernel has its own reading of a manifest and its own selection (cas-dsl 001), which follow the same published rules. Its argument `send` is the only access to a process. Its argument and result `CallState` is what a caller keeps between two requests: the tokens that each backend has issued, under the names `t0`, `t1`, …, and the next request number of each backend.
 
-1. `LeafManifest.parse` and `ClaimManifest.admit` (feature 004) read and admit the manifest. A failure is `malformed` or `invalid`.
+1. `LeafManifest.parse` and `ClaimManifest.admit` (feature 004) read and admit the manifest; `Manifest.admit` admits one of format 2, which has only registrations. A failure is `malformed` or `invalid`.
 2. A request that names a pair of routes and not a functor needs one meaning for this pair. If the published answer is that both routes have their own name, or if there is no answer, the outcome is `semanticAmbiguity`.
 3. The names of tokens in the request are looked up. A name that no reply has introduced is a defect of the caller. Then `readObject`, `cellOf` and `select` (feature 004) give one backend, `ambiguousRealization` or `noImplementation`.
 4. A token that another backend issued is `unavailable`. Otherwise the frame gets the next request number of the backend, and `send` passes it. A lost process or an `error` reply is `unavailable`.
 5. `Reply.classify` (T008) reads the reply. A reply of another form is `malformed`. A wrong value in the right form is no failure of the protocol.
-6. The value of a reply may be a deferred program (T009), and a reply may be a suspension (T010). Each call in them starts again at step 3 with the same manifest.
+6. The value of a reply may be a deferred program (T009), and a reply may be a suspension (T010). Each call in them starts again at step 3 with the same manifest. A reference in a call is first replaced by the value that it names. The controls `$cas.project` and `$cas.apply` (T605) are evaluated by the caller: the first takes a field of a value and sends nothing, and the second becomes the ordinary request `mor.sets.apply`.
 7. The value of a yes/no question is decoded to `yes`, `no` or `unknown` (T011).
 8. An exception without a tag in the program of the caller is `internal`.
 
@@ -96,7 +97,7 @@ The outcome of a failure is `CallFailure` with the kind, a subject and a message
 
 ### Timing records
 
-The recorder, its reader and the publication are releases of other repositories (ai-review-ci 000 T009 and ai 000 T004). This repository calls them at five places: the recipes of `justfile`, `tests/conftest.py`, the hooks, the CI recipe and the peer program. T600 tests the complete way on a clone with a local remote, so that the test pushes nothing to the real remote.
+The recorder, its reader and the publication are releases of other repositories (ai-review-ci 000 T009 and ai 000 T004). This repository calls them at five places: the recipes of `justfile`, `tests/conftest.py`, the hooks, the CI recipe and the peer program. T600 and T606 test the complete way on a clone with a local remote, so that the test pushes nothing to the real remote.
 
 ### Documents
 
@@ -111,15 +112,16 @@ Each file is written by the task in the last column. "peer" is the command that 
 | `CasContract/FailureTests.lean` | none; reply frames in the file | — | FR-011: the kind and the subject for each form of a reply, and the seven kinds | T008, T601 |
 | `CasContract/CallTests.lean` | none; `send` returns prescribed replies | — | FR-011, FR-020: the state of a caller: request numbers, names of tokens, a token of another backend | T603 |
 | `tests/contract/test_failures.py` | `tests/leaves/failing.py` | `cas-peer call` | FR-011: the seven kinds from actual inputs | T604, T601 |
-| `tests/contract/test_deferred.py` | `tests/leaves/deferred.py` | `cas-peer call` | FR-009: references to earlier results; a call without a claim | T009 |
+| `tests/contract/test_deferred.py` | `tests/leaves/deferred.py` | `cas-peer call` | FR-009: references to earlier results; parts of the request; a call without a claim | T009 |
 | `tests/contract/test_suspension.py` | `tests/leaves/suspending.py` | `cas-peer call` | FR-010: slots, a second suspension, `NoImplementation` | T010 |
+| `tests/contract/test_graph_controls.py` | `tests/leaves/controls.py` | `cas-peer call` | FR-005, FR-009: a field of a value; the application of a map | T605 |
 | `tests/contract/test_decision.py` | `tests/leaves/predicate.py` | `cas-peer call` | FR-012: the three packets; every other value is malformed | T011 |
 | `tests/contract/test_routines.py` | `tests/leaves/immediate.py` | `cas-peer run` | FR-013, FR-023: the entries of `routines`; the log on standard error | T012 |
 | `tests/contract/test_document_examples.py` | `peer/protocol_peer.py` | `cas-peer run`, `cas-peer manifest` | FR-019: every example of `api/*.md` | T602 |
 | `tests/contract/test_interfaces.py` | `tests/leaves/sets_category.py` | `cas-peer run` | FR-014 to FR-018: the export of `cat.sets` and its helpers | T014, T015 |
 | `tests/contract/test_public_index.py` | — | — | FR-021: the index of `api/README.md` | T016 |
 | `tests/contract/test_timing_record.py` | `tests/contract/timing_child.py` | — | nested records, and a record that cannot be written | T036 |
-| `tests/contract/test_timing_publication.py` | the four recorded routes | — | the published history of two revisions; started only with `-m qualification` | T600 |
+| `tests/contract/test_timing_publication.py` | none; the directory that `prepare_timing_history.py` (T600) wrote | — | the published history of two revisions; started only with `-m qualification` | T606 |
 
 `tests/contract/test_peer.py` exists and stays. The tests of versions 1 to 5 for frames, sessions, exact values and claims are listed in the records of their features.
 
@@ -127,6 +129,7 @@ Each file is written by the task in the last column. "peer" is the command that 
 
 - One Lean or Python file: `just test-file FILE`, the recipe of feature 002 T011. It stops after 60 seconds, prints `No result: FILE (60 s of 60 s)` and exits 0. A task needs a result, so a file that reaches this limit is divided.
 - One case: `uv run --frozen --no-sync pytest -q FILE::CASE`.
+- T600: one step of `prepare_timing_history.py` at a time; a second call goes on after the last finished step, so an error in one step repeats no other. T606: its one case on a directory that was prepared once, within 60 seconds.
 - Before a commit: `just test-commit`. At the end of a milestone: the recipe after `Acceptance:` in [tasks.md](tasks.md).
 - Preparation (`just setup`) is run once, before the work, and by no test.
 
@@ -141,7 +144,8 @@ Each file is written by the task in the last column. "peer" is the command that 
 | Six kinds of failure and no `internal` | Seven kinds | T008 |
 | A deferred call without an implementation had no named outcome | The original request ends with `noImplementation` for the operation of this call | T009 |
 | A resumed generator received only proxies | It receives `NoImplementation(operation, input)` at the place of a call without an implementation | T010 |
-| No form for the answer to a yes/no question | The three packets of `Option Bool` | T011 |
+| Two forms of a truth value | `{"bool": b}` (003 T001) is an element or an argument. The answer to a question is one of the three packets of `Option Bool` (RC7), from version 1 on: 002 T002 states it for `mor.sets.map_eq`, and the kernel and the leaves of version 1 read and write it | T011, T013 |
+| The calls `$cas.project` and `$cas.apply` are accepted by the Python decoder and refused by the Lean decoder and the schema | All three accept them, and the caller evaluates them | T605 |
 | `structural` was only in the metadata of a row | It is a field of each functor row, which the export has today and T014 checks | T014 |
 | The names and help texts of the language | They are published by cas-dsl (FR-029) | — |
 
