@@ -1,9 +1,9 @@
-# Milestone v3.116: The nine additions of new mathematics are published as obligations
+# Milestone v3.117: The nine additions of new mathematics are published as obligations
 Deliverable: Obligation pages and wire scenarios for quandles, commuting pairs, Heisenberg groups, central involutions, comparisons of squares, double covers, two presentations of ℤ[√2], indices of disjoint families and lifts of homomorphisms.
 Inspect: `cat tests/scenarios/additions/heisenberg.json` holds the request for (1,0,0) · (0,1,0) in the Heisenberg group modulo 2 with the reply (1,1,1); `git diff --stat` between this revision and the one of `baseline-v3` in cas-dsl lists files below `api/` and `tests/` and the two files of the revision only.
 Acceptance: just test-ci
 
-The nine additions are published by lean-categories 005 v3.109 and v3.110 after the baseline of version 3 was fixed. The export makes them readable for the author of a leaf. No file of the library `CasContract` changes: a new construction, a new operation and a new refinement use the forms of request that exist.
+The nine additions are published by lean-categories 005 v3.110 and v3.111 after the baseline of version 3 was fixed. The export makes them readable for the author of a leaf. No file of the library `CasContract` changes: a new construction, a new operation and a new refinement use the forms of request that exist.
 
 ## T501: Export the nine additions and write their wire scenarios
 Role: integration

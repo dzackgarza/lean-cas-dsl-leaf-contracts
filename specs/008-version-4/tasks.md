@@ -3,7 +3,7 @@
 The tasks below are the authority for the work of this feature. The first list was produced by `scripts/plan_versions.py` of cas-dsl from the category catalogue. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.
 
 <!-- itree-task-document:v1:start -->
-## Milestone v4.3: Bilinear forms with variable value module (1 of 2)
+## Milestone v4.2: Bilinear forms with variable value module (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 16 obligations of `031-bil-wform`
 Inspect: open `api/obligations/031.formed.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/031.formed/example.json` holds the request and the answer of the example: formed(ℤ, ℤ, xy) has b(2,3) = 6
 Acceptance: just test-push
@@ -17,7 +17,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.3. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.3, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.2. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.2, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 2: T40002
@@ -44,7 +44,7 @@ Budget: 2h
     description = "Publish the obligations of Bilinear forms with variable value module (031-bil-wform), part 2 of 2. Role: contract. Items: `031.transpose`, `031.left-radical`, `031.left-defect`, `031.nondegenerate`, `031.perfect`, `031.change-value`, `031.base-change`, `031.limit`. The exported rows state the mathematics; the entries are in the category file [031-bil-wform](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/031-bil-wform.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.4: Bilinear forms with variable value module (2 of 2); Bilinear forms with fixed value module (1 of 2)
+## Milestone v4.3: Bilinear forms with variable value module (2 of 2); Bilinear forms with fixed value module (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 13 obligations of `031-bil-wform` and `032-bilin-module`
 Inspect: open `api/obligations/031.colimit.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/031.colimit/example.json` holds the request and the answer of the example: The coproduct of (M,W,b), (M',W',b') has value W ⊕ W' ⊕ (M⊗M') ⊕ (M'⊗M)
 Acceptance: just test-push
@@ -58,7 +58,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.4. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.4, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.3. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.3, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 5: T40005
@@ -97,7 +97,7 @@ Budget: 0.5h
     description = "Publish the obligations of Bilinear forms with fixed value module (032-bilin-module), part 2 of 2. Role: contract. Items: `032.orthogonal-complement`, `032.change-value`. The exported rows state the mathematics; the entries are in the category file [032-bilin-module](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/032-bilin-module.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.5: Bilinear forms with fixed value module (2 of 2)
+## Milestone v4.4: Bilinear forms with fixed value module (2 of 2)
 Deliverable: the obligation pages and the wire scenarios of 16 obligations of `032-bilin-module`
 Inspect: open `api/obligations/032.base-change.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/032.base-change/example.json` holds the request and the answer of the example: ⟨2⟩ over ℤ becomes ⟨2⟩ over ℚ, isometric there to ⟨8⟩
 Acceptance: just test-push
@@ -111,7 +111,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.5. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.5, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.4. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.4, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 9: T40009
@@ -138,7 +138,7 @@ Budget: 2h
     description = "Publish the obligations of Bilinear forms with fixed value module (032-bilin-module), part 2 of 2. Role: contract. Items: `032.adjoint-endomorphism`, `032.riesz-element`, `032.dual-form`, `032.hyperbolic`, `032.metabolic`, `032.exterior-power-form`, `032.gram-point`, `032.orthogonal-family`. The exported rows state the mathematics; the entries are in the category file [032-bilin-module](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/032-bilin-module.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.6: Arrows of fixed-value bilinear forms; Sesquilinear and hermitian forms over rings with involution (1 of 2)
+## Milestone v4.5: Arrows of fixed-value bilinear forms; Sesquilinear and hermitian forms over rings with involution (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 9 obligations of `033-arrows-bilin-module` and `sesquilinear-forms`
 Inspect: open `api/obligations/033.arrow.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/033.arrow/example.json` holds the request and the answer of the example: Every f has the morphism (id_B,f): id_B → f
 Acceptance: just test-push
@@ -152,7 +152,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.6. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.6, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.5. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.5, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 12: T40012
@@ -179,7 +179,7 @@ Budget: 1.25h
     description = "Publish the obligations of Sesquilinear and hermitian forms over rings with involution (sesquilinear-forms). Role: contract. Items: `sesquilinear-forms.form`, `sesquilinear-forms.hermitian`, `sesquilinear-forms.trace-form`, `sesquilinear-forms.unitary-group`, `sesquilinear-forms.adjoint-involution`. The exported rows state the mathematics; the entries are in the category file [sesquilinear-forms](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/sesquilinear-forms.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.7: Modules with alternating forms (1 of 2)
+## Milestone v4.6: Modules with alternating forms (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 4 obligations of `symplectic-modules`
 Inspect: open `api/obligations/symplectic-modules.symplectic-basis.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/symplectic-modules.symplectic-basis/example.json` holds the request and the answer of the example: [[0,2],[−2,0]]⊥[[0,3],[−3,0]] has type (1,6)
 Acceptance: just test-push
@@ -193,7 +193,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.7. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.7, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.6. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.6, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 15: T40015
@@ -208,7 +208,7 @@ Budget: 1h
     description = "Publish the obligations of Modules with alternating forms (symplectic-modules). Role: contract. Items: `symplectic-modules.form`, `symplectic-modules.symplectic-basis`, `symplectic-modules.sp-group`, `symplectic-modules.pfaffian`. The exported rows state the mathematics; the entries are in the category file [symplectic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/symplectic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.8: Quadratic modules with values in a module (1 of 2)
+## Milestone v4.7: Quadratic modules with values in a module (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 17 obligations of `quadratic-modules`
 Inspect: open `api/obligations/quadratic-modules.quadratic-map.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/quadratic-modules.quadratic-map/example.json` holds the request and the answer of the example: q(x,y) = xy on ℤ² has b_q(e_1,e_2) = 1
 Acceptance: just test-push
@@ -222,7 +222,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.8. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.8, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.7. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.7, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 17: T40017
@@ -261,7 +261,7 @@ Budget: 0.25h
     description = "Publish the obligations of Quadratic modules with values in a module (quadratic-modules), part 3 of 3. Role: contract. Items: `quadratic-modules.clifford-algebra`. The exported rows state the mathematics; the entries are in the category file [quadratic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.9: Nondegenerate quadratic spaces over fields (1 of 2); Quadratic modules with values in a module (2 of 2)
+## Milestone v4.8: Nondegenerate quadratic spaces over fields (1 of 2); Quadratic modules with values in a module (2 of 2)
 Deliverable: the obligation pages and the wire scenarios of 11 obligations of `quadratic-spaces` and `quadratic-modules`
 Inspect: open `api/obligations/quadratic-spaces.space.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/quadratic-spaces.space/example.json` holds the request and the answer of the example: (ℚ²,diag(1,−1)) is a space
 Acceptance: just test-push
@@ -275,7 +275,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.9. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.9, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.8. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.8, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 21: T40021
@@ -314,7 +314,7 @@ Budget: 0.25h
     description = "Publish the obligations of Quadratic modules with values in a module (quadratic-modules). Role: contract. Items: `quadratic-modules.pfister`. The exported rows state the mathematics; the entries are in the category file [quadratic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.10: Quadratic forms in chosen variables (1 of 2); Matrices over a ring R (6 of 6)
+## Milestone v4.9: Quadratic forms in chosen variables (1 of 2); Matrices over a ring R (6 of 6)
 Deliverable: the obligation pages and the wire scenarios of 12 obligations of `based-quadratic-modules` and `matrices-r`
 Inspect: open `api/obligations/based-quadratic-modules.coefficients.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/based-quadratic-modules.coefficients/example.json` holds the request and the answer of the example: (1,1,1) in 2 variables is x²+xy+y²
 Acceptance: just test-push
@@ -328,7 +328,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.10. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.10, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.9. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.9, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 25: T40025
@@ -355,7 +355,7 @@ Budget: 1h
     description = "Publish the obligations of Matrices over a ring R (matrices-r). Role: contract. Items: `matrices-r.symmetric-diagonalization`, `matrices-r.alternating-normal-form`, `matrices-r.pfaffian`, `matrices-r.lll`. The exported rows state the mathematics; the entries are in the category file [matrices-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matrices-r.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.11: Sums of squares (1 of 2)
+## Milestone v4.10: Sums of squares (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 2 obligations of `sums-of-squares`
 Inspect: open `api/obligations/sums-of-squares.decision.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/sums-of-squares.decision/example.json` holds the request and the answer of the example: 7 is not a sum of three squares
 Acceptance: just test-push
@@ -369,7 +369,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.11. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.11, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.10. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.10, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 28: T40028
@@ -384,7 +384,7 @@ Budget: 0.5h
     description = "Publish the obligations of Sums of squares (sums-of-squares). Role: contract. Items: `sums-of-squares.decision`, `sums-of-squares.solution`. The exported rows state the mathematics; the entries are in the category file [sums-of-squares](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/sums-of-squares.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.31: Subobjects of fixed-value bilinear forms; Convex polyhedra over ordered fields (1 of 2)
+## Milestone v4.30: Subobjects of fixed-value bilinear forms; Convex polyhedra over ordered fields (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 7 obligations of `050-subobjects-bilin-module` and `convex-polyhedra`
 Inspect: open `api/obligations/050.subobject.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/050.subobject/example.json` holds the request and the answer of the example: ⟨4⟩ → ⟨1⟩, x ↦ 2x is a subobject
 Acceptance: just test-push
@@ -398,7 +398,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.31. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.31, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.30. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.30, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 30: T40030
@@ -425,7 +425,7 @@ Budget: 0.25h
     description = "Publish the obligations of Convex polyhedra over ordered fields (convex-polyhedra). Role: contract. Items: `convex-polyhedra.from-inequalities`. The exported rows state the mathematics; the entries are in the category file [convex-polyhedra](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/convex-polyhedra.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.32: Lattices in a quadratic space (1 of 2)
+## Milestone v4.31: Lattices in a quadratic space (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 16 obligations of `rational-lattices`
 Inspect: open `api/obligations/rational-lattices.ambient.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/rational-lattices.ambient/example.json` holds the request and the answer of the example: L and 2L have the same ambient
 Acceptance: just test-push
@@ -439,7 +439,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.32. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.32, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.31. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.31, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 33: T40033
@@ -466,7 +466,7 @@ Budget: 2h
     description = "Publish the obligations of Lattices in a quadratic space (rational-lattices), part 2 of 2. Role: contract. Items: `rational-lattices.integral`, `rational-lattices.scale-space`, `rational-lattices.index`, `rational-lattices.determinant-class`, `rational-lattices.localize`, `rational-lattices.local-modification`, `rational-lattices.neighbours`, `rational-lattices.maximal`. The exported rows state the mathematics; the entries are in the category file [rational-lattices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/rational-lattices.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.33: Torsion bilinear and quadratic modules (1 of 3)
+## Milestone v4.32: Torsion bilinear and quadratic modules (1 of 3)
 Deliverable: the obligation pages and the wire scenarios of 11 obligations of `finite-quadratic-modules`
 Inspect: open `api/obligations/finite-quadratic-modules.quadratic.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/finite-quadratic-modules.quadratic/example.json` holds the request and the answer of the example: (ℤ/2, x²/2 mod 2) has b(1,1) = ½
 Acceptance: just test-push
@@ -480,7 +480,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.33. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.33, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.32. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.32, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 36: T40036
@@ -507,7 +507,7 @@ Budget: 0.75h
     description = "Publish the obligations of Torsion bilinear and quadratic modules (finite-quadratic-modules), part 2 of 2. Role: contract. Items: `finite-quadratic-modules.sum-and-twist`, `finite-quadratic-modules.gauss-sum`, `finite-quadratic-modules.weil-representation`. The exported rows state the mathematics; the entries are in the category file [finite-quadratic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-quadratic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.34: Integral lattices over a domain (1 of 4)
+## Milestone v4.33: Integral lattices over a domain (1 of 4)
 Deliverable: the obligation pages and the wire scenarios of 13 obligations of `034-integral-lattice`
 Inspect: open `api/obligations/034.lattice.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/034.lattice/example.json` holds the request and the answer of the example: (ℤ, 2xy) is a lattice
 Acceptance: just test-push
@@ -521,7 +521,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.34. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.34, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.33. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.33, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 39: T40039
@@ -548,7 +548,7 @@ Budget: 1.25h
     description = "Publish the obligations of Integral lattices over a domain (034-integral-lattice), part 2 of 2. Role: contract. Items: `034.discriminant-group`, `034.discriminant-bilinear-form`, `034.discriminant-quadratic-form`, `034.discriminant-form-arrows`, `034.unimodular`. The exported rows state the mathematics; the entries are in the category file [034-integral-lattice](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/034-integral-lattice.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.35: Integral lattices over a domain (2 of 4)
+## Milestone v4.34: Integral lattices over a domain (2 of 4)
 Deliverable: the obligation pages and the wire scenarios of 15 obligations of `034-integral-lattice`
 Inspect: open `api/obligations/034.characteristic-vector.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/034.characteristic-vector/example.json` holds the request and the answer of the example: For ⟨1⟩^{⊥8}, w = (1,…,1), N(w) = 8 ≡ 8
 Acceptance: just test-push
@@ -562,7 +562,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.35. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.35, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.34. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.34, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 42: T40042
@@ -589,7 +589,7 @@ Budget: 1.75h
     description = "Publish the obligations of Integral lattices over a domain (034-integral-lattice), part 2 of 2. Role: contract. Items: `034.maximal-overlattice`, `034.divisibility`, `034.reflection`, `034.roots`, `034.orthogonal-group`, `034.root-lattice`, `034.even-unimodular`. The exported rows state the mathematics; the entries are in the category file [034-integral-lattice](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/034-integral-lattice.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.36: Integral lattices over a domain (3 of 4); Lattices in a quadratic space (2 of 2); Nondegenerate quadratic spaces over fields (2 of 2)
+## Milestone v4.35: Integral lattices over a domain (3 of 4); Lattices in a quadratic space (2 of 2); Nondegenerate quadratic spaces over fields (2 of 2)
 Deliverable: the obligation pages and the wire scenarios of 15 obligations of `034-integral-lattice`, `rational-lattices` and `quadratic-spaces`
 Inspect: open `api/obligations/034.extend-isometry.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/034.extend-isometry/example.json` holds the request and the answer of the example: (−1 on A1, 1 on E7) extends to E8
 Acceptance: just test-push
@@ -603,7 +603,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.36. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.36, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.35. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.35, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 45: T40045
@@ -654,7 +654,7 @@ Budget: 1h
     description = "Publish the obligations of Nondegenerate quadratic spaces over fields (quadratic-spaces), part 2 of 2. Role: contract. Items: `quadratic-spaces.from-invariants`, `quadratic-spaces.spinor-norm`, `quadratic-spaces.finite-field-count`, `quadratic-spaces.quaternion`. The exported rows state the mathematics; the entries are in the category file [quadratic-spaces](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/quadratic-spaces.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.37: Lattices over complete discrete valuation rings and their adelic products; Torsion bilinear and quadratic modules (2 of 3)
+## Milestone v4.36: Lattices over complete discrete valuation rings and their adelic products; Torsion bilinear and quadratic modules (2 of 3)
 Deliverable: the obligation pages and the wire scenarios of 17 obligations of `local-lattices` and `finite-quadratic-modules`
 Inspect: open `api/obligations/local-lattices.finite-adeles.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/local-lattices.finite-adeles/example.json` holds the request and the answer of the example: 1/6 ∈ 𝔸_{ℚ,f}, and 1/6 ∉ ℤ̂
 Acceptance: just test-push
@@ -668,7 +668,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.37. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.37, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.36. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.36, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 50: T40050
@@ -707,7 +707,7 @@ Budget: 1.25h
     description = "Publish the obligations of Torsion bilinear and quadratic modules (finite-quadratic-modules). Role: contract. Items: `finite-quadratic-modules.normal-form`, `finite-quadratic-modules.isometric`, `finite-quadratic-modules.milgram`, `finite-quadratic-modules.parity-delta`, `finite-quadratic-modules.witt-class`. The exported rows state the mathematics; the entries are in the category file [finite-quadratic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-quadratic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.38: Genera and spinor genera of lattices (1 of 2); Torsion bilinear and quadratic modules (3 of 3)
+## Milestone v4.37: Genera and spinor genera of lattices (1 of 2); Torsion bilinear and quadratic modules (3 of 3)
 Deliverable: the obligation pages and the wire scenarios of 15 obligations of `lattice-genera` and `finite-quadratic-modules`
 Inspect: open `api/obligations/lattice-genera.same-genus.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/lattice-genera.same-genus/example.json` holds the request and the answer of the example: E8² and D16⁺ are in one genus
 Acceptance: just test-push
@@ -721,7 +721,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.38. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.38, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.37. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.37, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 54: T40054
@@ -760,7 +760,7 @@ Budget: 0.25h
     description = "Publish the obligations of Torsion bilinear and quadratic modules (finite-quadratic-modules). Role: contract. Items: `finite-quadratic-modules.realize`. The exported rows state the mathematics; the entries are in the category file [finite-quadratic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-quadratic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.39: Integral lattices with a chosen ordered basis (1 of 2)
+## Milestone v4.38: Integral lattices with a chosen ordered basis (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 10 obligations of `based-lattices`
 Inspect: open `api/obligations/based-lattices.gram.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/based-lattices.gram/example.json` holds the request and the answer of the example: [[2,1],[1,2]] gives A2
 Acceptance: just test-push
@@ -774,7 +774,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.39. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.39, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.38. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.38, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 58: T40058
@@ -801,7 +801,7 @@ Budget: 0.5h
     description = "Publish the obligations of Integral lattices with a chosen ordered basis (based-lattices), part 2 of 2. Role: contract. Items: `based-lattices.size-reduced`, `based-lattices.nearest-plane`. The exported rows state the mathematics; the entries are in the category file [based-lattices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/based-lattices.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.40: Positive definite lattices (1 of 2)
+## Milestone v4.39: Positive definite lattices (1 of 2)
 Deliverable: the obligation pages and the wire scenarios of 14 obligations of `definite-lattices`
 Inspect: open `api/obligations/definite-lattices.to-euclidean.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/definite-lattices.to-euclidean/example.json` holds the request and the answer of the example: A2 ↦ the hexagonal lattice with minimal length √2
 Acceptance: just test-push
@@ -815,7 +815,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.40. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.40, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.39. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.39, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 61: T40061
@@ -842,7 +842,7 @@ Budget: 1.5h
     description = "Publish the obligations of Positive definite lattices (definite-lattices), part 2 of 2. Role: contract. Items: `definite-lattices.theta-degree-g`, `definite-lattices.automorphism-group`, `definite-lattices.isometry`, `definite-lattices.perfect-form`, `definite-lattices.sublattices`, `definite-lattices.niemeier`. The exported rows state the mathematics; the entries are in the category file [definite-lattices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/definite-lattices.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.41: Integral lattices over a domain (4 of 4); Integral lattices with a chosen ordered basis (2 of 2); Genera and spinor genera of lattices (2 of 2); and 2 more categories
+## Milestone v4.40: Integral lattices over a domain (4 of 4); Integral lattices with a chosen ordered basis (2 of 2); Genera and spinor genera of lattices (2 of 2); and 2 more categories
 Deliverable: the obligation pages and the wire scenarios of 16 obligations of `034-integral-lattice`, `based-lattices`, `lattice-genera`, `definite-lattices` and `based-quadratic-modules`
 Inspect: open `api/obligations/034.orthogonal-decomposition.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/034.orthogonal-decomposition/example.json` holds the request and the answer of the example: A1⊥A1⊥A2 has 3 components
 Acceptance: just test-push
@@ -856,7 +856,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.41. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.41, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.40. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.40, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 64: T40064
@@ -919,7 +919,7 @@ Budget: 0.5h
     description = "Publish the obligations of Quadratic forms in chosen variables (based-quadratic-modules). Role: contract. Items: `based-quadratic-modules.equivalent`, `based-quadratic-modules.reduce-ternary`. The exported rows state the mathematics; the entries are in the category file [based-quadratic-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/based-quadratic-modules.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.42: Integral binary quadratic forms; Continued fractions (2 of 2); Real and complex numbers given by approximation procedures (2 of 2)
+## Milestone v4.41: Integral binary quadratic forms; Continued fractions (2 of 2); Real and complex numbers given by approximation procedures (2 of 2)
 Deliverable: the obligation pages and the wire scenarios of 13 obligations of `binary-quadratic-forms`, `continued-fractions` and `effective-reals`
 Inspect: open `api/obligations/binary-quadratic-forms.fundamental-discriminant.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/binary-quadratic-forms.fundamental-discriminant/example.json` holds the request and the answer of the example: −4, 5, 8, −23 are fundamental
 Acceptance: just test-push
@@ -933,7 +933,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.42. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.42, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.41. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.41, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 70: T40070
@@ -984,7 +984,7 @@ Budget: 0.25h
     description = "Publish the obligations of Real and complex numbers given by approximation procedures (effective-reals). Role: contract. Items: `effective-reals.integer-relation`. The exported rows state the mathematics; the entries are in the category file [effective-reals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/effective-reals.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.43: Lattices with a group action
+## Milestone v4.42: Lattices with a group action
 Deliverable: the obligation pages and the wire scenarios of 8 obligations of `equivariant-lattices`
 Inspect: open `api/obligations/equivariant-lattices.action.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/equivariant-lattices.action/example.json` holds the request and the answer of the example: (U, swap) with G = C_2
 Acceptance: just test-push
@@ -998,7 +998,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.43. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.43, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.42. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.42, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 75: T40075
@@ -1013,7 +1013,7 @@ Budget: 2h
     description = "Publish the obligations of Lattices with a group action (equivariant-lattices). Role: contract. Items: `equivariant-lattices.action`, `equivariant-lattices.invariant`, `equivariant-lattices.centralizer`, `equivariant-lattices.involutions`, `equivariant-lattices.isotypic`, `equivariant-lattices.invariant-forms`, `equivariant-lattices.hermitian-transfer`, `equivariant-lattices.classify-finite-order`. The exported rows state the mathematics; the entries are in the category file [equivariant-lattices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/equivariant-lattices.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.44: Hyperbolic spaces (1 of 2); Rational polyhedral cones in lattices (2 of 3)
+## Milestone v4.43: Hyperbolic spaces (1 of 2); Rational polyhedral cones in lattices (2 of 3)
 Deliverable: the obligation pages and the wire scenarios of 16 obligations of `hyperbolic-spaces` and `rational-cones`
 Inspect: open `api/obligations/hyperbolic-spaces.hyperboloid.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/hyperbolic-spaces.hyperboloid/example.json` holds the request and the answer of the example: n = 1: x = (sinh s,cosh s), d = |s−s'|
 Acceptance: just test-push
@@ -1027,7 +1027,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.44. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.44, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.43. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.43, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 77: T40077
@@ -1066,7 +1066,7 @@ Budget: 0.5h
     description = "Publish the obligations of Rational polyhedral cones in lattices (rational-cones). Role: contract. Items: `rational-cones.face-lattice`, `rational-cones.extreme-rays`. The exported rows state the mathematics; the entries are in the category file [rational-cones](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/rational-cones.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.45: Lattices of signature and reflective geometry (1 of 2); Sesquilinear and hermitian forms over rings with involution (2 of 2)
+## Milestone v4.44: Lattices of signature and reflective geometry (1 of 2); Sesquilinear and hermitian forms over rings with involution (2 of 2)
 Deliverable: the obligation pages and the wire scenarios of 15 obligations of `lorentzian-lattices` and `sesquilinear-forms`
 Inspect: open `api/obligations/lorentzian-lattices.light-cone.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/lorentzian-lattices.light-cone/example.json` holds the request and the answer of the example: In U: x y > 0 has components x,y>0 and x,y<0
 Acceptance: just test-push
@@ -1080,7 +1080,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.45. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.45, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.44. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.44, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 81: T40081
@@ -1119,7 +1119,7 @@ Budget: 0.5h
     description = "Publish the obligations of Sesquilinear and hermitian forms over rings with involution (sesquilinear-forms). Role: contract. Items: `sesquilinear-forms.hermitian-lattice`, `sesquilinear-forms.hermitian-genus`. The exported rows state the mathematics; the entries are in the category file [sesquilinear-forms](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/sesquilinear-forms.md). Add each other value form that the rows of these items need and that `CasContract/Value.lean` lacks, with its encoder, decoder and round-trip check, then run `just export-api`. Write in `tests/scenarios/laws/<item id>/` one scenario for the example, one for each law and one for each constructor of each region, with inputs and outputs on the wire. Read `api/obligations/<item id>.md` as a leaf author who has no other source: it begins with the plain sentence of the catalogue, states the meaning of every argument, of the result and of every region with its class of maps, and names the Lean declaration last. A sentence that is missing or wrong is a defect of the row or of the exporter: the sentence of a row is corrected in lean-categories, the exporter here. Working rules: [docs/roles/contract.md](../../docs/roles/contract.md)."
     acceptance = "`just check-export` exits 0; the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; `just test-commit` exits 0."
 
-## Milestone v4.46: Modules with alternating forms (2 of 2)
+## Milestone v4.45: Modules with alternating forms (2 of 2)
 Deliverable: the obligation pages and the wire scenarios of 1 obligation of `symplectic-modules`
 Inspect: open `api/obligations/symplectic-modules.lagrangian.md`; it states the operation in plain mathematics, its laws and its regions; `tests/scenarios/laws/symplectic-modules.lagrangian/example.json` holds the request and the answer of the example: In ℤ², every primitive line is Lagrangian
 Acceptance: just test-push
@@ -1133,7 +1133,7 @@ Budget: 0.25h
     requirements = ["FR-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision to milestone v4.46. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.46, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
+    description = "Set the formal revision to milestone v4.45. Role: integration. Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories 017 v4.45, run `just export-api`, and stage the files that it writes below `api/`. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just check-export` exits 0; `just test-commit` exits 0."
 
 ### Unit 85: T40085
