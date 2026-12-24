@@ -16,7 +16,7 @@ Catalogue items: none, infrastructure
 Proves: new mathematics is published to the leaves without a change of the contract library
 
 ### Write
-1. Set the revision of lean-categories in `lakefile.lean` and `lake-manifest.json` to the commit that lean-categories 005 T616 publishes, run `just export-api` and commit the changed files below `api/`.
+1. Set the revision of lean-categories in `lakefile.lean` and `lake-manifest.json` to the commit that lean-categories 005 T616 publishes, run `just export-api` and stage the changed files below `api/`.
 2. Write nine scenario files in `tests/scenarios/additions/`, in the form of the files below `tests/scenarios/laws/`. An operation that the export marks as derived gets no request of its own; its scenario lists the requests to old operations into which the published body unfolds. The values are
 
    | File | Requests and results |
