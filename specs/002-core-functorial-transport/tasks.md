@@ -11,7 +11,7 @@ Acceptance: just test-ci
 ### Unit 1: T020
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, AxiomAudit.lean, .github/workflows/ci.yml, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
-- [ ] T020 id = "T020"
+- [x] T020 id = "T020"
     order = 0
     prerequisites = []
     requirements = ["SC-003", "CT-10"]

@@ -953,7 +953,8 @@ structure MorphismEndpoint where
 
 def MorphismEndpoint.encode (endpoint : MorphismEndpoint) : Json :=
   Json.mkObj [("ctor", toJson "morphismEndpoint"),
-    ("args", Json.arr #[endpoint.callable, toJson (if endpoint.source then "source" else "target")])]
+    ("args", Json.arr
+      #[endpoint.callable, toJson (if endpoint.source then "source" else "target")])]
 
 def MorphismEndpoint.decode (json : Json) : Except String MorphismEndpoint := do
   unless (← json.getObjValAs? String "ctor") == "morphismEndpoint" do
@@ -1852,7 +1853,8 @@ private def checkV2Contract (operation : String) (json : Json) : Except PortErro
     .protocol "field 'protocol' is not a natural number"
   let contract ← str json "contract"
   unless op == operation && protocol == 2 && contract == "cas-computation/2" do
-    throw (.unavailable "" "incompatible_protocol: negotiation does not name protocol cas-computation/2")
+    throw (.unavailable ""
+      "incompatible_protocol: negotiation does not name protocol cas-computation/2")
 
                                                                                        
 structure ReadyV2 where
@@ -1864,15 +1866,18 @@ structure ReadyV2 where
                                                                                      
                                                                                          
 opaque ReadyV2.decode (json : Json) : Except PortError ReadyV2 := do
-  (checkServiceFields #["op", "protocol", "contract", "features", "backend", "backend_version"] json)
+  (checkServiceFields
+      #["op", "protocol", "contract", "features", "backend", "backend_version"] json)
     |>.mapError PortError.protocol
   checkV2Contract "ready" json
   let features ← ((← field json "features").getArr? >>= (·.mapM Json.getStr?))
     |>.mapError PortError.protocol
   let backend ← str json "backend"
   let backendVersion ← str json "backend_version"
-  unless #["scoped-values/2", "deferred/2", "suspend-resume/2", "export-capture-frames/2"].all features.contains do
-    throw (.unavailable backend "incompatible_protocol: announcement lacks a required protocol-v2 feature")
+  unless #["scoped-values/2", "deferred/2", "suspend-resume/2", "export-capture-frames/2"].all
+      features.contains do
+    throw (.unavailable backend
+      "incompatible_protocol: announcement lacks a required protocol-v2 feature")
   return ⟨backend, backendVersion, features.contains "routine-observations/1"⟩
 
 def helloV2 : Json := Json.mkObj [
@@ -1890,12 +1895,14 @@ opaque checkHelloV2Ack (json : Json) : Except PortError Unit := do
   (checkServiceFields #["op", "status", "protocol", "contract"] json).mapError PortError.protocol
   checkV2Contract "hello" json
   unless (← str json "status") == "ok" do
-    throw (.unavailable "" "incompatible_protocol: peer did not acknowledge protocol cas-computation/2")
+    throw (.unavailable ""
+      "incompatible_protocol: peer did not acknowledge protocol cas-computation/2")
 
                                                                               
                                                                          
                                                                                
-def negotiateV2 (backend : String) (input output : IO.FS.Handle) : IO (Except PortError ReadyV2) := do
+def negotiateV2 (backend : String) (input output : IO.FS.Handle) :
+    IO (Except PortError ReadyV2) := do
   let incompatible := fun (reason : String) => PortError.unavailable backend
     s!"incompatible_protocol: {reason}"
   let contextualize := fun error => match error with
@@ -1913,9 +1920,11 @@ def negotiateV2 (backend : String) (input output : IO.FS.Handle) : IO (Except Po
   | .ok acknowledgement =>
     return (do
       let acknowledgement ← if ready.routineObservations then do
-        (checkServiceFields #["op", "status", "protocol", "contract", "routine_observations"] acknowledgement)
+        (checkServiceFields #["op", "status", "protocol", "contract", "routine_observations"]
+            acknowledgement)
           |>.mapError PortError.protocol
-        let enabled ← (acknowledgement.getObjValAs? Bool "routine_observations").mapError PortError.protocol
+        let enabled ← (acknowledgement.getObjValAs? Bool "routine_observations").mapError
+          PortError.protocol
         unless enabled do
           throw (incompatible "peer did not acknowledge requested routine observations")
         let fields ← acknowledgement.getObj?.mapError PortError.protocol

@@ -80,8 +80,10 @@ def preferredRouteOf (j : Json) : Except String PreferredRoute := do
   let route ← match j.getObjVal? "route" with
     | .error _ => throw s!"the field `route` is missing in {j.compress}"
     | .ok a => do
-        let items ← a.getArr?.mapError fun _ => s!"the field `route` is not an array in {j.compress}"
-        items.mapM fun s => s.getStr?.mapError fun _ => s!"a route edge is not a string in {j.compress}"
+        let items ← a.getArr?.mapError fun _ =>
+          s!"the field `route` is not an array in {j.compress}"
+        items.mapM fun s => s.getStr?.mapError fun _ =>
+          s!"a route edge is not a string in {j.compress}"
   if route.isEmpty then throw "the field `route` must be nonempty"
   return { name := ← stringField j "name", receiver := ← stringField j "receiver", route }
 
@@ -89,10 +91,13 @@ def registrationOf (j : Json) : Except String Registration := do
   checkFields #["operation", "input", "backend", "preferredRoutes", "category", "version"] j
   return { operation := ← stringField j "operation", input := ← stringField j "input"
            backend := ← stringField j "backend"
-           category := ← (CategoryIdentity.decode (← j.getObjVal? "category")).mapError (fun reason => s!"category: {reason}")
-           version := ← (← j.getObjVal? "version").getNat? |>.mapError (fun reason => s!"version: {reason}")
+           category := ← (CategoryIdentity.decode (← j.getObjVal? "category")).mapError
+             (fun reason => s!"category: {reason}")
+           version := ← (← j.getObjVal? "version").getNat? |>.mapError
+             (fun reason => s!"version: {reason}")
            preferredRoutes := ← (← arrayField j "preferredRoutes").zipIdx.mapM fun (entry, index) =>
-             (preferredRouteOf entry).mapError fun reason => s!"preferredRoutes[{index}]: {reason}" }
+             (preferredRouteOf entry).mapError fun reason =>
+               s!"preferredRoutes[{index}]: {reason}" }
 
 def parse (j : Json) : Except String Manifest := do
   checkFields #["backends", "registrations"] j
@@ -104,7 +109,8 @@ def parse (j : Json) : Except String Manifest := do
       throw s!"backends[{index}]: duplicate backend name `{backend.name}`"
     names := names.push backend.name
   let registrations ← (← arrayField j "registrations").zipIdx.mapM fun (entry, index) => do
-    let registration ← (registrationOf entry).mapError fun reason => s!"registrations[{index}]: {reason}"
+    let registration ← (registrationOf entry).mapError fun reason =>
+      s!"registrations[{index}]: {reason}"
     unless names.contains registration.backend do
       throw s!"registrations[{index}]: backend `{registration.backend}` is not declared"
     pure registration
