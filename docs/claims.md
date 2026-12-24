@@ -260,7 +260,7 @@ audit leaves.json  format 3  vocabulary 4c1e9a02  contract 7d20b6f1
 summary: obligations 22  complete 0  partial 3  none 19  cells 66  covered 3  in-progress 1  open 62  undetermined 0  doubly-covered 0
 ```
 
-The two numbers in the first line are the revisions of the published vocabulary and of this repository. The regions of a category divide its objects into **cells**; for two regions that exclude each other and cover everything these are the regions themselves. The **residual** is the list of cells that are not covered. A derived obligation is shown by one line `<id>  derived from <ids>`, and a construction without a request by one line `<id>  no request`.
+The two numbers in the first line are the revisions of the published vocabulary and of this repository. The regions of a category divide its objects into **cells**; for two regions that exclude each other and cover everything these are the regions themselves. The **residual** is the list of cells that are not covered. A derived obligation is shown by one line `<id>  derived from <ids>`, and a construction without a request by one line `<id>  no request`. `<ids>` are the obligations whose requests occur in the published body of the derived one after the bodies of all derived operations are inserted, sorted by identifier. If there is none, because the operation only returns a part of its argument, the line is `<id>  no request`.
 
 | State | Meaning |
 | --- | --- |

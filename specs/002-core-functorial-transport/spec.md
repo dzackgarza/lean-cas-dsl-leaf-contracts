@@ -154,14 +154,15 @@ by X and Y. A pointed product calls them on the public underlying objects;
 an arbitrary pointed carrier is not presumed to expose a product cone.
 
 The contract must also support formal feature 010 T009's new derived diagonal and
-T010's Arrow(FinPointed) source extension by regeneration and ordinary calls. Neither
+the Arrow(FinPointed) source extension of T010 and T608 by regeneration and ordinary calls. Neither
 extension adds a forwarding method, transport-specific schema, new primitive
 port for the derived operation, or accommodation in an old leaf.
-The initial primitive closure already supplies the generic parameterized arrow
-domain/square-component APIs, or checked bodies grounded in its existing
-primitives. Only the FinPointed-specific source instance and new derived
-operation stay outside the initial public pin; neither later declaration may
-hide a new native accessor.
+The initial primitives for arrows are those of arrows of sets. An arrow of pointed
+sets needs none: its two constructors and the five operations that return a part
+are derived, and their bodies only put maps together or return one of them. The
+consumer keeps these maps, so no request carries an arrow of pointed sets or a
+square. The FinPointed-specific source instance and the new derived operation stay
+outside the initial public pin; neither may hide a new native accessor.
 
 The initial route-comparison control also admits the fixed coslice K↓FinSet
 for K={0,1}, using actual public arrows q:K→X and commuting maps. Its

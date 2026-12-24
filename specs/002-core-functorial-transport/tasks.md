@@ -208,15 +208,15 @@ Budget: 0.5h
 
 ### Unit 15: T005
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.17.md
-Budget: 2h
+Budget: 1.5h
 - [ ] T005 id = "T005"
     order = 14
     prerequisites = ["T031"]
     requirements = ["CT-01", "CT-06", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Export the diagonal and the arrow category without a new request. Role: contract. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: derived mathematics reaches a backend as requests that the backend already serves. Full text: [records/v1.17.md](records/v1.17.md), section T005."
-    acceptance = "- `git diff --exit-code HEAD~1 -- api/ CasContract/` prints nothing after the commit.\n- The list of the primitive requests in the export equals that at the commit of T008.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` exits 0 with 6 passed tests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    description = "Export the diagonal and the arrow category without a new request. Role: contract. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: derived mathematics reaches a backend as requests that the backend already serves, or as none. Full text: [records/v1.17.md](records/v1.17.md), section T005."
+    acceptance = "- `git diff --exit-code HEAD~1 -- api/ CasContract/` prints nothing after the commit.\n- `grep -l '^derived from ' api/obligations/001.diagonal.md` prints the name of the file, and `grep -lx 'no request' api/obligations/041.domain.md api/obligations/041.codomain.md` prints two names.\n- `jq -r '.primitives[].operation' api/declared-ports.json | grep -cE '^(obj|mor|fun)\\.(arrows_pointed_sets\\.|pointed_sets\\.(diagonal|arrow_))'` prints 0, and `diff <(git show <commit of T008>:api/declared-ports.json | jq .primitives) <(jq .primitives api/declared-ports.json)` prints nothing.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` exits 0 with 6 passed tests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 ## Milestone v1.18a: The published contract of the core
 Deliverable: One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.

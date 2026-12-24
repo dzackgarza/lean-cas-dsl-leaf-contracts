@@ -52,7 +52,7 @@ The cas-dsl coordinator commissions a **separate contract implementer in this re
 | Reference leaf | T010 | T002; `cas-peer serve`; consumed by the tests of cas-dsl and by T003 |
 | Returned maps, lifetime and transfer | T003 | T002, T007, T010 and 003 T011; consumed by leaves089 T012 and T004 |
 | Public-only second representation | T030, T004 | T003; leaves 089 T011, whose revision T030 pins; consumed by cas-dsl T169 |
-| Extension and resource controls | T031, T005 | T008; the formal extensions of lean-categories 010 T009 and T010 as published by its T022, with the initial interface of its T011 unchanged; consumed by cas-dsl T179, T180 and T171 |
+| Extension and resource controls | T031, T005 | T008; the formal extensions of lean-categories 010 T009, T010 and T608 as published by its T022, with the initial interface of its T011 unchanged; consumed by cas-dsl T179, T180 and T171 |
 | Mixed-engine typed conformance | T008 | T004 and both actual native producer interfaces (Sage initial and independent GAP/CAP); fixed C10 mixed-engine map continuation; required before T006 publication and cas-dsl T182 final baseline freeze |
 | Candidate validation and single contract publication | T032, T006, executing001 T019 | Local T001–T005/T007/T008; formal010 T012; leaves089 T005; completed CAS T162–T168/T169 candidate paths. Then publish the contract, followed by leaves089 T006 and full CAS T172 on released pins |
 
@@ -110,7 +110,7 @@ The corrected method grammar is incompatible with the published protocol-2 resid
 
 ## Files and verification
 
-T021 owns the initial `lake-manifest.json` transition to the actual checked T011 revision before generated ObjectId/public signatures are consumed. T005 owns the later compatible T012 lock transition before extension imports/invocation, while preserving T001/CAS T168's immutable initial tuple and frozen consumer/native sources for comparison. Each unit changes the revision in `lakefile.lean` and in the lock file together; `lean-toolchain` changes in T020 and T023, and in a later pin task together with the revision when the new revision's toolchain differs (CT-10); T006 validates both recorded transitions and the final pin without delaying its predecessors' imports.
+T021 owns the initial `lake-manifest.json` transition to the actual checked T011 revision before generated ObjectId/public signatures are consumed. T031 owns the later transition to the revision with the extensions, before T005 invokes them, while preserving T001/CAS T168's immutable initial tuple and frozen consumer/native sources for comparison. Each unit changes the revision in `lakefile.lean` and in the lock file together; `lean-toolchain` changes in T020 and T023, and in a later pin task together with the revision when the new revision's toolchain differs (CT-10); T006 validates both recorded transitions and the final pin without delaying its predecessors' imports.
 
 Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`, `CasContract/Registration.lean`, `python/cas_interfaces.py`, `python/cas_session.py`, `tools/export_declared_ports.lean`, `tools/export_api.py`, the existing `peer/` and `tests/contract/`. Generated `api/` files are regenerated from checked declarations, never edited as a semantic registry. Amend their public guides when the binding changes.
 
