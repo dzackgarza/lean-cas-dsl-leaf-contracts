@@ -44,7 +44,7 @@ The cas-dsl coordinator commissions a **separate contract implementer in this re
 
 | Milestone | Local tasks | Exact prerequisite and consumer |
 | --- | --- | --- |
-| Toolchain and local recipes | T020, T022, T011, T023 | No prerequisite in another repository; consumed by T021 |
+| Toolchain and local recipes | T020, T022, T034, T035, T011, T023 | No prerequisite in another repository; consumed by T021 |
 | Pin of the initial interface | T021 | T023 and T011; lean-categories 010 T011, whose pushed revision is pinned; consumed by T001 |
 | Typed constructor signatures | T001 | T021; consumed by local T007 and cas-dsl T161 |
 | Complete generic v3 binding | T007 | T001; supplies the public binding to local T002 and leaves089 T001–T003 |
@@ -65,7 +65,7 @@ The milestones have the same numbers in all repositories of the project. A lette
 | Milestone | Tasks | Content |
 | --- | --- | --- |
 | v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
-| v1.1b | T022, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
+| v1.1b | T022, T034, T035, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
 | v1.2 | T023 | The toolchain and Mathlib revision that lean-categories moved to. |
 | v1.3 | T021, T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
 | v1.15 | T003 | Lifetime of kept values and transfer between backends. |

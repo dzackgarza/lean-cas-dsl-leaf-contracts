@@ -346,7 +346,7 @@ The milestones have the same numbers in all repositories of the project. A lette
 | Milestone | Tasks | Content |
 | --- | --- | --- |
 | v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
-| v1.1b | T022, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
+| v1.1b | T022, T034, T035, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
 | v1.2 | T023 | The toolchain and Mathlib revision that lean-categories moved to. |
 | v1.3 | T021, T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
 | v1.15 | T003 | Lifetime of kept values and transfer between backends. |
