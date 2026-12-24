@@ -292,6 +292,30 @@ acceptance remains the consumer's authority.
   released value and a repeated refused request. It needs no computer algebra
   system, and its answers are not evidence for the mathematics of an engine.
 
+- **CT-10 — One toolchain and one Mathlib.** The contract library `CasContract`,
+  the executable `cas-peer` and `AxiomAudit` build with the Lean toolchain and
+  the Mathlib revision of the lean-categories revision that `lakefile.lean`
+  names. `lakefile.lean` requires `lean_categories` at a full 40-hex commit, never
+  at a branch, so the manifest cannot move to another Mathlib at the next
+  `lake update`; the revision changes only by a task that names the new one. A
+  revision change runs `lake update lean_categories`, which re-resolves only that
+  dependency and what it brings in, and then `lake exe cache get` before the
+  build, because Lake changes a resolved dependency only through `lake update`
+  and Mathlib otherwise builds from source (Lake README, section "Adding
+  Dependencies", lean4 a51ccb8d23b0a62ac85e171f60ac65e896a2f9db
+  `src/lake/README.md`; Mathlib README lines 58, 97-98 and 106-107, mathlib4
+  b9095a9f31018f31a400966fcb15703a24e3623b). A source file changes with the
+  revision only where the build reports an error, a deprecated name or a linter
+  warning; no wire form, public declaration name or scenario changes. At
+  milestone v1.1a the revision is lean-categories
+  9411e36fc12f88821f7fba2804f69616d6590661, whose toolchain is
+  `leanprover/lean4:v4.37.0` and whose Mathlib is
+  d9b52be35d67acc443d5524b8c8766ce6c777716; the packages `BrauerGroup` and
+  `checkdecls`, which an older lean-categories brought in, leave the manifest.
+  A branch require was rejected because it lets the manifest drift from the
+  formalization's Mathlib; vendoring was rejected because the pin solves the
+  problem without it.
+
 ## Relation to released-contract feature 001
 
 [Feature 001](../001-released-contract-v2/spec.md) owns the existing protocol,
