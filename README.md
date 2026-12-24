@@ -29,7 +29,7 @@ The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categori
 | 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
 | 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.1 and later |
 
-Feature [000-feedback-loop](specs/000-feedback-loop/) keeps its tasks. In [001-released-contract-v2](specs/001-released-contract-v2/) the tasks T035 to T038 for the recorder belong to version 2; no mathematical task depends on them.
+Feature [001-released-contract-v2](specs/001-released-contract-v2/) has the milestones v2.13 to v2.15 of version 2: the timing records, whose requirements are in [000-feedback-loop](specs/000-feedback-loop/), the services of the protocol that version 1 does not use, and the public documents. No mathematical task of version 1 depends on them.
 
 ## The interface
 

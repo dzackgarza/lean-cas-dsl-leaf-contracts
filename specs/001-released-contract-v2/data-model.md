@@ -30,7 +30,8 @@ process termination.
 
 | Entity | Fields (all required) | Validation |
 | --- | --- | --- |
-| Manifest | `backends`, `registrations` | No other field |
+| Manifest, format 2 | `backends`, `registrations` | No other field; it stays admitted and makes no claims |
+| Manifest, format 3 | `version`, `backends`, `claims`, `inProgress`, `extensions`, `routes`, `answers`, `registrations` | No other field; [docs/claims.md](../../docs/claims.md) and [feature 004](../004-claims/spec.md) define the entries |
 | Backend | `name`, `command`, `args` | `name` unique; `args` strings |
 | Registration | `operation`, `input`, `backend`, `preferredRoutes`, `category`, `version` | Exact port admitted at the declared category/version; `backend` declared |
 | Category identity | Structural category expression below | Exact identity of the generated interface template; version is a nonnegative integer of a published supported domain |
@@ -123,9 +124,8 @@ a released port. The kernel does not read generated JSON for admission.
 The initial finite category release supplies at least the Sets, Core(Sets) and Cardinals
 version domains actually exercised by the direct Lean computation. Add the
 other category entries when their own formal interfaces and actual supported
-domains exist. Do not claim the release exports every planned category until
-those interfaces exist. The source for the planned versions is the actual
-category-local specification, not the exporter guessing a version from the
+domains exist. A release states only the categories that it exports. The source of
+the version of a category is its specification in lean-categories, not the exporter guessing a version from the
 number of registered ports.
 
 ## Generated category interface (`api/declared-ports.json`, key `categoryInterfaces`)

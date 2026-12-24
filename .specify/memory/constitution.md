@@ -293,13 +293,14 @@ shared implementation; do not create local telemetry or archival machinery.
 
 ### RC18. Timing
 
-From the first actual feedback run, record every exercised test, setup, build,
+From the adoption of the shared recorder in milestone v2.13, record every exercised test, setup, build,
 fixture, construction and nested computation with its run, source/input,
 environment, duration and outcome. Consume the shared recorder and publication
 route required by the sole feedback specification. That specification owns the
 current receiving tasks, publication locations and evidence-cut procedure.
 Ignored raw captures alone do not satisfy this requirement, and the recorder
-never commits or pushes.
+never commits or pushes. Runs before that adoption leave local logs only, and
+no record is made up for them later.
 
 ### RC19. Timing triage
 
@@ -366,6 +367,13 @@ together; subsequent work follows actual categorical and contract dependencies,
 with substantive category expansion gated by the active core qualification
 specified in cas-dsl's feature, plan and acceptance artifacts.
 
+### Amendment of 2026-12-24
+
+RC18 formerly required the shared recorder from the first feedback run. The
+recorder is adopted by milestone v2.13 of the roadmap of cas-dsl, after version
+1, and no mathematical task waits for it. RC18 now names this milestone. What a
+record contains and how it is published are unchanged.
+
 ### Amendment of 2026-12-15
 
 RC8 formerly fixed the sole protocol two wire contract. It now states the
@@ -393,6 +401,6 @@ in that specification and the owning AI/QC artifacts, not in this
 constitution. Raw transport captures remain outside Git. Neither requirement
 creates a second recorder or a new runtime threshold.
 
-**Version**: 5.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-15
+**Version**: 5.1.1 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-24
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

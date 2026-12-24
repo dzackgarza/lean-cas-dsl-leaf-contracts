@@ -49,9 +49,11 @@ complete surviving family or a declared designation ([kernel constitution III](h
 The document links that rule.
 
 **CAT003 — No computation in validation (RC4).** Defective: an admission rule for a literal
-requires the contract or the kernel to compute a greatest common divisor. Replacement:
-admission checks layout, scope and owner; a computed condition is a published operation that a
-leaf computes.
+requires the contract or the kernel to compute a property of a mathematical value, such as the
+rank of a matrix. Replacement: admission checks layout, scope and owner; a computed condition is
+a published operation that a leaf computes. The one exception is the normal form of an exact
+value of [feature 003](specs/003-slice-ports/spec.md), for example the greatest common divisor 1
+of `{"rat": [n, d]}`: it is part of the form, so that equal values have equal forms.
 
 ## Tests (TST)
 
@@ -62,11 +64,10 @@ the leaf process and the protocol peer and exchanges length-framed JSON over the
 **TST002 — Measure actual work (RC17, RC18).** Defective: ignored parent timers
 are treated as durable history, or constituent measurements are deferred until
 a performance issue. Replacement: follow the sole
-[feedback specification](specs/000-feedback-loop/spec.md), consuming the shared
-selected-core recorder/publication route before the first actual checks. Keep
-raw transport logs separate, publish observed normalized history through the
-normal workflow, and use actual costs to repair slow feedback without a new
-runtime target or local recorder.
+[feedback specification](specs/000-feedback-loop/spec.md). From milestone v2.13 on the shared recorder
+records every run and the workflow publishes the records. Keep raw transport logs
+separate, and use measured costs to repair slow feedback, without a new
+runtime target or a recorder of this repository.
 
 ## Documents (DOC)
 

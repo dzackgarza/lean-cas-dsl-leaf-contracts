@@ -57,11 +57,11 @@ Budget: 1h
 
 - [ ] T037 id = "T037"
     order = 1
-    prerequisites = ["T022", "dzackgarza/ai#84:T004"]
+    prerequisites = ["T022", "dzackgarza/ai#84:T004", "dzackgarza/ai-review-ci#573:T009"]
     requirements = []
     evidence = {"pending": "the commit that implements T037 and the passing recipes of its acceptance"}
     goals = []
-    description = "Publish timing records through the native Git stage. Run `just test-commit` once through the commit stage of the workflow, which copies the finished records of the clone into `records/timing/`, and commit the record files that the stage added without editing them. Add the section \"Timing records\" to `README.md`: where the published records are, which stage publishes them, and that `tests/logs/` and `tests/timing/` are local."
+    description = "Publish timing records through the native Git stage. The release of ai-review-ci 000 T009 records the run of `just test-commit` without a change of this repository. Run `just test-commit` once through the commit stage of the workflow, which copies the finished records of the clone into `records/timing/`, and commit the record files that the stage added without editing them. Add the section \"Timing records\" to `README.md`: where the published records are, which stage publishes them, and that `tests/logs/` and `tests/timing/` are local."
     acceptance = "`git ls-tree -r --name-only HEAD records/timing/ | wc -l` prints a positive number; `git check-ignore records/timing/x.jsonl` prints nothing; `git check-ignore tests/logs/x.log` prints the path; `just test-commit` exits 0."
 
 ### Unit 3: T038
@@ -71,7 +71,7 @@ Budget: 1h
 
 - [ ] T038 id = "T038"
     order = 2
-    prerequisites = ["T037", "dzackgarza/ai-review-ci#573:T009"]
+    prerequisites = ["T037"]
     requirements = []
     evidence = {"pending": "the commit that implements T038 and the passing recipes of its acceptance"}
     goals = []
@@ -89,12 +89,12 @@ Budget: 4h
     requirements = []
     evidence = {"pending": "the commit that implements T036 and the passing recipes of its acceptance"}
     goals = []
-    description = "Record the selected routes of this repository with the shared recorder: `just setup`, one test through pytest, the commit hook, the push hook and the CI recipe. `tests/conftest.py` calls the recorder at the places where it now measures time itself, and its own clock is no longer the source of a duration; the selection of tests, the limits, the printed output and the exit statuses do not change. `uv sync` and `lake build cas-peer` are children of the setup record; fixture, call and teardown are children of a test. Write `tests/contract/test_timing_record.py` with the program `timing_child.py`, which exits with the status given as its argument. `test_nested_records`: a parent run starts a child with status 0 and a child with status 3; both child records name the parent, their intervals lie in the interval of the parent, and the statuses are 0 and 3. `test_failed_delivery`: with a record directory that is not writable the parent still ends with the status 3 of its child, and the check of complete history fails and names the run."
+    description = "Record the selected routes of this repository with the shared recorder: `just setup`, one test through pytest, the commit hook, the push hook and the CI recipe. `tests/conftest.py` calls the recorder at the places where it now measures time itself, and its own clock is no longer the source of a duration; the selection of tests, the limits, the printed output and the exit statuses do not change. `uv sync` and `lake build cas-peer` are children of the setup record; fixture, call and teardown are children of a test. Write `tests/contract/test_timing_record.py` with the program `timing_child.py`, which exits with the status given as its argument. `test_nested_records`: a parent run starts a child with status 0 and a child with status 3; both child records name the parent, their intervals lie in the interval of the parent, and the statuses are 0 and 3. `test_failed_delivery`: the record directory is a path below a regular file, so that no user can create it; the parent still ends with the status 3 of its child, and the check of complete history fails and names the run."
     acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_timing_record.py` exits 0 with at least 2 passed tests and no skipped test. A run of `just setup` leaves a record with one child for `uv sync` and one for `lake build cas-peer`; `uv run --frozen --no-sync pytest -q tests/contract/test_peer.py::test_sdk_leaf_immediate` leaves one with fixture, call and teardown. `just test-commit` exits 0."
 
 ### Unit 5: T600
 
-Paths: `tests/contract/test_timing_publication.py`, `records/timing/**`
+Paths: `tests/contract/test_timing_publication.py`, `pyproject.toml`
 Budget: 4h
 
 - [ ] T600 id = "T600"
@@ -103,12 +103,12 @@ Budget: 4h
     requirements = []
     evidence = {"pending": "the commit that implements T600 and the passing recipes of its acceptance"}
     goals = []
-    description = "Qualify the published history on two revisions. At each of two commits with different sources run the four routes: one test through pytest, the commit hook on the staged files, the push hook on the outgoing commit, and the CI recipe. One of these runs fails, by a scenario with a wrong expected reply, and one is interrupted by its time limit. Publish the records with the commit stage. The test `test_selected_core_history_publication` makes a fresh clone of the remote, reads `records/timing/` with the shared reader and requires, for both revisions and all four routes: the revision, the state of the tree, the environment, the input, the parent and child runs, the duration and the actual result; one run is recorded as failed and one as interrupted; each run occurs once. The test reads the published records and starts no route again. Records of the hook that publishes stay pending in the clone and appear with the next publication."
-    acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_timing_publication.py::test_selected_core_history_publication` prints `1 passed` in a clone without the directories `tests/logs/` and `tests/timing/`; `just test-push` exits 0."
+    description = "Qualify the published history on two revisions, in a copy of the repository. The fixture of the test makes, in a temporary directory, a local bare repository and a clone of this repository at the present commit whose remote is this bare repository; the real remote is not used. In the clone it makes two commits with different sources, each through the commit stage of the workflow, and at each of them runs the four routes: one test through pytest, the commit hook on the staged files, the push hook on the outgoing commit, and the recipe of the CI job, run locally as `QC_ENFORCEMENT=correctness just test-ci`. Outside the four recorded routes one more run fails, by a scenario with a wrong expected reply, and one is interrupted by its time limit. The commit stage of a third commit publishes the finished records, and the clone pushes to the bare repository. The test `test_selected_core_history_publication` makes a fresh clone of the bare repository, reads `records/timing/` with the shared reader and requires, for both revisions and all four routes: the revision, the state of the tree, the environment, the input, the parent and child runs, the duration and the actual result; one run is recorded as failed and one as interrupted; each run occurs once. The part of the test that reads starts no route again. Records of the commit stage that publishes stay pending in the clone and appear with the next publication. The fixture runs complete recipes, so the test has the marker `qualification`, which `pyproject.toml` declares and deselects by `addopts`: `just test` and the checks before a commit and a push do not start it."
+    acceptance = "`uv run --frozen --no-sync pytest -q -m qualification tests/contract/test_timing_publication.py::test_selected_core_history_publication` prints `1 passed`; before and after this command `git ls-remote origin main` prints the same commit; `just test-commit` exits 0 and does not start this test."
 
 ### Unit 6: T035
 
-Paths: `justfile`, `tests/conftest.py`, `.github/workflows/ci.yml`, `README.md`, `specs/000-feedback-loop/spec.md`, `specs/001-released-contract-v2/spec.md`, `specs/001-released-contract-v2/quickstart.md`, `records/timing/**`
+Paths: `justfile`, `tests/conftest.py`, `.github/workflows/ci.yml`, `README.md`, `records/timing/**`
 Budget: 3h
 
 - [ ] T035 id = "T035"
@@ -117,25 +117,27 @@ Budget: 3h
     requirements = []
     evidence = {"pending": "the commit that implements T035 and the passing recipes of its acceptance"}
     goals = []
-    description = "Record the remaining entry points in the same way: `just test`, `just export-api`, `just generate-domains`, the axiom audit, `lake build` with one child for each module that Lake reports, the peer processes and the backend processes that a test starts. A module that Lake replays is recorded as replayed and not as new work. Preparation stays outside the commit and push checks. State in `README.md`, in the quickstart and in the specifications of features 000 and 001 the present route: which recipes record, where the history is, and how it is read. Remove from these texts every statement that a later integration is planned."
-    acceptance = "For every recipe of `just --list` and for each private recipe that a hook or `ci.yml` calls, `just timing-history RECIPE` lists a run of this milestone; a run in which `CasContract/Port.lean` was edited has this module as new work and `CasContract/Failure.lean` as replayed; `just test-push` exits 0."
+    description = "Record the remaining entry points in the same way: `just test`, `just export-api`, the axiom audit, `lake build` with one child for each module that Lake reports, the peer processes and the backend processes that a test starts. A module that Lake replays is recorded as replayed and not as new work. Preparation stays outside the commit and push checks. State in the section \"Timing records\" of `README.md` the present route: which recipes record, where the history is, and how it is read."
+    acceptance = "For every recipe of `just --list` and for each private recipe that a hook or `ci.yml` calls, `just timing-history RECIPE` lists a run of this milestone; a run in which `CasContract/Port.lean` was edited has this module as new work and `CasContract/Failure.lean` as replayed; `just test-push` exits 0. After the push, a fresh clone of the real remote has the records of this milestone, and `just timing-history test-commit` in it prints them."
 
 ## Milestone v2.14: The remaining services of the protocol
 
 Deliverable: failure kinds, deferred programs, suspension, decision replies and routine observations with one scenario set for each
-Inspect: run .lake/build/bin/cas-peer run tests/scenarios/suspension-two-children.json -- .venv/bin/python tests/leaves/suspending.py and read the frames
+Inspect: run .lake/build/bin/cas-peer call tests/claims/services.json tests/scenarios/suspension-two-children.json and read the frames on standard error and the results on standard output
 Acceptance: just test-push
 
-Role: contract. Agent: frontier for T008, T010 and T011, weaker otherwise.
+Role: contract. Agent: frontier for T008, T603, T010 and T011, weaker otherwise.
 
 The protocol is `cas-computation/3`, and every frame has the fields that T007 of [feature 002](../002-core-functorial-transport/tasks.md) fixed. The names `scoped-values/2`, `deferred/2`, `suspend-resume/2`, `export-capture-frames/2` and `routine-observations/1` stay. The atomic publication of results, lost processes and stale references belong to feature 002 T003; the tests here do not repeat them.
 
-A *scenario* is a file under `tests/scenarios/` that `cas-peer run` sends to a small program under `tests/leaves/`. The programs return prescribed data. The tests check the form of frames; they make no statement about a computed value.
+Two commands of the peer program are used. `cas-peer run SCENARIO -- COMMAND` sends the requests of a file to one program and compares each reply with the expected one as JSON; it chooses nothing. `cas-peer call MANIFEST SCENARIO` (T603) does what a caller does: it selects the backend by the claims of a manifest, reads the reply, performs the steps of a deferred program and answers a suspension. It prints the result of each request or the kind of its failure. The function behind it, `CasContract.call`, is in the library, so the Lean tests use the same path.
+
+A *scenario* is a file under `tests/scenarios/` that `cas-peer run` sends to a small program under `tests/leaves/`. The programs return prescribed data. The manifest `tests/claims/services.json` claims with them the obligations that the scenarios use. The tests check the form of frames; they make no statement about a computed value.
 
 ### Unit 7: T008
 
-Paths: `CasContract/Failure.lean`, `CasContract/Port.lean`, `api/kernel-service.md`, `tests/contract/test_failures.py`, `tests/leaves/failing.py`, `tests/scenarios/failures-*.json`
-Budget: 4h
+Paths: `CasContract/Failure.lean`, `CasContract/Port.lean`, `CasContract/FailureTests.lean`, `CasContract.lean`, `api/kernel-service.md`
+Budget: 3h
 
 - [ ] T008 id = "T008"
     order = 6
@@ -143,78 +145,92 @@ Budget: 4h
     requirements = ["FR-011"]
     evidence = {"pending": "the commit that implements T008 and the passing recipes of its acceptance"}
     goals = []
-    description = "Complete the kinds of failure. `Stratum` in `CasContract/Failure.lean` has `invalid`, `semanticAmbiguity`, `noImplementation`, `ambiguousRealization`, `unavailable` and `malformed`; add `internal` with its tag and the label `internal defect`, and add it to `Stratum.all`. `internal` is an exception without a tag that arises in the program of the caller, for example in a decoder. Add `Reply.classify` to `CasContract/Port.lean`: for the request it was sent for it reads one reply and returns the value, the suspension or a failure. `status: \"error\"` with `kind` and `message` is `unavailable`; `status: \"unsupported\"` with the operation of the request is `noImplementation` for this operation; an unknown status, another operation in `unsupported`, a missing or an unknown field is `malformed`. Arbitrary data in the value of a reply of the right form is accepted: a wrong value is not a failure of the protocol. Rewrite the table of the section \"Framing, failures and authority\" of `api/kernel-service.md` with these names. Pull request #6 of this repository, which contains a former version of `internal`, is closed with a reference to the commit."
-    acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_failures.py` exits 0 with at least 6 passed tests and no skipped test. The scenarios contain one reply for each line of the table: `error`, `unsupported` with the operation of the request, `unsupported` with another one, an unknown status, a missing `exports`, and an accepted reply with an arbitrary JSON object as value. `just test-commit` exits 0."
+    description = "Complete the kinds of failure and read a reply. `Stratum` in `CasContract/Failure.lean` has `invalid`, `semanticAmbiguity`, `noImplementation`, `ambiguousRealization`, `unavailable` and `malformed`; add `internal` with its tag and the label `internal defect`, and add it to `Stratum.all`. `internal` is an exception without a tag that arises in the program of the caller. Add to `CasContract/Failure.lean` `structure CallFailure where (kind : Stratum) (subject message : String)`, whose `subject` is the operation, the claim, the pair of routes or the field that the failure is about, and `inductive ReplyOutcome | value (value : Json) (reply : Json) | suspended (reply : Json) | failed (f : CallFailure)`. Add `Reply.classify (request reply : Json) : ReplyOutcome` to `CasContract/Port.lean`. `status: \"error\"` with `kind` and `message` is `unavailable` with the operation as subject; `status: \"unsupported\"` with the operation of the request is `noImplementation` for this operation; an unknown status, another operation in `unsupported`, a missing or an unknown field, another `protocol` or `request_id` is `malformed` with the field as subject. Arbitrary data in the value of a reply of the right form is accepted: a wrong value is not a failure of the protocol. Rewrite the table of the section \"Framing, failures and authority\" of `api/kernel-service.md` with these names; it has one row for each kind with the inputs that lead to it, as listed in this task and in T603. Pull request #6 of this repository, which contains a former version of `internal`, is closed with a reference to the commit."
+    acceptance = "`just test-file CasContract/FailureTests.lean` exits 0. The file evaluates `Reply.classify` on one complete reply frame for each line of the description: `error`, `unsupported` with the operation of the request, `unsupported` with another one, an unknown status, a missing `exports`, an additional field, a missing `protocol`, and an accepted reply with an arbitrary JSON object as value; each check states the kind and the subject. `Stratum.all` has 7 entries with distinct tags. `just test-commit` exits 0."
 
-### Unit 8: T601
+### Unit 8: T603
 
-Paths: `CasContract/FailureTests.lean`, `tests/contract/test_failures.py`, `tests/scenarios/failures-*.json`
-Budget: 3h
+Paths: `CasContract/Call.lean`, `CasContract.lean`, `peer/Driver.lean`, `peer/README.md`, `tests/leaves/failing.py`, `tests/claims/services.json`, `tests/scenarios/failures-*.json`, `tests/contract/test_failures.py`
+Budget: 4h
 
-- [ ] T601 id = "T601"
+- [ ] T603 id = "T603"
     order = 7
     prerequisites = ["T008"]
     requirements = ["FR-011"]
+    evidence = {"pending": "the commit that implements T603 and the passing recipes of its acceptance"}
+    goals = []
+    description = "One call from a manifest to a value or a failure. `CasContract/Call.lean` defines `call (v : Vocabulary) (ports) (manifest : Json) (step : Json) (send : Nat → Json → IO Json) : MetaM ReplyOutcome`, where `ports` is the argument of `ClaimManifest.admit` and `send i frame` passes a frame to the backend with the number i in the manifest and returns its reply. A step has the field `request`, as in every scenario, and may have the field `routes` with `{\"category\": …, \"pair\": …}`: the caller wrote no name of a functor, and the meaning of the request depends on this published pair. `call` works in this order and stops at the first failure. (1) `LeafManifest.parse`: the code `malformed` gives the kind `malformed` with the position as subject. (2) `ClaimManifest.admit`: each of the codes E1 to E14 gives `invalid` with the position as subject and the line `<code> <position>: <message>` as message. (3) The pair of `routes`: if its published answer or the entry of the manifest in `answers` is a cell or a preference, the call goes on; if the answer is `distinct` or there is none, the kind is `semanticAmbiguity` with the pair as subject and both route names in the message; an unknown pair is `invalid`. (4) `readObject`, `cellOf` and `select` of feature 004: a claim gives the backend; `ambiguous` gives `ambiguousRealization` with the obligation as subject and the backends in the message; `inProgress`, `unclaimed` and `undetermined` give `noImplementation` with the operation as subject, and the message names the cell or the missing fact; an extension gives `noImplementation` with the message `served by the extension <id>`, because only the kernel evaluates published bodies. An operation without obligation is looked up in the registrations: none gives `noImplementation`, and several give `ambiguousRealization`. (5) `send` and `Reply.classify`; an exception of `send` is `unavailable`. (6) An exception without a tag that arises in one of these steps of the caller is `internal`. Add `cas-peer call MANIFEST SCENARIO` to `peer/Driver.lean`: it starts the program of a backend when the first request goes to it, sends the steps of the file in their order, and prints one JSON line for each: `{\"step\":k,\"status\":\"ok\",\"value\":…}` or `{\"step\":k,\"status\":\"failed\",\"kind\":…,\"subject\":…,\"message\":…}`. The kind is the name of the constructor of `Stratum`. The run ends after the first failed step with exit status 1, and otherwise with 0. The frames are printed on standard error, as by `run`. `peer/README.md` describes the command, the lines and the difference from `run`."
+    acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_failures.py` exits 0 with at least 6 passed tests and no skipped test: with `tests/leaves/failing.py`, which sends the reply that its argument names, the scenarios give an accepted value, `unavailable` for `error`, `noImplementation` for `unsupported`, and `malformed` for another operation in `unsupported`, for an unknown status and for a missing `exports`; each test checks the exit status and the fields `kind` and `subject` of the printed line. `just test-commit` exits 0."
+
+### Unit 9: T601
+
+Paths: `CasContract/FailureTests.lean`, `tests/contract/test_failures.py`, `tests/claims/services-distinct.json`, `tests/scenarios/failures-*.json`
+Budget: 3h
+
+- [ ] T601 id = "T601"
+    order = 8
+    prerequisites = ["T603"]
+    requirements = ["FR-011"]
     evidence = {"pending": "the commit that implements T601 and the passing recipes of its acceptance"}
     goals = []
-    description = "Test that each of the seven kinds is reached from an actual input. In `CasContract/FailureTests.lean` (Lean, through `Stratum.all` and `Exception.stratum?`): the seven tags are distinct, and an exception that `throwStratum s` throws has the stratum s. In `test_failures.py`: `invalid` from a manifest whose second claim names an operation that is not published; `semanticAmbiguity` from a call for which two registered routes are given without a comparison; `noImplementation` from an empty set of claims and from an `unsupported` reply; `ambiguousRealization` from the two backends of `two-providers.json` without a preference; `unavailable` from a backend whose command does not exist; `malformed` from a reply with an unknown field; `internal` from an exception without a tag. For each case the test requires the kind and that the message names the operation, the claim or the field."
-    acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_failures.py` exits 0 with at least 13 passed tests and no skipped test. `lake build CasContract.FailureTests` exits 0; the seven kinds occur in the output of the tests. `just test-commit` exits 0."
+    description = "Test that each of the seven kinds is reached from an actual input, through `cas-peer call` in `test_failures.py` and through `CasContract.call` in `CasContract/FailureTests.lean`. The inputs are the same files in both. (a) `invalid`: `tests/claims/refused/E1.json`, whose second claim names the unpublished obligation `046.nht`; the subject is `claims[1].obligation`. (b) `semanticAmbiguity`: a request with the field `routes` for the pair `pair.associative_algebras.modules_total`, once with `tests/claims/services.json`, which has no entry for it because it does not offer algebras, and once with `services-distinct.json`, which claims `075.forget-to-modules` and answers its open pairs, this one with `distinct`; the subject is the pair. (c) `ambiguousRealization`: `tests/claims/two-backends.json` with a request for the element at position 3 of the residues modulo 5, which the two backends claim; the subject is `046.nth`. (d) `noImplementation`: `tests/claims/finite.json` with the element at position 4 of the enumerated integers, and the reply `unsupported`. (e) `unavailable`: a manifest whose backend has a command that does not exist, and a program that ends without a reply. (f) `malformed`: a reply with an unknown field, and a manifest without the field `routes`. (g) `internal`: a scenario whose second step uses the token name `m` that no earlier reply has bound, so that the caller cannot write its request. In Lean, `send` runs no process: for (d) and (f) it returns the reply frame of the scenario, for (e) it throws the exception that the failed start of a process throws, and for the other cases the test requires that it is not called."
+    acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_failures.py` exits 0 with at least 13 passed tests and no skipped test, and `just test-file CasContract/FailureTests.lean` exits 0. Each case checks the kind and the subject. One test in each language collects the kinds of its cases and requires that they are the seven of `Stratum.all`. `just test-commit` exits 0."
 
-### Unit 9: T009
+### Unit 10: T009
 
-Paths: `CasContract/Port.lean`, `python/cas_port.py`, `api/deferred.schema.json`, `api/kernel-service.md`, `tests/contract/test_deferred.py`, `tests/leaves/deferred.py`, `tests/scenarios/deferred-*.json`
+Paths: `CasContract/Port.lean`, `CasContract/Call.lean`, `peer/README.md`, `python/cas_port.py`, `api/deferred.schema.json`, `api/kernel-service.md`, `tests/claims/services.json`, `tests/contract/test_deferred.py`, `tests/leaves/deferred.py`, `tests/scenarios/deferred-*.json`
 Budget: 3h
 
 - [ ] T009 id = "T009"
-    order = 8
+    order = 9
     prerequisites = ["T601"]
     requirements = ["FR-009"]
     evidence = {"pending": "the commit that implements T009 and the passing recipes of its acceptance"}
     goals = []
-    description = "Deferred programs. A backend returns `{\"ctor\":\"deferredData\",\"args\":[calls,template]}` as the value of an ordinary reply; `resultRef(i)` in a later call or in the template is the result of call i. `DeferredData.decode`, `DeferredCall.decode` and `deferred_computation` exist. Add `DeferredData.step` in `CasContract/Port.lean`, which replaces the references of a call by the results so far, and the rule for a missing backend: when no claim covers the operation of a call, the original request ends with `noImplementation`, and the failure names the operation of this call and not that of the original request. State the rule and the number of the call in `api/kernel-service.md`. The Lean and the Python decoder and the JSON schema refuse the same frames; what the schema cannot state is the bound on the number of a reference."
-    acceptance = "`test_deferred.py` checks with both decoders: two calls of which the second contains `resultRef(0)` are accepted, and the second frame that is sent has the first result at this place; `resultRef(1)` in call 1, `resultRef(2)` in a template after two calls and a `deferredData` inside an argument are refused as `malformed`; a program whose second call names an operation without a claim ends with `noImplementation` for that operation. `uv run --frozen --no-sync pytest -q tests/contract/test_deferred.py` exits 0 with at least 5 passed tests and no skipped test. `just test-commit` exits 0."
+    description = "Deferred programs. A backend returns `{\"ctor\":\"deferredData\",\"args\":[calls,template]}` as the value of an ordinary reply; `resultRef(i)` in a later call or in the template is the result of call i. `DeferredData.decode`, `DeferredCall.decode` and `deferred_computation` exist. Add `DeferredData.step` in `CasContract/Port.lean`, which replaces the references of a call by the results so far. `CasContract.call` uses it: when the value of a reply is a `deferredData`, each of its calls is a new call by the same manifest, with its own selection and its own request, and the value of the original request is the template with the results at the places of the references. When no claim covers the operation of a call, the original request ends with `noImplementation`, and the failure names the operation of this call and not that of the original request. State the rule and the number of the call in `api/kernel-service.md`. The Lean and the Python decoder and the JSON schema refuse the same frames; what the schema cannot state is the bound on the number of a reference."
+    acceptance = "`test_deferred.py` checks with both decoders: two calls of which the second contains `resultRef(0)` are accepted, and in the transcript of `cas-peer call` the second frame that is sent for them has the first result at this place and the printed value is the filled template; `resultRef(1)` in call 1, `resultRef(2)` in a template after two calls and a `deferredData` inside an argument are refused as `malformed`; a program whose second call names an operation without a claim ends with `noImplementation` for that operation. `uv run --frozen --no-sync pytest -q tests/contract/test_deferred.py` exits 0 with at least 5 passed tests and no skipped test. `just test-commit` exits 0."
 
-### Unit 10: T010
+### Unit 11: T010
 
-Paths: `CasContract/Port.lean`, `python/cas_session.py`, `api/python-sdk.md`, `api/README.md`, `api/kernel-service.md`, `tests/contract/test_suspension.py`, `tests/leaves/suspending.py`, `tests/scenarios/suspension-*.json`
+Paths: `CasContract/Port.lean`, `CasContract/Call.lean`, `peer/README.md`, `python/cas_session.py`, `api/python-sdk.md`, `api/README.md`, `api/kernel-service.md`, `tests/claims/services.json`, `tests/contract/test_suspension.py`, `tests/leaves/suspending.py`, `tests/scenarios/suspension-*.json`
 Budget: 4h
 
 - [ ] T010 id = "T010"
-    order = 9
+    order = 10
     prerequisites = ["T009"]
     requirements = ["FR-010"]
     evidence = {"pending": "the commit that implements T010 and the passing recipes of its acceptance"}
     goals = []
-    description = "Suspension with an answer for a missing implementation. A backend that needs further values replies with exactly `request_id`, `status: \"suspended\"`, `continuation`, `captures`, `calls` (not empty) and `exports`; the caller answers with `$cas.resume`, in which capture i has the slot i and call j the slot c + j for c captures. Add the Lean decoder of this reply and the encoder of the resume frame. When no claim covers call j, the entry j of `results` is `{\"ctor\":\"noImplementation\",\"args\":[operation,input]}` and the exchange goes on. Only the caller writes this constructor: the Lean decoder and the SDK refuse a reply that contains it at any depth, and the SDK raises before the frame is written. Add the class `NoImplementation(operation, input)` to `python/cas_session.py`; a generator that yielded a suspension receives it at the place of the call, and a `Proxy` at the other places. A continuation is used once. Create `api/python-sdk.md` with the reference of `cas_session` (serve, export, keep, suspend, NoImplementation) and link it in `api/README.md`."
-    acceptance = "`test_suspension.py`: a program suspends with two calls, receives a proxy and `NoImplementation(\"op.x\", \"in.x\")`, suspends a second time with another continuation, and returns; a second resume with a used continuation is an error; an empty list of calls is refused; a reply that contains `noImplementation` raises in the SDK, and the transcript has no frame for it. `uv run --frozen --no-sync pytest -q tests/contract/test_suspension.py` exits 0 with at least 4 passed tests and no skipped test. `just test-commit` exits 0."
+    description = "Suspension with an answer for a missing implementation. A backend that needs further values replies with exactly `protocol` (3), `request_id`, `status: \"suspended\"`, `continuation`, `captures`, `calls` (not empty) and `exports`; the caller answers with `$cas.resume`, in which capture i has the slot i and call j the slot c + j for c captures. Add the Lean decoder of this reply and the encoder of the resume frame. `CasContract.call` answers a suspension: it makes each call j by the same manifest, as T009 does for the calls of a deferred program, writes the resume frame with the captures and the results at their slots, sends it to the backend that suspended, and reads the next reply in the same way, until a reply with a value or a failure. When no claim covers call j, the entry j of `results` is `{\"ctor\":\"noImplementation\",\"args\":[operation,input]}` and the exchange goes on. Only the caller writes this constructor: the Lean decoder and the SDK refuse a reply that contains it at any depth, and the SDK raises before the frame is written. Add the class `NoImplementation(operation, input)` to `python/cas_session.py`; a generator that yielded a suspension receives it at the place of the call, and a `Proxy` at the other places. A continuation is used once. Create `api/python-sdk.md` with the reference of `cas_session` (serve, export, keep, suspend, NoImplementation) and link it in `api/README.md`."
+    acceptance = "`test_suspension.py`: a program suspends with two calls, receives a proxy and `NoImplementation(\"op.x\", \"in.x\")`, suspends a second time with another continuation, and returns; the resume frames in the transcript of `cas-peer call` have the results at the slots c + j. A second resume with a used continuation is an error; an empty list of calls is refused; a reply that contains `noImplementation` raises in the SDK, and the transcript has no frame for it. `uv run --frozen --no-sync pytest -q tests/contract/test_suspension.py` exits 0 with at least 4 passed tests and no skipped test. `just test-commit` exits 0."
 
-### Unit 11: T011
+### Unit 12: T011
 
-Paths: `CasContract/Port.lean`, `python/cas_session.py`, `api/python-sdk.md`, `api/kernel-service.md`, `tests/contract/test_decision.py`, `tests/leaves/predicate.py`, `tests/scenarios/decision-*.json`
+Paths: `CasContract/Port.lean`, `CasContract/Call.lean`, `peer/Driver.lean`, `peer/README.md`, `python/cas_session.py`, `api/python-sdk.md`, `api/kernel-service.md`, `tests/claims/services.json`, `tests/contract/test_decision.py`, `tests/leaves/predicate.py`, `tests/scenarios/decision-*.json`
 Budget: 3h
 
 - [ ] T011 id = "T011"
-    order = 10
+    order = 11
     prerequisites = ["T010"]
     requirements = ["FR-012"]
     evidence = {"pending": "the commit that implements T011 and the passing recipes of its acceptance"}
     goals = []
-    description = "Replies to yes/no questions. A question is a request for a property or for a map into the set of truth values (`obj.sets.truth_values`). The value of its reply, given directly, by a deferred program or after a suspension, is one of `{\"ctor\":\"some\",\"args\":[{\"ctor\":\"true\",\"args\":[]}]}`, `{\"ctor\":\"some\",\"args\":[{\"ctor\":\"false\",\"args\":[]}]}` and `{\"ctor\":\"none\",\"args\":[]}`. Define in `CasContract/Port.lean` the inductive type `Decision` with `yes`, `no` and `unknown`, its decoder and its encoder. `unknown` states that the backend did not establish an answer: it is neither a truth value nor one of the kinds of failure, and there is no `status` for it. Add `cas_session.decision(value)`, which takes `True`, `False` or `None` and returns the packet. State in `api/kernel-service.md` that a backend answers `none` only when its method gives no answer and that `none` is never a replacement for `false`."
+    description = "Replies to yes/no questions. A question is a request for a property or for a map into the set of truth values (`obj.sets.truth_values`). The value of its reply, given directly, by a deferred program or after a suspension, is one of `{\"ctor\":\"some\",\"args\":[{\"ctor\":\"true\",\"args\":[]}]}`, `{\"ctor\":\"some\",\"args\":[{\"ctor\":\"false\",\"args\":[]}]}` and `{\"ctor\":\"none\",\"args\":[]}`. Define in `CasContract/Port.lean` the inductive type `Decision` with `yes`, `no` and `unknown`, its decoder and its encoder. `unknown` states that the backend did not establish an answer: it is neither a truth value nor one of the kinds of failure, and there is no `status` for it. `CasContract.call` decodes the final value of a question and gives `malformed` for another value; `cas-peer call` then prints the additional field `\"decision\"` with `\"yes\"`, `\"no\"` or `\"unknown\"`. Whether a request is a question is read from the published type of the operation. Add `cas_session.decision(value)`, which takes `True`, `False` or `None` and returns the packet. State in `api/kernel-service.md` that a backend answers `none` only when its method gives no answer and that `none` is never a replacement for `false`."
     acceptance = "`test_decision.py`: the three packets decode to `yes`, `no` and `unknown`, `decision` followed by the decoder is the identity on these three, and each packet arrives also through a deferred program; the values `true`, `\"yes\"`, `null`, `{\"ctor\":\"true\",\"args\":[]}` and a reply with `status: \"unknown\"` are `malformed`. `uv run --frozen --no-sync pytest -q tests/contract/test_decision.py` exits 0 with at least 8 passed tests and no skipped test. `just test-commit` exits 0."
 
-### Unit 12: T012
+### Unit 13: T012
 
 Paths: `python/cas_session.py`, `api/python-sdk.md`, `tests/contract/test_routines.py`, `tests/leaves/immediate.py`, `tests/scenarios/routines-*.json`
 Budget: 3h
 
 - [ ] T012 id = "T012"
-    order = 11
+    order = 12
     prerequisites = ["T011"]
     requirements = ["FR-013", "FR-023"]
     evidence = {"pending": "the commit that implements T012 and the passing recipes of its acceptance"}
     goals = []
     description = "Routine observations and the log of the SDK. When the caller asks for `routine-observations/1` in `hello`, every ordinary, deferred and suspended reply has the field `routines` with one entry `entrypoint` for the handler and one entry `delegated` for each call of `invoke_routine`; without the request there is no such field. The entries carry no authority: no decision of a caller reads them. Add a log on standard error with one line for each received and each sent frame (request id, operation, status), for the start and the end of a handler, and for each export, suspension, resume and discard. The log has no argument and no value of a request, and standard output has frames only."
-    acceptance = "`test_routines.py`: with the feature a handler that calls `invoke_routine` once gives one `entrypoint` and one `delegated` entry; without it the reply has no field `routines`; for the scenario with an export, an invocation and a discard the number of frame lines on standard error equals the number of frames, and a marker string in the arguments does not occur there. `uv run --frozen --no-sync pytest -q tests/contract/test_routines.py` exits 0 with at least 3 passed tests and no skipped test. `just test-commit` exits 0."
+    acceptance = "`test_routines.py`: with the feature a handler that calls `invoke_routine` once gives one `entrypoint` and one `delegated` entry; without it the reply has no field `routines`; for the scenario with an export, an invocation and a discard, which `cas-peer run` sends, the number of frame lines on standard error equals the number of frames, and a marker string in the arguments does not occur there. `uv run --frozen --no-sync pytest -q tests/contract/test_routines.py` exits 0 with at least 3 passed tests and no skipped test. `just test-commit` exits 0."
 
 ## Milestone v2.15: Public documents, helpers for authors and the published revision
 
@@ -226,69 +242,69 @@ Role: contract. Agent: frontier for T013 and T014, weaker otherwise.
 
 The documents under `api/` state the form of requests and replies. The statement of an operation, its laws and its regions are in the generated files `api/obligations/`, `api/regions/` and `api/routes/` of [feature 004](../004-claims/spec.md) and are linked, not repeated. The value forms of a category are written with the contract tasks of that category.
 
-### Unit 13: T013
+### Unit 14: T013
 
 Paths: `api/kernel-service.md`, `api/README.md`, `api/wire-examples.md`, `api/manifest.md`, `python/cas_port.py`
 Budget: 4h
 
 - [ ] T013 id = "T013"
-    order = 12
+    order = 13
     prerequisites = ["T012"]
     requirements = ["FR-004", "FR-017", "FR-018", "FR-019", "SC-004"]
     evidence = {"pending": "the commit that implements T013 and the passing recipes of its acceptance"}
     goals = []
-    description = "Bring the public documents to the present protocol. Delete the introductions that describe protocol 3 as planned, the section \"Compatibility with earlier boundary reports\" of `api/wire-examples.md` and the remarks on earlier frames in `python/cas_port.py` (`lift_images`). Each example reply has the field `exports`. Each example is one complete JSON document in a fence that is marked `json`, and a fragment is marked `text`. No document gives a rule that chooses a route by its length or by the nearest binding: `api/manifest.md` links the selection rule of the manifest format. No condition for admission needs a computation: a scalar with numerator and denominator is admitted by its form and by a denominator that is not zero, and neither the greatest common divisor nor a normal form is checked. A frame that an actual reply produced is called the retained result of the request. Mathematical definitions in these files are replaced by links to the generated rows. State with one example each: a derived operation is evaluated by the caller from its published body, and the backend receives requests for primitives with their actual arguments; a request for the action of a functor on a map has the source map, the parameters in order and both images that were computed before."
+    description = "Bring the public documents to the present protocol. Delete the introductions that describe protocol 3 as planned, the section \"Compatibility with earlier boundary reports\" of `api/wire-examples.md` and the remarks on earlier frames in `python/cas_port.py` (`lift_images`). Each example frame has the field `protocol`, and each example of an `ok` or a `suspended` reply has the field `exports`. Each example is one complete JSON document in a fence that is marked `json`, and a fragment is marked `text`. No document gives a rule that chooses a route by its length or by the nearest binding: `api/manifest.md` links the selection rule of the manifest format. `api/wire-examples.md` tells the two forms of a rational number apart. The older record `[n, d]`, which stays the form of the requests that had it before feature 003, is admitted by its two fields and a positive denominator, and its greatest common divisor is not checked. The exact value `{\"rat\": [n, d]}` of feature 003 is in its normal form, with a positive denominator and greatest common divisor 1, and another pair is malformed. This normal form is part of the form of a value; no other condition for admission needs a computation. A frame that an actual reply produced is called the retained result of the request. Mathematical definitions in these files are replaced by links to the generated rows. State with one example each: a derived operation is evaluated by the caller from its published body, and the backend receives requests for primitives with their actual arguments; a request for the action of a functor on a map has the source map, the parameters in order and both images that were computed before."
     acceptance = "`git grep -n -i legacy -- api python` prints nothing; `git grep -n -i -E \"nearest|route length|producer receipt|earlier boundary|planned core contract\" -- api python` prints nothing; `just test` exits 0; `just test-commit` exits 0."
 
-### Unit 14: T602
+### Unit 15: T602
 
 Paths: `tests/contract/test_document_examples.py`, `tests/scenarios/document-examples-*.json`
 Budget: 2h
 
 - [ ] T602 id = "T602"
-    order = 13
+    order = 14
     prerequisites = ["T013"]
     requirements = ["FR-019", "SC-004"]
     evidence = {"pending": "the commit that implements T602 and the passing recipes of its acceptance"}
     goals = []
-    description = "Test the examples of the documents. `test_examples` reads every fence marked `json` of the files `api/*.md`, finds the frames among them by the field `request_id`, groups a request with the reply of the same id, and replays the pair with `cas-peer run` against `peer/protocol_peer.py`; a file `document-examples-<name>.json` adds the partner of a frame that stands alone in the document. The test fails for a frame that no scenario uses and prints the file and the line. `test_other_examples` parses the remaining fences: manifests by `cas-peer manifest`, values by the decoder of their constructor. `test_changed_example` replays one copy in which the field `exports` of the reply is deleted and requires `malformed`."
-    acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_document_examples.py` exits 0 with at least 3 passed tests and no skipped test. The output of the test gives the number of replayed frames, which equals the number of fences with `request_id` in `api/*.md`. `just test-commit` exits 0."
+    description = "Test the examples of the documents. `test_examples` reads every fence marked `json` of the files `api/*.md`, finds the frames among them by the field `request_id`, groups a request with the reply of the same id, and replays the pair with `.lake/build/bin/cas-peer run` against `peer/protocol_peer.py`; a file `document-examples-<name>.json` adds the partner of a frame that stands alone in the document. The test fails for a frame that no scenario uses and prints the file and the line. `test_other_examples` parses the remaining fences: manifests by `.lake/build/bin/cas-peer manifest`, values by the decoder of their constructor. `test_changed_example` replays one copy in which the field `exports` of the reply is deleted and requires a difference at this field."
+    acceptance = "`uv run --frozen --no-sync pytest -q -s tests/contract/test_document_examples.py` exits 0 with at least 3 passed tests and no skipped test. The output of the test gives the number of replayed frames, which equals the number of fences with `request_id` in `api/*.md`. `just test-commit` exits 0."
 
-### Unit 15: T014
+### Unit 16: T014
 
 Paths: `tools/export_declared_ports.lean`, `CasContract/Interface.lean`, `tools/export_api.py`, `api/README.md`, `api/declared-ports.json`, `api/extension-ports.json`, `tools/probes/functor_flags.lean`, `tests/contract/test_interfaces.py`
 Budget: 3h
 
 - [ ] T014 id = "T014"
-    order = 14
+    order = 15
     prerequisites = ["T602"]
     requirements = ["FR-014", "FR-015", "SC-005"]
     evidence = {"pending": "the commit that implements T014 and the passing recipes of its acceptance"}
     goals = []
-    description = "Complete the export of the interface of a category. Each entry of `categoryInterfaces` in `api/declared-ports.json` has the constructors of objects and of maps, the operations at their actual domains, the functors that leave the category with their two actions, and for each of them the parameters in order, the choices and comparisons and the layout of the result. The addresses are the function `InterfacePort.publication` applied to the ports that the admission of a manifest accepts; the exporter has no list of its own. The boolean `structural` stands in every row of `functors` and is read from the registry row; it is present for all rows today and is now checked. Constructors of categories stay in a separate list."
-    acceptance = "`test_interfaces.py`: every row of `functors` has a boolean `structural`, and the numbers of true and false rows equal those that `lake env lean tools/probes/functor_flags.lean` prints from the registry snapshot of the pinned lean-categories; for each exported port a manifest with one claim on it is admitted, and with another category, another region or the input form of another operation it is refused; the entry of `cat.sets` contains the action of the cardinality functor on isomorphisms. `uv run --frozen --no-sync pytest -q tests/contract/test_interfaces.py` exits 0 with at least 3 passed tests and no skipped test. Two runs of `just export-api` give equal files up to `provenance`. `just test-commit` exits 0."
+    description = "Complete the export of the interface of a category. The file has one entry for each category expression that is the source of an exported functor or the domain of an operation. Each entry of `categoryInterfaces` in `api/declared-ports.json` has the constructors of objects and of maps, the operations at their actual domains, the functors that leave the category with their two actions, and for each of them the parameters in order, the choices and comparisons and the layout of the result. The addresses are the function `InterfacePort.publication` applied to the ports that the admission of a manifest accepts; the exporter has no list of its own. The boolean `structural` stands in every row of `functors` and is read from the registry row; it is present for all rows today and is now checked. Constructors of categories stay in a separate list."
+    acceptance = "`test_interfaces.py`: every row of `functors` has a boolean `structural`, and the numbers of true and false rows equal those that `lake env lean tools/probes/functor_flags.lean` prints from the registry snapshot of the pinned lean-categories; for each port in `declared-ports.json` that belongs to no obligation a registration is admitted, and with another category or with the input form of another operation it is refused; for each exported obligation with a request a claim on every object of its source is admitted, with a region that is not published it is refused with E3, and with a host that is not its source with E2; the entry of the category expression `Core(cat.sets)`, the constructor `ctor.core` applied to `cat.sets`, contains the cardinality functor with its action on isomorphisms. `uv run --frozen --no-sync pytest -q tests/contract/test_interfaces.py` exits 0 with at least 3 passed tests and no skipped test. Two runs of `just export-api` give equal files up to `provenance`. `just test-commit` exits 0."
 
-### Unit 16: T015
+### Unit 17: T015
 
 Paths: `python/cas_interfaces.py`, `api/python-sdk.md`, `tests/contract/test_interfaces.py`, `tests/leaves/sets_category.py`, `tests/scenarios/sets-category.json`, `specs/001-released-contract-v2/quickstart.md`
 Budget: 3h
 
 - [ ] T015 id = "T015"
-    order = 15
+    order = 16
     prerequisites = ["T014"]
     requirements = ["FR-016", "FR-017", "FR-018"]
     evidence = {"pending": "the commit that implements T015 and the passing recipes of its acceptance"}
     goals = []
     description = "Helpers for the author of a category. `cas_interfaces.load_interfaces(path)` gives a category with its constructors, calls and result layouts. `CategoryAPI.call` checks today the operation and the input form in two separate lists; it now looks up the exact pair at the category expression. A parameter that depends on another one is an explicit descriptor. A category is found by its expression as data and not by a printed name. The helpers choose no backend and define no form of their own. Write `tests/leaves/sets_category.py`, which serves requests for `cat.sets` with prescribed data and builds every reply with these helpers: one immediate reply, one deferred program, one suspension with a result and a `noImplementation` entry, one export with an invocation, and one discard. Update the command of User Story 1 in the quickstart."
-    acceptance = "`cas-peer run tests/scenarios/sets-category.json -- .venv/bin/python tests/leaves/sets_category.py` exits 0; a call with the input form of another operation of the same category raises `ValueError`, and so does a constructor of `cat.groups` asked at `cat.sets`; the request for a map action has the two images of the source and the target; `uv run --frozen --no-sync pytest -q tests/contract/test_interfaces.py` exits 0 with at least 6 passed tests and no skipped test. `just test-commit` exits 0."
+    acceptance = "`.lake/build/bin/cas-peer run tests/scenarios/sets-category.json -- .venv/bin/python tests/leaves/sets_category.py` exits 0; a call with the input form of another operation of the same category raises `ValueError`, and so does a constructor of `cat.groups` asked at `cat.sets`; the request for a map action has the two images of the source and the target; `uv run --frozen --no-sync pytest -q tests/contract/test_interfaces.py` exits 0 with at least 6 passed tests and no skipped test. `just test-commit` exits 0."
 
-### Unit 17: T016
+### Unit 18: T016
 
 Paths: `api/README.md`, `README.md`, `AGENTS.md`, `tests/contract/test_public_index.py`
 Budget: 2h
 
 - [ ] T016 id = "T016"
-    order = 16
+    order = 17
     prerequisites = ["T015"]
     requirements = ["FR-021"]
     evidence = {"pending": "the commit that implements T016 and the passing recipes of its acceptance"}
@@ -296,18 +312,18 @@ Budget: 2h
     description = "Guide for authors. `api/README.md` has an index of every document, generated file and Python module that the author of a backend needs, with the command for the Python environment. `README.md` and `AGENTS.md` state: the unit of work is the implementation of a category; a claim names an obligation and a region; the internal structure of a backend, its private helper functions and the reuse of other private code are free; a backend decides no mathematical definition, gives no proof and does not accept its own values. `test_index_is_complete` reads the imports from `python/` and the files of `api/` that the programs of `tests/leaves/` and the scenarios use, and requires a link to each in `api/README.md` whose target exists."
     acceptance = "`uv run --frozen --no-sync pytest -q tests/contract/test_public_index.py` exits 0 with at least 1 passed tests and no skipped test. With one line of the index deleted the test fails and names the file. `just test-commit` exits 0."
 
-### Unit 18: T020
+### Unit 19: T020
 
-Paths: `lakefile.lean`, `lake-manifest.json`, `docs/releases/contract-services.md`, `README.md`
+Paths: `docs/releases/contract-services.md`, `README.md`
 Budget: 2h
 
 - [ ] T020 id = "T020"
-    order = 17
+    order = 18
     prerequisites = ["T016", "T035"]
     requirements = ["FR-027", "SC-007"]
     evidence = {"pending": "the commit that implements T020 and the passing recipes of its acceptance"}
     goals = []
-    description = "Publish the revision with these services. Set the revision of lean-categories to the one that the consumers use, run the complete tests on the locked toolchain and dependencies, and check in the research image that `lake build` passes and that `lake env lean` elaborates `import Mathlib`. Write `docs/releases/contract-services.md`: the revision, the locked dependencies, the protocol features, and the names of the tests of the milestones v2.13 to v2.15. The protocol number stays 3: every scenario of the release of feature 002 T006 passes unchanged."
-    acceptance = "`git diff --stat` between the release of feature 002 T006 and this commit shows no changed file below `tests/scenarios/core/`; `just test-ci` exits 0; `git ls-remote origin main` prints the commit that the CI run tested."
+    description = "Publish the revision with these services, at the pin of lean-categories that the milestone found. Run the complete tests on the locked toolchain and dependencies, and check in the research image that `lake build` passes and that `lake env lean` elaborates `import Mathlib`. Write `docs/releases/contract-services.md`: the revision, the locked dependencies, the protocol features, and the names of the tests of the milestones v2.13 to v2.15. The protocol number stays 3: every scenario of the release of feature 002 T006 passes unchanged."
+    acceptance = "`git diff --diff-filter=MDR --name-only REV HEAD -- tests/scenarios/core` prints nothing, where REV is the commit that `docs/releases/v1.18.md` names; `QC_ENFORCEMENT=correctness just test-ci` exits 0. After the push, `git ls-remote origin main` prints the commit that the CI run of `main` tested, and this run is green."
 
 <!-- itree-task-document:v1:end -->

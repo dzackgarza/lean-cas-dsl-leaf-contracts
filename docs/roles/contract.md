@@ -20,7 +20,8 @@ Lean-categories, the formal mathematics, is a dependency at a fixed revision bel
 
 ## What you write
 
-- the files below `api/`, by `just export-api`, when the record names them. The integration role sets the revision of lean-categories and makes the first export. The generated files are never edited by hand. If a generated sentence is wrong, the row or the exporter is wrong.
+- the generated files `api/declared-ports.json`, `api/extension-ports.json`, `api/obligations/`, `api/regions/` and `api/routes/`, by `just export-api`. The integration role sets the revision of lean-categories and makes the first export. These files are never edited by hand. If a generated sentence is wrong, the row or the exporter is wrong.
+- the other files below `api/`, which describe the protocol, the manifest and the Python helpers, when the record names them;
 - scenarios below `tests/scenarios/laws/<item id>/` and tests below `tests/contract/`;
 - the generic code in `CasContract/`, `python/`, `peer/` and `tools/`, only when the record names it.
 
