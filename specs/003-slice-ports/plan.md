@@ -6,7 +6,7 @@ The feature adds a value codec (`CasContract/Value.lean`, `python/cas_value.py`)
 
 ## Technical context
 
-- Lean `v4.37.0`, Mathlib `d9b52be35d67acc443d5524b8c8766ce6c777716`, Python 3.11 or later, pytest.
+- The Lean toolchain and the Mathlib revision of the lean-categories revision that `lakefile.lean` names (002, CT-10), Python 3.11 or later, pytest.
 - Protocol `cas-computation/3` as implemented by feature 002. The driver is `cas-peer` with the subcommands `manifest`, `run` and `serve`.
 - The revision of lean-categories is changed by T012 and T013, and by the first task of each later milestone, each time to the publication that the record names.
 

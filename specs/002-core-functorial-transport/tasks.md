@@ -14,7 +14,7 @@ Budget: 2h
 - [x] T020 id = "T020"
     order = 0
     prerequisites = []
-    requirements = ["SC-003", "CT-10"]
+    requirements = ["SC-003", "CT-10", "FR-026", "SC-007"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020."
@@ -25,7 +25,7 @@ Deliverable: Commit and push recipes that run the shared Lean tiers and then the
 Inspect: remove all steps except the first from `tests/scenarios/peer-roundtrip.json`, stage the file and run `just test-commit`; the output names the test that compared the file with the running program, and the commit is refused
 Acceptance: just test-push
 
-### Unit 18: T022
+### Unit 2: T022
 Paths: tools/derive_domain.py, CasContract/DomainVersions.lean, specs/002-core-functorial-transport/tasks.md, specs/002-core-functorial-transport/debt.md
 Budget: 1h
 - [x] T022 id = "T022"
@@ -34,10 +34,10 @@ Budget: 1h
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Returned by contribution review 1 of run 75563c63 (T020). `tools/derive_domain.py` emits `CasContract/DomainVersions.lean` with no line longer than 100 characters, in the form that T020 gave the file by hand, so `just generate-domains` reproduces the committed file. Record in debt.md the review's debt rows D1 (T020 acceptance output kept at the run evidence owner) and D3 (citation gaps of analysis 3 R2/R3, owned by issue #25). Role: contract. Agent: weaker."
+    description = "Generate the version domains in the form that the linter accepts. Role: contract. Agent: weaker. Proves: a generated file of the contract is the output of its generator. Full text: [records/v1.1.md](records/v1.1.md), section T022."
     acceptance = "```console\n$ just generate-domains && git diff --exit-code CasContract/DomainVersions.lean; echo $?\n...\n0\n$ awk 'length>100' CasContract/DomainVersions.lean tools/derive_domain.py | wc -l\n0\n```"
 
-### Unit 2: T011
+### Unit 3: T011
 Paths: justfile, api/declared-ports.json, api/README.md, README.md, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
 - [ ] T011 id = "T011"
@@ -47,30 +47,47 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Run the contract tests and the export check in the local tiers. Role: integration. Agent: weaker. Proves: a contract author sees a protocol error at the commit. Full text: [records/v1.1.md](records/v1.1.md), section T011."
-    acceptance = "In a scratch clone that has been prepared with `just setup`, `just test-file CasContract/RegistrationTests.lean; echo $?` prints `0` last, `just test-file tests/contract/test_peer.py` prints `2 passed`, and after `printf 'example : False := rfl\\n' >> CasContract/Interface.lean` in that clone `just test-ci; echo $?` prints a non-zero status last (undo it with `git restore CasContract/Interface.lean`). Then:\n```console\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n```\n`git restore --staged --worktree .` undoes the change, and `just test-push` then exits 0. After a scratch commit that replaces `api/declared-ports.json` by the output of `jq 'del(.functors)'` on it, `just _contract-push` prints `api/declared-ports.json is not the export of this commit; run: just export-api` and exits 1."
+    acceptance = "In a scratch clone that has been prepared with `just setup`, `just test-file CasContract/RegistrationTests.lean; echo $?` prints `0` last, `just test-file tests/contract/test_peer.py; echo $?` prints `0` last, and after `printf 'example : False := rfl\\n' >> CasContract/Interface.lean` in that clone `just test-ci; echo $?` prints a non-zero status last (undo it with `git restore CasContract/Interface.lean`). Then:\n```console\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n```\n`git restore --staged --worktree .` undoes the change, and `just test-push` then exits 0. After a scratch commit that replaces `api/declared-ports.json` by the output of `jq 'del(.functors)'` on it, `just _contract-push` prints `api/declared-ports.json is not the export of this commit; run: just export-api` and exits 1."
+
+## Milestone v1.2: The contract follows the toolchain of lean-categories
+Deliverable: The contract library and cas-peer built with the Lean toolchain and the Mathlib revision that lean-categories has on its branch `main`.
+Inspect: `cat lean-toolchain` prints the same line in lean-categories and in this repository, and `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` prints an object with `"status":"ok"`.
+Acceptance: just test-ci
+
+### Unit 4: T023
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, tools/**, AxiomAudit.lean, specs/002-core-functorial-transport/tasks.md
+Budget: 1h
+- [ ] T023 id = "T023"
+    order = 3
+    prerequisites = ["T020", "T022"]
+    requirements = ["SC-003", "CT-10"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Move the contract to the present toolchain of lean-categories. Role: contract. Agent: weaker. Proves: a change of the common toolchain is one commit in this repository. Full text: [records/v1.2.md](records/v1.2.md), section T023."
+    acceptance = "- With a checkout of lean-categories beside this one, `rev=$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' lake-manifest.json)` and `git -C ../lean-categories merge-base --is-ancestor 34d4f87fdf366a124e34d8a47cecada9380013b6 \"$rev\"; echo $?` prints `0`.\n- `git -C ../lean-categories show \"$rev:lean-toolchain\" | diff - lean-toolchain` prints nothing, and `diff <(git -C ../lean-categories show \"$rev:lake-manifest.json\" | jq -r '.packages[] | select(.name == \"mathlib\").rev') <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json)` prints nothing.\n- `grep -c \"$rev\" lakefile.lean` prints `1`.\n- `just setup && just test` passes, and `lake build CasContract AxiomAudit cas-peer` exits 0.\n- `QC_ENFORCEMENT=correctness just test-ci` exits 0."
 
 ## Milestone v1.3: Requests for finite and pointed sets, and a reference leaf
 Deliverable: The exported requests for finite sets, sums, products and pointed sets, the protocol `cas-computation/3` in both bindings, and a reference leaf that answers a recorded scenario and refuses a wrong caller.
 Inspect: `.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` prints a JSON object with `"status":"ok"` and `"steps":1`; the lines `send` and `receive` above it show the request for the cardinality of `Fin 3` and the answer 3.
 Acceptance: just test-push
 
-### Unit 3: T021
-Paths: lakefile.lean, lake-manifest.json, api/declared-ports.json, specs/002-core-functorial-transport/tasks.md
+### Unit 5: T021
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, specs/002-core-functorial-transport/tasks.md
 Budget: 1h
 - [ ] T021 id = "T021"
-    order = 3
-    prerequisites = ["T020", "T011", "dzackgarza/lean-categories#264:T011"]
+    order = 4
+    prerequisites = ["T023", "T011", "dzackgarza/lean-categories#264:T011"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Build the contract against the published pointed sets and finite sets. Role: integration. Agent: weaker. Proves: the requests are read from one published revision of the mathematics. Full text: [records/v1.3.md](records/v1.3.md), section T021."
     acceptance = "- `just test-push` exits 0, which builds the library and compares the export.\n- `git diff HEAD~1 -- api/declared-ports.json | grep -c '^-  *\"id\"'` prints `0`."
 
-### Unit 4: T001
+### Unit 6: T001
 Paths: CasContract/Interface.lean, CasContract/Supplier.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, peer/Driver.lean, tools/export_declared_ports.lean, tools/export_api.py, api/declared-ports.json, api/manifest.md, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T001 id = "T001"
-    order = 4
+    order = 5
     prerequisites = ["T021"]
     requirements = ["CT-01", "CT-07"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -78,11 +95,11 @@ Budget: 3h
     description = "Export the primitive requests for finite, pointed and arrow objects. Role: contract. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.terminal`, `001.product`, `001.coproduct`, `002.iso`, `002.cardinality`, `005.cardinality`, `041.arrow`, `041.square`, `062.point`, `062.pointed-set`, `062.forget`. Agent: frontier. Proves: the arguments of a request are read from the mathematical declaration and are written down nowhere else. Full text: [records/v1.3.md](records/v1.3.md), section T001."
     acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_exact_object_reference_publication` exits 0.\n- `lake build CasContract` exits 0, which includes the tests of item 7.\n- `jq '[.primitives[] | select(.operation == \"obj.pointed_sets.make\")] | length' api/declared-ports.json` prints `1`.\n- `git diff --exit-code HEAD~1 -- tests/scenarios tests/contract/test_manifest.py tests/contract/test_peer.py tests/contract/test_negotiation.py` prints nothing after the commit.\n- `just test-commit` exits 0 on the staged files."
 
-### Unit 5: T007
+### Unit 7: T007
 Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_port.py, python/cas_session.py, peer/Driver.lean, peer/protocol_peer.py, peer/README.md, api/wire-examples.md, tests/leaves/immediate.py, tests/scenarios/*.json, tests/contract/test_peer.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
 - [ ] T007 id = "T007"
-    order = 5
+    order = 6
     prerequisites = ["T001"]
     requirements = ["CT-02", "CT-03", "CT-05"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -90,11 +107,11 @@ Budget: 2h
     description = "Speak cas-computation/3 and manage kept values in both bindings. Role: contract. Items: `001.map`, `001.evaluate`. Agent: frontier. Proves: one protocol is spoken, and a failed or lost request leaves no partial result. Full text: [records/v1.3.md](records/v1.3.md), section T007."
     acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_v3_generic_binding_contract` exits 0.\n- `grep -rn 'cas-computation/2' CasContract python peer tests/leaves` prints nothing.\n- `grep -rlE '\"protocol\": *2|cas-computation/2' tests/scenarios` prints only `tests/scenarios/negotiation-incompatible-major.json`.\n- `just test` exits 0.\n- `just test-commit` exits 0 on the staged files."
 
-### Unit 6: T002
+### Unit 8: T002
 Paths: CasContract/Port.lean, CasContract/Interface.lean, python/cas_port.py, python/cas_interfaces.py, tools/export_declared_ports.lean, api/declared-ports.json, api/wire-examples.md, api/README.md, tests/leaves/finite_sets.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T002 id = "T002"
-    order = 6
+    order = 7
     prerequisites = ["T007"]
     requirements = ["CT-01", "CT-02", "CT-03", "CT-04", "CT-07"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -102,11 +119,11 @@ Budget: 3h
     description = "Check typed calls against a leaf that computes finite sets. Role: contract. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.product`, `001.coproduct`, `002.iso`, `005.cardinality`, `062.point`, `062.pointed-set`, `062.add-point`, `062.forget`. Agent: frontier. Proves: a target constructor gets all its arguments from public results, without any record of how they were made. Full text: [records/v1.3.md](records/v1.3.md), section T002."
     acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_real_v3_constructor_admission` exits 0.\n- `grep -nE 'def (method_invocation|action_invocation|action_map_invocation|action_address|action_identity|constructed_cell_component)' python/cas_port.py` prints nothing.\n- `grep -nE 'decodeMethod|decodeActionMap|decodeAction' CasContract/Port.lean` prints nothing.\n- `just test` exits 0.\n- `just test-commit` exits 0 on the staged files."
 
-### Unit 7: T010
+### Unit 9: T010
 Paths: peer/Driver.lean, peer/README.md, tests/scenarios/core/cardinality.json, tests/scenarios/core/maps.json, tests/scenarios/core/release.json, tests/scenarios/core/refusal.json, tests/contract/test_reference_leaf.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T010 id = "T010"
-    order = 7
+    order = 8
     prerequisites = ["T002"]
     requirements = ["CT-02", "CT-03", "CT-05", "CT-09"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -119,11 +136,11 @@ Deliverable: A library for values that a backend owns, with fixed rules for reus
 Inspect: The section "Values that a backend keeps" of `api/README.md` follows the map 0 ↦ 0, 1 ↦ 2 from Fin 2 to Fin 3 from one program to another: which questions are asked, and that the second program receives its values and not a name; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'returned_maps or transfer'` prints only passed tests.
 Acceptance: just test-ci
 
-### Unit 8: T003
+### Unit 10: T003
 Paths: CasContract/Managed.lean, CasContract/Transfer.lean, CasContract.lean, python/cas_session.py, tests/contract/test_core_transport.py, tests/scenarios/core/**, api/README.md
 Budget: 3h
 - [ ] T003 id = "T003"
-    order = 8
+    order = 9
     prerequisites = ["T002", "T007", "T010", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011"]
     requirements = ["CT-02", "CT-05", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -136,35 +153,35 @@ Deliverable: Guide, examples and tests with which a second backend for finite se
 Inspect: `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'second_author or mixed'` prints only passed tests, among them the map 0 ↦ 0, 1 ↦ 1 with an added point, built in one engine, returned through the pointed sets of the other and read there as 0, 1, 3; `api/README.md` has the section "Writing a second backend".
 Acceptance: just test-ci
 
-### Unit 9: T030
+### Unit 11: T030
 Paths: tests/leaves.pin, justfile
 Budget: 0.5h
 - [ ] T030 id = "T030"
-    order = 9
-    prerequisites = ["T003", "dzackgarza/lean-cas-dsl-leaves#11:T011"]
+    order = 10
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#11:T011"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the leaves with two engines. Role: integration. Agent: weaker. Proves: the tests of two engines run against one published revision of the leaves. Full text: [records/v1.16.md](records/v1.16.md), section T030."
     acceptance = "- `just setup` exits 0, and `git -C .leaves rev-parse HEAD | diff - tests/leaves.pin` prints nothing.\n- `just test-commit` exits 0."
 
-### Unit 10: T004
+### Unit 12: T004
 Paths: api/README.md, api/wire-examples.md, python/cas_interfaces.py, tests/contract/test_core_transport.py, tests/scenarios/core/**
 Budget: 3h
 - [ ] T004 id = "T004"
-    order = 10
-    prerequisites = ["T030"]
+    order = 11
+    prerequisites = ["T003", "T030"]
     requirements = ["CT-03", "CT-04", "CT-05", "CT-06"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Complete the public guide for a second backend. Role: contract. Items: `001.finite-set`, `001.map`, `001.compose`, `001.product`, `001.coproduct`, `062.pointed-set`. Agent: frontier. Proves: a backend is written from the published interface, without knowledge of another backend. Full text: [records/v1.16.md](records/v1.16.md), section T004."
     acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_cap_copair_swap_retained_map tests/contract/test_core_transport.py::test_public_only_second_author` exits 0.\n- `git diff --exit-code HEAD~1 -- CasContract/` prints nothing after the commit.\n- `just test-commit` exits 0 on the staged files."
 
-### Unit 11: T008
+### Unit 13: T008
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.16.md
 Budget: 2h
 - [ ] T008 id = "T008"
-    order = 11
+    order = 12
     prerequisites = ["T004"]
     requirements = ["CT-03", "CT-05", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -177,11 +194,11 @@ Deliverable: The exported interface at the lean-categories revision that has the
 Inspect: `api/routes/cat.arrows_pointed_sets.txt` shows the two routes from an arrow to a pointed set, `Domain()` and `Codomain()`, with what each does to an arrow and to a square, and the answer that they are different; `git diff --stat <commit of 002 T008> -- api/` shows added files and added lines only; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` prints only passed tests.
 Acceptance: just test-ci
 
-### Unit 12: T031
-Paths: lakefile.lean, lake-manifest.json, api/**
+### Unit 14: T031
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T031 id = "T031"
-    order = 12
+    order = 13
     prerequisites = ["T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011", "dzackgarza/lean-categories#275:T019"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -189,11 +206,11 @@ Budget: 0.5h
     description = "Pin the published diagonal, arrows and rationals. Role: integration. Items: `001.diagonal`, `041.arrow`, `046.rationals-traversal`. Agent: weaker. Proves: the interface of a new revision of the mathematics is generated and not written. Full text: [records/v1.17.md](records/v1.17.md), section T031."
     acceptance = "- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `ls api/routes/cat.arrows_pointed_sets.txt` exits 0.\n- `just test-commit` exits 0."
 
-### Unit 13: T005
+### Unit 15: T005
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.17.md
 Budget: 2h
 - [ ] T005 id = "T005"
-    order = 13
+    order = 14
     prerequisites = ["T031"]
     requirements = ["CT-01", "CT-06", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -206,11 +223,11 @@ Deliverable: One published revision of the protocol `cas-computation/3` with its
 Inspect: open `docs/releases/v1.18.md`; it lists the operations of the interface by category, each with one sentence of mathematics, and names the lean-categories revision and the checks that ran on this commit.
 Acceptance: just test-ci
 
-### Unit 14: T032
-Paths: lakefile.lean, lake-manifest.json, api/**
+### Unit 16: T032
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T032 id = "T032"
-    order = 14
+    order = 15
     prerequisites = ["T005", "T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T004", "dzackgarza/lean-categories#264:T012"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -218,11 +235,11 @@ Budget: 0.5h
     description = "Pin the complete transport mathematics. Role: integration. Agent: weaker. Proves: the contract that is frozen reads the formal revision that is frozen. Full text: [records/v1.18.md](records/v1.18.md), section T032."
     acceptance = "- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-commit` exits 0."
 
-### Unit 15: T006
+### Unit 17: T006
 Paths: docs/releases/v1.18.md, README.md
 Budget: 2h
 - [ ] T006 id = "T006"
-    order = 15
+    order = 16
     prerequisites = ["T032"]
     requirements = ["CT-06", "CT-07", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -235,11 +252,11 @@ Deliverable: The exported interface of the two constructions that lean-categorie
 Inspect: `api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.
 Acceptance: just test-ci
 
-### Unit 16: T033
-Paths: lakefile.lean, lake-manifest.json, api/**
+### Unit 18: T033
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T033 id = "T033"
-    order = 16
+    order = 17
     prerequisites = ["T006", "dzackgarza/lean-categories#264:T017", "dzackgarza/cas-dsl#2:T183"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -247,11 +264,11 @@ Budget: 0.5h
     description = "Pin the mathematics chosen after the freeze. Role: integration. Agent: weaker. Proves: the export of new mathematics is generated by the unchanged program. Full text: [records/v1.18.md](records/v1.18.md), section T033."
     acceptance = "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-commit` exits 0."
 
-### Unit 17: T009
+### Unit 19: T009
 Paths: api/independent.md, tests/scenarios/core/independent-*.json, tests/contract/test_independent.py, docs/releases/v1.18.md
 Budget: 2h
 - [ ] T009 id = "T009"
-    order = 17
+    order = 18
     prerequisites = ["T033"]
     requirements = ["CT-01", "CT-07", "SC-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}

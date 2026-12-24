@@ -9,7 +9,7 @@ Inspect: the section "Positions in enumerated sets" of `api/wire-examples.md` st
 Acceptance: just test-ci
 
 ### Unit 1: T012
-Paths: lakefile.lean, lake-manifest.json, api/declared-ports.json
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json
 Budget: 1h
 - [ ] T012 id = "T012"
     order = 0
@@ -18,7 +18,7 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the published enumerated sets. Role: integration. Agent: weaker. Proves: both tasks of this milestone read one published revision of the mathematics. Full text: [records/v1.6.md](records/v1.6.md), section T012."
-    acceptance = "- `just test-push` exits 0.\n- `lake env lean --version` prints a line with `4.37.0`."
+    acceptance = "- `just test-push` exits 0.\n- `lake env lean --version` prints a line with the version number of `lean-toolchain`."
 
 ### Unit 2: T001
 Paths: CasContract.lean, CasContract/Value.lean, CasContract/ValueTests.lean, CasContract/Port.lean, python/cas_value.py, python/cas_session.py, python/cas_port.py, peer/Driver.lean, peer/README.md, api/wire-examples.md, tests/scenarios/values/**, tests/contract/test_values.py
@@ -50,7 +50,7 @@ Inspect: the section "Coordinates and ring operations" of `api/wire-examples.md`
 Acceptance: just test-ci
 
 ### Unit 4: T013
-Paths: lakefile.lean, lake-manifest.json, api/declared-ports.json
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json
 Budget: 1h
 - [ ] T013 id = "T013"
     order = 3
@@ -91,7 +91,7 @@ Inspect: The section "Functions of finite support" of `api/wire-examples.md` sho
 Acceptance: just test-ci
 
 ### Unit 7: T020
-Paths: lakefile.lean, lake-manifest.json, api/**, tests/claims/**, tests/contract/test_answers.py, tests/contract/test_export.py, docs/claims.md
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**, tests/claims/**, tests/contract/test_answers.py, tests/contract/test_export.py, docs/claims.md
 Budget: 1h
 - [ ] T020 id = "T020"
     order = 6

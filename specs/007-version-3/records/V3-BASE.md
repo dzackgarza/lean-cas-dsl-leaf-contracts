@@ -9,7 +9,7 @@ The nine additions are published by lean-categories 005 v3.109 and v3.110 after 
 Role: integration
 Agent: weaker
 Budget: 3h
-Prerequisites: lean-categories 005 T616
+Prerequisites: lean-categories 005 T616, 002 T011 (the `test-ci` recipe that fails on a blocking failure)
 Paths: lakefile.lean, lake-manifest.json, api/**, tests/scenarios/additions/**, docs/releases/additions-v3.md
 Requirements: FR-001, FR-002, FR-003
 Catalogue items: none, infrastructure

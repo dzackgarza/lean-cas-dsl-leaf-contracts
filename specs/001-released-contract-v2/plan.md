@@ -127,7 +127,7 @@ Each file is written by the task in the last column. "peer" is the command that 
 
 ## Checks during work
 
-- One Lean or Python file: `just test-file FILE`, the recipe of feature 002 T011. It stops after 60 seconds, prints `No result: FILE (60 s of 60 s)` and exits 0. A task needs a result, so a file that reaches this limit is divided.
+- One Lean or Python file: `just test-file FILE`, the recipe of feature 002 T011. It stops after 60 seconds, prints `No result: FILE (60 s of 60 s)` and exits 124, which is neither a failure nor evidence. A task needs a result, so a file that reaches this limit is divided.
 - One case: `uv run --frozen --no-sync pytest -q FILE::CASE`.
 - T600: one step of `prepare_timing_history.py` at a time; a second call goes on after the last finished step, so an error in one step repeats no other. T606: its one case on a directory that was prepared once, within 60 seconds.
 - Before a commit: `just test-commit`. At the end of a milestone: the recipe after `Acceptance:` in [tasks.md](tasks.md).

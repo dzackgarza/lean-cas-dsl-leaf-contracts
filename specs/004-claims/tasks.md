@@ -9,7 +9,7 @@ Inspect: `api/obligations/046.nth.md` states in plain words what the element at 
 Acceptance: just test-ci
 
 ### Unit 1: T007
-Paths: lakefile.lean, lake-manifest.json
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json
 Budget: 0.5h
 - [ ] T007 id = "T007"
     order = 0
@@ -86,7 +86,7 @@ Inspect: `api/routes/cat.associative_algebras.txt` shows the two modules of an a
 Acceptance: just test-ci
 
 ### Unit 7: T008
-Paths: lakefile.lean, lake-manifest.json, api/**
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T008 id = "T008"
     order = 6

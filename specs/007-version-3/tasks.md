@@ -4608,7 +4608,7 @@ Paths: lakefile.lean, lake-manifest.json, api/**, tests/scenarios/additions/**, 
 Budget: 3h
 - [ ] T501 id = "T501"
     order = 345
-    prerequisites = ["dzackgarza/lean-categories#30:T616"]
+    prerequisites = ["dzackgarza/lean-categories#30:T616", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T011"]
     requirements = ["FR-001", "FR-002", "FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

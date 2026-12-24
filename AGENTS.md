@@ -85,7 +85,7 @@ machinery is required.
 
 ## Role, inputs and order of work
 
-**Roles.** The contract role works here. The integration role updates the pin of lean-categories, at most once in a part of a milestone and in its first task, and it may change tooling and documents outside `CasContract/`. No other role writes here.
+**Roles.** The contract role works here. The integration role updates the pin of lean-categories, at most once in a part of a milestone and in its first task, and it may change tooling and documents outside `CasContract/`. A task that moves the Lean toolchain has the contract role, because the sources of `CasContract/` change with it; that task also changes the pin, the generators of `tools/` and the CI steps that its record names. No other role writes here.
 
 **What you may read.** This repository, the registry rows of the pinned lean-categories revision, which arrive as a Lake dependency, and the item files of the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). Of lean-categories you also read the documents that explain the rows: [obligations.md](https://github.com/dzackgarza/lean-categories/blob/main/specs/013-obligations-and-routes/obligations.md) and the interface documents that a record links. Of cas-dsl you read the owner requirements, the constitution, the roadmap, the published protocol documents and [residual.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/architecture/residual.md), which defines the residual that `cas-peer audit` computes. You do not read the kernel, the tests, or a leaf. The contract is not adapted to what a kernel function or an engine happens to do.
 

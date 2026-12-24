@@ -21,7 +21,7 @@ Budget: 1h
     acceptance = "- `test \"$(wc -l < docs/roles/contract.md)\" -lt 150` exits 0.\n- The commit message lists every command of the table with its first output line.\n- `just test-commit` exits 0."
 
 ### Unit 2: T003
-Paths: lakefile.lean, lake-manifest.json, api/**
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T003 id = "T003"
     order = 1

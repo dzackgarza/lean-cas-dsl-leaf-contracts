@@ -309,7 +309,9 @@ lean-categories revision locks, and `lake exe cache get` fetches its build. The 
 only by a task that names the new one. The lakefile gets no direct `require mathlib`: the typed
 category codec imports the formal catalogue syntax (R15), and the declaration exporter imports the
 actual catalogue through lean-categories. CI runs `just test-ci` in the image on that pinned tuple,
-as lean-categories 9411e36fc12f88821f7fba2804f69616d6590661 `.github/workflows/ci.yml` does.
+without linking the image's Mathlib; lean-categories 9411e36fc12f88821f7fba2804f69616d6590661
+`.github/workflows/ci.yml` also runs `just test-ci` in the image. Feature 002 T023 moves the tuple
+to the one that lean-categories has from 34d4f87fdf366a124e34d8a47cecada9380013b6 on.
 **Source**: issue #12; cas-dsl roadmap v1.3 (one Lean toolchain in all repositories); feature 002
 records/v1.1.md section T020; lean-categories 9411e36 `lean-toolchain` and `lake-manifest.json`.
 **Rejected**: following the image's toolchain and Mathlib through `@ "main"`, because the manifest

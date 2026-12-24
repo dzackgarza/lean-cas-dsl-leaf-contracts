@@ -313,7 +313,10 @@ acceptance remains the consumer's authority.
   9411e36fc12f88821f7fba2804f69616d6590661, whose toolchain is
   `leanprover/lean4:v4.37.0` and whose Mathlib is
   d9b52be35d67acc443d5524b8c8766ce6c777716, and the manifest holds no
-  `BrauerGroup` or `checkdecls` package.
+  `BrauerGroup` or `checkdecls` package. T023 moves the contract to the pair that
+  lean-categories has from 34d4f87fdf366a124e34d8a47cecada9380013b6 on.
+  The CI step of T020 serves two requirements of feature 001: FR-026, the build of
+  `main` in the research image on the pinned tuple, and its check SC-007.
   A branch require was rejected because it lets the manifest drift from the
   formalization's Mathlib; vendoring was rejected because the pin solves the
   problem without it.
@@ -342,13 +345,14 @@ The milestones have the same numbers in all repositories of the project. A lette
 | Milestone | Tasks | Content |
 | --- | --- | --- |
 | v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
-| v1.1b | T011 | The contract tests and the export check in the local recipes. |
-| v1.3 | T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
+| v1.1b | T022, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
+| v1.2 | T023 | The toolchain and Mathlib revision that lean-categories moved to. |
+| v1.3 | T021, T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
 | v1.15 | T003 | Lifetime of kept values and transfer between backends. |
-| v1.16 | T004, T008 | A second backend from the public files, and one computation on two engines. |
-| v1.17 | T005 | The export after the diagonal and the arrows of pointed sets. |
-| v1.18a | T006 | The published release. |
-| v1.18b | T009 | The two later extensions through the unchanged contract. |
+| v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
+| v1.17 | T031, T005 | The export after the diagonal and the arrows of pointed sets. |
+| v1.18a | T032, T006 | The published release. |
+| v1.18b | T033, T009 | The two later extensions through the unchanged contract. |
 
 ## Success Criteria
 
