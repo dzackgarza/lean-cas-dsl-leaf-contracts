@@ -334,7 +334,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
     envelope carries the selected intermediate object of the composite.
   No form is a leaf-chosen encoding (constitution RC1, RC8). *T028, T185; the lean-cas-dsl-leaves category specs.*
 - **FR-026 — `main` builds in the research image on the pinned tuple.** `main` MUST build inside
-  the research image (`ghcr.io/dzackgarza/sage:develop`) on the toolchain and the Mathlib revision
+  the research image (`ghcr.io/dzackgarza/sage:develop-lean`) on the toolchain and the Mathlib revision
   of the lean-categories revision that `lakefile.lean` names at a full commit: `lean-toolchain`
   names that toolchain, `lake-manifest.json` names that Mathlib revision, `lake build` passes, and
   `import Mathlib` elaborates through `lake env lean`. Mathlib reaches the workspace through the

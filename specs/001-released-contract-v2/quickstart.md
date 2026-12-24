@@ -14,7 +14,7 @@ just setup        # uv sync --frozen; lake build cas-peer
 ## All contract tests
 
 ```bash
-just test         # uv run --frozen pytest tests/contract
+just test         # uv run --frozen --no-sync pytest tests/contract
 ```
 
 Every test passes. The run leaves one new file under `tests/logs/` and one new line per test in

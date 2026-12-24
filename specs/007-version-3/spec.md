@@ -29,7 +29,7 @@ This feature exports the obligations of the following categories: algebras, pres
 
 ## Success criteria
 
-- **SC-001**: `just export-api && git diff --exit-code api/` exits 0 at the end of every milestone.
+- **SC-001**: `just check-export` exits 0 at the end of every milestone.
 - **SC-002**: The reference leaf passes every scenario of the version.
 - **SC-003**: The text of an obligation defines each of its arguments, its result, its laws and its regions without a reference to a source file.
 

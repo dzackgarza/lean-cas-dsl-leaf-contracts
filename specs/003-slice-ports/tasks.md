@@ -9,7 +9,7 @@ Inspect: the section "Positions in enumerated sets" of `api/wire-examples.md` st
 Acceptance: just test-ci
 
 ### Unit 1: T012
-Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, api/extension-ports.json
 Budget: 1h
 - [ ] T012 id = "T012"
     order = 0
@@ -42,7 +42,7 @@ Budget: 3h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Declare the two requests of enumerated sets with proved scenario values. Role: contract. Items: `046.enumeration`, `046.nth`, `046.rank`, `046.integers-traversal`, `046.product-traversal`, `046.initial-segment`. Agent: frontier. Proves: the traversal of a finite power is reached through two requests that belong to enumerated sets. Full text: [records/v1.6.md](records/v1.6.md), section T002."
-    acceptance = "- `just test-file CasContract/Ports/RankingsTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py` prints `6 passed`.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- The acceptance recipe of the milestone, `just test-ci`, exits 0."
+    acceptance = "- `just test-file CasContract/Ports/RankingsTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py` prints `6 passed`.\n- `just check-export` exits 0.\n- The acceptance recipe of the milestone, `just test-ci`, exits 0."
 
 ## Milestone v1.8: Ports for coordinates in a chosen basis and for ring operations
 Deliverable: A backend author can implement coordinates in a chosen basis of Rⁿ, the operations of ℤ and of a power ring, and the scalar multiplication of a module that is given by an action, from the exported ports and scenarios alone.
@@ -50,7 +50,7 @@ Inspect: the section "Coordinates and ring operations" of `api/wire-examples.md`
 Acceptance: just test-ci
 
 ### Unit 4: T013
-Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, api/extension-ports.json
 Budget: 1h
 - [ ] T013 id = "T013"
     order = 3
@@ -71,7 +71,7 @@ Budget: 4h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Declare the ports of the frame comparison and of ring operations. Role: contract. Items: `054.coordinates`, `056.coordinates`, `022.function-ring`, `022.limit`. Agent: frontier. Proves: the module interface has two coordinate maps and no request about positions. Full text: [records/v1.8.md](records/v1.8.md), section T003."
-    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py` exits 0 with at least 6 passed tests.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `grep -ciE 'position|rank|enumerat|index_of' CasContract/Ports/RingOps.lean` prints `0`."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py` exits 0 with at least 6 passed tests.\n- `just check-export` exits 0.\n- `grep -ciE 'position|rank|enumerat|index_of' CasContract/Ports/RingOps.lean` prints `0`."
 
 ### Unit 6: T014
 Paths: CasContract.lean, CasContract/Ports/ModuleAction.lean, CasContract/Ports/ModuleActionTests.lean, api/**, tests/scenarios/frames/module-action.json, tests/contract/test_frames.py, docs/releases/v1.8.md
@@ -83,7 +83,7 @@ Budget: 3h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Declare the scalar multiplication of a module that is given by an action. Role: contract. Items: `025.from-action`. Agent: frontier. Proves: a module over a ring is determined by the group and the action, and both are sent. Full text: [records/v1.8.md](records/v1.8.md), section T014."
-    acceptance = "- `just test-file CasContract/Ports/ModuleActionTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py` exits 0 with at least 7 passed tests.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- The acceptance recipe of the milestone, `just test-ci`, exits 0."
+    acceptance = "- `just test-file CasContract/Ports/ModuleActionTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py` exits 0 with at least 7 passed tests.\n- `just check-export` exits 0.\n- The acceptance recipe of the milestone, `just test-ci`, exits 0."
 
 ## Milestone v1.14: Values with finite support and the ports of ℤ[x] and 𝔽₂[x]
 Deliverable: The contract exchanges functions of finite support, such as the coefficients of a polynomial, in one normal form, and has scenarios for their enumeration, with values in an infinite and in a finite set, and for coordinates in an infinite basis.
@@ -112,7 +112,7 @@ Budget: 4h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Add the value form for finite support and the polynomial ports. Role: contract. Items: `001.finitely-supported-functions`, `046.finite-support-traversal`, `053.from-basis`, `053.coordinates`. Agent: frontier. Proves: an infinite basis needs one new value form and no new kind of request. Full text: [records/v1.14.md](records/v1.14.md), section T011."
-    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_values.py -k finsupp` prints a last line that begins with `4 passed`.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py tests/contract/test_rankings.py tests/contract/test_laws.py` exits 0.\n- `just test-file CasContract/PlacementTests.lean` exits 0.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-push` exits 0 on the outgoing commits, and the acceptance recipe of the milestone, `just test-ci`, exits 0."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_values.py -k finsupp` prints a last line that begins with `4 passed`.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py tests/contract/test_rankings.py tests/contract/test_laws.py` exits 0.\n- `just test-file CasContract/PlacementTests.lean` exits 0.\n- `just check-export` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and the acceptance recipe of the milestone, `just test-ci`, exits 0."
 
 ## Milestone v1.17: Requests for the ranked rationals
 Deliverable: Conformance scenarios for the traversal of ℚ and for vectors over ℚ, with values computed from the published definitions.
@@ -129,6 +129,6 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Admit rationals in the ranking and coordinate requests. Role: contract. Items: `046.rationals-traversal`, `046.nth`, `046.rank`, `054.coordinates`. Agent: weaker. Proves: a new enumerated object uses the existing requests and the existing value forms. Full text: [records/v1.17.md](records/v1.17.md), section T004."
-    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py -k rationals` exits 0 with at least 3 passed tests.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -c '^failed'` prints `0`.\n- `git diff --name-only HEAD~1 -- CasContract/` prints only `CasContract/Ports/Rankings.lean`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py -k rationals` exits 0 with at least 3 passed tests.\n- `just check-export` exits 0.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -c '^failed'` prints `0`.\n- `git diff --name-only HEAD~1 -- CasContract/` prints only `CasContract/Ports/Rankings.lean`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 <!-- itree-task-document:v1:end -->

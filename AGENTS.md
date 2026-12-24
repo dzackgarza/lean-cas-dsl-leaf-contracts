@@ -108,7 +108,7 @@ In `api/` the files `declared-ports.json` and `extension-ports.json` and the dir
 
 **Functors.** A functor uses only the public operations of its source category to produce the inputs of the constructors of its target category. The contract carries these typed arguments and results. It carries no inheritance, no history of construction and no packet of transport data. Handles manage native resources; they are not mathematical transport.
 
-**Order of work.** The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) of cas-dsl gives the order. A milestone has the same number in every repository, and a letter after the number marks the parts that this repository pushes separately. The complete task texts are the files `records/v1.N.md` of the feature.
+**Order of work.** The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) of cas-dsl gives the order. A milestone has the same number in every repository, and a letter after the number marks the parts that this repository pushes separately. The complete task texts of version 1 are the files `records/v1.N.md` of the feature; for feature 001 and for versions 2 to 5 they are the entries of `tasks.md`.
 
 | Version | Feature directories in this repository | Milestones |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ In `api/` the files `declared-ports.json` and `extension-ports.json` and the dir
 | 1 | [004-claims](specs/004-claims/): manifest format 3, the residual, the audit command, the exported obligations, regions and routes, the answers of a leaf for parallel routes | v1.11, v1.12 |
 | 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
 | 2 | [001-released-contract-v2](specs/001-released-contract-v2/): the timing records (T037, T038, T036, T600, T606, T035), the remaining services of the protocol (T008, T603, T604, T601, T009, T010, T605, T011, T012), the public documents and the helpers (T013, T602, T014 to T016, T020) | v2.13, v2.14, v2.15 |
-| 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.1 and later |
+| 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.16 and later |
 
 Feature [000-feedback-loop](specs/000-feedback-loop/) states the requirements for the timing records; its tasks are those of v2.13 in [001-released-contract-v2](specs/001-released-contract-v2/). No mathematical task depends on them.
 

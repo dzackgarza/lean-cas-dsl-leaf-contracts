@@ -9,7 +9,7 @@ Inspect: `api/obligations/046.nth.md` states in plain words what the element at 
 Acceptance: just test-ci
 
 ### Unit 1: T007
-Paths: lean-toolchain, lakefile.lean, lake-manifest.json
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, api/extension-ports.json
 Budget: 0.5h
 - [ ] T007 id = "T007"
     order = 0
@@ -18,7 +18,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the published obligations and regions. Role: integration. Agent: weaker. Proves: the contract reads one published revision of the mathematics. Full text: [records/v1.11.md](records/v1.11.md), section T007."
-    acceptance = "- `just test`, with all earlier contract tests, exits 0 without a change of another file.\n- `just export-api && git diff --exit-code api/` exits 0."
+    acceptance = "- `just test`, with all earlier contract tests, exits 0 without a change of a test.\n- `just check-export` exits 0."
 
 ### Unit 2: T001
 Paths: CasContract.lean, CasContract/Vocabulary.lean, CasContract/Claim.lean, CasContract/ClaimTests.lean, peer/Driver.lean, api/manifest.md, api/manifest-3.schema.json, tests/claims/**, tests/contract/test_claims.py, docs/claims.md
@@ -57,7 +57,7 @@ Budget: 4h
     acceptance = "- `just test-file CasContract/CoverageTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_coverage.py` exits 0.\n- `.lake/build/bin/cas-peer audit tests/claims/finite.json | grep -c 'residual: infinite'` prints `3`.\n- `just test-commit` exits 0."
 
 ### Unit 5: T004
-Paths: peer/Export.lean, peer/Driver.lean, tools/export_api.py, justfile, api/obligations/**, api/regions/**, api/README.md, tests/contract/test_export.py
+Paths: peer/Export.lean, peer/Driver.lean, tools/export_api.py, justfile, api/declared-ports.json, api/extension-ports.json, api/obligations/**, api/regions/**, api/README.md, tests/contract/test_export.py
 Budget: 3h
 - [ ] T004 id = "T004"
     order = 4
@@ -66,7 +66,7 @@ Budget: 3h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Export obligations and regions for leaf authors. Role: contract. Agent: frontier. Proves: a leaf author needs no source of lean-categories. Full text: [records/v1.11.md](records/v1.11.md), section T004."
-    acceptance = "- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_export.py` exits 0.\n- `ls api/obligations | wc -l` prints `31`: 22 obligations with a request, 4 derived ones and 5 constructions without a request.\n- `just test-commit` exits 0."
+    acceptance = "- `just check-export` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_export.py` exits 0.\n- `ls api/obligations | wc -l` prints `31`: 22 obligations with a request, 4 derived ones and 5 constructions without a request.\n- `just test-commit` exits 0."
 
 ### Unit 6: T005
 Paths: CasContract/Ports/Rankings.lean, CasContract/Ports/RankingsTests.lean, CasContract/Ports/Frames.lean, CasContract/Ports/ModuleActionTests.lean, CasContract/Ports/RingOps.lean, peer/Conform.lean, peer/Driver.lean, peer/README.md, tests/leaves/enumerated_sets.py, tests/claims/reference.json, tests/scenarios/laws/**, tests/contract/test_laws.py, api/**, docs/releases/v1.11.md
@@ -78,7 +78,7 @@ Budget: 4h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Test claims by scenarios of the laws and publish the claim language. Role: contract. Items: `046.nth`, `046.rank`, `046.initial-segment`, `046.product-traversal`, `054.coordinates`, `025.from-action`, `002.cardinality`. Agent: frontier. Proves: a leaf is checked exactly on the part that it claims. Full text: [records/v1.11.md](records/v1.11.md), section T005."
-    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_laws.py` exits 0.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -vcE '^(ok|skipped \\(unclaimed\\)) '` prints `0`.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_laws.py` exits 0.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -vcE '^(ok|skipped \\(unclaimed\\)) '` prints `0`.\n- `just check-export` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 ## Milestone v1.12: Parallel functors are shown to the leaf author, who answers what is open
 Deliverable: One page for each category that shows every pair of parallel functors with its meaning and its answer, a manifest field in which the author of a leaf answers the open pairs, and two requests that name the functor by which an object is regarded as an object of another category.
@@ -107,7 +107,7 @@ Budget: 3.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Name the functor in a request. Role: contract. Items: `010.op`, `020.additive-group`, `020.multiplicative-monoid`, `075.forget-to-modules`. Agent: frontier. Proves: a request that depends on one of two functors says which one is meant. Full text: [records/v1.12.md](records/v1.12.md), section T006."
-    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_route_requests.py tests/contract/test_laws.py` exits 0.\n- `just test-file CasContract/Ports/RingOpsTests.lean` and `just test-file CasContract/Ports/AlgebraOpsTests.lean` exit 0.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_route_requests.py tests/contract/test_laws.py` exits 0.\n- `just test-file CasContract/Ports/RingOpsTests.lean` and `just test-file CasContract/Ports/AlgebraOpsTests.lean` exit 0.\n- `just check-export` exits 0."
 
 ### Unit 9: T009
 Paths: CasContract/Vocabulary.lean, CasContract/Claim.lean, CasContract/ClaimTests.lean, peer/Export.lean, peer/Audit.lean, tools/export_api.py, api/**, docs/claims.md, tests/claims/**, tests/contract/test_claims.py, tests/contract/test_answers.py, tests/contract/test_export.py, docs/releases/v1.12.md
@@ -119,6 +119,6 @@ Budget: 4h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Show every pair of routes and admit the answers of a leaf. Role: contract. Items: `075.forget-to-modules`, `026.regular-section`, `075.additive-group-cell`. Agent: frontier. Proves: an author who offers a category has seen every pair of routes from it and has answered each open one. Full text: [records/v1.12.md](records/v1.12.md), section T009."
-    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_answers.py tests/contract/test_claims.py tests/contract/test_export.py` exits 0.\n- `just test-file CasContract/ClaimTests.lean` exits 0.\n- `tail -1 api/routes/cat.associative_algebras.txt | grep -c 'open 1$'` prints `1`, and `grep -c 'rc.rings.monoids#' api/routes/cat.rings.txt` prints a number that is at least 2.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_answers.py tests/contract/test_claims.py tests/contract/test_export.py` exits 0.\n- `just test-file CasContract/ClaimTests.lean` exits 0.\n- `tail -1 api/routes/cat.associative_algebras.txt | grep -c 'open 1$'` prints `1`, and `grep -c 'rc.rings.monoids#' api/routes/cat.rings.txt` prints a number that is at least 2.\n- `just check-export` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 <!-- itree-task-document:v1:end -->

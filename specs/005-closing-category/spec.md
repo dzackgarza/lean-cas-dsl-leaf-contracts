@@ -51,5 +51,5 @@ The refusal `invalid` of `087.injection` is an error reply with this kind, whose
 
 ## Success criteria
 
-- **SC-001**: `just export-api && git diff --exit-code api/` exits 0.
+- **SC-001**: `just check-export` exits 0.
 - **SC-002**: A leaf author writes a leaf for the four requests from `api/`, `docs/claims.md`, `python/` and the scenarios alone (lean-cas-dsl-leaves 092).

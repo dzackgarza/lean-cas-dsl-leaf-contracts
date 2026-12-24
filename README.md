@@ -27,7 +27,7 @@ The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categori
 | 1 | [003-slice-ports](specs/003-slice-ports/): wire forms and scenarios for enumerated sets, products, modules with a basis | v1.6, v1.8, v1.14, v1.17 |
 | 1 | [004-claims](specs/004-claims/): manifest format 3, the residual, the audit command, the exported obligations, regions and routes, the answers of a leaf for parallel routes | v1.11, v1.12 |
 | 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
-| 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.1 and later |
+| 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.16 and later |
 
 Feature [001-released-contract-v2](specs/001-released-contract-v2/) has the milestones v2.13 to v2.15 of version 2: the timing records, whose requirements are in [000-feedback-loop](specs/000-feedback-loop/), the services of the protocol that version 1 does not use, and the public documents. No mathematical task of version 1 depends on them.
 

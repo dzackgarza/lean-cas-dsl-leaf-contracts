@@ -29,7 +29,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | Article | How the plan follows it |
 | --- | --- |
 | RC1, RC2 | No task adds a mathematical field. The unit of the export is the category (T014). |
-| RC3 | `api/declared-ports.json` and `api/extension-ports.json` come from `just export-api`. T014 changes the exporter and not the files. |
+| RC3 | `api/declared-ports.json` and `api/extension-ports.json` come from `just export-api`. T014 changes the exporter and regenerates the files; nobody edits them. `just check-export` (002 T011) compares them with the sources. |
 | RC4 | A child without an implementation gives `noImplementation` for this child, in a deferred program (T009) and in a suspension (T010). |
 | RC5, RC6 | Two backends that claim one object give `ambiguousRealization` (T603). No field orders them. |
 | RC7 | Seven kinds of failure (T008). `unknown` is an answer and no failure (T011). |
@@ -63,7 +63,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | FR-021 | 002 T004; index: T016 |
 | FR-022, FR-027 | first published revision: 002 T006; revision with the services: T020 |
 | FR-025 | the contract tasks of the categories, features 006 to 009; [replaced-tasks.md](replaced-tasks.md#value-forms) lists the items |
-| FR-026 | T022 (delivered); 002 T020 for the toolchain of version 1 |
+| FR-026 | T022 (delivered); 002 T020 (delivered) and T023 for the later toolchains |
 | FR-028 | 002 T001 and T007, which start from the recovered sources that are on `main` |
 | FR-029 | 004 T004 exports the obligations, regions and routes; 002 T006 publishes them; the names and help are tasks of cas-dsl |
 | FR-030 | 002 T007 and T003 |

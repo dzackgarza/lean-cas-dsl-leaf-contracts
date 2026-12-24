@@ -44,7 +44,7 @@ A claim says nothing about objects outside of `P`. If `F` is the left Kan extens
 
 - **SC-001** `uv run --frozen --no-sync pytest -q tests/contract/test_claims.py tests/contract/test_coverage.py tests/contract/test_answers.py` passes, with one refused manifest for each code.
 - **SC-002** `cas-peer audit` prints for the manifests of the test directory exactly the committed outputs, apart from the two revisions in the first line.
-- **SC-003** `just export-api && git diff --exit-code api/` exits 0 on a clean tree.
+- **SC-003** `just check-export` exits 0.
 - **SC-004** `cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws` prints only lines that begin with `ok` or `skipped (unclaimed)`.
 - **SC-005** `api/routes/cat.rings.txt` shows that the pair of monoids has two names, and `api/routes/cat.associative_algebras.txt` ends with `open 1`.
 

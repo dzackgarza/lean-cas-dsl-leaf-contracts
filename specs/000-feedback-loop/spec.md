@@ -17,7 +17,7 @@ other timing policy or recorder.
 
 The peer program `cas-peer`, the Python programs of `tests/leaves/` and the
 scenarios of `tests/scenarios/` exist. `just setup` runs `uv sync --frozen` and
-`lake build cas-peer`; `just test` runs `uv run --frozen pytest tests/contract`.
+`lake build cas-peer`; `just test` runs `uv run --frozen --no-sync pytest tests/contract`.
 A run leaves one raw log under `tests/logs/` and one line per test in
 `tests/timing/records.jsonl`. Both are local diagnostic files and are not
 committed. They do not contain the parent and child runs, and a fresh clone does

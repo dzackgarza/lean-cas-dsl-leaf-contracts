@@ -38,8 +38,8 @@ Budget: 1h
     acceptance = "```console\n$ just generate-domains && git diff --exit-code CasContract/DomainVersions.lean; echo $?\n...\n0\n$ awk 'length>100' CasContract/DomainVersions.lean tools/derive_domain.py | wc -l\n0\n```"
 
 ### Unit 3: T011
-Paths: justfile, api/declared-ports.json, api/README.md, README.md, specs/002-core-functorial-transport/tasks.md
-Budget: 2h
+Paths: justfile, tools/export_api.py, tools/export_declared_ports.lean, api/declared-ports.json, api/extension-ports.json, api/README.md, README.md, specs/002-core-functorial-transport/tasks.md
+Budget: 2.5h
 - [ ] T011 id = "T011"
     order = 2
     prerequisites = ["T020"]
@@ -47,7 +47,7 @@ Budget: 2h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Run the contract tests and the export check in the local tiers. Role: integration. Agent: weaker. Proves: a contract author sees a protocol error at the commit. Full text: [records/v1.1.md](records/v1.1.md), section T011."
-    acceptance = "In a scratch clone that has been prepared with `just setup`, `just test-file CasContract/RegistrationTests.lean; echo $?` prints `0` last, `just test-file tests/contract/test_peer.py; echo $?` prints `0` last, and after `printf 'example : False := rfl\\n' >> CasContract/Interface.lean` in that clone `just test-ci; echo $?` prints a non-zero status last (undo it with `git restore CasContract/Interface.lean`). Then:\n```console\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n```\n`git restore --staged --worktree .` undoes the change, and `just test-push` then exits 0. After a scratch commit that replaces `api/declared-ports.json` by the output of `jq 'del(.functors)'` on it, `just _contract-push` prints `api/declared-ports.json is not the export of this commit; run: just export-api` and exits 1."
+    acceptance = "In a scratch clone that has been prepared with `just setup`, `just test-file CasContract/RegistrationTests.lean; echo $?` prints `0` last, `just test-file tests/contract/test_peer.py; echo $?` prints `0` last, and after `printf 'example : False := rfl\\n' >> CasContract/Interface.lean` in that clone `just test-ci; echo $?` prints a non-zero status last (undo it with `git restore CasContract/Interface.lean`). Then:\n```console\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n```\n`git restore --staged --worktree .` undoes the change, and `just test-push` then exits 0. After a scratch commit that replaces `api/declared-ports.json` by the output of `jq 'del(.functors)'` on it, `just _contract-push` prints `api/ is not the export of these sources; stage the files that just export-api wrote` and exits 1.\n\nIn the same clone, reset to the commit of this task, the export of an uncommitted change can be staged with it and stays fresh after the commit:\n```console\n$ just check-export; echo $?\n...\n0\n$ jq -r '.provenance | keys[]' api/declared-ports.json\ndependencies\nexporterSha256\nmathematicsRevision\npublicationKind\ntoolchain\n$ printf -- '-- trial\\n' >> tools/export_declared_ports.lean && just check-export; echo $?\n...\n1\n$ git add tools api && just check-export; echo $?\n...\n0\n$ git commit --no-verify -qm trial && just check-export; echo $?\n...\n0\n```\n`git show --stat --format= HEAD` then lists `tools/export_declared_ports.lean`, `api/declared-ports.json` and `api/extension-ports.json`, and `grep -nE 'reset --soft|amend|protocolRevision|workspaceRevision' api/README.md` prints nothing."
 
 ## Milestone v1.2: The contract follows the toolchain of lean-categories
 Deliverable: The contract library and cas-peer built with the Lean toolchain and the Mathlib revision that lean-categories has on its branch `main`.
@@ -55,16 +55,16 @@ Inspect: `cat lean-toolchain` prints the same line in lean-categories and in thi
 Acceptance: just test-ci
 
 ### Unit 4: T023
-Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, tools/**, AxiomAudit.lean, specs/002-core-functorial-transport/tasks.md
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, tools/**, AxiomAudit.lean, api/declared-ports.json, api/extension-ports.json, specs/002-core-functorial-transport/tasks.md
 Budget: 1h
 - [ ] T023 id = "T023"
     order = 3
-    prerequisites = ["T020", "T022"]
+    prerequisites = ["T020", "T022", "T011"]
     requirements = ["SC-003", "CT-10"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Move the contract to the present toolchain of lean-categories. Role: contract. Agent: weaker. Proves: a change of the common toolchain is one commit in this repository. Full text: [records/v1.2.md](records/v1.2.md), section T023."
-    acceptance = "- With a checkout of lean-categories beside this one, `rev=$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' lake-manifest.json)` and `git -C ../lean-categories merge-base --is-ancestor 34d4f87fdf366a124e34d8a47cecada9380013b6 \"$rev\"; echo $?` prints `0`.\n- `git -C ../lean-categories show \"$rev:lean-toolchain\" | diff - lean-toolchain` prints nothing, and `diff <(git -C ../lean-categories show \"$rev:lake-manifest.json\" | jq -r '.packages[] | select(.name == \"mathlib\").rev') <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json)` prints nothing.\n- `grep -c \"$rev\" lakefile.lean` prints `1`.\n- `just setup && just test` passes, and `lake build CasContract AxiomAudit cas-peer` exits 0.\n- `QC_ENFORCEMENT=correctness just test-ci` exits 0."
+    acceptance = "- With a checkout of lean-categories beside this one, `rev=$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' lake-manifest.json)` and `git -C ../lean-categories merge-base --is-ancestor 34d4f87fdf366a124e34d8a47cecada9380013b6 \"$rev\"; echo $?` prints `0`.\n- `git -C ../lean-categories show \"$rev:lean-toolchain\" | diff - lean-toolchain` prints nothing, and `diff <(git -C ../lean-categories show \"$rev:lake-manifest.json\" | jq -r '.packages[] | select(.name == \"mathlib\").rev') <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json)` prints nothing.\n- `grep -c \"$rev\" lakefile.lean` prints `1`.\n- `just setup && just test` passes, `lake build CasContract AxiomAudit cas-peer` exits 0, and `just check-export` exits 0.\n- `QC_ENFORCEMENT=correctness just test-ci` exits 0."
 
 ## Milestone v1.3: Requests for finite and pointed sets, and a reference leaf
 Deliverable: The exported requests for finite sets, sums, products and pointed sets, the protocol `cas-computation/3` in both bindings, and a reference leaf that answers a recorded scenario and refuses a wrong caller.
@@ -72,7 +72,7 @@ Inspect: `.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- 
 Acceptance: just test-push
 
 ### Unit 5: T021
-Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, specs/002-core-functorial-transport/tasks.md
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, api/extension-ports.json, specs/002-core-functorial-transport/tasks.md
 Budget: 1h
 - [ ] T021 id = "T021"
     order = 4
@@ -84,7 +84,7 @@ Budget: 1h
     acceptance = "- `just test-push` exits 0, which builds the library and compares the export.\n- `git diff HEAD~1 -- api/declared-ports.json | grep -c '^-  *\"id\"'` prints `0`."
 
 ### Unit 6: T001
-Paths: CasContract/Interface.lean, CasContract/Supplier.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, peer/Driver.lean, tools/export_declared_ports.lean, tools/export_api.py, api/declared-ports.json, api/manifest.md, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
+Paths: CasContract/Interface.lean, CasContract/Supplier.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, peer/Driver.lean, tools/export_declared_ports.lean, tools/export_api.py, api/declared-ports.json, api/extension-ports.json, api/manifest.md, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T001 id = "T001"
     order = 5
@@ -108,7 +108,7 @@ Budget: 2h
     acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_v3_generic_binding_contract` exits 0.\n- `grep -rn 'cas-computation/2' CasContract python peer tests/leaves` prints nothing.\n- `grep -rlE '\"protocol\": *2|cas-computation/2' tests/scenarios` prints only `tests/scenarios/negotiation-incompatible-major.json`.\n- `just test` exits 0.\n- `just test-commit` exits 0 on the staged files."
 
 ### Unit 8: T002
-Paths: CasContract/Port.lean, CasContract/Interface.lean, python/cas_port.py, python/cas_interfaces.py, tools/export_declared_ports.lean, api/declared-ports.json, api/wire-examples.md, api/README.md, tests/leaves/finite_sets.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
+Paths: CasContract/Port.lean, CasContract/Interface.lean, python/cas_port.py, python/cas_interfaces.py, tools/export_declared_ports.lean, api/declared-ports.json, api/extension-ports.json, api/wire-examples.md, api/README.md, tests/leaves/finite_sets.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T002 id = "T002"
     order = 7
@@ -204,7 +204,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the published diagonal, arrows and rationals. Role: integration. Items: `001.diagonal`, `041.arrow`, `046.rationals-traversal`. Agent: weaker. Proves: the interface of a new revision of the mathematics is generated and not written. Full text: [records/v1.17.md](records/v1.17.md), section T031."
-    acceptance = "- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `ls api/routes/cat.arrows_pointed_sets.txt` exits 0.\n- `just test-commit` exits 0."
+    acceptance = "- `just check-export` exits 0.\n- `ls api/routes/cat.arrows_pointed_sets.txt` exits 0.\n- `just test-commit` exits 0."
 
 ### Unit 15: T005
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.17.md
@@ -233,7 +233,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the complete transport mathematics. Role: integration. Agent: weaker. Proves: the contract that is frozen reads the formal revision that is frozen. Full text: [records/v1.18.md](records/v1.18.md), section T032."
-    acceptance = "- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-commit` exits 0."
+    acceptance = "- `just check-export` exits 0.\n- `just test-commit` exits 0."
 
 ### Unit 17: T006
 Paths: docs/releases/v1.18.md, README.md
@@ -245,7 +245,7 @@ Budget: 2h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Publish the contract revision of the core. Role: contract. Agent: frontier. Proves: a leaf author and cas-dsl use the same tested interface. Full text: [records/v1.18.md](records/v1.18.md), section T006."
-    acceptance = "In the fresh clone, after `just setup`:\n\n- `just test-ci` exits 0. It includes the tests of returned maps, lifetimes and transfer and the mixed computation with two engines.\n- `just export-api && git diff --exit-code api/` exits 0.\n- With only `api/`, `docs/claims.md`, `python/`, `tests/scenarios/`, `README.md` and the program `cas-peer` copied to another empty directory, `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` exits 0. The leaves checkout is the revision in `tests/leaves.pin`.\n\nAfter the push:\n\n- `test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$(git rev-parse HEAD)\" && echo same` prints `same`."
+    acceptance = "In the fresh clone, after `just setup`:\n\n- `just test-ci` exits 0. It includes the tests of returned maps, lifetimes and transfer and the mixed computation with two engines.\n- `just check-export` exits 0.\n- With only `api/`, `docs/claims.md`, `python/`, `tests/scenarios/`, `README.md` and the program `cas-peer` copied to another empty directory, `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` exits 0. The leaves checkout is the revision in `tests/leaves.pin`.\n\nAfter the push:\n\n- `test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$(git rev-parse HEAD)\" && echo same` prints `same`."
 
 ## Milestone v1.18b: The interface of the two independent constructions
 Deliverable: The exported interface of the two constructions that lean-categories chose after the freeze, with scenarios for them, produced by the unchanged library and program.
@@ -262,7 +262,7 @@ Budget: 0.5h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the mathematics chosen after the freeze. Role: integration. Agent: weaker. Proves: the export of new mathematics is generated by the unchanged program. Full text: [records/v1.18.md](records/v1.18.md), section T033."
-    acceptance = "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just export-api && git diff --exit-code api/` exits 0 on the committed tree.\n- `just test-commit` exits 0."
+    acceptance = "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just check-export` exits 0.\n- `just test-commit` exits 0."
 
 ### Unit 19: T009
 Paths: api/independent.md, tests/scenarios/core/independent-*.json, tests/contract/test_independent.py, docs/releases/v1.18.md

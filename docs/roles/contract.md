@@ -1,6 +1,6 @@
 # Role: contract
 
-You maintain the published interface between the formal mathematics and the programs that compute. The author of a leaf must be able to work from `api/` and `docs/claims.md` alone. This file is all you need besides the record of your task and the files that it names. Your task is one section `## T…` of a file `specs/<feature>/records/*.md` or, for a generated task of versions 2 to 5, one entry of `specs/<feature>/tasks.md`. One task is one commit.
+You maintain the published interface between the formal mathematics and the programs that compute. The author of a leaf must be able to work from `api/` and `docs/claims.md` alone. This file is all you need besides the record of your task and the files that it names. Your task is one section `## T…` of a file `specs/<feature>/records/*.md` or, for feature 001 and for the generated tasks of versions 2 to 5, one entry of `specs/<feature>/tasks.md`. One task is one commit.
 
 ## Your workspace
 
@@ -52,13 +52,13 @@ Run them in `lean-cas-dsl-leaf-contracts/`. The program `cas-peer` is `.lake/bui
 | `just setup` | exit status 0 |
 | `just test-file CasContract/ValueTests.lean` | exit status 0 with no error |
 | `lake build cas-peer` | the last line begins with `Build completed successfully` |
-| `just export-api && git diff --exit-code api/` | exit status 0 on a committed tree: the published files are the export of this revision |
+| `just check-export` | exit status 0: the files below `api/` that are staged, or committed when nothing is staged, are the export of the sources in the working tree |
 | `.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` | a JSON object with `"status":"ok"` and `"steps":1` |
 | `uv run --frozen --no-sync pytest -q tests/contract` | the last line has a number of passed tests and no failed one |
 | `just test-commit` | exit status 0 within 60 seconds. `No result` means that the time ran out. It does not stop the commit, and it is not a pass. |
 | `just test-push` | exit status 0, before the last commit of a part of a milestone |
 
-Errors, `sorry`, deprecated names and linter warnings stop a commit and a push. The exporter accepts committed sources only; `api/README.md` says how sources and export go into one commit.
+Errors, `sorry`, deprecated names and linter warnings stop a commit and a push. The exporter reads the working tree: run `just export-api` and stage the sources and `api/` together. `api/README.md` describes the fields of `provenance`.
 
 You do not commit by hand. Stage the paths, write the message where the workflow asks for it, and record the result with `speckit-flow advance`. The workflow commits, checks the box of the task and pushes after the last task of the milestone.
 
