@@ -25,11 +25,23 @@ Deliverable: Commit and push recipes that run the shared Lean tiers and then the
 Inspect: remove all steps except the first from `tests/scenarios/peer-roundtrip.json`, stage the file and run `just test-commit`; the output names the test that compared the file with the running program, and the commit is refused
 Acceptance: just test-push
 
+### Unit 18: T022
+Paths: tools/derive_domain.py, CasContract/DomainVersions.lean, specs/002-core-functorial-transport/tasks.md, specs/002-core-functorial-transport/debt.md
+Budget: 1h
+- [x] T022 id = "T022"
+    order = 1
+    prerequisites = ["T020"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Returned by contribution review 1 of run 75563c63 (T020). `tools/derive_domain.py` emits `CasContract/DomainVersions.lean` with no line longer than 100 characters, in the form that T020 gave the file by hand, so `just generate-domains` reproduces the committed file. Record in debt.md the review's debt rows D1 (T020 acceptance output kept at the run evidence owner) and D3 (citation gaps of analysis 3 R2/R3, owned by issue #25). Role: contract. Agent: weaker."
+    acceptance = "```console\n$ just generate-domains && git diff --exit-code CasContract/DomainVersions.lean; echo $?\n...\n0\n$ awk 'length>100' CasContract/DomainVersions.lean tools/derive_domain.py | wc -l\n0\n```"
+
 ### Unit 2: T011
 Paths: justfile, api/declared-ports.json, api/README.md, README.md, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
 - [ ] T011 id = "T011"
-    order = 1
+    order = 2
     prerequisites = ["T020"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -46,7 +58,7 @@ Acceptance: just test-push
 Paths: lakefile.lean, lake-manifest.json, api/declared-ports.json, specs/002-core-functorial-transport/tasks.md
 Budget: 1h
 - [ ] T021 id = "T021"
-    order = 2
+    order = 3
     prerequisites = ["T020", "T011", "dzackgarza/lean-categories#264:T011"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -58,7 +70,7 @@ Budget: 1h
 Paths: CasContract/Interface.lean, CasContract/Supplier.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, peer/Driver.lean, tools/export_declared_ports.lean, tools/export_api.py, api/declared-ports.json, api/manifest.md, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T001 id = "T001"
-    order = 3
+    order = 4
     prerequisites = ["T021"]
     requirements = ["CT-01", "CT-07"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -70,7 +82,7 @@ Budget: 3h
 Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_port.py, python/cas_session.py, peer/Driver.lean, peer/protocol_peer.py, peer/README.md, api/wire-examples.md, tests/leaves/immediate.py, tests/scenarios/*.json, tests/contract/test_peer.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
 - [ ] T007 id = "T007"
-    order = 4
+    order = 5
     prerequisites = ["T001"]
     requirements = ["CT-02", "CT-03", "CT-05"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -82,7 +94,7 @@ Budget: 2h
 Paths: CasContract/Port.lean, CasContract/Interface.lean, python/cas_port.py, python/cas_interfaces.py, tools/export_declared_ports.lean, api/declared-ports.json, api/wire-examples.md, api/README.md, tests/leaves/finite_sets.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T002 id = "T002"
-    order = 5
+    order = 6
     prerequisites = ["T007"]
     requirements = ["CT-01", "CT-02", "CT-03", "CT-04", "CT-07"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -94,7 +106,7 @@ Budget: 3h
 Paths: peer/Driver.lean, peer/README.md, tests/scenarios/core/cardinality.json, tests/scenarios/core/maps.json, tests/scenarios/core/release.json, tests/scenarios/core/refusal.json, tests/contract/test_reference_leaf.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T010 id = "T010"
-    order = 6
+    order = 7
     prerequisites = ["T002"]
     requirements = ["CT-02", "CT-03", "CT-05", "CT-09"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -111,7 +123,7 @@ Acceptance: just test-ci
 Paths: CasContract/Managed.lean, CasContract/Transfer.lean, CasContract.lean, python/cas_session.py, tests/contract/test_core_transport.py, tests/scenarios/core/**, api/README.md
 Budget: 3h
 - [ ] T003 id = "T003"
-    order = 7
+    order = 8
     prerequisites = ["T002", "T007", "T010", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011"]
     requirements = ["CT-02", "CT-05", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -128,7 +140,7 @@ Acceptance: just test-ci
 Paths: tests/leaves.pin, justfile
 Budget: 0.5h
 - [ ] T030 id = "T030"
-    order = 8
+    order = 9
     prerequisites = ["T003", "dzackgarza/lean-cas-dsl-leaves#11:T011"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -140,7 +152,7 @@ Budget: 0.5h
 Paths: api/README.md, api/wire-examples.md, python/cas_interfaces.py, tests/contract/test_core_transport.py, tests/scenarios/core/**
 Budget: 3h
 - [ ] T004 id = "T004"
-    order = 9
+    order = 10
     prerequisites = ["T030"]
     requirements = ["CT-03", "CT-04", "CT-05", "CT-06"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -152,7 +164,7 @@ Budget: 3h
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.16.md
 Budget: 2h
 - [ ] T008 id = "T008"
-    order = 10
+    order = 11
     prerequisites = ["T004"]
     requirements = ["CT-03", "CT-05", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -169,7 +181,7 @@ Acceptance: just test-ci
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T031 id = "T031"
-    order = 11
+    order = 12
     prerequisites = ["T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011", "dzackgarza/lean-categories#275:T019"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -181,7 +193,7 @@ Budget: 0.5h
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.17.md
 Budget: 2h
 - [ ] T005 id = "T005"
-    order = 12
+    order = 13
     prerequisites = ["T031"]
     requirements = ["CT-01", "CT-06", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -198,7 +210,7 @@ Acceptance: just test-ci
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T032 id = "T032"
-    order = 13
+    order = 14
     prerequisites = ["T005", "T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T004", "dzackgarza/lean-categories#264:T012"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -210,7 +222,7 @@ Budget: 0.5h
 Paths: docs/releases/v1.18.md, README.md
 Budget: 2h
 - [ ] T006 id = "T006"
-    order = 14
+    order = 15
     prerequisites = ["T032"]
     requirements = ["CT-06", "CT-07", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -227,7 +239,7 @@ Acceptance: just test-ci
 Paths: lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T033 id = "T033"
-    order = 15
+    order = 16
     prerequisites = ["T006", "dzackgarza/lean-categories#264:T017", "dzackgarza/cas-dsl#2:T183"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -239,7 +251,7 @@ Budget: 0.5h
 Paths: api/independent.md, tests/scenarios/core/independent-*.json, tests/contract/test_independent.py, docs/releases/v1.18.md
 Budget: 2h
 - [ ] T009 id = "T009"
-    order = 16
+    order = 17
     prerequisites = ["T033"]
     requirements = ["CT-01", "CT-07", "SC-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}

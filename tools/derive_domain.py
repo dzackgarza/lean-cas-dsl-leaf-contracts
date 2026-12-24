@@ -18,8 +18,6 @@ SOURCE = ROOT / "tools/domain/001-sets.spec.md"
 TARGET = ROOT / "CasContract/DomainVersions.lean"
 DIGEST = "e4cf27f9a12620ce0162b27f384347a4a034fb60e5d5641168a2e22a75b20c8a"
 REVISION = "dzackgarza/lean-cas-dsl-leaves@d6917c522bec6891d055cbc07401836c00b7af5b"
-# The initial finite release publishes every version through this one
-# (`data-model.md`, "The initial finite category release ... version domains").
 PUBLISHED_THROUGH = 2
 
 FORMS = (
@@ -82,8 +80,6 @@ def main() -> int:
             raise SystemExit(
                 f"Version {version} heading does not class {form}: {heading!r}"
             )
-        # A version extends every earlier one, so an accepted form stays supported at each later
-        # version of the initial finite release; the class of each port is that version's class.
         for later in range(version, PUBLISHED_THROUGH + 1):
             body_later = [text for number, text in versioned if number == later]
             if not body_later:
@@ -117,12 +113,14 @@ def main() -> int:
         "  domainClass : String",
         "  deriving Repr, DecidableEq",
         "",
-        f"/-- The pinned source is {REVISION}:specs/001-sets/spec.md,",
-        f"    SHA-256 {DIGEST}, read by `tools/derive_domain.py`. -/",
+        "/-- The pinned source is",
+        f"    {REVISION}:specs/001-sets/spec.md,",
+        f"    SHA-256 {DIGEST},",
+        "    read by `tools/derive_domain.py`. -/",
         "def domainEntries : Array DomainEntry := #[",
         ",\n".join(
-            f'  {{ form := "{form}", declaration := "{declaration}".toName, '
-            f'version := {version}, domainClass := "{domain_class}" }}'
+            f'  {{ form := "{form}", declaration := "{declaration}".toName,\n'
+            f'    version := {version}, domainClass := "{domain_class}" }}'
             for form, declaration, version, domain_class in rows
         ),
         "]",
