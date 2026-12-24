@@ -51,4 +51,6 @@ jobs:
               lake env lean /tmp/ResearchImageImport.lean
               revision="$(python3 -c "import json; print(next(p[\"rev\"] for p in json.load(open(\"lake-manifest.json\"))[\"packages\"] if p[\"name\"] == \"mathlib\"))")"
               echo "SC-007: build and import passed on $RESEARCH_IMAGE, Mathlib $revision, $(cat lean-toolchain)"
+              # Git leaves some files of a clone readable for root alone; the runner archives them after this.
+              chmod -R a+rX .lake/build .lake/packages/lean_categories
             '
