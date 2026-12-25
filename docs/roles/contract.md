@@ -20,7 +20,7 @@ Lean-categories, the formal mathematics, is a dependency at a fixed revision bel
 
 ## What you write
 
-- the generated files `api/declared-ports.json`, `api/extension-ports.json`, `api/obligations/`, `api/regions/` and `api/routes/`, by `just export-api`. The integration role sets the revision of lean-categories and makes the first export. These files are never edited by hand. If a generated sentence is wrong, the row or the exporter is wrong.
+- the generated files `api/declared-ports.json`, `api/extension-ports.json`, `api/obligations/`, `api/regions/` and `api/routes/`, which the check of the commit writes with the exporter. The integration role sets the revision of lean-categories and makes the first export. These files are never edited by hand. If a generated sentence is wrong, the row or the exporter is wrong.
 - the other files below `api/`, which describe the protocol, the manifest and the Python helpers, when the record names them;
 - scenarios below `tests/scenarios/laws/<item id>/` and tests below `tests/contract/`;
 - the generic code in `CasContract/`, `python/`, `peer/` and `tools/`, only when the record names it.
@@ -52,13 +52,12 @@ Run them in `lean-cas-dsl-leaf-contracts/`. The program `cas-peer` is `.lake/bui
 | `just setup` | exit status 0 |
 | `just test-file CasContract/ValueTests.lean` | exit status 0 with no error |
 | `lake build cas-peer` | the last line begins with `Build completed successfully` |
-| `just check-export` | exit status 0: the files below `api/` that are staged, or committed when nothing is staged, are the export of the sources in the working tree |
 | `.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` | a JSON object with `"status":"ok"` and `"steps":1` |
 | `uv run --frozen --no-sync pytest -q tests/contract` | the last line has a number of passed tests and no failed one |
 | `just test-commit` | exit status 0 within 60 seconds. `No result` means that the time ran out. It does not stop the commit, and it is not a pass. |
 | `just test-push` | exit status 0, before the last commit of a part of a milestone |
 
-Errors, `sorry`, deprecated names and linter warnings stop a commit and a push. The exporter reads the working tree: run `just export-api` and stage the sources and `api/` together. `api/README.md` describes the fields of `provenance`.
+Errors, `sorry`, deprecated names and linter warnings stop a commit and a push. The exporter reads the working tree. Stage your sources; the check of the commit makes the export. If it says that `api/` is not the export of these sources, it has already written the right files: stage `api/` and repeat. `api/README.md` describes the fields of `provenance`.
 
 You do not commit by hand. Stage the paths, write the message where the workflow asks for it, and record the result with `speckit-flow advance`. The workflow commits, checks the box of the task and pushes after the last task of the milestone.
 
