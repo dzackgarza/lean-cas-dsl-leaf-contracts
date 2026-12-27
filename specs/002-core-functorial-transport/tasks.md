@@ -40,6 +40,7 @@ Budget: 1h
 ### Unit 3: T034
 Paths: justfile, README.md, specs/002-core-functorial-transport/tasks.md
 Budget: 0.5h
+Token budget: 2057
 - [ ] T034 id = "T034"
     order = 2
     prerequisites = ["T020"]
@@ -52,6 +53,7 @@ Budget: 0.5h
 ### Unit 4: T035
 Paths: justfile, specs/002-core-functorial-transport/tasks.md
 Budget: 0.5h
+Token budget: 967
 - [ ] T035 id = "T035"
     order = 3
     prerequisites = ["T034"]
