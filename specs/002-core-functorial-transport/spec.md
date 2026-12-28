@@ -407,8 +407,13 @@ returns 124 and reports no result. For Lean the message is
 `No result: FILE (60 s of 60 s)`. A timeout establishes neither success
 nor a defect in the file.
 
-The workflow prepares the interpreter, peer and imports before their first
-use, including any peer test selected by the shared push check. Missing
+The [clarification of correction 1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300)
+applies to Python tests that start the real peer as well as to Lean.
+The workflow prepares the locked interpreter for T034. For T011 its
+private setup also prepares the peer and imports before the first check
+that needs them, including any test selected by the shared push check.
+Preparation occurs outside the selection and outside the hooks. Neither
+branch installs dependencies, builds targets or downloads caches. Missing
 inputs stop the check. Setup, generation and suites stay private. Keeping
 builds outside the selector avoids a second wait on every edit, and the
 author can rerun the same assertion after preparation. The private
