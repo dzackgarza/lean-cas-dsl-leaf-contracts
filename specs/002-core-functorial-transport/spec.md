@@ -380,8 +380,40 @@ of native correctness. Existing full-version requirements are preserved.
 ## Development feedback
 
 The [feedback specification](../000-feedback-loop/spec.md) governs the local
-checks. `just test-file FILE` and `just test-commit` stop at their time limits and
-then print "No result", which is not a failure and is never evidence. The full
-checks run before a push and in CI. The recorder for the times of these runs,
+checks. A contract author uses `just --list` to find `test-file FILE [CASE]`.
+The [correction in #25](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25)
+preserves two ways to check an edit.
+
+- After changing negotiation, run
+  `just test-file tests/contract/test_peer.py test_sdk_leaf_immediate`.
+  The selected test checks the step count and negotiated stratum with the
+  real peer. Omit the case to run both examples in the file, including
+  the [hello exchange](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/9fed23f58e71abc82f15f65e26c83808f152dc4f/tests/contract/test_peer.py#L4-L27).
+  For a Python test under `tests/`, preserve the native pytest assertions,
+  output and exit status. The [shared selector](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/README.md#L188-L212)
+  accepts one literal file and an optional exact case. A pattern, a second
+  file or a selection with no tests fails.
+- After changing a registration, run
+  `just test-file CasContract/RegistrationTests.lean`. The [shared Lean check](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_lean.py#L276-L302)
+  elaborates one source with its package options and prepared imports.
+  It returns the Lean diagnostics and status. A case argument is invalid.
+
+A missing or empty file or a directory produces
+`test-file: FILE is missing or empty`. An unsupported file produces
+`test-file: no check for FILE`. Both messages use the supplied path and
+exit status 2. Correct the selection or the reported error and repeat the
+same check. Its one 60 second limit covers the selected run. A timeout
+returns 124 and reports no result. For Lean the message is
+`No result: FILE (60 s of 60 s)`. A timeout establishes neither success
+nor a defect in the file.
+
+The workflow prepares the interpreter, peer and imports before their first
+use, including any peer test selected by the shared push check. Missing
+inputs stop the check. Setup, generation and suites stay private. Keeping
+builds outside the selector avoids a second wait on every edit, and the
+author can rerun the same assertion after preparation. The private
+`test-commit` also reports no result when it reaches its limit. Full
+protocol and export checks run before a push and in CI. A selected check
+cannot certify a mathematical answer. The recorder for the times of these runs,
 feature 001 T036 with its predecessors and T035, belongs to version 2 of the
 project; no task of this feature waits for it.
