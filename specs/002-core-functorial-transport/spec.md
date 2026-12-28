@@ -396,6 +396,10 @@ preserves two ways to check an edit.
 - After changing a registration, run
   `just test-file CasContract/RegistrationTests.lean`. The [shared Lean check](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_lean.py#L276-L302)
   elaborates one source with its package options and prepared imports.
+  The [Lean recipe](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/justfiles/lean.just#L6-L8)
+  runs `python3 "$HOME/ai-review-ci/scripts/test-focus.py" --runner lean --file FILE`.
+  The [dispatcher](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L133-L188)
+  calls `local_lean.focused_command` to select `lake --no-build --no-cache lean FILE`.
   It returns the Lean diagnostics and status. A case argument is invalid.
 
 A missing or empty file or a directory produces
@@ -412,6 +416,9 @@ applies to Python tests that start the real peer as well as to Lean.
 The workflow prepares the locked interpreter for T034. For T011 its
 private setup also prepares the peer and imports before the first check
 that needs them, including any test selected by the shared push check.
+A fresh checkout with a change to the negotiation example has no peer.
+The workflow prepares it before the [shared push selection](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L236-L278).
+The push output must identify a fresh pass of that example with this peer.
 Preparation occurs outside the selection and outside the hooks. Neither
 branch installs dependencies, builds targets or downloads caches. Missing
 inputs stop the check. Setup, generation and suites stay private. Keeping
