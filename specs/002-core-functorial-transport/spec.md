@@ -400,9 +400,11 @@ preserves two ways to check an edit.
   runs `python3 "$HOME/ai-review-ci/scripts/test-focus.py" --runner lean --file FILE`.
   The [dispatcher](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L133-L188)
   calls `local_lean.focused_command` to select `lake --no-build --no-cache lean FILE`.
-  This command replaces the unqualified `lake lean FILE` in issue 25,
-  correction 1, and governs T011 Write 7. The private workflow setup builds
-  the imports first. The shared runner enforces the 60 second limit and
+  For T011 Write 7 use that shared command to execute the `lake lean FILE`
+  check in [correction 1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25).
+  Under undefined,
+  “The shared Lean selector runs Lake with builds and cache downloads
+  disabled against prepared imports.” Private setup builds the imports first. The shared runner enforces the 60 second limit and
   returns Lean's diagnostics and status. A case argument is invalid.
 
 A missing or empty file or a directory produces
