@@ -17,7 +17,11 @@ The pointed constructor's mathematical point argument is the public global point
 
 The accepted [research](research.md) supplies the source comparison and design. Reuse [001's data model](../001-released-contract-v2/data-model.md) for frames, scoped values, maps and results, and the operative [public API](../../api/README.md), [manifest](../../api/manifest.md) and [wire contract](../../api/wire-examples.md) for their exact interfaces. These are the actual external contracts; this feature does not create a second field inventory, schema or semantic registry. Its additional relation is the checked public-call body → exact primitive reference → typed current arguments → admitted result boundary specified in [the feature](spec.md).
 
-Use [001's quickstart](../001-released-contract-v2/quickstart.md) for the existing real-peer setup and invocation guide. At implementation candidates, `just setup` prepares the Python environment and builds the peer; `just test` runs the real tier-1 contract suite. Preparation is outside focused commit checks. The existing private `just test-commit`, `just test-push` and `just test-ci` recipes remain the owning gates; tasks below assign narrow working-step boundary, returned-map, failure and release-identity cases to those gates. The complete candidate/common-protocol acceptance is an explicit pre-publication milestone outside focused checkpoint hooks. Passing current source-only checks is not evidence that the proposed protocol3 behavior works.
+Use [001's quickstart](../001-released-contract-v2/quickstart.md) for the real peer. T020 supplies the pinned build and T022 fixes the generated version domains. At T034 the workflow prepares the locked Python environment separately. Only `test-file FILE [CASE]` stays public. It delegates exact Python selections to the [shared runner](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L133-L188). T035 forwards the caller’s level to the shared CI check, defaults to correctness and returns the check’s status. T011 adds the same runner’s Lean branch on prepared imports and the protocol and export checks. No other selector or test harness is needed.
+
+The [native preparation step](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1182-L1227) uses the bound declaration, `just _prepare-python` for T034 and `just setup` for T011. The latter builds the entire `CasContract` library and the actual peer before first use, including before the shared push selection. Keep the successful T011 preparation record with the native run. In the workflow’s cold-clone trial the first selected negotiation case must pass with the prepared peer. Neither selector nor hook invokes setup. The private commit tier reports a timeout as no result. Only a successful complete push check establishes the protocol and export result. The common protocol and independent mathematical qualification remain separate.
+
+For T034 and T035 compare the entire working tree outside `specs` with the [revision recorded when the unit binds](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1836-L1891) and check the index too. Both counts use the original file and line expectations. This keeps the unstaged comparison without asking the [native validator](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Observe.lean#L381-L397) to read the future commit.
 
 **Performance and scale targets:** preserve the sole feedback specification's existing focused-loop bound and triage; no new performance limit is introduced. **Scope and constraints:** the complete finite witness and all advertised common protocol facilities; public-only composition, exact dependent endpoints and identities, independent acceptance and the sole planned protocol3 boundary. Full downstream mathematical domains remain separately assigned after the core gate.
 
@@ -52,7 +56,7 @@ The cas-dsl coordinator commissions a **separate contract implementer in this re
 | Reference leaf | T010 | T002; `cas-peer serve`; consumed by the tests of cas-dsl and by T003 |
 | Returned maps, lifetime and transfer | T003 | T002, T007, T010 and 003 T011; consumed by leaves089 T012 and T004 |
 | Public-only second representation | T030, T004 | T003; leaves 089 T011, whose revision T030 pins; consumed by cas-dsl T169 |
-| Extension and resource controls | T031, T005 | T008; the formal extensions of lean-categories 010 T009, T010 and T608 as published by its T022, with the initial interface of its T011 unchanged; consumed by cas-dsl T179, T180 and T171 |
+| Extension and resource controls | T031, T005 | T008, 003 T011 and lean-categories 011 T019, which includes the extensions published by 010 T022. T005 needs T031. The common kernel evaluates checked bodies. The initial interface of 010 T011 stays unchanged. Consumed by cas-dsl T179, T180 and T171 |
 | Mixed-engine typed conformance | T008 | T004 and both actual native producer interfaces (Sage initial and independent GAP/CAP); fixed C10 mixed-engine map continuation; required before T006 publication and cas-dsl T182 final baseline freeze |
 | Candidate validation and single contract publication | T032, T006, executing001 T019 | Local T001–T005/T007/T008; formal010 T012; leaves089 T005; completed CAS T162–T168/T169 candidate paths. Then publish the contract, followed by leaves089 T006 and full CAS T172 on released pins |
 
@@ -65,7 +69,7 @@ The milestones have the same numbers in all repositories of the project. A lette
 | Milestone | Tasks | Content |
 | --- | --- | --- |
 | v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
-| v1.1b | T022, T034, T035, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
+| v1.1b | T022, T034, T035, T011 | T022 supplies the generated version domains. T034 selects Python tests. Feature 002 T035 makes a CI failure block the private local check too. T011 checks the contract tests and the export. The timing recorder of feature 001 v2.13 is independent. |
 | v1.2 | T023 | The toolchain and Mathlib revision that lean-categories moved to. |
 | v1.3 | T021, T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
 | v1.15 | T003 | Lifetime of kept values and transfer between backends. |
@@ -87,8 +91,24 @@ The numbers of feature 001 below T022 in this table are those of its former task
 | 001 T018 | Public-only authorship | T004 completes the actual candidate author path |
 | 001 T019 | Preserved aggregate first-release obligation | Executed by T006 in one complete candidate-validation/publication unit, with neither completion required earlier |
 | 001 T021 | All originally specified value forms | Add the finite witness's required forms first; all remaining forms stay open behind cas-dsl T172 and their actual mathematical prerequisites |
-| 001 T017 | Generated actual public language interface/help | Complete after cas-dsl T168 exposes the surface and before local T006; never a prerequisite for the initial candidate call |
+| [001 T017](../001-released-contract-v2/replaced-tasks.md#tasks-with-a-successor) | Public obligations, regions and routes | T006 publishes the data of 004 T004 and T009. cas-dsl publishes the spellings, names and help ([FR-029](../001-released-contract-v2/spec.md#requirements-mandatory)). |
 | 001 T020 | Later compatible releases | Broad domain expansion remains behind T172 |
+
+The [successor table](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/specs/001-released-contract-v2/replaced-tasks.md#L24-L40)
+assigns the two sides of the former T017. Its [historical record](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/specs/001-released-contract-v2/replaced-tasks.md#L119-L128)
+names two generated language files and four links. The active [FR-029](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/specs/001-released-contract-v2/spec.md#L350-L354)
+forbids a second table of names and any language help in this repository's
+`api/`. The [001 plan](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/specs/001-released-contract-v2/plan.md#L150)
+gives language publication to cas-dsl. [Kernel T168](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.15.md#L379-L401)
+freezes the kernel. It supplies no help generator. T006 therefore checks the
+actual data that the language can refer to. It makes no claim that the kernel
+has published help. A missing public obligation, region or route fails the
+contract release. A missing spelling or help text belongs to [cas-dsl#2](https://github.com/dzackgarza/cas-dsl/issues/2).
+
+The T032 pin already requires [003 T004](../003-slice-ports/tasks.md).
+Through 003 T011 and T020 it consumes [004 T009](../004-claims/records/v1.12.md#t009-show-every-pair-of-routes-and-admit-the-answers-of-a-leaf)
+and [004 T004](../004-claims/records/v1.11.md#t004-export-obligations-and-regions-for-leaf-authors).
+These produce the routes and the obligation and region pages respectively.
 
 ## Exact finite clauses before first execution
 
@@ -102,7 +122,7 @@ The tasks here are child obligations of the named existing implementation owners
 | T003 | After the real leaf primitives, establishes callable/reference/result/failure conformance for those T006–T008 clauses with returned maps. |
 | T004 | 001 T016/T018: complete public documentation and public-only finite author path |
 | T005 | Extension regeneration and the same invocation/lifetime clauses, without additional mathematical value forms |
-| T006 | All advertised protocol facilities in 001 T003–T018, including T017 after cas-dsl T168; the FR-026 build in the research image on the pinned tuple (002 T020); finite constructor/point/map/endpoint forms of T021; T008's mixed-engine C10 evidence. Other named T021 mathematical domains remain after the core gate |
+| T006 | All advertised protocol facilities in 001 T003–T018, including the contract part of T017 defined above; the FR-026 build in the research image on the pinned tuple (002 T020); finite constructor/point/map/endpoint forms of T021; T008's mixed-engine C10 evidence. Other named T021 mathematical domains remain after the core gate |
 
 Completing the initial finite clauses is not completing 001 T014 or T021 on their broader domains. The first candidate computation does not wait for the entire protocol test matrix. T006 completes that existing advertised matrix before publication; no smaller protocol dialect or omitted facility is introduced.
 
@@ -110,7 +130,9 @@ The corrected method grammar is incompatible with the published protocol-2 resid
 
 ## Files and verification
 
-T021 owns the initial `lake-manifest.json` transition to the actual checked T011 revision before generated ObjectId/public signatures are consumed. T031 owns the later transition to the revision with the extensions, before T005 invokes them, while preserving T001/CAS T168's immutable initial tuple and frozen consumer/native sources for comparison. Each unit changes the revision in `lakefile.lean` and in the lock file together; `lean-toolchain` changes in T020 and T023, and in a later pin task together with the revision when the new revision's toolchain differs (CT-10); T006 validates both recorded transitions and the final pin without delaying its predecessors' imports.
+T021 owns the initial `lake-manifest.json` transition to the actual checked T011 revision before generated ObjectId/public signatures are consumed. T031 owns the later transition to the revision with the extensions, before T005 invokes them, while preserving T001/CAS T168's immutable initial tuple and frozen consumer/native sources for comparison. T006 checks the recorded transitions and the final pin without delaying its predecessors' imports.
+
+For every revision change in T021, T031, T032 and T033 follow CT-10. Set the named commit in `lakefile.lean` and match its `lean-toolchain` when it differs. Run `lake update lean_categories` to generate `lake-manifest.json`, then `lake exe cache get` before the build or `just export-api`. Commit the generated lock with the pin. T020 and T023 keep their toolchain changes.
 
 Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`, `CasContract/Registration.lean`, `python/cas_interfaces.py`, `python/cas_session.py`, `tools/export_declared_ports.lean`, `tools/export_api.py`, the existing `peer/` and `tests/contract/`. Generated `api/` files are regenerated from checked declarations, never edited as a semantic registry. Amend their public guides when the binding changes.
 
@@ -120,17 +142,60 @@ The extension, component, alias, former-form, deferred-service and freeze tests
 of T005 are all mandatory at its milestone. The focused check of a commit may
 select one of them; the push check runs all.
 
+### Caller for the six T005 checks
+
+The workflow prepares the evaluator from cas-dsl T168. T031 supplies
+only the registry pin and its export. The [local chain](tasks.md#unit-16-t031)
+is T031 → T008 → T004 → T030. Then [089 T011 → T004](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6a92649fc0b8227099c5b67116c9c5170a96e859/specs/089-core-transport-witnesses/tasks.md#L227-L248)
+requires [cas-dsl T221 → T220 → T168](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.16.md#L167-L207).
+[T168](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.15.md#L379-L401)
+freezes the kernel as `core-baseline-A`. It includes [T163](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.5.md#L315-L339),
+which substitutes the checked definition and passes the term to T206.
+T005 therefore keeps T031 as its sole direct prerequisite. It can run before
+either the language pin of T224 or the qualification of T169.
+
+For [T005](records/v1.17.md#t005-export-the-diagonal-and-the-arrow-category-without-a-new-request)
+the workflow runs `lake build cas-elaborator` before the tests in a
+separate checkout of cas-dsl `core-baseline-A` with the registry revision of T031 (011 T019). Only the
+dependency pin and its lock change in that checkout. This is the [same pin
+operation](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.17.md#L24-L46)
+that publishes those declarations in the language. The contract workspace
+gets the prepared executable on PATH, never the kernel or suite sources.
+The tests use their own cells and a manifest M for the reference process
+`cas-peer serve` of [T003](records/v1.15.md). They inspect its frame log.
+The [session interface](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.15.md#L24-L33)
+lets the test cancel, close and restart the process in the same session.
+The contract tests check values, messages and lifetime. The kernel alone
+interprets the bodies (CT-07).
+
 ### Final baseline qualification dependencies
 
 T008 is the receiving contract conformance task for the actual mixed
-Sage/GAP-CAP control. It consumes the complete T001–T005/T007 candidate
-and the two actual native interfaces; its independently evaluated evidence
-is required by T006 publication. The consumer then performs its final
+Sage/GAP-CAP control. T004 supplies its public author path after T003 and
+T030. T030 pins both actual native interfaces. The mixed tests use existing
+pointing, product and map operations. They precede the extensions in T031
+and T005. T032 requires T005, T008, 003 T004 and lean-categories 010 T012.
+[T006](records/v1.18.md#t006-publish-the-contract-revision-of-the-core) consumes T032,
+089 T005 and CAS T169. Its third Write item assigns the former T017 data check
+to `test_core_contract_candidate_identity`, then runs
+`test_core_contract_release_candidate` on Q and
+`test_core_contract_release_identity` after push. Those checks are in the
+[release unit](tasks.md#unit-19-t006). The
+[release boundary](../001-released-contract-v2/spec.md#functional-requirements)
+of 001 FR-022 distinguishes the version-one contract from the later services
+release. Preserve the complete matrix for each advertised revision. The
+[001 ledger](../001-released-contract-v2/tasks.md) assigns deferred programs
+and suspensions to its T009 and T010 and their release to T020. Making those
+version-two units predecessors of T006 would create a cycle through 005 T001,
+005 T003, 005 T002, 002 T009 and T033. No version-two result can stand in
+for a version-one command or qualify a different Q.
+T006 qualifies and publishes the core tuple. The consumer then performs its final
 qualification and T182 freeze. T009 consumes the fresh independently
 chosen post-freeze formal construction and category, exercising unchanged
 generation and invocation through that exact published contract.
-T009 feeds the independent consumer T183/T184; neither T009 nor the
-independent choices are a prerequisite of T006/T182. Any required
+T183 fixes the independent sources. T033 consumes that fixation, the
+published T006 and lean-categories 010 T017. T009 exports those additions
+for T184. Only T006 is required for the baseline among these contract tasks. Any required
 accommodation invalidates the final baseline and its independent trials.
 The independent workflow owns all preparation, focused checks, tests and
 review; the public implementer receives only its actual obligations and
