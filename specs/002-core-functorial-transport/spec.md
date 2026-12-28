@@ -400,7 +400,10 @@ preserves two ways to check an edit.
   runs `python3 "$HOME/ai-review-ci/scripts/test-focus.py" --runner lean --file FILE`.
   The [dispatcher](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L133-L188)
   calls `local_lean.focused_command` to select `lake --no-build --no-cache lean FILE`.
-  It returns the Lean diagnostics and status. A case argument is invalid.
+  This command replaces the unqualified `lake lean FILE` in issue 25,
+  correction 1, and governs T011 Write 7. The private workflow setup builds
+  the imports first. The shared runner enforces the 60 second limit and
+  returns Lean's diagnostics and status. A case argument is invalid.
 
 A missing or empty file or a directory produces
 `test-file: FILE is missing or empty`. An unsupported file produces
@@ -421,11 +424,16 @@ The workflow prepares it before the [shared push selection](https://github.com/d
 The push output must identify a fresh pass of that example with this peer.
 Preparation occurs outside the selection and outside the hooks. Neither
 branch installs dependencies, builds targets or downloads caches. Missing
-inputs stop the check. Setup, generation and suites stay private. Keeping
+inputs stop the check. Under [R78](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/docs/owner-requirements.md#L211)
+and the [global recipe rule](https://github.com/dzackgarza/ai/blob/ca142615b38ae05593fcaf46bd38aea40c0c3dc5/opencode/skills/justfile/SKILL.md#L98-L114),
+`setup`, `generate-domains` and `test` belong to their private triggers. Keeping
 builds outside the selector avoids a second wait on every edit, and the
 author can rerun the same assertion after preparation. The private
 `test-commit` also reports no result when it reaches its limit. Full
 protocol and export checks run before a push and in CI. A selected check
-cannot certify a mathematical answer. The recorder for the times of these runs,
-feature 001 T036 with its predecessors and T035, belongs to version 2 of the
-project; no task of this feature waits for it.
+cannot certify a mathematical answer. In feature 002, T035 passes the CI
+enforcement level to the private local CI check so that a blocking failure
+also fails locally. T011 depends on that check. The timing recorder belongs
+to [feature 001, milestone v2.13](../001-released-contract-v2/tasks.md).
+Its T037, T038, T036, T600, T606 and T035 belong to version 2. Feature 002
+has no dependency on those six tasks.
