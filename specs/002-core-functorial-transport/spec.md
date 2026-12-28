@@ -443,3 +443,19 @@ also fails locally. T011 depends on that check. The timing recorder belongs
 to [feature 001, milestone v2.13](../001-released-contract-v2/tasks.md).
 Its T037, T038, T036, T600, T606 and T035 belong to version 2. Feature 002
 has no dependency on those six tasks.
+
+## Publishing a contract change
+
+Under [issue 26](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/26),
+the author stages a source change and advances the task. T011's private
+workflow regenerates both API exports from that working tree. When either
+differs, the step stops with the regenerated files available for inspection.
+HEAD has not moved. The author stages those files and resumes the step.
+The workflow publishes one commit with the changed sources and both exports.
+
+The author can reproduce every recorded revision or digest from a pushed
+dependency or a committed input. Including the containing commit's own
+revision would change the result after publication. Compare both files
+in full, including provenance, with the same regeneration before and
+after the commit. The [publication trial](records/v1.1.md#t011-run-the-contract-tests-and-the-export-check-in-the-local-tiers)
+checks both the refusal of a stale export and the single resulting commit.
