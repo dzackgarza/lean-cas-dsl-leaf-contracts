@@ -324,16 +324,20 @@ acceptance remains the consumer's authority.
 
 ## Relation to released-contract feature 001
 
-[Feature 001](../001-released-contract-v2/spec.md) owns the existing protocol,
-codecs, release obligations and all existing tasks, including the downstream
-value-form children T023–T034. This feature adds the constructor-composition
-requirement and its cross-repository witness; it does not duplicate or waive
-those tasks. The timing recorder of feature 001, its tasks T037, T038, T036, T600,
-T606 and T035, is in version 2 of the project and precedes no task of this feature.
-Its [plan](plan.md) assigns each existing obligation once. In
-particular all advertised protocol facilities remain due, while the remaining
-specialized mathematical value domains do not delay the first core
-computation.
+Task numbers are local to a feature. [002 T034 and T035](records/v1.1.md)
+supply the focused Python selector and the local CI enforcement level.
+[001 T023–T034](../001-released-contract-v2/replaced-tasks.md#value-forms)
+are the original value-form records. The contract task of the first
+category that needs each form now supplies its decoder and cases.
+[001 T035](../001-released-contract-v2/tasks.md#unit-7-t035) belongs to
+the timing recorder in v2.13 with 001 T037, T038, T036, T600 and T606.
+That milestone precedes no task here.
+
+[Feature 001](../001-released-contract-v2/spec.md) retains its protocol,
+codec and release obligations. This feature adds constructor composition
+and its cross-repository witness. The [plan](plan.md) assigns each
+existing obligation once. Specialized value domains remain due at their
+first use and do not delay the first core computation.
 
 Complete cas-dsl T172 before prioritizing broad algebra, modules, symbolic
 calculus, lattices or geometry. The finite witness is not completion of the
@@ -417,10 +421,12 @@ nor a defect in the file.
 The [clarification of correction 1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300)
 applies to Python tests that start the real peer as well as to Lean.
 The workflow prepares the locked interpreter for T034. For T011 its
-private setup also prepares the peer and imports before the first check
-that needs them, including any test selected by the shared push check.
+private [setup](records/v1.1.md#t011-run-the-contract-tests-and-the-export-check-in-the-local-tiers) builds
+the library and peer together with `lake build CasContract cas-peer`.
+Every check that needs either runs after this preparation.
 A fresh checkout with a change to the negotiation example has no peer.
-The workflow prepares it before the [shared push selection](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L236-L278).
+T011 verifies the missing peer, runs private `setup` in that clone, then
+requires the executable before the [shared push selection](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L236-L278).
 The push output must identify a fresh pass of that example with this peer.
 Preparation occurs outside the selection and outside the hooks. Neither
 branch installs dependencies, builds targets or downloads caches. Missing

@@ -2,6 +2,8 @@
 
 The tasks below are the authority for the work of this feature. The first list was rendered from the records in [records/](records/), which hold the full text of each task. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.
 
+In T020, FR-026 and SC-007 refer to the [image build and its check in feature 001](../001-released-contract-v2/spec.md).
+
 <!-- itree-task-document:v1:start -->
 ## Milestone v1.1a: The contract builds on the toolchain of lean-categories
 Deliverable: The contract library and cas-peer built with Lean 4.37.0 against a fixed revision of lean-categories.
