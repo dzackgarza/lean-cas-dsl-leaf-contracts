@@ -1,7 +1,7 @@
 {
   "schema_version": "speckit.plan.v1",
   "feature": "002-core-functorial-transport",
-  "title": "Tasks for core public-API composition",
+  "title": "Tasks for core public-API composition dzackgarza/lean-cas-dsl-leaf-contracts#16",
   "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
   "workflow": "owner-sdd",
   "requirements": [
@@ -83,7 +83,7 @@
       "deliverable": "The contract library and cas-peer built with Lean 4.37.0 against a fixed revision of lean-categories.",
       "inspect": "`.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` starts a real process and prints an object with `\"status\":\"ok\"`; the lines `send` and `receive` above it show the request for a cardinality and its reply as the two processes exchange them",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
+      "budget_hours": 1
     },
     {
       "id": "v1.1b",
@@ -91,7 +91,7 @@
       "deliverable": "Commit and push recipes that run the shared Lean tiers and then the checks that only this repository has.",
       "inspect": "remove all steps except the first from `tests/scenarios/peer-roundtrip.json`, stage the file and run `just test-commit`; the output names the test that compared the file with the running program, and the commit is refused",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 6
+      "budget_hours": 1
     },
     {
       "id": "v1.2",
@@ -107,7 +107,7 @@
       "deliverable": "The exported requests for finite sets, sums, products and pointed sets, the protocol `cas-computation/3` in both bindings, and a reference leaf that answers a recorded scenario and refuses a wrong caller.",
       "inspect": "`.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` prints a JSON object with `\"status\":\"ok\"` and `\"steps\":1`; the lines `send` and `receive` above it show the request for the cardinality of `Fin 3` and the answer 3.",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 12
+      "budget_hours": 3
     },
     {
       "id": "v1.15",
@@ -115,7 +115,7 @@
       "deliverable": "A library for values that a backend owns, with fixed rules for reuse, loss and release and for the passage of a finite set or map from one backend to another.",
       "inspect": "The section \"Values that a backend keeps\" of `api/README.md` follows the map 0 \u21a6 0, 1 \u21a6 2 from Fin 2 to Fin 3 from one program to another: which questions are asked, and that the second program receives its values and not a name; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'returned_maps or transfer'` prints only passed tests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 3
+      "budget_hours": 1
     },
     {
       "id": "v1.16",
@@ -123,7 +123,7 @@
       "deliverable": "Guide, examples and tests with which a second backend for finite sets is written from public files only and works together with the first one in a single computation.",
       "inspect": "`uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'second_author or mixed'` prints only passed tests, among them the map 0 \u21a6 0, 1 \u21a6 1 with an added point, built in one engine, returned through the pointed sets of the other and read there as 0, 1, 3; `api/README.md` has the section \"Writing a second backend\".",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 6
+      "budget_hours": 2
     },
     {
       "id": "v1.17",
@@ -131,7 +131,7 @@
       "deliverable": "The exported interface at the lean-categories revision that has the diagonal, the category of arrows of pointed sets and the ranked rationals, with tests that nothing earlier changed.",
       "inspect": "`api/routes/cat.arrows_pointed_sets.txt` shows the two routes from an arrow to a pointed set, `Domain()` and `Codomain()`, with what each does to an arrow and to a square, and the answer that they are different; `git diff --stat <commit of 002 T008> -- api/` shows added files and added lines only; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` prints only passed tests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
+      "budget_hours": 1
     },
     {
       "id": "v1.18a",
@@ -139,7 +139,7 @@
       "deliverable": "One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.",
       "inspect": "follow the T006 push evidence on [issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16) to revision Q. Match Q to the hosted run, the successful `Verify the core candidate` step and the result of each check. At Q, `docs/releases/v1.18.md` gives the lean-categories pin and one sentence of mathematics for each operation by category.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 3
+      "budget_hours": 2
     },
     {
       "id": "v1.18b",
@@ -147,24 +147,15 @@
       "deliverable": "The exported interface of the two constructions that lean-categories chose after the freeze, with scenarios for them, produced by the unchanged library and program.",
       "inspect": "`api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 3
+      "budget_hours": 2
     }
   ],
   "units": [
     {
       "id": "U01",
       "milestone_id": "v1.1a",
-      "paths": [
-        "lean-toolchain",
-        "lakefile.lean",
-        "lake-manifest.json",
-        "CasContract/**",
-        "peer/**",
-        "AxiomAudit.lean",
-        ".github/workflows/ci.yml",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 2,
+      "paths": [],
+      "budget_hours": 1,
       "agent_class": "weaker",
       "task_ids": [
         "T020"
@@ -174,76 +165,6 @@
       "id": "U02",
       "milestone_id": "v1.1b",
       "paths": [
-        "tools/derive_domain.py",
-        "CasContract/DomainVersions.lean",
-        "specs/002-core-functorial-transport/tasks.md",
-        "specs/002-core-functorial-transport/debt.md"
-      ],
-      "budget_hours": 1,
-      "agent_class": "weaker",
-      "task_ids": [
-        "T022"
-      ]
-    },
-    {
-      "id": "U03",
-      "milestone_id": "v1.1b",
-      "paths": [
-        "justfile",
-        "README.md",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 1,
-      "agent_class": "open-standard",
-      "task_ids": [
-        "T034"
-      ]
-    },
-    {
-      "id": "U23",
-      "milestone_id": "v1.1b",
-      "paths": [
-        "justfile",
-        "specs/002-core-functorial-transport/records/v1.1.md",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 1,
-      "agent_class": "open-standard",
-      "task_ids": [
-        "T037"
-      ]
-    },
-    {
-      "id": "U24",
-      "milestone_id": "v1.1b",
-      "paths": [
-        "justfile",
-        "specs/002-core-functorial-transport/records/v1.1.md",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 1,
-      "agent_class": "open-standard",
-      "task_ids": [
-        "T038"
-      ]
-    },
-    {
-      "id": "U04",
-      "milestone_id": "v1.1b",
-      "paths": [
-        "justfile",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 1,
-      "agent_class": "open-standard",
-      "task_ids": [
-        "T035"
-      ]
-    },
-    {
-      "id": "U05",
-      "milestone_id": "v1.1b",
-      "paths": [
         "justfile",
         "tools/export_api.py",
         "tools/export_declared_ports.lean",
@@ -257,24 +178,18 @@
       "budget_hours": 1,
       "agent_class": "frontier",
       "task_ids": [
+        "T022",
+        "T034",
+        "T037",
+        "T038",
+        "T035",
         "T011"
       ]
     },
     {
-      "id": "U06",
+      "id": "U03",
       "milestone_id": "v1.2",
-      "paths": [
-        "lean-toolchain",
-        "lakefile.lean",
-        "lake-manifest.json",
-        "CasContract/**",
-        "peer/**",
-        "tools/**",
-        "AxiomAudit.lean",
-        "api/declared-ports.json",
-        "api/extension-ports.json",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
+      "paths": [],
       "budget_hours": 1,
       "agent_class": "weaker",
       "task_ids": [
@@ -282,96 +197,7 @@
       ]
     },
     {
-      "id": "U07",
-      "milestone_id": "v1.3",
-      "paths": [
-        "lean-toolchain",
-        "lakefile.lean",
-        "lake-manifest.json",
-        "api/declared-ports.json",
-        "api/extension-ports.json",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 1,
-      "agent_class": "weaker",
-      "task_ids": [
-        "T021"
-      ]
-    },
-    {
-      "id": "U08",
-      "milestone_id": "v1.3",
-      "paths": [
-        "CasContract/Interface.lean",
-        "CasContract/Supplier.lean",
-        "CasContract/InterfaceTests.lean",
-        "CasContract/RegistrationTests.lean",
-        "peer/Driver.lean",
-        "tools/export_declared_ports.lean",
-        "tools/export_api.py",
-        "api/declared-ports.json",
-        "api/extension-ports.json",
-        "api/manifest.md",
-        "tests/contract/test_core_transport.py",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 3,
-      "agent_class": "frontier",
-      "task_ids": [
-        "T001"
-      ]
-    },
-    {
-      "id": "U09",
-      "milestone_id": "v1.3",
-      "paths": [
-        "CasContract/Port.lean",
-        "CasContract/Failure.lean",
-        "python/cas_control.py",
-        "python/cas_port.py",
-        "python/cas_session.py",
-        "api/deferred.schema.json",
-        "peer/Driver.lean",
-        "peer/protocol_peer.py",
-        "peer/README.md",
-        "api/wire-examples.md",
-        "tests/leaves/immediate.py",
-        "tests/scenarios/*.json",
-        "tests/contract/test_peer.py",
-        "tests/contract/test_core_transport.py",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 2,
-      "agent_class": "frontier",
-      "task_ids": [
-        "T007"
-      ]
-    },
-    {
-      "id": "U10",
-      "milestone_id": "v1.3",
-      "paths": [
-        "CasContract/Port.lean",
-        "CasContract/Interface.lean",
-        "python/cas_port.py",
-        "python/cas_interfaces.py",
-        "tools/export_declared_ports.lean",
-        "api/declared-ports.json",
-        "api/extension-ports.json",
-        "api/wire-examples.md",
-        "api/README.md",
-        "tests/leaves/finite_sets.py",
-        "tests/contract/test_core_transport.py",
-        "specs/002-core-functorial-transport/tasks.md"
-      ],
-      "budget_hours": 3,
-      "agent_class": "frontier",
-      "task_ids": [
-        "T002"
-      ]
-    },
-    {
-      "id": "U11",
+      "id": "U04",
       "milestone_id": "v1.3",
       "paths": [
         "peer/Driver.lean",
@@ -386,58 +212,25 @@
       "budget_hours": 3,
       "agent_class": "frontier",
       "task_ids": [
+        "T021",
+        "T001",
+        "T007",
+        "T002",
         "T010"
       ]
     },
     {
-      "id": "U12",
+      "id": "U05",
       "milestone_id": "v1.15",
-      "paths": [
-        "CasContract/Managed.lean",
-        "CasContract/Transfer.lean",
-        "CasContract.lean",
-        "python/cas_session.py",
-        "tests/contract/test_core_transport.py",
-        "tests/scenarios/core/**",
-        "api/README.md"
-      ],
-      "budget_hours": 3,
+      "paths": [],
+      "budget_hours": 1,
       "agent_class": "frontier",
       "task_ids": [
         "T003"
       ]
     },
     {
-      "id": "U13",
-      "milestone_id": "v1.16",
-      "paths": [
-        "tests/leaves.pin",
-        "justfile"
-      ],
-      "budget_hours": 1,
-      "agent_class": "weaker",
-      "task_ids": [
-        "T030"
-      ]
-    },
-    {
-      "id": "U14",
-      "milestone_id": "v1.16",
-      "paths": [
-        "api/README.md",
-        "api/wire-examples.md",
-        "python/cas_interfaces.py",
-        "tests/contract/test_core_transport.py",
-        "tests/scenarios/core/**"
-      ],
-      "budget_hours": 3,
-      "agent_class": "frontier",
-      "task_ids": [
-        "T004"
-      ]
-    },
-    {
-      "id": "U15",
+      "id": "U06",
       "milestone_id": "v1.16",
       "paths": [
         "tests/contract/test_core_transport.py",
@@ -446,26 +239,13 @@
       "budget_hours": 2,
       "agent_class": "frontier",
       "task_ids": [
+        "T030",
+        "T004",
         "T008"
       ]
     },
     {
-      "id": "U16",
-      "milestone_id": "v1.17",
-      "paths": [
-        "lean-toolchain",
-        "lakefile.lean",
-        "lake-manifest.json",
-        "api/**"
-      ],
-      "budget_hours": 1,
-      "agent_class": "weaker",
-      "task_ids": [
-        "T031"
-      ]
-    },
-    {
-      "id": "U17",
+      "id": "U07",
       "milestone_id": "v1.17",
       "paths": [
         "tests/contract/test_core_transport.py",
@@ -474,26 +254,12 @@
       "budget_hours": 1,
       "agent_class": "frontier",
       "task_ids": [
+        "T031",
         "T005"
       ]
     },
     {
-      "id": "U18",
-      "milestone_id": "v1.18a",
-      "paths": [
-        "lean-toolchain",
-        "lakefile.lean",
-        "lake-manifest.json",
-        "api/**"
-      ],
-      "budget_hours": 1,
-      "agent_class": "weaker",
-      "task_ids": [
-        "T032"
-      ]
-    },
-    {
-      "id": "U19",
+      "id": "U08",
       "milestone_id": "v1.18a",
       "paths": [
         "docs/releases/v1.18.md",
@@ -505,26 +271,12 @@
       "budget_hours": 2,
       "agent_class": "frontier",
       "task_ids": [
+        "T032",
         "T006"
       ]
     },
     {
-      "id": "U20",
-      "milestone_id": "v1.18b",
-      "paths": [
-        "lean-toolchain",
-        "lakefile.lean",
-        "lake-manifest.json",
-        "api/**"
-      ],
-      "budget_hours": 1,
-      "agent_class": "weaker",
-      "task_ids": [
-        "T033"
-      ]
-    },
-    {
-      "id": "U21",
+      "id": "U09",
       "milestone_id": "v1.18b",
       "paths": [
         "api/independent.md",
@@ -535,6 +287,7 @@
       "budget_hours": 2,
       "agent_class": "weaker",
       "task_ids": [
+        "T033",
         "T009"
       ]
     }
