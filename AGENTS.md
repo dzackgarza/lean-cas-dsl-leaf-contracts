@@ -9,7 +9,7 @@ Use the domain research-contract for mathematical contracts and their actual con
 > **Planning migration — Spec Kit and itree**
 >
 > Select the next eligible unchecked task in the owning Spec Kit feature, respecting its prerequisites; locate the owning issue with itree. The separately authorized planner maintains the governing artifacts. The execution worker implements only the assigned task from the approved plan.
-> The task document of the feature is the only record of the order and the state of the tasks. The issue body has the outcome, the requirements and the acceptance, and the comments have the reviews and the evidence.
+> When a feature has `plan.json`, it defines the work and order. Render `tasks.md` from that plan with the workflow’s recorded task states and evidence. Otherwise use the feature’s task document directly. The issue body has the outcome, the requirements and the acceptance, and the comments have the reviews and the evidence.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
@@ -85,7 +85,7 @@ machinery is required.
 
 ## Role, inputs and order of work
 
-**Roles.** The contract role works here. The integration role updates the pin of lean-categories, at most once in a part of a milestone and in its first task, and it may change tooling and documents outside `CasContract/`. A task that moves the Lean toolchain has the contract role, because the sources of `CasContract/` change with it; that task also changes the pin, the generators of `tools/` and the CI steps that its record names. No other role writes here.
+**Roles.** The contract role works here. The integration role updates the pin of lean-categories, before the tasks that use each new mathematical declaration, and it may change tooling and documents outside `CasContract/`. A task that moves the Lean toolchain has the contract role, because the sources of `CasContract/` change with it; that task also changes the pin, the generators of `tools/` and the CI steps that its record names. No other role writes here.
 
 **What you may read.** This repository, the registry rows of the pinned lean-categories revision, which arrive as a Lake dependency, and the item files of the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). Of lean-categories you also read the documents that explain the rows: [obligations.md](https://github.com/dzackgarza/lean-categories/blob/main/specs/013-obligations-and-routes/obligations.md) and the interface documents that a record links. Of cas-dsl you read the owner requirements, the constitution, the roadmap, the published protocol documents and [residual.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/architecture/residual.md), which defines the residual that `cas-peer audit` computes. You do not read the kernel, the tests, or a leaf. The contract is not adapted to what a kernel function or an engine happens to do.
 
@@ -108,20 +108,20 @@ In `api/` the files `declared-ports.json` and `extension-ports.json` and the dir
 
 **Functors.** A functor uses only the public operations of its source category to produce the inputs of the constructors of its target category. The contract carries these typed arguments and results. It carries no inheritance, no history of construction and no packet of transport data. Handles manage native resources; they are not mathematical transport.
 
-**Order of work.** The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) of cas-dsl gives the order. A milestone has the same number in every repository, and a letter after the number marks the parts that this repository pushes separately. The complete task texts of version 1 are the files `records/v1.N.md` of the feature; for feature 001 and for versions 2 to 5 they are the entries of `tasks.md`.
+**Order of work.** The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) coordinates the repositories. For each milestone, first name what a caller, leaf author or maintainer can do and give a concrete example that distinguishes correct behaviour. Derive the work from that example and the feature requirements. Keep the pins, declarations, scenarios and checks for the same result together. Follow the task links to their full records, including those carried by another feature.
 
 | Version | Feature directories in this repository | Milestones |
 | --- | --- | --- |
-| 1 | [002-core-functorial-transport](specs/002-core-functorial-transport/): the wire protocol `cas-computation/3`, the generated signatures of finite and pointed sets, sessions, the second engine | v1.1 to v1.3, v1.15 to v1.18 |
-| 1 | [003-slice-ports](specs/003-slice-ports/): wire forms and scenarios for enumerated sets, products, modules with a basis | v1.6, v1.8, v1.14, v1.17 |
+| 1 | [002-core-functorial-transport](specs/002-core-functorial-transport/) covers the pinned authoring environment, finite and pointed sets, two backends, new constructions and ranked rationals, the core release and its independent extension | v1.2, v1.3, v1.16, v1.17, v1.18a, v1.18b |
+| 1 | [003-slice-ports](specs/003-slice-ports/) covers enumeration, coordinates and scalar actions, finite support and reuse of returned values across requests | v1.6, v1.8, v1.14 |
 | 1 | [004-claims](specs/004-claims/): manifest format 3, the residual, the audit command, the exported obligations, regions and routes, the answers of a leaf for parallel routes | v1.11, v1.12 |
 | 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
-| 2 | [001-released-contract-v2](specs/001-released-contract-v2/): the timing records (T037, T038, T036, T600, T606, T035), the remaining services of the protocol (T008, T603, T604, T601, T009, T010, T605, T011, T012), the public documents and the helpers (T013, T602, T014 to T016, T020) | v2.13, v2.14, v2.15 |
+| 2 | [001-released-contract-v2](specs/001-released-contract-v2/) covers reproducible builds and timing history (T022, T037, T038, T036, T600, T606, T035), request execution and diagnostics (T008, T603, T604, T601, T009, T010, T605, T011, T012), and implementing a category from the release (T013, T602, T014 to T016, T020) | v2.13, v2.14, v2.15 |
 | 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.16 and later |
 
 Feature [000-feedback-loop](specs/000-feedback-loop/) states the requirements for the timing records; its tasks are those of v2.13 in [001-released-contract-v2](specs/001-released-contract-v2/). No mathematical task depends on them.
 
-**Size of the work.** A task is one commit and at most 4 hours. Its record states a budget. If the work does not fit, hand the task back as too large; it is split, and its budget does not grow. The commits are pushed when the last task of a part of a milestone is committed. The commands are `just test-file FILE` while you work, `just test-commit` before a commit and `just test-push` before a push. A run that ends with `No result` reached its time limit and is not evidence.
+**Size of the work.** A task is one commit and at most 4 hours. Its record states a budget. If the work does not fit, hand the task back as too large; it is split, and its budget does not grow. A milestone has at most 48 hours. For three or fewer tasks, check whether the result stands on its own or completes a neighbouring capability. Count only work the result requires. Run the local acceptance checks on the whole outcome and push its commits together. Verify any required hosted results on that same revision before qualifying it for consumers. The commands are `just test-file FILE` while you work, `just test-commit` before a commit and `just test-push` before a push. A run that ends with `No result` reached its time limit and is not evidence.
 
 ## Reporting a defect
 

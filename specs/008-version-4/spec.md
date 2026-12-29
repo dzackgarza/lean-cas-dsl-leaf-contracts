@@ -8,10 +8,12 @@ This feature exports the obligations of the following categories: forms, lattice
 
 ## What the version delivers
 
-| Milestones | Mathematics |
+Use the [programme index](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) for execution order and [the task list](tasks.md) for the examples and checks. The identifiers in each row locate the work in that scope.
+
+| Scope and milestones | Mathematics |
 | --- | --- |
-| v4.1–v4.10 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
-| v4.30–v4.45 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
+| `V4-FORM-A` · v4.2–v4.10, v4.200, v4.400–v4.405 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
+| `V4-FORM-B` · v4.30–v4.45, v4.201–v4.205, v4.407–v4.415 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
 
 ## Requirements
 

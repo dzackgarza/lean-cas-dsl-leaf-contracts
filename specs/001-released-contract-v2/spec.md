@@ -2,11 +2,11 @@
 
 > **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The order and the number of the tasks are those of [tasks.md](tasks.md) and not those of this document.
 
-This feature states the requirements of the protocol `cas-computation/3`. They are met by the tasks of several features. The frames, sessions and the first published revision belong to the [core transport feature](../002-core-functorial-transport/spec.md), exact values and described inputs to [feature 003](../003-slice-ports/spec.md), and the claims of a manifest to [feature 004](../004-claims/spec.md); these are version 1. The [tasks of this feature](tasks.md) are the milestones v2.13 to v2.15: the timing records, the services that version 1 does not use, and the public documents. The value forms of a category belong to the feature of its version. The table in [plan.md](plan.md#requirements-and-their-tasks) names the owner of each requirement.
+This feature states the requirements of the protocol `cas-computation/3`. They are met by the tasks of several features. The frames, sessions and the first published revision belong to the [core transport feature](../002-core-functorial-transport/spec.md), exact values, described inputs and returned-value transfer to [feature 003](../003-slice-ports/spec.md), and the claims of a manifest to [feature 004](../004-claims/spec.md); these are version 1. The [tasks of this feature](tasks.md) are the milestones v2.13 to v2.15: the timing records, the services that version 1 does not use, and the public documents. The value forms of a category belong to the feature of its version. The table in [plan.md](plan.md#requirements-and-their-tasks) names the owner of each requirement.
 
 **Feature Branch**: `001-released-contract-v2` (work is committed on `main`)
 **Created**: 2026-11-25
-**Status**: v0.1 is delivered; v2.13 to v2.15 are planned and follow version 1
+**Status**: The [original image build T022](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/ba1135e40ab2d352a4bb82e19ee4658bdb959256) of v2.13 is complete. The remaining work of v2.13 through v2.15 follows version 1.
 Authority: [#1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/1)
 **Governing text**: [constitution](../../.specify/memory/constitution.md) (RC1–RC19), the current
 [kernel constitution][KC] and [execution contract][KR]. The archived kernel is historical evidence,
@@ -269,11 +269,11 @@ both admitted; a manifest with both registrations is admitted and the selection 
   missing arguments. Remove the residual method-envelope form, its decoder/dispatcher
   route and the historical raw receiver allowance. Multiple native implementations of
   an independently declared primitive may share that same interface; there is no
-  source-composite transport registration. Feature 002 T001–T005 supplies the
+  source-composite transport registration. Feature 002 T001, T002, T004 and T005 with 003 T021 supply the
   constructor/composition obligations and T007–T008 the complete generic binding and
   mixed-engine conformance; within the contract the common consumer evaluates checked
   bodies and only independently admitted primitives with actual typed arguments cross
-  the native boundary. *Core feature 002 T001–T005, T007–T008.*
+  the native boundary. *Core feature 002 T001, T002, T004, T005, T007, T008 and feature 003 T021.*
 - **FR-018 — Functor map requests.** An independently declared primitive functor map
   request MUST carry the complete source arrow, every ordered public functor parameter and
   both already computed image endpoints; its reply is admitted at those images
@@ -366,7 +366,7 @@ both admitted; a manifest with both registrations is admitted and the selection 
   kernel never retries, replays or substitutes a result. These guarantees cover only the
   contract's managed state: an untrusted engine's internal or external side effects are not
   assumed undone by cancellation, failure or process termination. *Kernel consumers: T170,
-  T173; Core feature 002 T003/T005/T007/T008.*
+  T173; core feature 002 T005/T007/T008 and enumeration feature 003 T021 (the original 002 T003).*
 - **FR-031 — Cross-engine public transfer.** A composition using more than one
   computational engine passes actual objects, morphisms, comparisons and defining maps
   only through declared public typed encodings, observations and admissions at their

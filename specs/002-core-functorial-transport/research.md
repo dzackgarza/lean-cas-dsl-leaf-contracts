@@ -83,7 +83,7 @@ method-envelope fallback exists. A version mismatch returns the existing
 
 Contract feature 002 T007 will implement the generic v3 binding migration and
 its T006 will publish one compatible source tuple after T008 establishes the
-mixed-engine boundary; T002/T003 then establish real native conformance on the
+mixed-engine boundary. T002 and 003 T021 establish conformance on the
 migrated owners. Separate cas-dsl T162/T163 and leaves
 089 T001–T003 implementers will consume that candidate protocol before the
 baseline freezes. Existing feature 001 tasks remain the owners of unchanged
@@ -208,7 +208,7 @@ alone does not exercise the newly required constructor-bearing path. Complete
 Sets, Core(Sets), Cardinals and PointedSets versions stay downstream of the core.
 
 The initial formal release is feature 010 T011, after T001–T008. The original
-baseline uses contract T001–T003/T007 and leaves T001–T003. Cas-dsl T168 freezes it.
+baseline uses contract 002 T001, T002 and T007, contract 003 T021 and leaves T001–T003. Cas-dsl T168 freezes it.
 A separate native author supplies a second representation and the formal owner
 supplies diagonal and Arrow(FinPointed) extension declarations on separate
 public pins. Their isolated preparation may occur before the freeze, but the
@@ -238,14 +238,13 @@ returned-callable invocation, selected endpoints, scope release and failures.
 Cas-dsl independently checks the constructor-bearing computation and its continued
 map uses. Protected expected answers remain outside provider implementation.
 
-After the frozen trials, contract T006 consumes leaves T005's candidate evidence
+After the frozen trials, contract T006 consumes candidate evidence from leaves T005 and CAS T169
 and qualifies one commit in a fresh clone. The [run](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run)
 identifies the pushed commit. The [jobs of that attempt](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt)
 show whether the identity step actually ran. Keep both results on issue 16.
 Committing evidence after the trial would change the revision a caller
 gets from T006. Leaves T030 pins the checked T006 commit directly.
-Leaves T006 then publishes against that contract. Cas-dsl
-T172 pins the compatible revisions and completes core acceptance. No publication
+Leaves T006 then publishes against that contract. Cas-dsl T182 fixes both revisions in `core-B`. T172 completes core acceptance after the independent trial. No publication
 task depends on a later publication it must enable. Every full downstream version
 retains its original domain, maps and acceptance after that gate.
 

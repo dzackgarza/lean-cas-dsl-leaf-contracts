@@ -2,8 +2,7 @@
 
 **Feature:** [specification](spec.md). **Date:** 2026-12-12.
 
-**Task records:** the order, the budgets and the current content of the tasks are in
-`records/<milestone>.md`; the section "Order" lists the milestones.
+The [structured plan](plan.json) defines task order, prerequisites and budgets. Its [rendered task list](tasks.md) links to the implementation and acceptance records.
 
 ## Summary
 
@@ -19,7 +18,7 @@ The accepted [research](research.md) supplies the source comparison and design. 
 
 Use [001's quickstart](../001-released-contract-v2/quickstart.md) for the real peer. T020 supplies the pinned build and T022 fixes the generated version domains. At T034 the workflow prepares the locked Python environment separately. Only `test-file FILE [CASE]` stays public. Under [T034 Write 1](records/v1.1.md), the repository diagnoses a missing or empty file and a file it cannot check. It delegates exact Python selections under `tests/` to the [shared runner](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L133-L188). Pass `--python .venv/bin/python` explicitly. This [selects the prepared pytest interpreter](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L195-L199) even if the caller configured a different interpreter. T035 forwards the caller’s level to the shared CI check, defaults to correctness and returns the check’s status. T011 adds the same runner’s Lean branch on prepared imports and the protocol and export checks. No other selector or test harness is needed.
 
-The [native preparation step](https://github.com/dzackgarza/ai/blob/64e9fbd0cc815df7b41b62d66e5e7f41788fea40/spec-kit/workflows/formal/Stage.lean#L1273-L1317) uses the bound declaration, `just _prepare-python` for T034 and `just setup` for T011. The latter builds the entire `CasContract` library and the actual peer before first use, including before the shared push selection. Before selection, `prepareFocused` copies `unit` and `tasks` from this run's binding, resolves the declaration in the committed task list and appends its command and exit to `focused-preparation.jsonl`. The single-task bindings give `["T034"]` for cold Python preparation and `["T011"]` for setup. Keep the successful records with their own runs. In the workflow’s cold-clone trial the first selected negotiation case must pass with the prepared peer. Neither selector nor hook invokes setup. The private commit tier reports a timeout as no result. Only a successful complete push check establishes the protocol and export result. The common protocol and independent mathematical qualification remain separate.
+The [native preparation step](https://github.com/dzackgarza/ai/blob/64e9fbd0cc815df7b41b62d66e5e7f41788fea40/spec-kit/workflows/formal/Stage.lean#L1273-L1317) uses the bound declaration, `just _prepare-python` for T034, T037 and T038 and `just setup` for T011. The latter builds the entire `CasContract` library and the actual peer before first use, including before the shared push selection. Before selection, `prepareFocused` copies `unit` and `tasks` from this run's binding, resolves the declaration in the committed task list and appends its command and exit to `focused-preparation.jsonl`. The single-task bindings give `["T034"]`, `["T037"]` and `["T038"]` for cold Python preparation and `["T011"]` for setup. Keep the successful records with their own runs. In the workflow’s cold-clone trial the first selected negotiation case must pass with the prepared peer. Neither selector nor hook invokes setup. The private commit tier reports a timeout as no result. Only a successful complete push check establishes the protocol and export result. The common protocol and independent mathematical qualification remain separate.
 
 For T034 and T035 compare the entire working tree outside `specs` with the [revision recorded when the unit binds](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1836-L1891) and check the index too. Both counts use the original file and line expectations. This keeps the unstaged comparison without asking the [native validator](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Observe.lean#L381-L397) to read the future commit.
 
@@ -33,7 +32,7 @@ The [constitution](../../.specify/memory/constitution.md) governs the design and
 | --- | --- |
 | RC1–RC4: mathematical ownership and generated exact interfaces | T001/T002 consume checked formal bodies and genuine primitive publication; no private data or duplicate registry supplies authority. |
 | RC5–RC6: selection independent of providers | Preserve the first-binding stop, complete surviving-family comparison and exact declared designation before dispatch. |
-| RC7–RC8: distinct failures and one protocol | T007 implements the complete generic binding; T002/T003 establish its real constructor/map and lifetime conformance. Protocol3 preserves exact framing, actual endpoints and unchanged failure strata; old residual execution forms have no fallback. |
+| RC7–RC8: distinct failures and one protocol | T007 implements the complete generic binding; T002 and 003 T021 establish its real constructor/map and lifetime conformance. Protocol3 preserves exact framing, actual endpoints and unchanged failure strata; old residual execution forms have no fallback. |
 | RC9–RC11: public authoring, joint release and extensions | T004/T005 prove public-only authorship and frozen extension; T006 publishes the fully tested compatible tuple. |
 | RC12–RC16: real-process tests, contribution rules and Linux scope | Reuse the actual peer, native processes, focused/milestone gates and existing research container. |
 | RC17–RC19: diagnostic and timing ownership | The feedback specification governs the time limits of the local recipes; a run that reaches its limit prints "No result" and is no evidence. The timing recorder, 001 T036 and T035, is in version 2 and precedes no task. |
@@ -46,38 +45,35 @@ The [shared core dependency graph at CAS 3330c8ff](https://github.com/dzackgarza
 
 The cas-dsl coordinator commissions a **separate contract implementer in this repository** for the exact tasks below. That implementer does not author the formal mathematics or the native leaf implementations. Missing definitions go to the named lean-categories tasks; missing native computations go to the named leaves tasks. A cross-repository task is finished only after the receiving task's implementation is committed, its relevant checks pass and the consumer uses that revision.
 
-| Milestone | Local tasks | Exact prerequisite and consumer |
+| Responsibility | Tasks | Exact prerequisite and consumer |
 | --- | --- | --- |
-| Toolchain and local recipes | T020, T022, T034, T035, T011 | T011 supplies the export check to T023 |
+| Toolchain and local recipes | T020, T022, T034, T037, T038, T035, T011 | T011 supplies the export check to T023 |
 | Published toolchain | T023 | [lean-categories bd18721e](https://github.com/dzackgarza/lean-categories/commit/bd18721e4bb472eea6586ab3360c2271fe678bdd), already published and [checked](https://github.com/dzackgarza/lean-categories/actions/runs/52504763908). T021 consumes the lock. |
 | Pin of the initial interface | T021 | T023 and T011; lean-categories 010 T011, whose pushed revision is pinned; consumed by T001 |
 | Typed constructor signatures | T001 | T021; consumed by local T007 and cas-dsl T161 |
 | Complete generic v3 binding | T007 | T001; supplies the public binding to local T002 and leaves089 T001–T003 |
-| Real constructor conformance | T002 | T007; checked with the computing leaf `tests/leaves/finite_sets.py` of this repository; consumed by T010, T003 and cas-dsl T162. The engine leaf runs the same requests in leaves089 T001–T003 |
-| Reference leaf | T010 | T002; `cas-peer serve`; consumed by the tests of cas-dsl and by T003 |
-| Returned maps, lifetime and transfer | T003 | T002, T007, T010 and 003 T011; consumed by leaves089 T012 and T004 |
-| Public-only second representation | T030, T004 | T003 and the 089 T011 revision of the GAP and mixed manifests pinned by T030. The consumer is cas-dsl T169. |
-| Extension and resource controls | T031, T005 | T008, 003 T011 and lean-categories 011 T019, which includes the extensions published by 010 T022. T005 needs T031. The common kernel evaluates checked bodies. The initial interface of 010 T011 stays unchanged. Consumed by cas-dsl T179, T180 and T171 |
+| Real constructor conformance | T002 | T007; checked with the computing leaf `tests/leaves/finite_sets.py` of this repository; consumed by T010, 003 T021 and cas-dsl T162. The engine leaf runs the same requests in leaves089 T001–T003 |
+| Reference leaf | T010 | T002; `cas-peer serve`; consumed by the tests of cas-dsl and by 003 T021 |
+| Returned maps, lifetime and transfer | 003 T021 (original T003) | T002, T007, T010 and 003 T011; consumed by leaves091 T032 and 089 T004 |
+| Public-only second representation | T030, T004 | 003 T021 and the 089 T011 revision of the GAP and mixed manifests pinned by T030. The consumer is cas-dsl T169. |
+| Extension and resource controls | T031, T005, T039 | T008, 003 T011 and lean-categories 011 T019, which includes the extensions published by 010 T022. T005 needs T031. T039 checks rational rankings and coordinates on that same interface. The common kernel evaluates checked bodies. The initial interface of 010 T011 stays unchanged. Consumed by cas-dsl T179, T180 and T171 |
 | Mixed-engine typed conformance | T008 | T004 and both actual native producer interfaces (Sage initial and independent GAP/CAP); fixed C10 mixed-engine map continuation; required before T006 publication and cas-dsl T182 final baseline freeze |
-| Candidate validation and single contract publication | T032 and T006. T006 executes 001 T019. | Local T001–T005/T007/T008; formal010 T012; leaves089 T005; completed CAS T162–T168/T169 candidate paths. Publish the contract. Leaves 089 T030 pins it and audits all three manifests before Leaves 089 T006 publishes. CAS T172 uses the released pins. |
+| Candidate validation and single contract publication | T032 and T006. T006 executes 001 T019. | T032 consumes T005, T008, T039 and formal 010 T012. T006 qualifies that revision with the candidate results of leaves 089 T005 and CAS T162–T169. Publish the contract. Leaves 089 T030 pins it and audits all three manifests before Leaves 089 T006 publishes. CAS T172 uses the released pins. |
 
-T007 completes its precise generic protocol/binding obligation using the real process peers, whose scenario/opaque-payload checks do not establish a native mathematical computation. T002 checks typed constructor calls with a leaf of this repository that computes finite sets, sums, products and points with Python lists. The native implementer then completes leaves089 T001–T003 against that binding and runs the same requests on the engine, and T003 completes the returned-map acceptance. T008 then establishes the actual mixed-engine Sage/GAP-CAP public transfer boundary on the fixed C10 continuation and consumes leaves089 T004's independent CAP binding. Initial signatures and real native conformance use checked public declarations and ordinary primitive calls. They do not require the not-yet-implemented common evaluator to execute a composite body; that full checked-body acceptance is T005 after the public baseline. No acceptance is waived by this ordering. T019 is the preserved aggregate release obligation executed by T006 in the same complete unit; neither is an earlier-completed prerequisite of the other. `test_core_contract_candidate_identity` is the narrow working-step check of the actual candidate pin/interface and existing component qualifications; it does not execute their acceptance. Outside focused hooks, the pre-publication milestone `tests/contract/test_core_transport.py::test_core_contract_release_candidate` validates the actual candidate constructor/map/representation/extension/mixed-engine paths, all common001 T003–T018/T022 facilities and the exact finite forms. The complete 001 T018 SC-003 quickstart must pass without a cas-dsl checkout in a fresh clean checkout of the final whole candidate commit Q. Any later tracked change requires that full qualification on the new final candidate before publication. Publish Q itself once; `test_core_contract_release_identity` requires the remote release's exact immutable whole commit identity to equal that qualified Q. Checking only interface/binding/lock hashes is insufficient, and no later CAS/native publication is needed for this local boundary. T004's working selector is `test_cap_copair_swap_retained_map`: one admitted CAP copairing request [inl∘f,inr] on the already prepared public maps, followed by application of that returned map at inl(a), requiring inl(b) in the exact codomain. S.map remains a checked derived family evaluated by the common evaluator; the focused check adds no native sum-map port. The full `test_public_only_second_author` matrix remains its separate mandatory milestone. Leaves 089 T030 pins the contract and checks the Sage, GAP and mixed manifests. Leaves 089 T006 then publishes the native witness. CAS T172 runs every independent C01–C14 check on both released pins. The full end-to-end acceptance stays mandatory at those subsequent owners. 001 T020 and the broader 001 T021 forms remain after T172. An independent author may prepare an extension in isolation before the freeze. Its declarations and implementation stay outside the initial public pin and baseline consumer. T168 gates the unchanged-baseline trial, not the chronology of isolated authoring. The trial retains the original kernel and leaf sources.
+T007 completes its precise generic protocol/binding obligation using the real process peers, whose scenario/opaque-payload checks do not establish a native mathematical computation. T002 checks typed constructor calls with a leaf of this repository that computes finite sets, sums, products and points with Python lists. The native implementer then completes leaves089 T001–T003 against that binding and runs the same requests on the engine, and 003 T021 completes the returned-map acceptance. T008 then establishes the actual mixed-engine Sage/GAP-CAP public transfer boundary on the fixed C10 continuation and consumes leaves089 T004's independent CAP binding. Initial signatures and real native conformance use checked public declarations and ordinary primitive calls. They do not require the not-yet-implemented common evaluator to execute a composite body; that full checked-body acceptance is T005 after the public baseline. No acceptance is waived by this ordering. T019 is the preserved aggregate release obligation executed by T006 in the same complete unit; neither is an earlier-completed prerequisite of the other. `test_core_contract_candidate_identity` is the narrow working-step check of the actual candidate pin/interface and existing component qualifications; it does not execute their acceptance. Outside focused hooks, the pre-publication test `tests/contract/test_core_transport.py::test_core_contract_release_candidate` validates the actual candidate constructor/map/representation/extension/mixed-engine paths, all common001 T003–T018/T022 facilities and the exact finite forms. The complete 001 T018 SC-003 quickstart must pass without a cas-dsl checkout in a fresh clean checkout of the final whole candidate commit Q. Any later tracked change requires that full qualification on the new final candidate before publication. Publish Q itself once; `test_core_contract_release_identity` requires the remote release's exact immutable whole commit identity to equal that qualified Q. Checking only interface/binding/lock hashes is insufficient, and no later CAS/native publication is needed for this local boundary. T004's working selector is `test_cap_copair_swap_retained_map`: one admitted CAP copairing request [inl∘f,inr] on the already prepared public maps, followed by application of that returned map at inl(a), requiring inl(b) in the exact codomain. S.map remains a checked derived family evaluated by the common evaluator; the focused check adds no native sum-map port. The full `test_public_only_second_author` matrix must pass in v1.16 and at qualification of Q. Leaves 089 T030 pins the contract and checks the Sage, GAP and mixed manifests. Leaves 089 T006 then publishes the native witness. CAS T172 runs every independent C01–C14 check on both released pins. The full end-to-end acceptance stays mandatory at those subsequent owners. 001 T020 and the broader 001 T021 forms remain after T172. An independent author may prepare an extension in isolation before the freeze. Its declarations and implementation stay outside the initial public pin and baseline consumer. T168 gates the unchanged-baseline trial, not the chronology of isolated authoring. The trial retains the original kernel and leaf sources.
 
 ## Order
 
-The milestones have the same numbers in all repositories of the project. A letter after the number marks the parts that this repository pushes separately. The record of each task is in `records/<milestone>.md`.
+Each row describes what a caller or author can do on the resulting revision. See [v1.1](records/v1.1.md) and [v1.2](records/v1.2.md) for the work on the authoring environment. [003 T021](../003-slice-ports/tasks.md) supplies returned values before the second backend can use them.
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
-| v1.1b | T022, T034, T035, T011 | T022 supplies the generated version domains. T034 selects Python tests. Feature 002 T035 makes a CI failure block the private local check too. T011 checks the contract tests and the export. The timing recorder of feature 001 v2.13 is independent. |
-| v1.2 | T023 | The toolchain and Mathlib revision that lean-categories moved to. |
-| v1.3 | T021, T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
-| v1.15 | T003 | Lifetime of kept values and transfer between backends. |
+| v1.2 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, focused and local checks, stale export refusal, and toolchain migration form one authoring environment. |
+| v1.3 | T021, T001, T007, T002, T010 | Public requests for finite and pointed sets, the protocol, and the reference leaf work together. |
 | v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
-| v1.17 | T031, T005 | The export after the diagonal and the arrows of pointed sets. |
-| v1.18a | T032, T006 | The published release. |
-| v1.18b | T033, T009 | The two later extensions through the unchanged contract. |
+| v1.17 | T031, T005, T039 | The public interface admits the diagonal and arrow constructions and ranked rational numbers through its existing requests. T039 carries the original 003 T004 obligation. |
+| v1.18a | T032, T006 | A leaf author can install the core from public files. CAS uses that revision to freeze `core-B`. |
+| v1.18b | T033, T009 | C16 and C17 are chosen against `core-B`. Their export and wire scenarios must work with its unchanged contract. |
 
 ## Existing implementation work reused
 
@@ -87,8 +83,8 @@ The numbers of feature 001 below T022 in this table are those of its former task
 | --- | --- | --- |
 | 001 T035–T038, T600, T606 (T003 of the former list) | Timing records of the local runs | Version 2 of the project; no task of this feature waits for them |
 | 001 T001–T002, T022 | Preserve valid implementation and compatible toolchain | Foundation for all local tasks; no reset of dirty work |
-| 001 T003–T013 | Real peers, frames, references, exports, errors, suspension and documentation | Supply common invocation/lifetime behavior used by T002–T005; preserve full advertised acceptance |
-| 001 T014–T016 | Generated exact ports, reusable binding and public-only guidance | Implement T001–T004 extensions here in those owners; no second exporter or SDK |
+| 001 T003–T013 | Real peers, frames, references, exports, errors, suspension and documentation | Supply common invocation/lifetime behavior used by T002, 003 T021, T004 and T005; preserve full advertised acceptance |
+| 001 T014–T016 | Generated exact ports, reusable binding and public-only guidance | Implement the extensions of T001, T002, 003 T021 and T004 here in those owners; no second exporter or SDK |
 | 001 T018 | Public-only authorship | T004 completes the actual candidate author path |
 | 001 T019 | Preserved aggregate first-release obligation | Executed by T006 in one complete candidate-validation/publication unit, with neither completion required earlier |
 | 001 T021 | All originally specified value forms | Add the finite witness's required forms first; all remaining forms stay open behind cas-dsl T172 and their actual mathematical prerequisites |
@@ -106,7 +102,7 @@ actual data that the language can refer to. It makes no claim that the kernel
 has published help. A missing public obligation, region or route fails the
 contract release. A missing spelling or help text belongs to [cas-dsl#2](https://github.com/dzackgarza/cas-dsl/issues/2).
 
-The T032 pin already requires [003 T004](../003-slice-ports/tasks.md).
+The T032 pin already requires [T039](tasks.md), which carries the original 003 T004 obligation.
 Through 003 T011 and T020 it consumes [004 T009](../004-claims/records/v1.12.md#t009-show-every-pair-of-routes-and-admit-the-answers-of-a-leaf)
 and [004 T004](../004-claims/records/v1.11.md#t004-export-obligations-and-regions-for-leaf-authors).
 These produce the routes and the obligation and region pages respectively.
@@ -120,7 +116,7 @@ The tasks here are child obligations of the named existing implementation owners
 | T001 | 001 T005: exact finite category/domain/operation/input admission; T014: checked finite extent/count, finite Core(Sets)/Cardinals, FinSet, singleton/coproduct, pointed and product signatures only |
 | T007 | Implements the complete initial generic binding for 001 T004 negotiation/framing, T015 dependent arguments/endpoints, T006 input/result/scope references, T007 callable results/export/discard and T008 atomic failure. Protocol checks precede native conformance. |
 | T002 | Establishes constructor/admission conformance for those T004/T015 clauses through a leaf of this repository that computes finite sets; the engine leaf repeats the requests in leaves089. |
-| T003 | After the real leaf primitives, establishes callable/reference/result/failure conformance for those T006–T008 clauses with returned maps. |
+| 003 T021 (original T003) | After the real leaf primitives, establishes callable/reference/result/failure conformance for those T006–T008 clauses with returned maps. |
 | T004 | 001 T016/T018: complete public documentation and public-only finite author path |
 | T005 | Extension regeneration and the same invocation/lifetime clauses, without additional mathematical value forms |
 | T006 | All advertised protocol facilities in 001 T003–T018, including the contract part of T017 defined above; the FR-026 build in the research image on the pinned tuple (002 T020); finite constructor/point/map/endpoint forms of T021; T008's mixed-engine C10 evidence. Other named T021 mathematical domains remain after the core gate |
@@ -143,10 +139,9 @@ The corrected method grammar is incompatible with the published protocol-2 resid
 
 T021 owns the initial `lake-manifest.json` transition to the actual checked T011 revision before generated ObjectId/public signatures are consumed. T031 owns the later transition to the revision with the extensions, before T005 invokes them, while preserving T001/CAS T168's immutable initial tuple and frozen consumer/native sources for comparison. T006 checks the recorded transitions and the final pin without delaying its predecessors' imports.
 
-The [structured plan](plan.json) restores the 23 units in
+The [structured plan](plan.json) retains the individual task budgets from
 [the published task list](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0647809ef0e7ff0b9a5d9a3bf5ab9b3625a57cfa/specs/002-core-functorial-transport/tasks.md).
-Both 35b054d and 606fe55 grouped them into nine. Keep the unit numbers,
-case requirements, path lists and prerequisites. Spec Kit renders
+T003 and its 3-hour budget now belong to 003 T021. The 2-hour rational traversal from 003 T004 is T039 in U25 here. The other units retain their identifiers, checks and paths. Spec Kit renders
 [tasks.md](tasks.md) from the plan. The headers keep the eight half-hour and two
 1.5-hour limits. The plan sums the hours of each milestone and names
 the preparation step for U03, U23, U24 and U05. The workflow prepares
@@ -194,7 +189,7 @@ operation](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb5
 that publishes those declarations in the language. The contract workspace
 gets the prepared executable on PATH, never the kernel or suite sources.
 The tests use their own cells and a manifest M for the reference process
-`cas-peer serve` of [T003](records/v1.15.md). They inspect its frame log.
+`cas-peer serve` of [T010](records/v1.3.md) with the lifetime rules of [003 T021](../003-slice-ports/tasks.md). They inspect its frame log.
 The [session interface](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.15.md#L24-L33)
 lets the test cancel, close and restart the process in the same session.
 The contract tests check values, messages and lifetime. The kernel alone
@@ -203,16 +198,15 @@ interprets the bodies (CT-07).
 ### Final baseline qualification dependencies
 
 T008 is the receiving contract conformance task for the actual mixed
-Sage/GAP-CAP control. T004 supplies its public author path after T003 and
+Sage/GAP-CAP control. T004 supplies its public author path after 003 T021 and
 T030. The input to [T030](records/v1.16.md) is the revision publishing
 [`leaves.gap.json` and `leaves.mixed.json`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/9777c111998ed7c86c879b2b657c28323a5acc3a/specs/089-core-transport-witnesses/records/v1.16.md#L50-L68).
 T030 records that revision in `tests/leaves.pin`. The checkout comparison
 in its acceptance verifies the revision supplying both manifests. T004
 uses that checkout. The mixed tests use existing
 pointing, product and map operations. They precede the extensions in T031
-and T005. T032 requires T005, T008, 003 T004 and lean-categories 010 T012.
-[T006](records/v1.18.md#t006-publish-the-contract-revision-of-the-core) consumes T032,
-089 T005 and CAS T169. Its third Write item assigns the former T017 data check
+and T005. T032 requires T005, T008, T039 and lean-categories 010 T012.
+[T006](records/v1.18.md#t006-publish-the-contract-revision-of-the-core) requires T032. Before the fresh-clone check the integrator verifies the results on the held commits for leaves 089 T005 and CAS T169. Record their exact revisions and initial and extension pins with Q. Reject a missing result, a mismatched pin or a changed input. CAS T182 checks the same results against the published contract Q and leaves 089 T006 before freezing the combination. T006’s third Write item assigns the former T017 data check
 to `test_core_contract_candidate_identity`, then runs
 `test_core_contract_release_candidate` on Q at the private push check and
 `test_core_contract_release_identity` in push CI against that qualified
@@ -237,8 +231,7 @@ before Leaves 089 T006 publishes the backends. CAS then performs its final
 qualification and T182 freeze. T009 consumes the fresh independently
 chosen post-freeze formal construction and category, exercising unchanged
 generation and invocation through that exact published contract.
-T183 fixes the independent sources. T033 consumes that fixation, the
-published T006 and lean-categories 010 T017. T009 exports those additions
+T183 fixes the independent sources on the held `suite-1.11` commit. Before T033 changes the export the integrator verifies this input and records the commit as specified in [T033](records/v1.18.md#t033-pin-the-mathematics-chosen-after-the-freeze). T033 also requires the published T006 and lean-categories 010 T017. T009 exports those additions
 for T184. Only T006 is required for the baseline among these contract tasks. Any required
 accommodation invalidates the final baseline and its independent trials.
 The independent workflow owns all preparation, focused checks, tests and

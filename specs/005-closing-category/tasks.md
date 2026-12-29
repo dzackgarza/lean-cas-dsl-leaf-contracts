@@ -1,16 +1,19 @@
-# Tasks for [sets with injective maps, contract part](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/19)
+# Tasks for sets with injective maps, contract part [dzackgarza/lean-cas-dsl-leaf-contracts#19](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/19)
+<!-- GENERATED FROM plan.json — DO NOT EDIT -->
 
-The tasks below are the authority for the work of this feature. The first list was rendered from the records in [records/](records/), which hold the full text of each task. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.
+- **Feature:** `005-closing-category`
+- **Workflow:** `owner-sdd`
 
 <!-- itree-task-document:v1:start -->
-## Milestone v1.19: The interface of sets with injective maps
+## Milestone v1.19: Specify the four requests for sets and injective maps
 Deliverable: A published revision whose generated interface contains the category of sets and injective maps, with scenarios for every law of its four requests, and the document of the contract role, checked against the finished tools.
 Inspect: open `api/obligations/087.k-subsets.md`; it begins with the sentence of the catalogue, X ↦ the set of subsets of X with k elements, then has the laws, the finite and the infinite region with an example of each, and the form of the request; the name in the formal library stands at its end. Open `tests/scenarios/laws/087.k-subsets/maps.json`: the image of {0, 1} under 0 ↦ 2, 1 ↦ 0, 2 ↦ 3 is {0, 2}.
 Acceptance: just test-ci
 
-### Unit 1: T002
+### Unit U01: T002
 Paths: docs/roles/contract.md, AGENTS.md
 Budget: 1h
+Agent: weaker
 - [ ] T002 id = "T002"
     order = 0
     prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#16:T009"]
@@ -20,9 +23,10 @@ Budget: 1h
     description = "Run the commands of the contract role document. Role: integration. Agent: weaker. Proves: a new author can work in this repository from one document. Full text: [records/v1.19.md](records/v1.19.md), section T002."
     acceptance = "- `test \"$(wc -l < docs/roles/contract.md)\" -lt 150` exits 0.\n- The commit message lists every command of the table with its first output line.\n- `just test-commit` exits 0."
 
-### Unit 2: T003
+### Unit U02: T003
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
+Agent: weaker
 - [ ] T003 id = "T003"
     order = 1
     prerequisites = ["T002", "dzackgarza/lean-categories#277:T006"]
@@ -32,9 +36,10 @@ Budget: 0.5h
     description = "Pin the revision with sets and injective maps and export it. Role: integration. Items: `087.injection`, `087.to-sets`, `087.core-inclusion`, `087.disjoint-union`, `087.core-triangle`, `087.cardinality`, `087.cardinality-triangle`, `087.k-subsets`, `087.k-subsets-inclusion`, `087.two-subsets-comparison`, `087.partial-inverse`, `087.count-injections`. Agent: weaker. Proves: a new category enters the interface by a pin and the unchanged export. Full text: [records/v1.19.md](records/v1.19.md), section T003."
     acceptance = "- `ls api/obligations/087.*.md | wc -l` prints `9`.\n- `just check-export` exits 0.\n- `git diff --name-only HEAD~1 -- CasContract peer python tools | wc -l` prints `0`.\n- `cas-peer audit leaves.json`, with the manifest of the revision in `tests/leaves.pin`, exits 0. It has a block for each of `087.injection`, `087.k-subsets`, `087.k-subsets-inclusion` and `087.partial-inverse`, in which the finite and the infinite region are `open`.\n- `just test-commit` exits 0."
 
-### Unit 3: T001
+### Unit U03: T001
 Paths: tests/scenarios/laws/087.*/*.json, tests/contract/test_mono_sets.py, docs/releases/v1.19.md
 Budget: 2h
+Agent: weaker
 - [ ] T001 id = "T001"
     order = 2
     prerequisites = ["T003"]

@@ -1,4 +1,4 @@
-# Ports for enumerated sets, coordinates and ring operations
+# Enumerated sets, coordinates and reuse of returned values
 
 **Status:** required implementation. **Priority:** version 1.
 **Owners:** the contract role of this repository; mathematics by lean-categories feature 011.
@@ -40,6 +40,12 @@ Rational numbers as elements of an enumerated set, and functions of finite suppo
 
 **Independent test:** `git diff` between the releases v1.8 and v1.17 shows no change in the frames of the protocol.
 
+### User Story 4 — Reuse a result in a later request (Priority: P1)
+
+A caller can send the coefficients returned for a polynomial as the input of another request. When the result is a map kept by a backend, the caller can apply it later on the same connection or reconstruct it elsewhere by its public values.
+
+**Independent test:** The finite-support scenarios round-trip the coefficient lists. In `test_transfer_map`, the receiving backend sees the graph of the map and returns the composite 0 ↦ 1, 1 ↦ 0. A failed request exposes no partial result. A stale or foreign reference fails before the caller sends a frame.
+
 ## Requirements
 
 - **FR-001** Every exact value has exactly one wire form. Two values of one object are equal exactly when their forms are equal. A form that is not normal is refused as `malformed` and is not corrected by the reader.
@@ -52,6 +58,9 @@ Rational numbers as elements of an enumerated set, and functions of finite suppo
 - **FR-008** The frames, the negotiation and the failure classes of feature 002 are unchanged. Existing requests keep the value forms that they have.
 - **FR-010** A module that is given by an action is sent with the action as a parameter. The conditions under which the parameter is an action are hypotheses of the published declaration; a family that violates them is refused.
 - **FR-009** An infinite basis is described by functions of finite support. A tuple of length `n` is not used for it.
+- **FR-101** This feature carries [002 CT-02](../002-core-functorial-transport/spec.md#functional-requirements) for T021's public calls and returned references.
+- **FR-102** This feature carries [002 CT-05](../002-core-functorial-transport/spec.md#functional-requirements) for T021's retained-value lifetime and atomic failure.
+- **FR-103** This feature carries [002 CT-08](../002-core-functorial-transport/spec.md#functional-requirements) for T021's public transfer between backends.
 
 ## Success Criteria
 
@@ -68,7 +77,9 @@ Rational numbers as elements of an enumerated set, and functions of finite suppo
 | T001 | Exact values and requests with a described input | v1.6 |
 | T002 | Element at a position and position of an element | v1.6 |
 | T013 | The pinned revision of lean-categories for v1.8 | v1.8 |
-| T003 | Coordinates in a chosen basis, ring operations | v1.8 |
+| T003 | Coordinates in a chosen basis, ring operations (FR-006) | v1.8 |
 | T014 | Scalar multiplication of a module that is given by an action | v1.8 |
-| T011 | Functions of finite support, the module of polynomials | v1.14 |
-| T004 | Rational numbers | v1.17 |
+| T020 | Published enumeration, placement and answer for the module of an algebra | v1.14 |
+| T011 | Polynomial values, coordinates and finite-support traversal (FR-001, FR-003 to FR-005, FR-009) | v1.14 |
+| T021 | Reuse, lifetime and transfer of results (FR-101 to FR-103, originally 002 T003) | v1.14 |
+| 002 T039 (original T004) | Rational numbers | v1.17 |

@@ -40,3 +40,14 @@ A Lean library with the manifest types, admission and the residual; the commands
 ## Order
 
 v1.11: T007, T001, T002, T003, T004, T005. v1.12: T008, T006, T009. The first task of each milestone sets the pin, and no other task changes it.
+
+
+## Results for a backend author
+
+### v1.11 Read a backend claim and identify uncovered inputs
+
+A program that reads what a leaf claims, refuses an imprecise claim, prints which part of each operation is not covered, and exports for leaf authors the operations, regions and laws. `api/obligations/046.nth.md` states in plain words what the element at a position is, for which sets and maps it is defined, its four laws and the value `RankedFin(9)[8] = 8`; `.lake/build/bin/cas-peer audit --claimed tests/claims/finite.json` shows that the same operation is covered on finite sets, in progress on infinite ones, and that 3 of 22 operations are partly covered.
+
+### v1.12 Distinguish parallel functors in a request and resolve unanswered routes
+
+One page for each category that shows every pair of parallel functors with its meaning and its answer, a manifest field in which the author of a leaf answers the open pairs, and two requests that name the functor by which an object is regarded as an object of another category. `api/routes/cat.associative_algebras.txt` shows the two modules of an algebra A over R, the module over R and the module over A, with what each does to an algebra and to a homomorphism, and the three possible answers; `.lake/build/bin/cas-peer manifest tests/claims/refused/E13.json` prints `E13 answers: pair pair.associative_algebras.modules_total of cat.associative_algebras has no answer`; in `tests/scenarios/laws/010.op/ring-additive.json` and `ring-multiplicative.json` the operation of 2 and 3 in ℤ/6 is 5 for one functor and 0 for the other.

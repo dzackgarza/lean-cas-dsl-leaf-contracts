@@ -1,6 +1,6 @@
 # Implementation Plan: Services, public documents and timing records of the contract
 
-> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. The only order of the tasks is the field `prerequisites` in [tasks.md](tasks.md).
+> **Task numbers.** A task number of this feature that is not in [tasks.md](tasks.md) is a former task. [replaced-tasks.md](replaced-tasks.md) states which items of the category catalogue hold its content and in which scope they are done, or its successor. [plan.json](plan.json) defines the units and prerequisites shown in [tasks.md](tasks.md).
 
 **Spec**: [spec.md](spec.md) | **Work is committed on** `main`
 **Input**: [spec.md](spec.md); [data-model.md](data-model.md); [contracts/protocol-2.md](contracts/protocol-2.md) (the grammar of the frames, with its changes for protocol 3); [quickstart.md](quickstart.md); [research.md](research.md) (the investigations of November and December 2026; it assigns no work)
@@ -9,9 +9,9 @@
 
 The protocol `cas-computation/3` has one specification and four features that implement it. Version 1 implements what the first computations need: the frames and sessions (feature 002), exact values (feature 003) and claims (feature 004). This feature adds the rest after version 1, in three milestones:
 
-1. **v2.13**, tasks T037, T038, T036, T600, T606, T035: every run of this repository leaves a record in the shared format, and the records are published in `records/timing/`.
-2. **v2.14**, tasks T008, T603, T604, T601, T009, T010, T605, T011, T012: the function `CasContract.call` and the command `cas-peer call` take a request from a manifest to a value or to one of seven kinds of failure; deferred programs, suspension, answers to yes/no questions and routine observations are added to this path, each with its scenarios.
-3. **v2.15**, tasks T013, T602, T014, T015, T016, T020: the public documents state the present protocol and each of their examples is replayed by a test; the export of a category and its Python helpers are complete; one revision is published.
+1. In **v2.13**, [T022](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/ba1135e40ab2d352a4bb82e19ee4658bdb959256) supplies the completed image build. T037, T038, T036, T600, T606 and T035 let a maintainer compare the results and durations of runs by revision in `records/timing/`.
+2. In **v2.14**, T008, T603, T604 and T601 take a request from a manifest to a value or one of seven failure kinds in `CasContract.call` and `cas-peer call`. T009, T010, T605, T011 and T012 let the caller complete deferred and suspended work, interpret decision replies and trace the call. Each case has a scenario.
+3. In **v2.15**, T013, T602, T014, T015, T016 and T020 let an author implement a category using one published revision. The Python helpers use the exported signatures and the tests replay every public example.
 
 No task of this feature computes a mathematical value. The programs in `tests/leaves/` return prescribed data.
 
@@ -49,7 +49,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | FR-001, FR-002, FR-003 | 002 T007 |
 | FR-004 | format 2: delivered; format 3: 004 T001, T002, T003, T005, T006; the public document: T013 |
 | FR-005 | the frames and shared control syntax: [002 T007](../002-core-functorial-transport/records/v1.3.md#t007-speak-cas-computation3-and-manage-kept-values-in-both-bindings); `resultRef` and `inputRef`: T009; `scopeRef`: T010; `$cas.project` and `$cas.apply`: T605 |
-| FR-006, FR-007, FR-008 | 002 T007 and T003 |
+| FR-006, FR-007, FR-008 | 002 T007 and 003 T021 |
 | FR-009 | T009, T605 |
 | FR-010 | T010 |
 | FR-011 | T008, T603, T604, T601 |
@@ -63,10 +63,10 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | FR-021 | 002 T004; index: T016 |
 | FR-022, FR-027 | first published revision: 002 T006; revision with the services: T020 |
 | FR-025 | the contract tasks of the categories, features 006 to 009; [replaced-tasks.md](replaced-tasks.md#value-forms) lists the items |
-| FR-026 | T022 (delivered); 002 T020 (delivered) and T023 for the later toolchains |
+| FR-026 | T022 (completed image build in v2.13); 002 T020 (delivered) and T023 for the later toolchains |
 | FR-028 | 002 T001 and T007, which start from the recovered sources that are on `main` |
 | FR-029 | 004 T004 exports the obligations, regions and routes; 002 T006 publishes them; the names and help are tasks of cas-dsl |
-| FR-030 | 002 T007 and T003 |
+| FR-030 | 002 T007 and 003 T021 |
 | FR-031 | 002 T008 |
 | SC-001 | every task runs its tests in the checks before a commit; T020 runs all of them |
 | SC-002 | delivered for the local files; T037, T038, T036, T600, T606, T035 |

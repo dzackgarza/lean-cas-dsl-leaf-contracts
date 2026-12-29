@@ -23,13 +23,13 @@ The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categori
 
 | Version | Feature directories in this repository | Milestones |
 | --- | --- | --- |
-| 1 | [002-core-functorial-transport](specs/002-core-functorial-transport/): the wire protocol `cas-computation/3`, the generated signatures of finite and pointed sets, sessions, the second engine | v1.1 to v1.3, v1.15 to v1.18 |
-| 1 | [003-slice-ports](specs/003-slice-ports/): wire forms and scenarios for enumerated sets, products, modules with a basis | v1.6, v1.8, v1.14, v1.17 |
+| 1 | [002-core-functorial-transport](specs/002-core-functorial-transport/) covers the pinned authoring environment, finite and pointed sets, two backends, new constructions and ranked rationals, the core release and its independent extension | v1.2, v1.3, v1.16, v1.17, v1.18a, v1.18b |
+| 1 | [003-slice-ports](specs/003-slice-ports/) covers enumeration, coordinates and scalar actions, finite support and reuse of returned values across requests | v1.6, v1.8, v1.14 |
 | 1 | [004-claims](specs/004-claims/): manifest format 3, the residual, the audit command, the exported obligations, regions and routes, the answers of a leaf for parallel routes | v1.11, v1.12 |
 | 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
 | 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.16 and later |
 
-Feature [001-released-contract-v2](specs/001-released-contract-v2/) has the milestones v2.13 to v2.15 of version 2: the timing records, whose requirements are in [000-feedback-loop](specs/000-feedback-loop/), the services of the protocol that version 1 does not use, and the public documents. No mathematical task of version 1 depends on them.
+In [001-released-contract-v2](specs/001-released-contract-v2/), v2.13 starts from the completed image build T022 and adds the timing history specified in [000-feedback-loop](specs/000-feedback-loop/). A caller can run and diagnose requests in v2.14. A leaf author can implement a category from the published interface and examples in v2.15. Version 1 mathematics is independent of these additions.
 
 ## The interface
 

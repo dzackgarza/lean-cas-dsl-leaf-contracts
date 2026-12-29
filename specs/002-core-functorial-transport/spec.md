@@ -322,7 +322,7 @@ acceptance remains the consumer's authority.
   b9095a9f31018f31a400966fcb15703a24e3623b). A source file changes with the
   revision only where the build reports an error, a deprecated name or a linter
   warning; no present wire form, public declaration name or scenario changes. At
-  milestone v1.1a the revision is lean-categories
+  the completed T020 build (formerly v1.1a) the revision is lean-categories
   9411e36fc12f88821f7fba2804f69616d6590661, whose toolchain is
   `leanprover/lean4:v4.37.0` and whose Mathlib is
   d9b52be35d67acc443d5524b8c8766ce6c777716, and the manifest holds no
@@ -338,12 +338,12 @@ acceptance remains the consumer's authority.
 
 ## Relation to released-contract feature 001
 
-Task numbers are local to a feature. [002 T034 and T035](records/v1.1.md)
+Task numbers are local to a feature. [002 T034, T037, T038 and T035](records/v1.1.md)
 supply the focused Python selector and the local CI enforcement level.
 [001 T023–T034](../001-released-contract-v2/replaced-tasks.md#value-forms)
 are the original value-form records. The contract task of the first
 category that needs each form now supplies its decoder and cases.
-[001 T035](../001-released-contract-v2/tasks.md#unit-7-t035) belongs to
+[001 T035](../001-released-contract-v2/tasks.md#unit-u07-t035) belongs to
 the timing recorder in v2.13 with 001 T037, T038, T036, T600 and T606.
 That milestone precedes no task here.
 
@@ -363,15 +363,14 @@ The milestones have the same numbers in all repositories of the project. A lette
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.1a | T020 | The Lean toolchain and the fixed revision of lean-categories. |
-| v1.1b | T022, T034, T035, T011 | The generated version domains; the contract tests and the export check in the local recipes. |
-| v1.2 | T023 | The toolchain and Mathlib revision that lean-categories moved to. |
-| v1.3 | T021, T001, T007, T002, T010 | The requests for finite and pointed sets, the protocol `cas-computation/3`, the reference leaf. |
-| v1.15 | T003 | Lifetime of kept values and transfer between backends. |
+| v1.2 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, local scenario and export checks, and the current formal toolchain. |
+| v1.3 | T021, T001, T007, T002, T010 | Finite and pointed-set requests through the public reference leaf. |
 | v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
-| v1.17 | T031, T005 | The export after the diagonal and the arrows of pointed sets. |
-| v1.18a | T032, T006 | The published release. |
-| v1.18b | T033, T009 | The two later extensions through the unchanged contract. |
+| v1.17 | T031, T005, T039 | New constructions and ranked rationals use the public interface without a private protocol. T039 carries the original 003 T004 obligation. |
+| v1.18a | T032, T006 | Install the qualified core from its public files. |
+| v1.18b | T033, T009 | Export C16 and C17 chosen after the freeze with that same contract. |
+
+[003 T021](../003-slice-ports/tasks.md) supplies the returned-map, lifetime and transfer cases of CT-02, CT-05 and CT-08 before v1.16. T039 in v1.17 checks the rational traversal using the existing value and coordinate forms of [003 FR-001 to FR-008](../003-slice-ports/spec.md#requirements).
 
 ## Success Criteria
 

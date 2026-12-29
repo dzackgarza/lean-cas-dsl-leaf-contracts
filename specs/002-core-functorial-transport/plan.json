@@ -1,7 +1,7 @@
 {
   "schema_version": "speckit.plan.v1",
   "feature": "002-core-functorial-transport",
-  "title": "Tasks for core public-API composition dzackgarza/lean-cas-dsl-leaf-contracts#16",
+  "title": "Tasks for core public-API composition",
   "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
   "workflow": "owner-sdd",
   "requirements": [
@@ -17,12 +17,12 @@
     },
     {
       "id": "FR-026",
-      "statement": "Requirement FR-026 (see spec.md)",
+      "statement": "Feature 001 FR-026 requires main to build in the research image on the pinned toolchain and dependency revisions.",
       "acceptance": "Verified by tasks referencing FR-026"
     },
     {
       "id": "SC-007",
-      "statement": "Requirement SC-007 (see spec.md)",
+      "statement": "Feature 001 SC-007 checks that build in CI at the revisions fixed by T020.",
       "acceptance": "Verified by tasks referencing SC-007"
     },
     {
@@ -78,73 +78,49 @@
   ],
   "milestones": [
     {
-      "id": "v1.1a",
-      "title": "The contract builds on the toolchain of lean-categories",
-      "deliverable": "The contract library and cas-peer built with Lean 4.37.0 against a fixed revision of lean-categories.",
-      "inspect": "`.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` starts a real process and prints an object with `\"status\":\"ok\"`; the lines `send` and `receive` above it show the request for a cardinality and its reply as the two processes exchange them",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
-    },
-    {
-      "id": "v1.1b",
-      "title": "A broken scenario or a stale interface export is refused locally",
-      "deliverable": "Commit and push recipes that run the shared Lean tiers and then the checks that only this repository has.",
-      "inspect": "remove all steps except the first from `tests/scenarios/peer-roundtrip.json`, stage the file and run `just test-commit`; the output names the test that compared the file with the running program, and the commit is refused",
-      "acceptance_cmd": "just test-push",
-      "budget_hours": 4.5
-    },
-    {
       "id": "v1.2",
-      "title": "The contract follows the toolchain of lean-categories",
-      "deliverable": "The contract library and cas-peer built with the Lean toolchain and Mathlib revision of lean-categories at `bd18721e4bb472eea6586ab3360c2271fe678bdd`.",
-      "inspect": "`cat lean-toolchain` matches `lean-toolchain` at that exact lean-categories revision, and `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` prints an object with `\"status\":\"ok\"`.",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
+      "title": "Build and check a contract change on the pinned toolchain",
+      "deliverable": "A contract author can regenerate the version domains, build `cas-peer` with the Lean and Mathlib versions of lean-categories at `bd18721e4bb472eea6586ab3360c2271fe678bdd`, run focused Python and Lean checks and detect a broken scenario or stale export locally.",
+      "inspect": "Compare `lean-toolchain` and the Mathlib lock with the pinned revision. In a scratch checkout, separately stage a truncated `tests/scenarios/peer-roundtrip.json` and a stale export. Check each refusal with `just test-commit`. On the clean revision `just check-export` passes and `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` prints `\"status\":\"ok\"` after a cardinality request and reply.",
+      "acceptance_cmd": "just test-push && just test-ci",
+      "budget_hours": 7.5
     },
     {
       "id": "v1.3",
-      "title": "Requests for finite and pointed sets, and a reference leaf",
-      "deliverable": "The exported requests for finite sets, sums, products and pointed sets, the protocol `cas-computation/3` in both bindings, and a reference leaf that answers a recorded scenario and refuses a wrong caller.",
+      "title": "Use finite and pointed sets through the public contract",
+      "deliverable": "A caller can construct finite sets, sums, products and pointed sets over `cas-computation/3` in both bindings. A backend author can replay an exported scenario with the reference leaf and see where an invalid request fails.",
       "inspect": "`.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` prints a JSON object with `\"status\":\"ok\"` and `\"steps\":1`; the lines `send` and `receive` above it show the request for the cardinality of `Fin 3` and the answer 3.",
       "acceptance_cmd": "just test-push",
       "budget_hours": 12
     },
     {
-      "id": "v1.15",
-      "title": "Returned maps, lifetimes and transfer between backends",
-      "deliverable": "A library for values that a backend owns, with fixed rules for reuse, loss and release and for the passage of a finite set or map from one backend to another.",
-      "inspect": "The section \"Values that a backend keeps\" of `api/README.md` follows the map 0 ↦ 0, 1 ↦ 2 from Fin 2 to Fin 3 from one program to another: which questions are asked, and that the second program receives its values and not a name; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'returned_maps or transfer'` prints only passed tests.",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 3
-    },
-    {
       "id": "v1.16",
-      "title": "A second engine through the same interface",
-      "deliverable": "Guide, examples and tests with which a second backend for finite sets is written from public files only and works together with the first one in a single computation.",
+      "title": "Continue one computation across two independently written backends",
+      "deliverable": "An author can implement a second finite-set backend from public files alone. A client can continue a computation in that backend using the map returned by the first.",
       "inspect": "`uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'second_author or mixed'` prints only passed tests, among them the map 0 ↦ 0, 1 ↦ 1 with an added point, built in one engine, returned through the pointed sets of the other and read there as 0, 1, 3; `api/README.md` has the section \"Writing a second backend\".",
       "acceptance_cmd": "just test-ci",
       "budget_hours": 5.5
     },
     {
       "id": "v1.17",
-      "title": "The interface after new mathematics",
-      "deliverable": "The exported interface at the lean-categories revision that has the diagonal, the category of arrows of pointed sets and the ranked rationals, with tests that nothing earlier changed.",
-      "inspect": "`api/routes/cat.arrows_pointed_sets.txt` shows the two routes from an arrow to a pointed set, `Domain()` and `Codomain()`, with what each does to an arrow and to a square, and the answer that they are different; `git diff --stat <commit of 002 T008> -- api/` shows added files and added lines only; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` prints only passed tests.",
+      "title": "Use new mathematics through the existing requests",
+      "deliverable": "A client can form diagonals and arrows of pointed sets and rank rational numbers and vectors with the existing primitive signatures and value forms. Earlier requests still work.",
+      "inspect": "At position 24, `api/wire-examples.md` gives 3/2. In `api/routes/cat.arrows_pointed_sets.txt`, compare `Domain()` and `Codomain()` on an arrow and a square. Check the additions against T008 in `git diff --stat <commit of T008> -- api/` and the unchanged primitive list in T005. Run `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` and `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py -k rationals`.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
+      "budget_hours": 4
     },
     {
       "id": "v1.18a",
-      "title": "The published contract of the core",
-      "deliverable": "One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.",
-      "inspect": "follow the T006 push evidence on [issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16) to revision Q. Match Q to the hosted run, the successful `Verify the core candidate` step and the result of each check. At Q, `docs/releases/v1.18.md` gives the lean-categories pin and one sentence of mathematics for each operation by category.",
+      "title": "Install and use the core contract from a clean checkout",
+      "deliverable": "A leaf author can install one qualified revision of `cas-computation/3` and run the core scenarios with its public files, generated interface, library and peer. The kernel can pin that same revision.",
+      "inspect": "From the public files at Q, run `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` and read the operations by category and the formal pin in `docs/releases/v1.18.md`. Match Q to the fresh-clone result and the hosted `Verify the core candidate` step on [issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16).",
       "acceptance_cmd": "just test-ci",
       "budget_hours": 2.5
     },
     {
       "id": "v1.18b",
-      "title": "The interface of the two independent constructions",
-      "deliverable": "The exported interface of the two constructions that lean-categories chose after the freeze, with scenarios for them, produced by the unchanged library and program.",
+      "title": "Use independently chosen mathematics with the frozen contract",
+      "deliverable": "After `core-B` fixes the baseline, a client can run C16 through the existing requests and exchange the arguments and results of C17 with the same protocol. The contract exports both independently chosen constructions with an unchanged library and peer.",
       "inspect": "`api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.",
       "acceptance_cmd": "just test-ci",
       "budget_hours": 2.5
@@ -153,7 +129,7 @@
   "units": [
     {
       "id": "U01",
-      "milestone_id": "v1.1a",
+      "milestone_id": "v1.2",
       "paths": [
         "lean-toolchain",
         "lakefile.lean",
@@ -172,7 +148,7 @@
     },
     {
       "id": "U02",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "tools/derive_domain.py",
         "CasContract/DomainVersions.lean",
@@ -187,7 +163,7 @@
     },
     {
       "id": "U03",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "justfile",
         "README.md",
@@ -202,7 +178,7 @@
     },
     {
       "id": "U23",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "justfile",
         "specs/002-core-functorial-transport/records/v1.1.md",
@@ -217,7 +193,7 @@
     },
     {
       "id": "U24",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "justfile",
         "specs/002-core-functorial-transport/records/v1.1.md",
@@ -232,7 +208,7 @@
     },
     {
       "id": "U04",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "justfile",
         "specs/002-core-functorial-transport/tasks.md"
@@ -245,7 +221,7 @@
     },
     {
       "id": "U05",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "justfile",
         "tools/export_api.py",
@@ -394,24 +370,6 @@
       ]
     },
     {
-      "id": "U12",
-      "milestone_id": "v1.15",
-      "paths": [
-        "CasContract/Managed.lean",
-        "CasContract/Transfer.lean",
-        "CasContract.lean",
-        "python/cas_session.py",
-        "tests/contract/test_core_transport.py",
-        "tests/scenarios/core/**",
-        "api/README.md"
-      ],
-      "budget_hours": 3,
-      "agent_class": "frontier",
-      "task_ids": [
-        "T003"
-      ]
-    },
-    {
       "id": "U13",
       "milestone_id": "v1.16",
       "paths": [
@@ -482,6 +440,23 @@
       ]
     },
     {
+      "id": "U25",
+      "milestone_id": "v1.17",
+      "paths": [
+        "CasContract/Ports/Rankings.lean",
+        "api/**",
+        "tests/leaves/enumerated_sets.py",
+        "tests/scenarios/laws/**",
+        "tests/contract/test_rankings.py",
+        "docs/releases/v1.17-rationals.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T039"
+      ]
+    },
+    {
       "id": "U18",
       "milestone_id": "v1.18a",
       "paths": [
@@ -546,7 +521,7 @@
   "tasks": [
     {
       "id": "T020",
-      "description": "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020. FR-026 and SC-007 concern the image build and its check in feature 001.",
+      "description": "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020.",
       "prerequisites": [],
       "requirements": [
         "SC-003",
@@ -571,7 +546,7 @@
     },
     {
       "id": "T034",
-      "description": "Run the tests of one Python file with a time limit. Role: contract. Agent: open-standard. Proves: an author checks one Python file with the command that AGENTS.md names. Full text: [records/v1.1.md](records/v1.1.md), section T034. Budget: 0.5h. Token budget: 2057.",
+      "description": "Run the tests of one Python file with a time limit. Role: contract. Agent: open-standard. Proves: an author checks one Python file with the command that AGENTS.md names. Full text: [records/v1.1.md](records/v1.1.md), section T034.",
       "prerequisites": [
         "T020"
       ],
@@ -584,7 +559,7 @@
     },
     {
       "id": "T037",
-      "description": "Keep the contract selector inside the test tree. Role: contract. Agent: open-standard. Proves: a file outside tests cannot enter pytest through a relative path or a link. Full text: [records/v1.1.md](records/v1.1.md), section T037. Budget: 0.5h. Token budget: 2057.",
+      "description": "Keep the contract selector inside the test tree. Role: contract. Agent: open-standard. Proves: a file outside tests cannot enter pytest through a relative path or a link. Full text: [records/v1.1.md](records/v1.1.md), section T037.",
       "prerequisites": [
         "T034"
       ],
@@ -597,7 +572,7 @@
     },
     {
       "id": "T038",
-      "description": "Select the same test through its explicit relative path. Role: contract. Agent: open-standard. Proves: the same in-tree test runs with or without a leading dot. Full text: [records/v1.1.md](records/v1.1.md), section T038. Budget: 0.5h. Token budget: 2057.",
+      "description": "Select the same test through its explicit relative path. Role: contract. Agent: open-standard. Proves: the same in-tree test runs with or without a leading dot. Full text: [records/v1.1.md](records/v1.1.md), section T038.",
       "prerequisites": [
         "T037"
       ],
@@ -726,26 +701,6 @@
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {
-      "id": "T003",
-      "description": "Fix lifetime, atomic failure and transfer of returned values. Role: contract. Items: `001.map`, `001.evaluate`, `001.product`, `001.coproduct`. Agent: frontier. Proves: a returned value can be used later, is never revived after a loss, and crosses backends only by its public description. Full text: [records/v1.15.md](records/v1.15.md), section T003.",
-      "prerequisites": [
-        "T002",
-        "T007",
-        "T010",
-        {
-          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
-          "task": "T011"
-        }
-      ],
-      "requirements": [
-        "CT-02",
-        "CT-05",
-        "CT-08"
-      ],
-      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py` exits 0.\n- `grep -nEi 'sage|gap' CasContract/Managed.lean CasContract/Transfer.lean` prints nothing.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
-      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
-    },
-    {
       "id": "T030",
       "description": "Pin the leaves with two engines. Role: integration. Agent: weaker. Proves: the tests of two engines run against one published revision of the leaves. Full text: [records/v1.16.md](records/v1.16.md), section T030. Budget: 0.5h.",
       "prerequisites": [
@@ -764,7 +719,10 @@
       "id": "T004",
       "description": "Complete the public guide for a second backend. Role: contract. Items: `001.finite-set`, `001.map`, `001.compose`, `001.product`, `001.coproduct`, `062.pointed-set`. Agent: frontier. Proves: a backend is written from the published interface, without knowledge of another backend. Full text: [records/v1.16.md](records/v1.16.md), section T004.",
       "prerequisites": [
-        "T003",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
+          "task": "T021"
+        },
         "T030"
       ],
       "requirements": [
@@ -827,15 +785,26 @@
       "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
+      "id": "T039",
+      "description": "Admit rationals in the ranking and coordinate requests. Role: contract. Items: `046.rationals-traversal`, `046.nth`, `046.rank`, `054.coordinates`. Agent: weaker. Proves: a new enumerated object uses the existing requests and the existing value forms. Full text: [the original record](../003-slice-ports/records/v1.17.md), section T004. This is the original issue #17 T004 obligation, moved here as T039.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
+          "task": "T011"
+        },
+        "T005"
+      ],
+      "requirements": [],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py -k rationals` exits 0 with at least 3 passed tests.\n- `just check-export` exits 0.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -c '^failed'` prints `0`.\n- `git diff --name-only HEAD~1 -- CasContract/` prints only `CasContract/Ports/Rankings.lean`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
       "id": "T032",
       "description": "Pin the complete transport mathematics. Role: integration. Agent: weaker. Proves: the contract that is frozen reads the formal revision that is frozen. Full text: [records/v1.18.md](records/v1.18.md), section T032. Budget: 0.5h.",
       "prerequisites": [
         "T005",
         "T008",
-        {
-          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
-          "task": "T004"
-        },
+        "T039",
         {
           "issue": "dzackgarza/lean-categories#264",
           "task": "T012"
@@ -849,17 +818,9 @@
     },
     {
       "id": "T006",
-      "description": "Publish the contract revision of the core. Role: contract. Agent: frontier. Proves: a leaf author and cas-dsl use the same tested interface. Full text: [records/v1.18.md](records/v1.18.md), section T006.",
+      "description": "Publish the contract revision of the core. Role: contract. Agent: frontier. Proves: a leaf author and cas-dsl use the same tested interface. Before qualification, the integrator verifies the held commits for lean-cas-dsl-leaves 089 T005 and cas-dsl 001 T169. Full text: [records/v1.18.md](records/v1.18.md), section T006.",
       "prerequisites": [
-        "T032",
-        {
-          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
-          "task": "T005"
-        },
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T169"
-        }
+        "T032"
       ],
       "requirements": [
         "CT-06",
@@ -871,22 +832,18 @@
     },
     {
       "id": "T033",
-      "description": "Pin the mathematics chosen after the freeze. Role: integration. Agent: weaker. Proves: the export of new mathematics is generated by the unchanged program. Full text: [records/v1.18.md](records/v1.18.md), section T033. Budget: 0.5h.",
+      "description": "Pin the mathematics chosen after the freeze. Role: integration. Agent: weaker. Proves: the export of new mathematics is generated by the unchanged program. Before changing the export, the integrator verifies CAS 001 T183 on the held suite-1.11 tag for v1.18d. Record the verified commit in the evidence. Full text: [records/v1.18.md](records/v1.18.md), section T033. Budget: 0.5h.",
       "prerequisites": [
         "T006",
         {
           "issue": "dzackgarza/lean-categories#264",
           "task": "T017"
-        },
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T183"
         }
       ],
       "requirements": [
         "CT-08"
       ],
-      "acceptance": "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just check-export` exits 0.\n- `just test-commit` exits 0.",
+      "acceptance": "- The verified T183 commit matches the held suite-1.11 tag.\n- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just check-export` exits 0.\n- `just test-commit` exits 0.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {

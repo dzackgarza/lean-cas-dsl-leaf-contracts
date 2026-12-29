@@ -2,13 +2,13 @@
 
 ## Summary
 
-The feature adds a value codec (`CasContract/Value.lean`, `python/cas_value.py`), three files of port declarations below `CasContract/Ports/`, scenarios with proved values, and one section of `api/wire-examples.md` for each group of requests. The mathematics is imported from lean-categories 011.
+A caller can enumerate a set in its chosen order, recover vectors from a chosen basis and reuse results across requests. The value codec, exported ports and scenarios give a backend author the forms and equations for each request. The contract distinguishes inline values from references to resources a backend keeps. The mathematics comes from lean-categories.
 
 ## Technical context
 
 - The Lean toolchain and the Mathlib revision of the lean-categories revision that `lakefile.lean` names (002, CT-10), Python 3.11 or later, pytest.
 - Protocol `cas-computation/3` as implemented by feature 002. The driver is `cas-peer` with the subcommands `manifest`, `run` and `serve`.
-- The revision of lean-categories is changed by T012 and T013, and by the first task of each later milestone, each time to the publication that the record names.
+- T012, T013 and T020 pin the published formal declarations for enumeration, scalar actions and finite support respectively.
 
 ## Constitution check
 
@@ -30,15 +30,23 @@ The feature adds a value codec (`CasContract/Value.lean`, `python/cas_value.py`)
 - **Two operations for all powers.** `nth` and `index_of` of `Eⁿ` are the same requests as those of `E`, with another input. A backend may compute the power through its own functions for the factor.
 - **Closed formulas in the description.** Two inverse laws are satisfied by every bijection. The formulas determine the bijection.
 
+## What the scenarios establish
+
+- **v1.6** covers both directions of one chosen bijection. Encoding, rejection and the exact order of a finite power have to agree for an independent implementation to return the same element at the same position.
+- **v1.8** fixes the basis and the scalar action separately. A permutation can change the coordinates of a vector. Two actions on the same additive group can give different products. The examples exercise both choices and their ring operations independently of enumeration.
+- **v1.14** fixes what a caller can send again after a response. The public enumeration and placement rules determine the exact form of a coefficient list. A later request can send the list itself. A finite map is a reference, so only its owner can use the token. A different backend needs the public graph. The transfer tests cover this distinction, atomic failure and resource loss.
+
 ## Files and order
 
 | Task | Files |
 | --- | --- |
+| T012, T013, T020 | `lean-toolchain`, `lakefile.lean`, `lake-manifest.json` and the generated interface. T020 also updates the answer and refusal scenarios for the published route. |
 | T001 | `CasContract/Value.lean`, `CasContract/ValueTests.lean`, `CasContract/Port.lean`, `python/cas_value.py`, `python/cas_session.py`, `peer/Driver.lean`, `tests/scenarios/values/`, `tests/contract/test_values.py` |
 | T002 | `CasContract/Ports/Rankings.lean`, `CasContract/Ports/RankingsTests.lean`, `tests/scenarios/rankings/`, `tests/contract/test_rankings.py` |
 | T003 | `CasContract/Ports/Frames.lean`, `CasContract/Ports/RingOps.lean`, `tests/scenarios/frames/`, `tests/contract/test_frames.py` |
 | T014 | `CasContract/Ports/ModuleAction.lean`, `CasContract/Ports/ModuleActionTests.lean`, `tests/scenarios/frames/module-action.json`, `tests/contract/test_frames.py` |
 | T011 | `CasContract/Value.lean`, `CasContract/Ports/Frames.lean`, `CasContract/Ports/Rankings.lean` and their tests |
-| T004 | `CasContract/Ports/Rankings.lean` and its tests |
+| T021 | `CasContract/Managed.lean`, `CasContract/Transfer.lean`, `python/cas_session.py`, `tests/contract/test_core_transport.py`, `tests/scenarios/core/` and `api/README.md` |
+| 002 T039 (original T004) | `CasContract/Ports/Rankings.lean` and its tests |
 
-The order is T012, T001, T002, T013, T003, T014, T011, T004.
+T012, T001 and T002 implement the enumeration contract. T013, T003 and T014 then supply the coordinate, ring and action requests. T020 consumes the published answer from 004 T009 and the mathematics of lean-categories 013 T016. T011 supplies finite support before [T021](../002-core-functorial-transport/records/v1.15.md) checks returned values against 002 T002, T007 and T010. The [rational scenarios](records/v1.17.md) follow in 002 T039 on the same formal revision as 002 T005.

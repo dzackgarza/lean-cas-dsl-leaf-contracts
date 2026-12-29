@@ -8,19 +8,21 @@ This feature exports the obligations of the following categories: the Sage famil
 
 ## What the version delivers
 
-| Milestones | Mathematics |
+Use the [programme index](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) for execution order and [the task list](tasks.md) for the examples and checks. The identifiers in each row locate the work in that scope.
+
+| Scope and milestones | Mathematics |
 | --- | --- |
-| v5.1–v5.10 | Semilattices and lattices in the sense of order theory, frames, graded and locally finite posets. |
-| v5.11–v5.15 | Inverse, finite and generated semigroups, quasigroups, ordered monoids. |
-| v5.16–v5.26 | Finite-dimensional, semisimple, quaternion, cluster, Jordan, diagram and differential graded algebras; Hopf algebras of combinatorics. |
-| v5.27–v5.54 | Root systems, Weyl and Coxeter groups, Lie and Kac–Moody algebras, Hecke algebras, quantum groups, crystals and representations. |
-| v5.55–v5.66 | Graphs, networks, matroids, designs, codes, automata, games, propositional formulas. |
-| v5.67–v5.81 | Partitions, compositions, words, tableaux, trees, symmetric functions, species. |
-| v5.82–v5.85 | Polyhedra, cones, fans, lattice polytopes, linear and conic programs. |
-| v5.472–v5.480 | Curves, surfaces, abelian and toric varieties, vector bundles, stacks, Hodge structures. |
-| v5.86–v5.91 | Elliptic curves, modular forms and symbols, L-functions, Drinfeld modules, Dirichlet characters. |
-| v5.481–v5.497 | Simplicial sets and complexes, CW complexes, knots, manifolds, smooth maps, Lie groups. |
-| v5.92–v5.99 | Special functions, differential equations, transforms, probability, symbolic expressions. |
+| `V5-FAM-ORD` · v5.1–v5.10, v5.520–v5.522, v5.1000–v5.1005 | Semilattices and lattices in the sense of order theory, frames, graded and locally finite posets. |
+| `V5-FAM-SGP` · v5.11–v5.15, v5.523, v5.1006 | Inverse, finite and generated semigroups, quasigroups, ordered monoids. |
+| `V5-FAM-ALG` · v5.16–v5.26, v5.524–v5.531, v5.1007–v5.1009 | Finite-dimensional, semisimple, quaternion, cluster, Jordan, diagram and differential graded algebras; Hopf algebras of combinatorics. |
+| `V5-FAM-LIE` · v5.28–v5.53, v5.532–v5.542, v5.1010–v5.1018 | Root systems, Weyl and Coxeter groups, Lie and Kac–Moody algebras, Hecke algebras, quantum groups, crystals and representations. |
+| `V5-FAM-GRA` · v5.55–v5.66, v5.543–v5.546, v5.548–v5.553, v5.1019–v5.1025 | Graphs, networks, matroids, designs, codes, automata, games, propositional formulas. |
+| `V5-FAM-TAB` · v5.67–v5.81, v5.554–v5.562, v5.1026–v5.1028 | Partitions, compositions, words, tableaux, trees, symmetric functions, species. |
+| `V5-FAM-CVX` · v5.82–v5.85, v5.563–v5.565, v5.1029 | Polyhedra, cones, fans, lattice polytopes, linear and conic programs. |
+| `V5-FAM-ALGGEO` · v5.472–v5.480, v5.582–v5.583, v5.1037–v5.1039 | Curves, surfaces, abelian and toric varieties, vector bundles, stacks, Hodge structures. |
+| `V5-FAM-NUM` · v5.86–v5.91, v5.566–v5.573, v5.1030–v5.1031 | Elliptic curves, modular forms and symbols, L-functions, Drinfeld modules, Dirichlet characters. |
+| `V5-FAM-TOP` · v5.481–v5.497, v5.584–v5.589, v5.1040–v5.1046 | Simplicial sets and complexes, CW complexes, knots, manifolds, smooth maps, Lie groups. |
+| `V5-FAM-ANA` · v5.92–v5.99, v5.574–v5.581, v5.1032–v5.1036 | Special functions, differential equations, transforms, probability, symbolic expressions. |
 
 ## Requirements
 
