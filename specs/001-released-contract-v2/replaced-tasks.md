@@ -34,7 +34,7 @@ Each of these tasks declared the form of one kind of value. The form is now writ
 | T007 | 002 T007 and T003 |
 | T017 | 002 T006, which publishes the exported obligations and routes of 004 T004; the names, the help texts and the spellings of the language are in cas-dsl |
 | T018 | 002 T004, whose test runs a second backend that is written from the public files only, and 002 T006 |
-| T019 | 002 T036 qualifies Q and 002 T006 verifies its hosted result and publishes Q. Together these retain the full acceptance below. |
+| T019 | 002 T006 |
 | T021 | the contract task of each category in the features 006 to 009; the table above gives the parts |
 
 ## Records
@@ -139,12 +139,6 @@ id = "T018"
   acceptance = "The complete requirement in the description."
 
 ### T019
-
-The original wording below records the former single-unit assignment.
-The [current release order](../002-core-functorial-transport/records/v1.18.md#reading-the-release)
-keeps every test. T036 supplies the candidate and T006 confirms the
-hosted result on that same commit. Leaves 089 T030 consumes the pin
-before 089 T006 publishes. The evidence commit R is never the release.
 
 id = "T019"
   order = 21

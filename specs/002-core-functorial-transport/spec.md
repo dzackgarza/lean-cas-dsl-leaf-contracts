@@ -473,3 +473,15 @@ revision would change the result after publication. Compare both files
 in full, including provenance, with the same regeneration before and
 after the commit. The [publication trial](records/v1.1.md#t011-run-the-contract-tests-and-the-export-check-in-the-local-tiers)
 checks both the refusal of a stale export and the single resulting commit.
+
+The value of `toolchain` in each export is the single line of the selected
+workspace's `lean-toolchain`, without its newline. T011 must replace the
+compiler banner in the [exporter](../../tools/export_api.py) and explain
+this comparison in the public guide.
+
+For the [core release](records/v1.18.md#t006-publish-the-contract-revision-of-the-core),
+T006 owns the entire qualification and publication of one commit Q.
+A leaf author installs Q only after the fresh-clone results, the main
+push and the successful hosted identity check on issue 16 all identify
+that commit. A checked box or a second commit with the same generated
+files cannot substitute for those results.

@@ -238,10 +238,13 @@ returned-callable invocation, selected endpoints, scope release and failures.
 Cas-dsl independently checks the constructor-bearing computation and its continued
 map uses. Protected expected answers remain outside provider implementation.
 
-After the frozen trials contract T036 consumes leaves T005's candidate
-evidence and qualifies Q. Contract T006 publishes the verified pin of Q
-after CI. Leaves T030 reads Q from that result. Leaves T006 then publishes
-against that contract. Cas-dsl
+After the frozen trials, contract T006 consumes leaves T005's candidate evidence
+and qualifies one commit in a fresh clone. The [run](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run)
+identifies the pushed commit. The [jobs of that attempt](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt)
+show whether the identity step actually ran. Keep both results on issue 16.
+Committing evidence after the trial would change the revision a caller
+gets from T006. Leaves T030 pins the checked T006 commit directly.
+Leaves T006 then publishes against that contract. Cas-dsl
 T172 pins the compatible revisions and completes core acceptance. No publication
 task depends on a later publication it must enable. Every full downstream version
 retains its original domain, maps and acceptance after that gate.

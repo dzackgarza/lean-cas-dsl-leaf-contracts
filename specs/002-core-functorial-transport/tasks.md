@@ -262,10 +262,10 @@ Budget: 1.5h
     description = "Export the diagonal and the arrow category without a new request. Before testing, the workflow builds cas-elaborator in a separate cas-dsl core-baseline-A checkout from T168 with the registry pin of T031 and exposes the executable on PATH. Role: contract. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: derived mathematics reaches a backend as requests that the backend already serves, or as none. Full text: [records/v1.17.md](records/v1.17.md), section T005."
     acceptance = "- `git diff --cached --exit-code -- api/ CasContract/` and `git diff --exit-code -- api/ CasContract/` both exit 0 without output before the commit.\n- `grep -l '^derived from ' api/obligations/001.diagonal.md` prints the name of the file, and `grep -lx 'no request' api/obligations/041.domain.md api/obligations/041.codomain.md` prints two names.\n- `jq -r '.primitives[].operation' api/declared-ports.json | grep -cE '^(obj|mor|fun)\\.(arrows_pointed_sets\\.|pointed_sets\\.(diagonal|arrow_))'` prints 0, and `diff <(git show <commit of T008>:api/declared-ports.json | jq .primitives) <(jq .primitives api/declared-ports.json)` prints nothing.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` exits 0 with 6 passed tests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
-## Milestone v1.18a.1: Qualify the candidate of the core
-Deliverable: A clean candidate Q with the full qualification and a push that starts the identity check.
-Inspect: Compare the candidate in the native push evidence on #16 with the revision of the CI run.
-Acceptance: just test-push
+## Milestone v1.18a: The published contract of the core
+Deliverable: One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.
+Inspect: open `docs/releases/v1.18.md`; it lists the operations of the interface by category, each with one sentence of mathematics, and names the lean-categories revision and the checks that ran on this commit.
+Acceptance: just test-ci
 
 ### Unit 18: T032
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
@@ -279,62 +279,45 @@ Budget: 0.5h
     description = "Pin the complete transport mathematics. Role: integration. Agent: weaker. Proves: the contract that is frozen reads the formal revision that is frozen. Full text: [records/v1.18.md](records/v1.18.md), section T032."
     acceptance = "- `just check-export` exits 0.\n- `just test-commit` exits 0."
 
-### Unit 19: T036
+### Unit 19: T006
 Paths: docs/releases/v1.18.md, README.md, tests/contract/test_core_transport.py, justfile, .github/workflows/ci.yml
-Budget: 1.5h
-- [ ] T036 id = "T036"
+Budget: 2h
+- [ ] T006 id = "T006"
     order = 19
     prerequisites = ["T032", "dzackgarza/lean-cas-dsl-leaves#11:T005", "dzackgarza/cas-dsl#2:T169"]
     requirements = ["CT-06", "CT-07", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Qualify and push the contract candidate. Role: contract. Agent: frontier. Proves: the complete interface passes on the exact commit sent for publication. Full text: [records/v1.18.md](records/v1.18.md), section T036."
-    acceptance = "Before the native commit require the staged release inventory and README links to resolve. Check the identity comparison locally with a matching fixture and a distinct commit with identical generated files and locks. Require acceptance of the first and rejection of the second. The private commit tier must pass.\n\n**After commit and before publication.** The private push tier qualifies Q in the fresh clone after workflow-owned `just setup`:\n\n- The T017 successor check in `test_core_contract_candidate_identity` compares the regenerated `api/obligations/`, `api/regions/` and `api/routes/` at Q, resolves each published link and exercises the missing, stale and forbidden-content controls above. No language name or help table is generated here.\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_candidate_identity tests/contract/test_core_transport.py::test_core_contract_release_candidate` exits 0 with both tests passed. The qualification evidence names Q, the compatible native 089 T005 and CAS T169 inputs and every applicable 001 T018 quickstart command and result. Repeat the whole qualification after any change to Q.\n- `just test-ci` exits 0. It includes the tests of returned maps, lifetimes and transfer and the mixed computation with two engines.\n- `just check-export` exits 0.\n- With only `api/`, `docs/claims.md`, `python/`, `tests/scenarios/`, `README.md` and the program `cas-peer` copied to another empty directory, `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` exits 0. The leaves checkout is the revision in `tests/leaves.pin`.\n\n**After the push.** CI checks the published revision against the retained Q:\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_release_identity` passes against the remote and the qualified Q.\n\n- `test -n \"$Q\" && test \"$GITHUB_SHA\" = \"$Q\" && test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$Q\" && echo same` prints `same`."
-
-## Milestone v1.18a.2: The published contract of the core
-Deliverable: One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.
-Inspect: Read the qualified commit Q and the hosted result in `docs/releases/v1.18.qualification`. At Q open `docs/releases/v1.18.md`; it lists the operations of the interface by category, each with one sentence of mathematics, and names the lean-categories revision and the checks that ran on this commit.
-Acceptance: just test-ci
-
-### Unit 20: T006
-Paths: docs/releases/v1.18.qualification
-Budget: 0.5h
-- [ ] T006 id = "T006"
-    order = 20
-    prerequisites = ["T036"]
-    requirements = ["CT-06", "CT-07", "SC-003"]
-    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
     description = "Publish the contract revision of the core. Role: contract. Agent: frontier. Proves: a leaf author and cas-dsl use the same tested interface. Full text: [records/v1.18.md](records/v1.18.md), section T006."
-    acceptance = "Require the complete T036 evidence above, including the successful\nidentity comparison against remote main. Before committing the result,\ncompare the first line to the independently retained T036 commit Q on #16. The\nfollowing check of the staged file must print `qualified`. A run that\nbelongs to another SHA, a skipped identity step or a missing result must\nfail. The private commit tier must pass.\n\n```console\n$ python3 - <<'VERIFY'\nimport json\nimport re\nimport subprocess\n\n\ndef read(*args):\n    return subprocess.check_output(args, text=True).strip()\n\n\nsha, run = read(\"git\", \"show\", \":docs/releases/v1.18.qualification\").splitlines()\nassert re.fullmatch(\"[0-9a-f]{40}\", sha) and re.fullmatch(\"[1-9][0-9]*\", run)\nassert read(\"git\", \"ls-remote\", \"origin\", \"refs/heads/main\").split()[0] == sha\napi = f\"repos/dzackgarza/lean-cas-dsl-leaf-contracts/actions/runs/{run}\"\nresult = json.loads(read(\"gh\", \"api\", api))\nassert result[\"path\"] == \".github/workflows/ci.yml\"\nassert result[\"event\"] == \"push\" and result[\"head_branch\"] == \"main\"\nassert result[\"head_sha\"] == sha and result[\"conclusion\"] == \"success\"\njobs = json.loads(read(\"gh\", \"api\", f\"{api}/attempts/{result['run_attempt']}/jobs?per_page=100\"))\nassert len(jobs[\"jobs\"]) == jobs[\"total_count\"]\nsteps = [step for job in jobs[\"jobs\"] if job[\"head_sha\"] == sha and job[\"conclusion\"] == \"success\"\n         for step in job[\"steps\"] if step[\"name\"] == \"Verify the core candidate\"]\nassert len(steps) == 1 and steps[0][\"conclusion\"] == \"success\"\nprint(\"qualified\")\nVERIFY\nqualified\n```"
+    acceptance = "Before the native commit require the staged release inventory and README links to resolve. Check the identity comparison locally with a matching fixture and a distinct commit with identical generated files and locks. Require acceptance of the first and rejection of the second. The private commit tier must pass.\nThe release identity test uses local refs at this stage. Check the\nmatching and different-commit cases above, including equal generated\nfiles and locks. At the hosted step it must also compare the actual\npublication. A missing remote result cannot fall back to local fixtures.\n\n```console\n$ uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_release_identity || exit 1\n...1 passed...\n```\n\n**After commit and before publication.** The private push tier qualifies Q in the fresh clone after workflow-owned `just setup`:\n\n- The T017 successor check in `test_core_contract_candidate_identity` compares the regenerated `api/obligations/`, `api/regions/` and `api/routes/` at Q, resolves each published link and exercises the missing, stale and forbidden-content controls above. No language name or help table is generated here.\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_candidate_identity tests/contract/test_core_transport.py::test_core_contract_release_candidate` exits 0 with both tests passed. The qualification evidence names Q, the compatible native 089 T005 and CAS T169 inputs and every applicable 001 T018 quickstart command and result. Repeat the whole qualification after any change to Q.\n- `just test-ci` exits 0. It includes the tests of returned maps, lifetimes and transfer and the mixed computation with two engines.\n- `just check-export` exits 0.\n- With only `api/`, `docs/claims.md`, `python/`, `tests/scenarios/`, `README.md` and the program `cas-peer` copied to another empty directory, `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` exits 0. The leaves checkout is the revision in `tests/leaves.pin`.\n\n**After the push.** CI checks the published revision against the retained Q:\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_release_identity` passes against the remote and the qualified Q.\n\n- `test -n \"$Q\" && test \"$GITHUB_SHA\" = \"$Q\" && test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$Q\" && echo same` prints `same`.\n\n\nAt T006 convergence verify the complete native qualification linked on\n[issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)\nand the hosted check below. Export `Q` from that independent qualification\nand `RUN_ID` from the main push run. This check requires a published\ncommit and a completed run. It must print `qualified`. Keep its result,\nthe exact revision, the run link and the job link on issue 16. Reject\na wrong SHA, an absent or skipped identity step, and any missing, pending,\ncancelled or failed result. A different candidate requires the whole trial\nagain. Never infer qualification from a task state.\n\n```bash\npython3 - <<'VERIFY'\nimport json\nimport os\nimport re\nimport subprocess\n\n\ndef read(*args):\n    return subprocess.check_output(args, text=True).strip()\n\n\nsha, run = os.environ[\"Q\"], os.environ[\"RUN_ID\"]\nassert re.fullmatch(\"[0-9a-f]{40}\", sha) and re.fullmatch(\"[1-9][0-9]*\", run)\nassert read(\"git\", \"ls-remote\", \"origin\", \"refs/heads/main\").split()[0] == sha\napi = f\"repos/dzackgarza/lean-cas-dsl-leaf-contracts/actions/runs/{run}\"\nresult = json.loads(read(\"gh\", \"api\", api))\nassert result[\"path\"] == \".github/workflows/ci.yml\"\nassert result[\"event\"] == \"push\" and result[\"head_branch\"] == \"main\"\nassert result[\"head_sha\"] == sha and result[\"conclusion\"] == \"success\"\njobs = json.loads(read(\"gh\", \"api\", f\"{api}/attempts/{result['run_attempt']}/jobs?per_page=100\"))\nassert len(jobs[\"jobs\"]) == jobs[\"total_count\"]\nsteps = [step for job in jobs[\"jobs\"] if job[\"head_sha\"] == sha and job[\"conclusion\"] == \"success\"\n         for step in job[\"steps\"] if step[\"name\"] == \"Verify the core candidate\"]\nassert len(steps) == 1 and steps[0][\"conclusion\"] == \"success\"\nprint(\"qualified\")\nVERIFY\n```\n\nAfter that result T033 and T009 compare against Q. Leaves 089 T030\ncopies Q to `contract.pin`. CAS T182 uses Q in the Lake dependency\nand freeze record and requires agreement with the leaves pin."
 
 ## Milestone v1.18b: The interface of the two independent constructions
 Deliverable: The exported interface of the two constructions that lean-categories chose after the freeze, with scenarios for them, produced by the unchanged library and program.
-Inspect: `api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <qualified Q from the T006 publication> -- CasContract peer python tools` prints nothing.
+Inspect: `api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.
 Acceptance: just test-ci
 
-### Unit 21: T033
+### Unit 20: T033
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T033 id = "T033"
-    order = 21
+    order = 20
     prerequisites = ["T006", "dzackgarza/lean-categories#264:T017", "dzackgarza/cas-dsl#2:T183"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Pin the mathematics chosen after the freeze. Role: integration. Agent: weaker. Proves: the export of new mathematics is generated by the unchanged program. Full text: [records/v1.18.md](records/v1.18.md), section T033."
-    acceptance = "- `git diff --stat <qualified Q from the T006 publication> -- CasContract peer python tools` prints nothing.\n- `just check-export` exits 0.\n- `just test-commit` exits 0."
+    acceptance = "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just check-export` exits 0.\n- `just test-commit` exits 0."
 
-### Unit 22: T009
+### Unit 21: T009
 Paths: api/independent.md, tests/scenarios/core/independent-*.json, tests/contract/test_independent.py, docs/releases/v1.18.md
 Budget: 2h
 - [ ] T009 id = "T009"
-    order = 22
+    order = 21
     prerequisites = ["T033"]
     requirements = ["CT-01", "CT-07", "SC-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Export the independent constructions with the unchanged contract. Role: contract. Agent: weaker. Proves: new mathematics passes the contract without a change of its library. Full text: [records/v1.18.md](records/v1.18.md), section T009."
-    acceptance = "- `git diff --stat <qualified Q from the T006 publication> -- CasContract peer python tools` prints nothing.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_independent.py` ends with `4 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_independent.py` ends with `4 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 <!-- itree-task-document:v1:end -->
