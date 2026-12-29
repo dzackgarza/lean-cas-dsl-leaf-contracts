@@ -48,7 +48,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | --- | --- |
 | FR-001, FR-002, FR-003 | 002 T007 |
 | FR-004 | format 2: delivered; format 3: 004 T001, T002, T003, T005, T006; the public document: T013 |
-| FR-005 | the frames: 002 T007; `resultRef` and `inputRef`: T009; `scopeRef`: T010; `$cas.project` and `$cas.apply`: T605 |
+| FR-005 | the frames and shared control syntax: [002 T007](../002-core-functorial-transport/records/v1.3.md#t007-speak-cas-computation3-and-manage-kept-values-in-both-bindings); `resultRef` and `inputRef`: T009; `scopeRef`: T010; `$cas.project` and `$cas.apply`: T605 |
 | FR-006, FR-007, FR-008 | 002 T007 and T003 |
 | FR-009 | T009, T605 |
 | FR-010 | T010 |

@@ -126,6 +126,16 @@ The tasks here are child obligations of the named existing implementation owners
 
 Completing the initial finite clauses is not completing 001 T014 or T021 on their broader domains. The first candidate computation does not wait for the entire protocol test matrix. T006 completes that existing advertised matrix before publication; no smaller protocol dialect or omitted facility is introduced.
 
+[T007](records/v1.3.md#t007-speak-cas-computation3-and-manage-kept-values-in-both-bindings)
+moves the existing strict call models and reference grammar into the
+dependency-neutral Python codec. Static helpers and live gateway checks
+share one ordered decoder and template traversal. The gateway retains
+ownership admission. The tests compare the same ordinary and graph
+packets through both paths and check the distinct failure conditions.
+[Feature 001](../001-released-contract-v2/tasks.md) T009, T010 and
+T605 consume that codec for the later service obligations, including
+`noImplementation`. Preserve all independent tests and the one protocol.
+
 The corrected method grammar is incompatible with the published protocol-2 residual-envelope form. T007 implements the migration of the existing Lean/Python endpoints and peer to sole `cas-computation/3` before the native primitive producers; T002 removes the former call forms and checks the binding with a computing leaf. T006 publishes their compatible tuple. The initial candidate already uses that new grammar before cas-dsl T168 freezes it. Keep unchanged facility names `scoped-values/2`, `deferred/2`, `suspend-resume/2`, `export-capture-frames/2`, and retain every existing facility acceptance. No old protocol or private transitional form is supported.
 
 ## Files and verification
@@ -182,8 +192,11 @@ and T005. T032 requires T005, T008, 003 T004 and lean-categories 010 T012.
 [T006](records/v1.18.md#t006-publish-the-contract-revision-of-the-core) consumes T032,
 089 T005 and CAS T169. Its third Write item assigns the former T017 data check
 to `test_core_contract_candidate_identity`, then runs
-`test_core_contract_release_candidate` on Q and
-`test_core_contract_release_identity` after push. Those checks are in the
+`test_core_contract_release_candidate` on Q at the private push check and
+`test_core_contract_release_identity` in push CI against that qualified
+Q and remote main. The task checkpoint verifies the staged release files
+and the local identity controls. Only the native commit creates Q.
+Require every result before claiming v1.18a. Those checks are in the
 [release unit](tasks.md#unit-19-t006). The
 [release boundary](../001-released-contract-v2/spec.md#functional-requirements)
 of 001 FR-022 distinguishes the version-one contract from the later services

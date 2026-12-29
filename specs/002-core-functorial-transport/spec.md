@@ -245,6 +245,18 @@ acceptance remains the consumer's authority.
   to sole `cas-computation/3`: integer `3` in every existing `protocol` field,
   the new ready/hello/ack contract string, no v1/v2 acceptance or downgrade.
   Other frame fields and unchanged facility-version strings retain their grammar.
+  The [control payload requirement](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
+  applies to existing public helpers and live peers. Use one strict grammar
+  for ordinary, project and apply calls, one decoder for ordered programs
+  and one recursive walk of templates. Reserved result, input and scope
+  references have context-specific meanings. Preserve native strings,
+  integer indices, paths, typed data and explicit capture order. Only
+  earlier results can be referenced by a call. Syntax grants no resource
+  access. The live gateway admits the actual occurrences against the
+  current frame, leases and exports. Mathematical admission stays with
+  the independent consumer. Keep the transport decision of
+  [#15](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/15)
+  independent of this payload grammar.
   This is planned implementation, not a statement about the current executable.
 - **CT-03:** Public results from independently implemented categories compose
   through the same binding. Reject wrong dependent endpoints, invalid scopes,
@@ -435,7 +447,9 @@ and the [global recipe rule](https://github.com/dzackgarza/ai/blob/ca142615b38ae
 `setup`, `generate-domains` and `test` belong to their private triggers. Keeping
 builds outside the selector avoids a second wait on every edit, and the
 author can rerun the same assertion after preparation. The private
-`test-commit` also reports no result when it reaches its limit. Full
+`test-commit` reports no result and exits 124 if either the contract
+tests or the export reaches its own 60 second limit. The commit stops
+until each applicable check completes successfully. Full
 protocol and export checks run before a push and in CI. A selected check
 cannot certify a mathematical answer. In feature 002, T035 passes the CI
 enforcement level to the private local CI check so that a blocking failure
