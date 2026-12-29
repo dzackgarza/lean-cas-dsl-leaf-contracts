@@ -44,7 +44,7 @@ Paths: justfile, README.md, specs/002-core-functorial-transport/tasks.md
 Focused preparation: just _prepare-python
 Budget: 0.5h
 Token budget: 2057
-- [ ] T034 id = "T034"
+- [x] T034 id = "T034"
     order = 2
     prerequisites = ["T020"]
     requirements = ["SC-003"]

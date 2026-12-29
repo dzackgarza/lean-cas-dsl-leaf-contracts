@@ -82,3 +82,10 @@ Use the compatible shared research toolchain. A release identifies its actual
 locked dependencies and generated interfaces; a consumer pins the published
 compatible revision. New categories use the same contract. Tests of the
 real codecs and connections are contract evidence, not mathematical delivery.
+
+## Development
+
+`just test-file FILE` runs the tests of one Python file below `tests/`, and
+`just test-file FILE CASE` only the test function `CASE` of it. The exit status is 0
+when the tests pass, 1 when a test fails, 124 when the time limit of 60 seconds ends
+the run, which is no result, and 2 when there is no check for the file.
