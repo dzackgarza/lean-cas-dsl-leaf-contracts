@@ -45,7 +45,10 @@ test-file file case="":
     set -eu
     file={{ quote(file) }} name={{ quote(case) }}
     [[ -f "$file" && -s "$file" ]] || { echo "test-file: $file is missing or empty" >&2; exit 2; }
-    [[ "$file" == tests/*.py ]] || { echo "test-file: no check for $file" >&2; exit 2; }
+    [[ "$file" == tests/*.py && "$(realpath -e -- "$file")" == "$(pwd -P)/tests/"*.py ]] || {
+        echo "test-file: no check for $file" >&2
+        exit 2
+    }
     exec .venv/bin/python "$HOME/ai-review-ci/scripts/test-focus.py" --runner pytest --python .venv/bin/python \
         --file "$file" ${name:+--case "$name"}
 

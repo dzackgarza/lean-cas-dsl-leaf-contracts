@@ -53,12 +53,26 @@ Token budget: 2057
     description = "Run the tests of one Python file with a time limit. Role: contract. Agent: open-standard. Proves: an author checks one Python file with the command that AGENTS.md names. Full text: [records/v1.1.md](records/v1.1.md), section T034."
     acceptance = "At the root of the repository:\n```console\n$ python3 - <<'PY'\nimport subprocess\nfrom pathlib import Path\n\nprobe = Path(\"tests/contract/test_focus_probe.py\")\nempty = Path(\"tests/contract/test_empty_probe.py\")\nprobe.write_text(\"def test_true():\\n    assert True\\n\\n\\ndef test_false():\\n    assert False\\n\")\nempty.write_text(\"\")\ndomains = \"tests/contract/test_manifest.py\", \"test_published_domains_come_from_the_pinned_source\"\nexpected = [\n    (domains, 0, \"\"),\n    ((str(probe), \"test_true\"), 0, \"\"),\n    ((str(probe), \"test_false\"), 1, \"\"),\n    ((str(probe),), 1, \"\"),\n    ((\"tests/none.py\",), 2, \"test-file: tests/none.py is missing or empty\"),\n    ((str(empty),), 2, f\"test-file: {empty} is missing or empty\"),\n    ((\"tests\",), 2, \"test-file: tests is missing or empty\"),\n    ((\"README.md\",), 2, \"test-file: no check for README.md\"),\n    ((\"python/cas_port.py\",), 2, \"test-file: no check for python/cas_port.py\"),\n]\ntry:\n    for arguments, status, message in expected:\n        run = subprocess.run([\"just\", \"test-file\", *arguments], capture_output=True, text=True)\n        assert run.returncode == status, (arguments, run.returncode, run.stdout, run.stderr)\n        assert not message or message in run.stderr.splitlines(), (arguments, run.stderr)\n    import os\n    import tempfile\n    with tempfile.TemporaryDirectory() as directory:\n        blocker = Path(directory, \"uv\")\n        blocker.write_text(\"#!/bin/sh\\nexit 99\\n\")\n        blocker.chmod(0o755)\n        import xml.etree.ElementTree as ET\n        report = Path(directory, \"selected.xml\")\n        env = os.environ | {\"PATH\": directory + os.pathsep + os.environ[\"PATH\"],\n                            \"AI_REVIEW_CI_TEST_PYTHON\": str(blocker),\n                            \"AI_REVIEW_CI_JUNIT_REPORT\": str(report)}\n        subprocess.run([\"just\", \"test-file\", *domains], check=True, env=env)\n        results = ET.parse(report).findall(\".//testcase\")\n        assert [case.attrib[\"name\"] for case in results] == [domains[1]]\n        assert not any(results[0].find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\"))\n        for invalid in [(\"test_missing\",), (\"test_*\",), (str(empty),)]:\n            result = subprocess.run([\"just\", \"test-file\", str(probe), *invalid], env=env)\n            assert result.returncode != 0, invalid\n        recipes = subprocess.check_output([\"just\", \"--summary\"], text=True)\n        assert recipes.split() == [\"test-file\"], recipes\nfinally:\n    probe.unlink()\n    empty.unlink()\nprint(\"accepted\")\nPY\naccepted\n$ grep -c '^## Development$' README.md\n1\n$ base=$(jq -ser 'map(select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T034\"])) | select(length == 1) | .[0].base_sha | select(test(\"^[0-9a-f]{40}$\"))' .specify/workflows/runs/*/binding.json) || exit 1\n$ git diff --quiet \"$base\" -- . ':!specs' ':!justfile' ':!README.md' || exit 1\n$ git diff \"$base\" --stat -- justfile README.md | tail -n 1\n 2 files changed, 24 insertions(+)\n$ git diff --cached --quiet -- . ':!specs' ':!justfile' ':!README.md' || exit 1\n$ git diff --cached --stat -- justfile README.md | tail -n 1\n 2 files changed, 24 insertions(+)\n$ just test-commit; echo $?\n...\n0\n```\nThe workflow runs the nine probes on staged files, repeats the real domain check with an unavailable dependency manager, rejects zero tests, a pattern and a second file, and checks the public surface. The 24 insertions comprise 3 privacy attributes, 14 lines for both recipes including the separator and 7 lines in the README. Run it and the count of lines before the commit. Stage `justfile` and `README.md` for `just test-commit`. The workflow also records the task completion in `specs/002-core-functorial-transport/tasks.md`. Both counts exclude the entire `specs` directory. For T034 and T035, stage the named files before the native checkpoint. The first count compares all tracked changes outside `specs`, including unstaged edits, with the [revision recorded at binding](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1836-L1891). The second checks the staged changes. Both counts must match. A missing or ambiguous binding stops the check.\n\nNot in this unit: files that end in `.lean` (the recipe exits 2 with `no check for` until T011 adds them) and the other recipes of T011."
 
+### Unit 23: T037
+Paths: justfile, specs/002-core-functorial-transport/records/v1.1.md, specs/002-core-functorial-transport/tasks.md
+Focused preparation: just _prepare-python
+Budget: 0.5h
+Token budget: 2057
+- [x] T037 id = "T037"
+    order = 3
+    prerequisites = ["T034"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Native checks of the two refused paths, the real domain and the T034 scope."}
+    goals = []
+    description = "Keep the contract selector inside the test tree. Role: contract. Agent: open-standard. Proves: a file outside tests cannot enter pytest through a relative path or a link. Full text: [records/v1.1.md](records/v1.1.md), section T037."
+    acceptance = "At the repository root, after focused preparation:\n```console\n$ python3 - <<'PY'\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport subprocess\n\ndef select(file, status, *case):\n    result = subprocess.run([\"just\", \"test-file\", str(file), *case], capture_output=True, text=True)\n    assert result.returncode == status, (file, result.returncode, result.stdout, result.stderr)\n    if status == 2:\n        assert f\"test-file: no check for {file}\" in result.stderr.splitlines()\n\nsource = Path(\"python/cas_port.py\")\nassert source.is_file()\nselect(\"tests/../python/cas_port.py\", 2)\nwith TemporaryDirectory(dir=\"tests\") as directory:\n    link = Path(directory).resolve().relative_to(Path.cwd()) / \"test_link.py\"\n    link.symlink_to(source.resolve())\n    select(link, 2)\nselect(\"tests/contract/test_manifest.py\", 0, \"test_published_domains_come_from_the_pinned_source\")\nprint(\"two paths refused, pinned domain passed\")\nPY\ntwo paths refused, pinned domain passed\n$ git diff --numstat e9cb2ac1478e6ea115f7901b1e00b00aace6bd6e 4519afb30875a2ab378cb91a72248ecbdb2b239b -- README.md justfile\n7\t0\tREADME.md\n17\t0\tjustfile\n$ just test-commit; echo $?\n...\n0\n```\nPreserve the original T034 checks. The last comparison identifies the two authored files, not the timing records that the workflow appends after acceptance."
+
 ### Unit 4: T035
 Paths: justfile, specs/002-core-functorial-transport/tasks.md
 Budget: 0.5h
 Token budget: 967
 - [ ] T035 id = "T035"
-    order = 3
+    order = 4
     prerequisites = ["T034"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -71,7 +85,7 @@ Paths: justfile, tools/export_api.py, tools/export_declared_ports.lean, api/decl
 Focused preparation: just setup
 Budget: 1.5h
 - [ ] T011 id = "T011"
-    order = 4
+    order = 5
     prerequisites = ["T020", "T034", "T035"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -88,7 +102,7 @@ Acceptance: just test-ci
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, tools/**, AxiomAudit.lean, api/declared-ports.json, api/extension-ports.json, specs/002-core-functorial-transport/tasks.md
 Budget: 1h
 - [ ] T023 id = "T023"
-    order = 5
+    order = 6
     prerequisites = ["T020", "T022", "T011"]
     requirements = ["SC-003", "CT-10"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -105,7 +119,7 @@ Acceptance: just test-push
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, api/extension-ports.json, specs/002-core-functorial-transport/tasks.md
 Budget: 1h
 - [ ] T021 id = "T021"
-    order = 6
+    order = 7
     prerequisites = ["T023", "T011", "dzackgarza/lean-categories#264:T011"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -117,7 +131,7 @@ Budget: 1h
 Paths: CasContract/Interface.lean, CasContract/Supplier.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, peer/Driver.lean, tools/export_declared_ports.lean, tools/export_api.py, api/declared-ports.json, api/extension-ports.json, api/manifest.md, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T001 id = "T001"
-    order = 7
+    order = 8
     prerequisites = ["T021"]
     requirements = ["CT-01", "CT-07"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -129,7 +143,7 @@ Budget: 3h
 Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_control.py, python/cas_port.py, python/cas_session.py, api/deferred.schema.json, peer/Driver.lean, peer/protocol_peer.py, peer/README.md, api/wire-examples.md, tests/leaves/immediate.py, tests/scenarios/*.json, tests/contract/test_peer.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 2h
 - [ ] T007 id = "T007"
-    order = 8
+    order = 9
     prerequisites = ["T001"]
     requirements = ["CT-02", "CT-03", "CT-05"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -141,7 +155,7 @@ Budget: 2h
 Paths: CasContract/Port.lean, CasContract/Interface.lean, python/cas_port.py, python/cas_interfaces.py, tools/export_declared_ports.lean, api/declared-ports.json, api/extension-ports.json, api/wire-examples.md, api/README.md, tests/leaves/finite_sets.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T002 id = "T002"
-    order = 9
+    order = 10
     prerequisites = ["T007"]
     requirements = ["CT-01", "CT-02", "CT-03", "CT-04", "CT-07"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -153,7 +167,7 @@ Budget: 3h
 Paths: peer/Driver.lean, peer/README.md, tests/scenarios/core/cardinality.json, tests/scenarios/core/maps.json, tests/scenarios/core/release.json, tests/scenarios/core/refusal.json, tests/contract/test_reference_leaf.py, specs/002-core-functorial-transport/tasks.md
 Budget: 3h
 - [ ] T010 id = "T010"
-    order = 10
+    order = 11
     prerequisites = ["T002"]
     requirements = ["CT-02", "CT-03", "CT-05", "CT-09"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -170,7 +184,7 @@ Acceptance: just test-ci
 Paths: CasContract/Managed.lean, CasContract/Transfer.lean, CasContract.lean, python/cas_session.py, tests/contract/test_core_transport.py, tests/scenarios/core/**, api/README.md
 Budget: 3h
 - [ ] T003 id = "T003"
-    order = 11
+    order = 12
     prerequisites = ["T002", "T007", "T010", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011"]
     requirements = ["CT-02", "CT-05", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -187,7 +201,7 @@ Acceptance: just test-ci
 Paths: tests/leaves.pin, justfile
 Budget: 0.5h
 - [ ] T030 id = "T030"
-    order = 12
+    order = 13
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#11:T011"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -199,7 +213,7 @@ Budget: 0.5h
 Paths: api/README.md, api/wire-examples.md, python/cas_interfaces.py, tests/contract/test_core_transport.py, tests/scenarios/core/**
 Budget: 3h
 - [ ] T004 id = "T004"
-    order = 13
+    order = 14
     prerequisites = ["T003", "T030"]
     requirements = ["CT-03", "CT-04", "CT-05", "CT-06"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -211,7 +225,7 @@ Budget: 3h
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.16.md
 Budget: 2h
 - [ ] T008 id = "T008"
-    order = 14
+    order = 15
     prerequisites = ["T004"]
     requirements = ["CT-03", "CT-05", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -228,7 +242,7 @@ Acceptance: just test-ci
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T031 id = "T031"
-    order = 15
+    order = 16
     prerequisites = ["T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011", "dzackgarza/lean-categories#275:T019"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -240,7 +254,7 @@ Budget: 0.5h
 Paths: tests/contract/test_core_transport.py, docs/releases/v1.17.md
 Budget: 1.5h
 - [ ] T005 id = "T005"
-    order = 16
+    order = 17
     prerequisites = ["T031"]
     requirements = ["CT-01", "CT-06", "CT-07", "CT-08"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -257,7 +271,7 @@ Acceptance: just test-push
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T032 id = "T032"
-    order = 17
+    order = 18
     prerequisites = ["T005", "T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T004", "dzackgarza/lean-categories#264:T012"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -269,7 +283,7 @@ Budget: 0.5h
 Paths: docs/releases/v1.18.md, README.md, tests/contract/test_core_transport.py, justfile, .github/workflows/ci.yml
 Budget: 1.5h
 - [ ] T036 id = "T036"
-    order = 18
+    order = 19
     prerequisites = ["T032", "dzackgarza/lean-cas-dsl-leaves#11:T005", "dzackgarza/cas-dsl#2:T169"]
     requirements = ["CT-06", "CT-07", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -286,7 +300,7 @@ Acceptance: just test-ci
 Paths: docs/releases/v1.18.qualification
 Budget: 0.5h
 - [ ] T006 id = "T006"
-    order = 19
+    order = 20
     prerequisites = ["T036"]
     requirements = ["CT-06", "CT-07", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -303,7 +317,7 @@ Acceptance: just test-ci
 Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
 Budget: 0.5h
 - [ ] T033 id = "T033"
-    order = 20
+    order = 21
     prerequisites = ["T006", "dzackgarza/lean-categories#264:T017", "dzackgarza/cas-dsl#2:T183"]
     requirements = ["CT-08"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -315,7 +329,7 @@ Budget: 0.5h
 Paths: api/independent.md, tests/scenarios/core/independent-*.json, tests/contract/test_independent.py, docs/releases/v1.18.md
 Budget: 2h
 - [ ] T009 id = "T009"
-    order = 21
+    order = 22
     prerequisites = ["T033"]
     requirements = ["CT-01", "CT-07", "SC-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
