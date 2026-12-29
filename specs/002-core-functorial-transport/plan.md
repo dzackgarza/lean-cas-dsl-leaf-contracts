@@ -48,7 +48,8 @@ The cas-dsl coordinator commissions a **separate contract implementer in this re
 
 | Milestone | Local tasks | Exact prerequisite and consumer |
 | --- | --- | --- |
-| Toolchain and local recipes | T020, T022, T034, T035, T011, T023 | No prerequisite in another repository; consumed by T021 |
+| Toolchain and local recipes | T020, T022, T034, T035, T011 | T011 supplies the export check to T023 |
+| Published toolchain | T023 | [lean-categories bd18721e](https://github.com/dzackgarza/lean-categories/commit/bd18721e4bb472eea6586ab3360c2271fe678bdd), already published and [checked](https://github.com/dzackgarza/lean-categories/actions/runs/52504763908). T021 consumes the lock. |
 | Pin of the initial interface | T021 | T023 and T011; lean-categories 010 T011, whose pushed revision is pinned; consumed by T001 |
 | Typed constructor signatures | T001 | T021; consumed by local T007 and cas-dsl T161 |
 | Complete generic v3 binding | T007 | T001; supplies the public binding to local T002 and leaves089 T001–T003 |
@@ -142,7 +143,26 @@ The corrected method grammar is incompatible with the published protocol-2 resid
 
 T021 owns the initial `lake-manifest.json` transition to the actual checked T011 revision before generated ObjectId/public signatures are consumed. T031 owns the later transition to the revision with the extensions, before T005 invokes them, while preserving T001/CAS T168's immutable initial tuple and frozen consumer/native sources for comparison. T006 checks the recorded transitions and the final pin without delaying its predecessors' imports.
 
-For every revision change in T021, T031, T032 and T033 follow CT-10. Set the named commit in `lakefile.lean` and match its `lean-toolchain` when it differs. Run `lake update lean_categories` to generate `lake-manifest.json`, then `lake exe cache get` before the build or `just export-api`. Commit the generated lock with the pin. T020 and T023 keep their toolchain changes.
+The [structured plan](plan.json) restores the 23 units in
+[the published task list](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0647809ef0e7ff0b9a5d9a3bf5ab9b3625a57cfa/specs/002-core-functorial-transport/tasks.md).
+The migration in 35b054d carried only nine. Keep the unit numbers,
+case requirements, path lists and prerequisites. Spec Kit renders
+[tasks.md](tasks.md) from the plan. The task text retains the exact
+limits where a whole-hour slot cannot represent a fraction. The
+execution record and the independent verdict are separate. The
+[decision on T034 and its returns](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8179820079)
+remains open.
+
+T023 selects the published revision `bd18721e4bb472eea6586ab3360c2271fe678bdd`.
+[The formal owner](https://github.com/dzackgarza/lean-categories/issues/272#issuecomment-8047744046)
+moved Mathlib again in [359297cd](https://github.com/dzackgarza/lean-categories/commit/359297cd7f5df200d04e144cb88f07ffa107dee4)
+after the first move at 34d4f87f. The selected descendant keeps Lean
+`leanprover/lean4:v4.38.0-rc2` and uses Mathlib
+`61e98f632101feebd747533ec2eaa116c1c7bd25`. Both locks are already
+available. T023 needs no future formal publication. The separate
+T021 transition still requires 010 T011.
+
+For every revision change in T021, T031, T032 and T033 follow CT-10. Set the named commit in `lakefile.lean` and match its `lean-toolchain` when it differs. Run `lake update lean_categories` to generate `lake-manifest.json`, then `lake exe cache get` before the build or `just export-api`. Stage the generated lock with the pin. The workflow runs the export, checks freshness and commits the unit. T020 and T023 keep their toolchain changes.
 
 Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`, `CasContract/Registration.lean`, `python/cas_interfaces.py`, `python/cas_session.py`, `tools/export_declared_ports.lean`, `tools/export_api.py`, the existing `peer/` and `tests/contract/`. Generated `api/` files are regenerated from checked declarations, never edited as a semantic registry. Amend their public guides when the binding changes.
 

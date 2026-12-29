@@ -326,8 +326,10 @@ acceptance remains the consumer's authority.
   9411e36fc12f88821f7fba2804f69616d6590661, whose toolchain is
   `leanprover/lean4:v4.37.0` and whose Mathlib is
   d9b52be35d67acc443d5524b8c8766ce6c777716, and the manifest holds no
-  `BrauerGroup` or `checkdecls` package. T023 moves the contract to the pair that
-  lean-categories has from 34d4f87fdf366a124e34d8a47cecada9380013b6 on.
+  `BrauerGroup` or `checkdecls` package. T023 uses lean-categories at
+  `bd18721e4bb472eea6586ab3360c2271fe678bdd`, a descendant of
+  `34d4f87fdf366a124e34d8a47cecada9380013b6`. It uses `leanprover/lean4:v4.38.0-rc2`
+  and Mathlib `61e98f632101feebd747533ec2eaa116c1c7bd25`.
   The CI step of T020 serves two requirements of feature 001: FR-026, the build of
   `main` in the research image on the pinned tuple, and its check SC-007.
   A branch require was rejected because it lets the manifest drift from the
