@@ -343,7 +343,7 @@ supply the focused Python selector and the local CI enforcement level.
 [001 T023–T034](../001-released-contract-v2/replaced-tasks.md#value-forms)
 are the original value-form records. The contract task of the first
 category that needs each form now supplies its decoder and cases.
-[001 T035](../001-released-contract-v2/tasks.md#unit-7-t035) belongs to
+[001 T035](../001-released-contract-v2/tasks.md#unit-u07-t035) belongs to
 the timing recorder in v2.13 with 001 T037, T038, T036, T600 and T606.
 That milestone precedes no task here.
 

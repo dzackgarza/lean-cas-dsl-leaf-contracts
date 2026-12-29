@@ -17,12 +17,12 @@
     },
     {
       "id": "FR-026",
-      "statement": "Requirement FR-026 (see spec.md)",
+      "statement": "Feature 001 FR-026 requires main to build in the research image on the pinned toolchain and dependency revisions.",
       "acceptance": "Verified by tasks referencing FR-026"
     },
     {
       "id": "SC-007",
-      "statement": "Requirement SC-007 (see spec.md)",
+      "statement": "Feature 001 SC-007 checks that build in CI at the revisions fixed by T020.",
       "acceptance": "Verified by tasks referencing SC-007"
     },
     {
@@ -546,7 +546,7 @@
   "tasks": [
     {
       "id": "T020",
-      "description": "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020. FR-026 and SC-007 concern the image build and its check in feature 001.",
+      "description": "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020.",
       "prerequisites": [],
       "requirements": [
         "SC-003",
@@ -571,7 +571,7 @@
     },
     {
       "id": "T034",
-      "description": "Run the tests of one Python file with a time limit. Role: contract. Agent: open-standard. Proves: an author checks one Python file with the command that AGENTS.md names. Full text: [records/v1.1.md](records/v1.1.md), section T034. Budget: 0.5h. Token budget: 2057.",
+      "description": "Run the tests of one Python file with a time limit. Role: contract. Agent: open-standard. Proves: an author checks one Python file with the command that AGENTS.md names. Full text: [records/v1.1.md](records/v1.1.md), section T034.",
       "prerequisites": [
         "T020"
       ],
@@ -584,7 +584,7 @@
     },
     {
       "id": "T037",
-      "description": "Keep the contract selector inside the test tree. Role: contract. Agent: open-standard. Proves: a file outside tests cannot enter pytest through a relative path or a link. Full text: [records/v1.1.md](records/v1.1.md), section T037. Budget: 0.5h. Token budget: 2057.",
+      "description": "Keep the contract selector inside the test tree. Role: contract. Agent: open-standard. Proves: a file outside tests cannot enter pytest through a relative path or a link. Full text: [records/v1.1.md](records/v1.1.md), section T037.",
       "prerequisites": [
         "T034"
       ],
@@ -597,7 +597,7 @@
     },
     {
       "id": "T038",
-      "description": "Select the same test through its explicit relative path. Role: contract. Agent: open-standard. Proves: the same in-tree test runs with or without a leading dot. Full text: [records/v1.1.md](records/v1.1.md), section T038. Budget: 0.5h. Token budget: 2057.",
+      "description": "Select the same test through its explicit relative path. Role: contract. Agent: open-standard. Proves: the same in-tree test runs with or without a leading dot. Full text: [records/v1.1.md](records/v1.1.md), section T038.",
       "prerequisites": [
         "T037"
       ],
