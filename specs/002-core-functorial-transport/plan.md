@@ -189,15 +189,22 @@ in its acceptance verifies the revision supplying both manifests. T004
 uses that checkout. The mixed tests use existing
 pointing, product and map operations. They precede the extensions in T031
 and T005. T032 requires T005, T008, 003 T004 and lean-categories 010 T012.
-[T006](records/v1.18.md#t006-publish-the-contract-revision-of-the-core) consumes T032,
+[T036](records/v1.18.md#t036-qualify-and-push-the-contract-candidate) consumes T032,
 089 T005 and CAS T169. Its third Write item assigns the former T017 data check
 to `test_core_contract_candidate_identity`, then runs
 `test_core_contract_release_candidate` on Q at the private push check and
 `test_core_contract_release_identity` in push CI against that qualified
 Q and remote main. The task checkpoint verifies the staged release files
 and the local identity controls. Only the native commit creates Q.
-Require every result before claiming v1.18a. Those checks are in the
-[release unit](tasks.md#unit-19-t006). The
+[T036](tasks.md#unit-19-t036) closes the candidate part with its own
+push. [T006](tasks.md#unit-20-t006) consumes the complete qualification
+and the hosted result for that push. T006 cannot commit a release while
+the check is pending or failed. The release pin in
+`docs/releases/v1.18.qualification` names Q, the same commit tested in
+both phases. This is the revision [089 T030](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/30e4edb5188dc9337c2396489f74807b99354b7c/specs/089-core-transport-witnesses/records/v1.18.md#L8-L19)
+and [CAS T182](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.18.md#L12-L26)
+pin and T033 and T009 use for the unchanged-library comparison.
+All still depend on T006. Its evidence commit cannot substitute for Q. The
 [release boundary](../001-released-contract-v2/spec.md#functional-requirements)
 of 001 FR-022 distinguishes the version-one contract from the later services
 release. Preserve the complete matrix for each advertised revision. The
