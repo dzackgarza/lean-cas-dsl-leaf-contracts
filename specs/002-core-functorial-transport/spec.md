@@ -485,3 +485,5 @@ A leaf author installs Q only after the fresh-clone results, the main
 push and the successful hosted identity check on issue 16 all identify
 that commit. A checked box or a second commit with the same generated
 files cannot substitute for those results.
+Leaves 089 T030 pins Q and audits all three manifests against it before
+Leaves 089 T006 publishes their claims.
