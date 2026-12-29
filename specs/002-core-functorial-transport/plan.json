@@ -83,7 +83,7 @@
       "deliverable": "The contract library and cas-peer built with Lean 4.37.0 against a fixed revision of lean-categories.",
       "inspect": "`.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` starts a real process and prints an object with `\"status\":\"ok\"`; the lines `send` and `receive` above it show the request for a cardinality and its reply as the two processes exchange them",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
+      "budget_hours": 2
     },
     {
       "id": "v1.1b",
@@ -91,7 +91,7 @@
       "deliverable": "Commit and push recipes that run the shared Lean tiers and then the checks that only this repository has.",
       "inspect": "remove all steps except the first from `tests/scenarios/peer-roundtrip.json`, stage the file and run `just test-commit`; the output names the test that compared the file with the running program, and the commit is refused",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 1
+      "budget_hours": 4.5
     },
     {
       "id": "v1.2",
@@ -107,23 +107,23 @@
       "deliverable": "The exported requests for finite sets, sums, products and pointed sets, the protocol `cas-computation/3` in both bindings, and a reference leaf that answers a recorded scenario and refuses a wrong caller.",
       "inspect": "`.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` prints a JSON object with `\"status\":\"ok\"` and `\"steps\":1`; the lines `send` and `receive` above it show the request for the cardinality of `Fin 3` and the answer 3.",
       "acceptance_cmd": "just test-push",
-      "budget_hours": 3
+      "budget_hours": 12
     },
     {
       "id": "v1.15",
       "title": "Returned maps, lifetimes and transfer between backends",
       "deliverable": "A library for values that a backend owns, with fixed rules for reuse, loss and release and for the passage of a finite set or map from one backend to another.",
-      "inspect": "The section \"Values that a backend keeps\" of `api/README.md` follows the map 0 \u21a6 0, 1 \u21a6 2 from Fin 2 to Fin 3 from one program to another: which questions are asked, and that the second program receives its values and not a name; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'returned_maps or transfer'` prints only passed tests.",
+      "inspect": "The section \"Values that a backend keeps\" of `api/README.md` follows the map 0 ↦ 0, 1 ↦ 2 from Fin 2 to Fin 3 from one program to another: which questions are asked, and that the second program receives its values and not a name; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'returned_maps or transfer'` prints only passed tests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
+      "budget_hours": 3
     },
     {
       "id": "v1.16",
       "title": "A second engine through the same interface",
       "deliverable": "Guide, examples and tests with which a second backend for finite sets is written from public files only and works together with the first one in a single computation.",
-      "inspect": "`uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'second_author or mixed'` prints only passed tests, among them the map 0 \u21a6 0, 1 \u21a6 1 with an added point, built in one engine, returned through the pointed sets of the other and read there as 0, 1, 3; `api/README.md` has the section \"Writing a second backend\".",
+      "inspect": "`uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'second_author or mixed'` prints only passed tests, among them the map 0 ↦ 0, 1 ↦ 1 with an added point, built in one engine, returned through the pointed sets of the other and read there as 0, 1, 3; `api/README.md` has the section \"Writing a second backend\".",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
+      "budget_hours": 5.5
     },
     {
       "id": "v1.17",
@@ -131,7 +131,7 @@
       "deliverable": "The exported interface at the lean-categories revision that has the diagonal, the category of arrows of pointed sets and the ranked rationals, with tests that nothing earlier changed.",
       "inspect": "`api/routes/cat.arrows_pointed_sets.txt` shows the two routes from an arrow to a pointed set, `Domain()` and `Codomain()`, with what each does to an arrow and to a square, and the answer that they are different; `git diff --stat <commit of 002 T008> -- api/` shows added files and added lines only; `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k extension` prints only passed tests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
+      "budget_hours": 2
     },
     {
       "id": "v1.18a",
@@ -139,7 +139,7 @@
       "deliverable": "One published revision of the protocol `cas-computation/3` with its library, its generated interface and its program, qualified as a whole from a fresh clone.",
       "inspect": "follow the T006 push evidence on [issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16) to revision Q. Match Q to the hosted run, the successful `Verify the core candidate` step and the result of each check. At Q, `docs/releases/v1.18.md` gives the lean-categories pin and one sentence of mathematics for each operation by category.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
+      "budget_hours": 2.5
     },
     {
       "id": "v1.18b",
@@ -147,15 +147,24 @@
       "deliverable": "The exported interface of the two constructions that lean-categories chose after the freeze, with scenarios for them, produced by the unchanged library and program.",
       "inspect": "`api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
+      "budget_hours": 2.5
     }
   ],
   "units": [
     {
       "id": "U01",
       "milestone_id": "v1.1a",
-      "paths": [],
-      "budget_hours": 1,
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "CasContract/**",
+        "peer/**",
+        "AxiomAudit.lean",
+        ".github/workflows/ci.yml",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 2,
       "agent_class": "weaker",
       "task_ids": [
         "T020"
@@ -163,6 +172,79 @@
     },
     {
       "id": "U02",
+      "milestone_id": "v1.1b",
+      "paths": [
+        "tools/derive_domain.py",
+        "CasContract/DomainVersions.lean",
+        "specs/002-core-functorial-transport/tasks.md",
+        "specs/002-core-functorial-transport/debt.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T022"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.1b",
+      "paths": [
+        "justfile",
+        "README.md",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T034"
+      ],
+      "focused_preparation": "just _prepare-python"
+    },
+    {
+      "id": "U23",
+      "milestone_id": "v1.1b",
+      "paths": [
+        "justfile",
+        "specs/002-core-functorial-transport/records/v1.1.md",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T037"
+      ],
+      "focused_preparation": "just _prepare-python"
+    },
+    {
+      "id": "U24",
+      "milestone_id": "v1.1b",
+      "paths": [
+        "justfile",
+        "specs/002-core-functorial-transport/records/v1.1.md",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T038"
+      ],
+      "focused_preparation": "just _prepare-python"
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.1b",
+      "paths": [
+        "justfile",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "open-standard",
+      "task_ids": [
+        "T035"
+      ]
+    },
+    {
+      "id": "U05",
       "milestone_id": "v1.1b",
       "paths": [
         "justfile",
@@ -175,21 +257,28 @@
         "specs/002-core-functorial-transport/tasks.md",
         "specs/002-core-functorial-transport/debt.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 1.5,
       "agent_class": "frontier",
       "task_ids": [
-        "T022",
-        "T034",
-        "T037",
-        "T038",
-        "T035",
         "T011"
-      ]
+      ],
+      "focused_preparation": "just setup"
     },
     {
-      "id": "U03",
+      "id": "U06",
       "milestone_id": "v1.2",
-      "paths": [],
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "CasContract/**",
+        "peer/**",
+        "tools/**",
+        "AxiomAudit.lean",
+        "api/declared-ports.json",
+        "api/extension-ports.json",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
       "budget_hours": 1,
       "agent_class": "weaker",
       "task_ids": [
@@ -197,7 +286,96 @@
       ]
     },
     {
-      "id": "U04",
+      "id": "U07",
+      "milestone_id": "v1.3",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/declared-ports.json",
+        "api/extension-ports.json",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T021"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.3",
+      "paths": [
+        "CasContract/Interface.lean",
+        "CasContract/Supplier.lean",
+        "CasContract/InterfaceTests.lean",
+        "CasContract/RegistrationTests.lean",
+        "peer/Driver.lean",
+        "tools/export_declared_ports.lean",
+        "tools/export_api.py",
+        "api/declared-ports.json",
+        "api/extension-ports.json",
+        "api/manifest.md",
+        "tests/contract/test_core_transport.py",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.3",
+      "paths": [
+        "CasContract/Port.lean",
+        "CasContract/Failure.lean",
+        "python/cas_control.py",
+        "python/cas_port.py",
+        "python/cas_session.py",
+        "api/deferred.schema.json",
+        "peer/Driver.lean",
+        "peer/protocol_peer.py",
+        "peer/README.md",
+        "api/wire-examples.md",
+        "tests/leaves/immediate.py",
+        "tests/scenarios/*.json",
+        "tests/contract/test_peer.py",
+        "tests/contract/test_core_transport.py",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.3",
+      "paths": [
+        "CasContract/Port.lean",
+        "CasContract/Interface.lean",
+        "python/cas_port.py",
+        "python/cas_interfaces.py",
+        "tools/export_declared_ports.lean",
+        "api/declared-ports.json",
+        "api/extension-ports.json",
+        "api/wire-examples.md",
+        "api/README.md",
+        "tests/leaves/finite_sets.py",
+        "tests/contract/test_core_transport.py",
+        "specs/002-core-functorial-transport/tasks.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U11",
       "milestone_id": "v1.3",
       "paths": [
         "peer/Driver.lean",
@@ -212,25 +390,58 @@
       "budget_hours": 3,
       "agent_class": "frontier",
       "task_ids": [
-        "T021",
-        "T001",
-        "T007",
-        "T002",
         "T010"
       ]
     },
     {
-      "id": "U05",
+      "id": "U12",
       "milestone_id": "v1.15",
-      "paths": [],
-      "budget_hours": 1,
+      "paths": [
+        "CasContract/Managed.lean",
+        "CasContract/Transfer.lean",
+        "CasContract.lean",
+        "python/cas_session.py",
+        "tests/contract/test_core_transport.py",
+        "tests/scenarios/core/**",
+        "api/README.md"
+      ],
+      "budget_hours": 3,
       "agent_class": "frontier",
       "task_ids": [
         "T003"
       ]
     },
     {
-      "id": "U06",
+      "id": "U13",
+      "milestone_id": "v1.16",
+      "paths": [
+        "tests/leaves.pin",
+        "justfile"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T030"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.16",
+      "paths": [
+        "api/README.md",
+        "api/wire-examples.md",
+        "python/cas_interfaces.py",
+        "tests/contract/test_core_transport.py",
+        "tests/scenarios/core/**"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U15",
       "milestone_id": "v1.16",
       "paths": [
         "tests/contract/test_core_transport.py",
@@ -239,27 +450,54 @@
       "budget_hours": 2,
       "agent_class": "frontier",
       "task_ids": [
-        "T030",
-        "T004",
         "T008"
       ]
     },
     {
-      "id": "U07",
+      "id": "U16",
+      "milestone_id": "v1.17",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/**"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T031"
+      ]
+    },
+    {
+      "id": "U17",
       "milestone_id": "v1.17",
       "paths": [
         "tests/contract/test_core_transport.py",
         "docs/releases/v1.17.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 1.5,
       "agent_class": "frontier",
       "task_ids": [
-        "T031",
         "T005"
       ]
     },
     {
-      "id": "U08",
+      "id": "U18",
+      "milestone_id": "v1.18a",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/**"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T032"
+      ]
+    },
+    {
+      "id": "U19",
       "milestone_id": "v1.18a",
       "paths": [
         "docs/releases/v1.18.md",
@@ -271,12 +509,26 @@
       "budget_hours": 2,
       "agent_class": "frontier",
       "task_ids": [
-        "T032",
         "T006"
       ]
     },
     {
-      "id": "U09",
+      "id": "U20",
+      "milestone_id": "v1.18b",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/**"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T033"
+      ]
+    },
+    {
+      "id": "U21",
       "milestone_id": "v1.18b",
       "paths": [
         "api/independent.md",
@@ -287,7 +539,6 @@
       "budget_hours": 2,
       "agent_class": "weaker",
       "task_ids": [
-        "T033",
         "T009"
       ]
     }
@@ -328,7 +579,8 @@
         "SC-003"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ python3 - <<'PY'\nimport subprocess\nfrom pathlib import Path\n\nprobe = Path(\"tests/contract/test_focus_probe.py\")\nempty = Path(\"tests/contract/test_empty_probe.py\")\nprobe.write_text(\"def test_true():\\n    assert True\\n\\n\\ndef test_false():\\n    assert False\\n\")\nempty.write_text(\"\")\ndomains = \"tests/contract/test_manifest.py\", \"test_published_domains_come_from_the_pinned_source\"\nexpected = [\n    (domains, 0, \"\"),\n    ((str(probe), \"test_true\"), 0, \"\"),\n    ((str(probe), \"test_false\"), 1, \"\"),\n    ((str(probe),), 1, \"\"),\n    ((\"tests/none.py\",), 2, \"test-file: tests/none.py is missing or empty\"),\n    ((str(empty),), 2, f\"test-file: {empty} is missing or empty\"),\n    ((\"tests\",), 2, \"test-file: tests is missing or empty\"),\n    ((\"README.md\",), 2, \"test-file: no check for README.md\"),\n    ((\"python/cas_port.py\",), 2, \"test-file: no check for python/cas_port.py\"),\n]\ntry:\n    for arguments, status, message in expected:\n        run = subprocess.run([\"just\", \"test-file\", *arguments], capture_output=True, text=True)\n        assert run.returncode == status, (arguments, run.returncode, run.stdout, run.stderr)\n        assert not message or message in run.stderr.splitlines(), (arguments, run.stderr)\n    import os\n    import tempfile\n    with tempfile.TemporaryDirectory() as directory:\n        blocker = Path(directory, \"uv\")\n        blocker.write_text(\"#!/bin/sh\\nexit 99\\n\")\n        blocker.chmod(0o755)\n        import xml.etree.ElementTree as ET\n        report = Path(directory, \"selected.xml\")\n        env = os.environ | {\"PATH\": directory + os.pathsep + os.environ[\"PATH\"],\n                            \"AI_REVIEW_CI_TEST_PYTHON\": str(blocker),\n                            \"AI_REVIEW_CI_JUNIT_REPORT\": str(report)}\n        subprocess.run([\"just\", \"test-file\", *domains], check=True, env=env)\n        results = ET.parse(report).findall(\".//testcase\")\n        assert [case.attrib[\"name\"] for case in results] == [domains[1]]\n        assert not any(results[0].find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\"))\n        for invalid in [(\"test_missing\",), (\"test_*\",), (str(empty),)]:\n            result = subprocess.run([\"just\", \"test-file\", str(probe), *invalid], env=env)\n            assert result.returncode != 0, invalid\n        recipes = subprocess.check_output([\"just\", \"--summary\"], text=True)\n        assert recipes.split() == [\"test-file\"], recipes\nfinally:\n    probe.unlink()\n    empty.unlink()\nprint(\"accepted\")\nPY\naccepted\n$ grep -c '^## Development$' README.md\n1\n$ base=$(jq -ser 'map(select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T034\"])) | select(length == 1) | .[0].base_sha | select(test(\"^[0-9a-f]{40}$\"))' .specify/workflows/runs/*/binding.json) || exit 1\n$ git diff --quiet \"$base\" -- . ':!specs' ':!justfile' ':!README.md' || exit 1\n$ git diff \"$base\" --stat -- justfile README.md | tail -n 1\n 2 files changed, 24 insertions(+)\n$ git diff --cached --quiet -- . ':!specs' ':!justfile' ':!README.md' || exit 1\n$ git diff --cached --stat -- justfile README.md | tail -n 1\n 2 files changed, 24 insertions(+)\n$ just test-commit; echo $?\n...\n0\n```\nThe workflow runs the nine probes on staged files, repeats the real domain check with an unavailable dependency manager, rejects zero tests, a pattern and a second file, and checks the public surface. The 24 insertions comprise 3 privacy attributes, 14 lines for both recipes including the separator and 7 lines in the README. Run it and the count of lines before the commit. Stage `justfile` and `README.md` for `just test-commit`. The workflow also records the task completion in `specs/002-core-functorial-transport/tasks.md`. Both counts exclude the entire `specs` directory. For T034 and T035, stage the named files before the native checkpoint. The first count compares all tracked changes outside `specs`, including unstaged edits, with the [revision recorded at binding](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1836-L1891). The second checks the staged changes. Both counts must match. A missing or ambiguous binding stops the check.\n\nNot in this unit: files that end in `.lean` (the recipe exits 2 with `no check for` until T011 adds them) and the other recipes of T011.",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 2057
     },
     {
       "id": "T037",
@@ -340,7 +592,8 @@
         "SC-003"
       ],
       "acceptance": "At the repository root, after focused preparation:\n```console\n$ python3 - <<'PY'\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport subprocess\n\ndef select(file, status, *case):\n    result = subprocess.run([\"just\", \"test-file\", str(file), *case], capture_output=True, text=True)\n    assert result.returncode == status, (file, result.returncode, result.stdout, result.stderr)\n    if status == 2:\n        assert f\"test-file: no check for {file}\" in result.stderr.splitlines()\n\nsource = Path(\"python/cas_port.py\")\nassert source.is_file()\nselect(\"tests/../python/cas_port.py\", 2)\nwith TemporaryDirectory(dir=\"tests\") as directory:\n    link = Path(directory).resolve().relative_to(Path.cwd()) / \"test_link.py\"\n    link.symlink_to(source.resolve())\n    select(link, 2)\nselect(\"tests/contract/test_manifest.py\", 0, \"test_published_domains_come_from_the_pinned_source\")\nprint(\"two paths refused, pinned domain passed\")\nPY\ntwo paths refused, pinned domain passed\n$ git diff --numstat e9cb2ac1478e6ea115f7901b1e00b00aace6bd6e 4519afb30875a2ab378cb91a72248ecbdb2b239b -- README.md justfile\n7\t0\tREADME.md\n17\t0\tjustfile\n$ just test-commit; echo $?\n...\n0\n```\nPreserve the original T034 checks. The last comparison identifies the two authored files, not the timing records that the workflow appends after acceptance.",
-      "expected_evidence": "Native checks of the two refused paths, the real domain and the T034 scope."
+      "expected_evidence": "Native checks of the two refused paths, the real domain and the T034 scope.",
+      "token_budget": 2057
     },
     {
       "id": "T038",
@@ -352,7 +605,8 @@
         "SC-003"
       ],
       "acceptance": "```console\n$ python3 - <<'PY'\nfrom pathlib import Path\nimport subprocess\n\nfile = \"tests/contract/test_manifest.py\"\ncase = \"test_published_domains_come_from_the_pinned_source\"\nfor path in (file, \"./\" + file, str(Path(file).resolve())):\n    subprocess.run([\"just\", \"test-file\", path, case], check=True, stdout=subprocess.PIPE)\nfor path in (\"tests/../python/cas_port.py\", \"./tests/../python/cas_port.py\"):\n    result = subprocess.run([\"just\", \"test-file\", path], text=True, capture_output=True)\n    assert result.returncode == 2 and f\"test-file: no check for {path}\" in result.stderr.splitlines()\nprint(\"one pinned case through three paths, two escapes refused\")\nPY\none pinned case through three paths, two escapes refused\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "Pinned-domain selection by three spellings and both refusals."
+      "expected_evidence": "Pinned-domain selection by three spellings and both refusals.",
+      "token_budget": 2057
     },
     {
       "id": "T035",
@@ -364,7 +618,8 @@
         "SC-003"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ python3 - <<'PY'\nimport os, subprocess, tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as home:\n    shared = Path(home, \"ai-review-ci/justfiles/lean.just\")\n    shared.parent.mkdir(parents=True)\n    shared.write_text('test-ci:\\n    @echo \"level $QC_ENFORCEMENT\"\\n    @exit \"$SHARED_STATUS\"\\n')\n    for given, level, status in [(None, \"correctness\", 0), (None, \"correctness\", 3), (\"all\", \"all\", 0)]:\n        env = {k: v for k, v in os.environ.items() if k != \"QC_ENFORCEMENT\"}\n        env |= {\"HOME\": home, \"SHARED_STATUS\": str(status)}\n        if given:\n            env[\"QC_ENFORCEMENT\"] = given\n        run = subprocess.run([\"just\", \"test-ci\"], env=env, capture_output=True, text=True)\n        assert run.stdout == f\"level {level}\\n\", (given, run.stdout, run.stderr)\n        assert run.returncode == status, (given, run.returncode)\nprint(\"accepted\")\nPY\naccepted\n$ base=$(jq -ser 'map(select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T035\"])) | select(length == 1) | .[0].base_sha | select(test(\"^[0-9a-f]{40}$\"))' .specify/workflows/runs/*/binding.json) || exit 1\n$ git diff --quiet \"$base\" -- . ':!specs' ':!justfile' || exit 1\n$ git diff \"$base\" --stat -- justfile | tail -n 1\n 1 file changed, 1 insertion(+), 1 deletion(-)\n$ git diff --cached --quiet -- . ':!specs' ':!justfile' || exit 1\n$ git diff --cached --stat -- justfile | tail -n 1\n 1 file changed, 1 insertion(+), 1 deletion(-)\n$ just test-commit; echo $?\n...\n0\n```\nThe command runs the recipe with a directory in place of the home directory, whose shared recipe prints the level and exits with a given status. So it tests the level, a level of the caller, and that the exit status is passed on. Run it before the commit. Stage only `justfile` outside `specs` for `just test-commit`. The workflow also stages the task state in `specs/002-core-functorial-transport/tasks.md`, which both counts exclude.\n\nNot in this unit: that the shared check itself exits non-zero for a wrong proof; the acceptance of T011 tests it with a Lean build.",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 967
     },
     {
       "id": "T011",
@@ -377,7 +632,7 @@
       "requirements": [
         "SC-003"
       ],
-      "acceptance": "The workflow first prepares the submitted tree and verifies that both selectors use the prepared inputs. The [native step](https://github.com/dzackgarza/ai/blob/64e9fbd0cc815df7b41b62d66e5e7f41788fea40/spec-kit/workflows/formal/Stage.lean#L1285-L1317) copies `tasks` from the binding, here exactly `[\"T011\"]`, and appends the result of `[\"just\",\"setup\"]` to this run's `focused-preparation.jsonl` before either check. The guard below reads the latest attempt in this run. For each selected Lean file verify that the logged invocation is `python3 \"$HOME/ai-review-ci/scripts/test-focus.py\" --runner lean --file FILE` with FILE set to that path. The selector runs Lake with builds and cache downloads disabled. The workflow prepares the library and peer before first use and repeats preparation when the library gains a module or import. Keep row 50c79a73 D1 in `debt.md` until T011 passes this acceptance and demonstrates that private setup prepared the peer before the first selection, including shared push selection. Writing the recipe leaves the row open. Private `setup` must build the library and peer together with `lake build CasContract cas-peer`. The clone checks both compiled imports of `RegistrationTests` before any selection. The [existing interface tests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/CasContract/InterfaceTests.lean#L1-L6) also use `Supplier`. T001 must repeat preparation after changing those sources. The first two commands require a successful preparation record from the bound run. The [native step](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1182-L1227) writes that record before the checks. A timed-out private check supplies no passing evidence. The full push check must succeed. The following acceptance works only in a disposable clone of the staged candidate. Keep the commands in a single console block so every trial stays inside that clone. The initial guard must succeed before any mutation. Keep the same environment for all checks. Require `just test-file CasContract/RegistrationTests.lean; echo $?` and `just test-file tests/contract/test_peer.py; echo $?` each to print `0` last. The workflow captures the [selector's printed command and absolute log path](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L54-L62) for each call. Read `Command:` from that output and follow `Full log:` to the [native output for that call](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L168-L187) under the clone\u2019s Git common directory in `ai-review-ci/test-focus/run-*/output.log`. Only the evaluator reads this evidence. Require one elaboration per Lean selection with builds and cache fetches disabled and one pytest run with the real prepared peer. The second source imports `CasContract.Interface` and `CasContract.Supplier` in addition to the registration dependencies. Only this workflow step invokes private setup in each cold clone, outside the selectors and hooks. A broken proof must fail CI.\n\nThe second clone has one outgoing change to the negotiation case relative to its [tracked upstream](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_check.py#L84-L104). The fresh clone already has the source branch `peer-base` as `origin/peer-base`. The explicit upstream makes `@{upstream}` resolve to that common parent for the local push check. The workflow verifies the peer is absent, prepares it and checks its presence before running the shared push selection as the first consumer. The [actual pass line](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L246-L278) distinguishes a fresh pass from reuse or omission. Keep that output with the acceptance. Both clones stay local. The last check looks for instructions to create or rewrite a commit. It groups the alternatives after each verb so the pattern does not supply its own example. Only the workflow creates the fixture commits below. The stale fixture exercises push refusal. The trial starts on the named fixture branch `source-trial` at `peer-base`, the parent of the stale fixture. Check both the staged paths and the single commit on that branch. Neither reference denotes the task commit.\n\n```console\n$ binding=$(jq -ner '[inputs | select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T011\"]) | input_filename] | select(length == 1) | .[0]' .specify/workflows/runs/*/binding.json) || exit 1\n$ jq -es 'last | .tasks == [\"T011\"] and .command == [\"just\",\"setup\"] and .exit_code == 0' \"${binding%/*}/focused-preparation.jsonl\" || exit 1\ntrue\n$ trial=$(mktemp -d) && git diff --cached --binary > \"$trial/changes\" && git clone -q --no-hardlinks . \"$trial/repo\" && cd \"$trial/repo\" || exit 1\n$ git apply --index \"$trial/changes\" && git commit -qm candidate && just setup || exit 1\n$ test -s .lake/build/lib/lean/CasContract/Registration.olean && test -s .lake/build/lib/lean/CasContract/CategoryIdentity.olean && test -s .lake/build/lib/lean/CasContract/Supplier.olean && test -x .lake/build/bin/cas-peer || exit 1\n$ just test-file CasContract/CategoryIdentity.lean; echo $?\n...\n0\n$ just test-file CasContract/RegistrationTests.lean; echo $?\n...\n0\n$ just test-file CasContract/InterfaceTests.lean; echo $?\n...\n0\n$ just test-file tests/contract/test_peer.py; echo $?\n...\n0\n$ git branch peer-base && git switch -qc peer-check || exit 1\n$ sed -i '/scenario = .*sdk-immediate.json/a\\    assert scenario.is_file()' tests/contract/test_peer.py && git commit -qm \"Check the negotiation input\" -- tests/contract/test_peer.py || exit 1\n$ git clone -q --no-hardlinks . \"$trial/fresh\" && git switch -q - && cd \"$trial/fresh\" || exit 1\n$ git branch --set-upstream-to=origin/peer-base peer-check && unset CAS_PEER_BIN && test ! -e .lake/build/bin/cas-peer || exit 1\n$ just setup && test -x .lake/build/bin/cas-peer || exit 1\n$ just test-push > \"$trial/push.log\" 2>&1 || { cat \"$trial/push.log\"; exit 1; }\n$ grep -Fx 'Test passed: tests/contract/test_peer.py: test_sdk_leaf_immediate' \"$trial/push.log\" || exit 1\nTest passed: tests/contract/test_peer.py: test_sdk_leaf_immediate\n$ cd \"$trial/repo\" || exit 1\n$ printf 'example : False := rfl\\n' >> CasContract/Interface.lean && ! just test-ci\n$ git restore CasContract/Interface.lean\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n$ git restore --staged --worktree . && just test-push\n$ jq 'del(.functors)' api/declared-ports.json > \"$trial/stale\" && cp \"$trial/stale\" api/declared-ports.json && git commit -qm stale -- api/declared-ports.json\n$ just _contract-push; echo $?\n...\napi/ is not the export of these sources; stage the files that just export-api wrote\n1\n$ git restore --staged --worktree -- api && git switch -qc source-trial peer-base || exit 1\n$ just check-export; echo $?\n...\n0\n$ jq -r '.provenance | keys[]' api/declared-ports.json\ndependencies\nexporterSha256\nmathematicsRevision\npublicationKind\ntoolchain\n$ original=$(git rev-parse refs/heads/peer-base) || exit 1\n$ printf -- '-- trial\\n' >> tools/export_declared_ports.lean && just check-export; echo $?\n...\n1\n$ git add tools api && just check-export; echo $?\n...\n0\n$ test \"$(git rev-parse refs/heads/source-trial)\" = \"$original\" && git diff --quiet || exit 1\n$ git diff --cached --name-only \"$original\" > \"$trial/staged\" && printf '%s\\n' api/declared-ports.json api/extension-ports.json tools/export_declared_ports.lean | cmp - \"$trial/staged\" || exit 1\n$ submitted=$(git write-tree) || exit 1\n$ git commit -qm trial && just check-export; echo $?\n...\n0\n$ result=$(git rev-parse refs/heads/source-trial) || exit 1\n$ test \"$(git rev-parse \"$result^\")\" = \"$original\" && test \"$(git rev-list --count \"$original..$result\")\" = 1 && test \"$(git rev-parse \"$result^{tree}\")\" = \"$submitted\" || exit 1\n$ git diff --name-only \"$original\" \"$result\" > \"$trial/changed\" && printf '%s\\n' api/declared-ports.json api/extension-ports.json tools/export_declared_ports.lean | cmp - \"$trial/changed\" && cat \"$trial/changed\" || exit 1\napi/declared-ports.json\napi/extension-ports.json\ntools/export_declared_ports.lean\n$ printf -- '-- second trial\\n' >> tools/export_declared_ports.lean && git add tools && just _contract-commit; echo $?\n...\napi/ is not the export of these sources; stage the files that just export-api wrote\n1\n$ git add api && just _contract-commit; echo $?\n...\n0\n$ test \"$(git rev-parse refs/heads/source-trial)\" = \"$result\" && test \"$(git rev-parse \"$result^\")\" = \"$original\" || exit 1\n$ if grep -niE 'commit (again|and build|(the |your )?sources)|git (reset|commit --amend)|amend (the |your )?commit' api/README.md specs/002-core-functorial-transport/records/v1.1.md specs/002-core-functorial-transport/tasks.md; then exit 1; else test \"$?\" = 1 || exit 1; fi\n```\nA timeout in either private commit check must report no result and return 124. The workflow stops without committing. After the required preparation retry the same check. Only a completed check supplies its result. `just --list` does not list `check-export`.\n\n`git restore --staged --worktree .` undoes the second trial. `git show --stat --format= \"$result\"` then lists `tools/export_declared_ports.lean`, `api/declared-ports.json` and `api/extension-ports.json`, and `grep -nE 'reset --soft|amend|protocolRevision|workspaceRevision' api/README.md` prints nothing.",
+      "acceptance": "The workflow first prepares the submitted tree and verifies that both selectors use the prepared inputs. The [native step](https://github.com/dzackgarza/ai/blob/64e9fbd0cc815df7b41b62d66e5e7f41788fea40/spec-kit/workflows/formal/Stage.lean#L1285-L1317) copies `tasks` from the binding, here exactly `[\"T011\"]`, and appends the result of `[\"just\",\"setup\"]` to this run's `focused-preparation.jsonl` before either check. The guard below reads the latest attempt in this run. For each selected Lean file verify that the logged invocation is `python3 \"$HOME/ai-review-ci/scripts/test-focus.py\" --runner lean --file FILE` with FILE set to that path. The selector runs Lake with builds and cache downloads disabled. The workflow prepares the library and peer before first use and repeats preparation when the library gains a module or import. Keep row 50c79a73 D1 in `debt.md` until T011 passes this acceptance and demonstrates that private setup prepared the peer before the first selection, including shared push selection. Writing the recipe leaves the row open. Private `setup` must build the library and peer together with `lake build CasContract cas-peer`. The clone checks both compiled imports of `RegistrationTests` before any selection. The [existing interface tests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/CasContract/InterfaceTests.lean#L1-L6) also use `Supplier`. T001 must repeat preparation after changing those sources. The first two commands require a successful preparation record from the bound run. The [native step](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1182-L1227) writes that record before the checks. A timed-out private check supplies no passing evidence. The full push check must succeed. The following acceptance works only in a disposable clone of the staged candidate. Keep the commands in a single console block so every trial stays inside that clone. The initial guard must succeed before any mutation. Keep the same environment for all checks. Require `just test-file CasContract/RegistrationTests.lean; echo $?` and `just test-file tests/contract/test_peer.py; echo $?` each to print `0` last. The workflow captures the [selector's printed command and absolute log path](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L54-L62) for each call. Read `Command:` from that output and follow `Full log:` to the [native output for that call](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L168-L187) under the clone’s Git common directory in `ai-review-ci/test-focus/run-*/output.log`. Only the evaluator reads this evidence. Require one elaboration per Lean selection with builds and cache fetches disabled and one pytest run with the real prepared peer. The second source imports `CasContract.Interface` and `CasContract.Supplier` in addition to the registration dependencies. Only this workflow step invokes private setup in each cold clone, outside the selectors and hooks. A broken proof must fail CI.\n\nThe second clone has one outgoing change to the negotiation case relative to its [tracked upstream](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_check.py#L84-L104). The fresh clone already has the source branch `peer-base` as `origin/peer-base`. The explicit upstream makes `@{upstream}` resolve to that common parent for the local push check. The workflow verifies the peer is absent, prepares it and checks its presence before running the shared push selection as the first consumer. The [actual pass line](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L246-L278) distinguishes a fresh pass from reuse or omission. Keep that output with the acceptance. Both clones stay local. The last check looks for instructions to create or rewrite a commit. It groups the alternatives after each verb so the pattern does not supply its own example. Only the workflow creates the fixture commits below. The stale fixture exercises push refusal. The trial starts on the named fixture branch `source-trial` at `peer-base`, the parent of the stale fixture. Check both the staged paths and the single commit on that branch. Neither reference denotes the task commit.\n\n```console\n$ binding=$(jq -ner '[inputs | select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T011\"]) | input_filename] | select(length == 1) | .[0]' .specify/workflows/runs/*/binding.json) || exit 1\n$ jq -es 'last | .tasks == [\"T011\"] and .command == [\"just\",\"setup\"] and .exit_code == 0' \"${binding%/*}/focused-preparation.jsonl\" || exit 1\ntrue\n$ trial=$(mktemp -d) && git diff --cached --binary > \"$trial/changes\" && git clone -q --no-hardlinks . \"$trial/repo\" && cd \"$trial/repo\" || exit 1\n$ git apply --index \"$trial/changes\" && git commit -qm candidate && just setup || exit 1\n$ test -s .lake/build/lib/lean/CasContract/Registration.olean && test -s .lake/build/lib/lean/CasContract/CategoryIdentity.olean && test -s .lake/build/lib/lean/CasContract/Supplier.olean && test -x .lake/build/bin/cas-peer || exit 1\n$ just test-file CasContract/CategoryIdentity.lean; echo $?\n...\n0\n$ just test-file CasContract/RegistrationTests.lean; echo $?\n...\n0\n$ just test-file CasContract/InterfaceTests.lean; echo $?\n...\n0\n$ just test-file tests/contract/test_peer.py; echo $?\n...\n0\n$ git branch peer-base && git switch -qc peer-check || exit 1\n$ sed -i '/scenario = .*sdk-immediate.json/a\\    assert scenario.is_file()' tests/contract/test_peer.py && git commit -qm \"Check the negotiation input\" -- tests/contract/test_peer.py || exit 1\n$ git clone -q --no-hardlinks . \"$trial/fresh\" && git switch -q - && cd \"$trial/fresh\" || exit 1\n$ git branch --set-upstream-to=origin/peer-base peer-check && unset CAS_PEER_BIN && test ! -e .lake/build/bin/cas-peer || exit 1\n$ just setup && test -x .lake/build/bin/cas-peer || exit 1\n$ just test-push > \"$trial/push.log\" 2>&1 || { cat \"$trial/push.log\"; exit 1; }\n$ grep -Fx 'Test passed: tests/contract/test_peer.py: test_sdk_leaf_immediate' \"$trial/push.log\" || exit 1\nTest passed: tests/contract/test_peer.py: test_sdk_leaf_immediate\n$ cd \"$trial/repo\" || exit 1\n$ printf 'example : False := rfl\\n' >> CasContract/Interface.lean && ! just test-ci\n$ git restore CasContract/Interface.lean\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n$ git restore --staged --worktree . && just test-push\n$ jq 'del(.functors)' api/declared-ports.json > \"$trial/stale\" && cp \"$trial/stale\" api/declared-ports.json && git commit -qm stale -- api/declared-ports.json\n$ just _contract-push; echo $?\n...\napi/ is not the export of these sources; stage the files that just export-api wrote\n1\n$ git restore --staged --worktree -- api && git switch -qc source-trial peer-base || exit 1\n$ just check-export; echo $?\n...\n0\n$ jq -r '.provenance | keys[]' api/declared-ports.json\ndependencies\nexporterSha256\nmathematicsRevision\npublicationKind\ntoolchain\n$ original=$(git rev-parse refs/heads/peer-base) || exit 1\n$ printf -- '-- trial\\n' >> tools/export_declared_ports.lean && just check-export; echo $?\n...\n1\n$ git add tools api && just check-export; echo $?\n...\n0\n$ test \"$(git rev-parse refs/heads/source-trial)\" = \"$original\" && git diff --quiet || exit 1\n$ git diff --cached --name-only \"$original\" > \"$trial/staged\" && printf '%s\\n' api/declared-ports.json api/extension-ports.json tools/export_declared_ports.lean | cmp - \"$trial/staged\" || exit 1\n$ submitted=$(git write-tree) || exit 1\n$ git commit -qm trial && just check-export; echo $?\n...\n0\n$ result=$(git rev-parse refs/heads/source-trial) || exit 1\n$ test \"$(git rev-parse \"$result^\")\" = \"$original\" && test \"$(git rev-list --count \"$original..$result\")\" = 1 && test \"$(git rev-parse \"$result^{tree}\")\" = \"$submitted\" || exit 1\n$ git diff --name-only \"$original\" \"$result\" > \"$trial/changed\" && printf '%s\\n' api/declared-ports.json api/extension-ports.json tools/export_declared_ports.lean | cmp - \"$trial/changed\" && cat \"$trial/changed\" || exit 1\napi/declared-ports.json\napi/extension-ports.json\ntools/export_declared_ports.lean\n$ printf -- '-- second trial\\n' >> tools/export_declared_ports.lean && git add tools && just _contract-commit; echo $?\n...\napi/ is not the export of these sources; stage the files that just export-api wrote\n1\n$ git add api && just _contract-commit; echo $?\n...\n0\n$ test \"$(git rev-parse refs/heads/source-trial)\" = \"$result\" && test \"$(git rev-parse \"$result^\")\" = \"$original\" || exit 1\n$ if grep -niE 'commit (again|and build|(the |your )?sources)|git (reset|commit --amend)|amend (the |your )?commit' api/README.md specs/002-core-functorial-transport/records/v1.1.md specs/002-core-functorial-transport/tasks.md; then exit 1; else test \"$?\" = 1 || exit 1; fi\n```\nA timeout in either private commit check must report no result and return 124. The workflow stops without committing. After the required preparation retry the same check. Only a completed check supplies its result. `just --list` does not list `check-export`.\n\n`git restore --staged --worktree .` undoes the second trial. `git show --stat --format= \"$result\"` then lists `tools/export_declared_ports.lean`, `api/declared-ports.json` and `api/extension-ports.json`, and `grep -nE 'reset --soft|amend|protocolRevision|workspaceRevision' api/README.md` prints nothing.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {

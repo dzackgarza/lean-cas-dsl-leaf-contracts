@@ -145,10 +145,12 @@ T021 owns the initial `lake-manifest.json` transition to the actual checked T011
 
 The [structured plan](plan.json) restores the 23 units in
 [the published task list](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0647809ef0e7ff0b9a5d9a3bf5ab9b3625a57cfa/specs/002-core-functorial-transport/tasks.md).
-The migration in 35b054d carried only nine. Keep the unit numbers,
+Both 35b054d and 606fe55 grouped them into nine. Keep the unit numbers,
 case requirements, path lists and prerequisites. Spec Kit renders
-[tasks.md](tasks.md) from the plan. The task text retains the exact
-limits where a whole-hour slot cannot represent a fraction. The
+[tasks.md](tasks.md) from the plan. The headers keep the eight half-hour and two
+1.5-hour limits. The plan sums the hours of each milestone and names
+the preparation step for U03, U23, U24 and U05. The workflow prepares
+T011 with `just setup` before its first acceptance check. The
 execution record and the independent verdict are separate. The
 [decision on T034 and its returns](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8179820079)
 remains open.
@@ -175,7 +177,7 @@ select one of them; the push check runs all.
 ### Caller for the six T005 checks
 
 The workflow prepares the evaluator from cas-dsl T168. T031 supplies
-only the registry pin and its export. The [local chain](tasks.md#unit-16-t031)
+only the registry pin and its export. The [local chain](tasks.md#unit-u16-t031)
 is T031 → T008 → T004 → T030. Then [089 T011 → T004](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6a92649fc0b8227099c5b67116c9c5170a96e859/specs/089-core-transport-witnesses/tasks.md#L227-L248)
 requires [cas-dsl T221 → T220 → T168](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.16.md#L167-L207).
 [T168](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.15.md#L379-L401)
@@ -220,7 +222,7 @@ The T006 publisher checks the hosted job and step at convergence and
 retains the native and hosted results on [issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16).
 A failed or absent result leaves v1.18a incomplete. Consumers use the
 T006 commit itself after that check. Those checks are in the
-[release unit](tasks.md#unit-19-t006). The
+[release unit](tasks.md#unit-u19-t006). The
 [release boundary](../001-released-contract-v2/spec.md#functional-requirements)
 of 001 FR-022 distinguishes the version-one contract from the later services
 release. Preserve the complete matrix for each advertised revision. The
