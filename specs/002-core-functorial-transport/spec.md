@@ -368,8 +368,7 @@ The milestones have the same numbers in all repositories of the project. A lette
 | v1.15 | T003 | Lifetime of kept values and transfer between backends. |
 | v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
 | v1.17 | T031, T005 | The export after the diagonal and the arrows of pointed sets. |
-| v1.18a.1 | T032, T036 | The qualified candidate Q and push that starts CI. |
-| v1.18a.2 | T006 | Publish Q after matching the hosted identity result. |
+| v1.18a | T032, T006 | The published release. |
 | v1.18b | T033, T009 | The two later extensions through the unchanged contract. |
 
 ## Success Criteria
