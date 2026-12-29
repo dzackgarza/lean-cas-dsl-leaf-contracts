@@ -238,8 +238,10 @@ returned-callable invocation, selected endpoints, scope release and failures.
 Cas-dsl independently checks the constructor-bearing computation and its continued
 map uses. Protected expected answers remain outside provider implementation.
 
-After the frozen trials, contract T006 consumes leaves T005's candidate evidence
-and publishes first. Leaves T006 then publishes against that contract. Cas-dsl
+After the frozen trials contract T036 consumes leaves T005's candidate
+evidence and qualifies Q. Contract T006 publishes the verified pin of Q
+after CI. Leaves T030 reads Q from that result. Leaves T006 then publishes
+against that contract. Cas-dsl
 T172 pins the compatible revisions and completes core acceptance. No publication
 task depends on a later publication it must enable. Every full downstream version
 retains its original domain, maps and acceptance after that gate.
