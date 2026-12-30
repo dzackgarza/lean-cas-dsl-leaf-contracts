@@ -13,7 +13,7 @@ test-push:
 
 [private]
 test-ci:
-    @just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
+    @QC_ENFORCEMENT="${QC_ENFORCEMENT:-correctness}" just -f ~/ai-review-ci/justfiles/lean.just -d . test-ci
 
 [doc("Regenerate the category-local version domains from the pinned source.")]
 [private]
