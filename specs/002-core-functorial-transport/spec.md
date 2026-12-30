@@ -394,6 +394,83 @@ native/contract owners must implement their interfaces. This specification
 does not assume their completion or treat generated declarations as evidence
 of native correctness. Existing full-version requirements are preserved.
 
+## Checking a returned selector
+
+An author who fixes selection can ask for the same case again. A
+reviewer must be able to tell which source the author selected and
+which change each result supports. Under the [selector restriction](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300)
+the file must stay under `tests/`. Preserve the [ordinary pytest
+selection](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run)
+for an exact case in that file. An alternate relative spelling can
+name that file. A path leaving the directory cannot. Preserve the
+assertion and status. Neither a timeout nor an empty selection proves
+the edit correct.
+
+On review, distinguish the author's input from the workflow's output.
+For [T034](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8175292397)
+keep both original comparisons of the working and staged changes. They
+allow exactly 24 added lines outside the specification, seven in
+`README.md` and seventeen in `justfile`. Do not exclude the timing
+directory from either check. Retain the nine probes, selection without
+the package manager, JUnit result and recipe listing.
+
+Under [RC18](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/5919f2b33b17de61a072c444cf7649268f5b6ba4/.specify/memory/constitution.md#L373-L381)
+the workflow [publishes the observations](../000-feedback-loop/spec.md)
+after acceptance. Recording begins with the first invocation. Inspect each
+published commit against its own parent. Account for every file.
+Only the workflow outputs listed below the table are additional paths.
+Extra or missing files and bytes that differ from that commit fail the
+comparison. Any other path under `records/timing/` in an authored change
+also fails it.
+
+| Selector change | Authored change outside the specification | Published timing files |
+| --- | --- | ---: |
+| [T034](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/4519afb30875a2ab378cb91a72248ecbdb2b239b) | The original 24 lines | 10 |
+| [T037](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/e1c445e4036104ecf5d81142cc95965c4411b1d5) | Reject two escapes in `justfile` | 4 |
+| [T038](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/4c642f92140bf8ba86a961e9cd9b9513a255bbe2) | Preserve three spellings in `justfile` | 5 |
+
+The published timing files, all in `records/timing/`:
+
+- T034 at `4519afb`:
+  - `20261229T051533360783Z-1fcd0aebca952e85.jsonl`
+  - `20261229T051534840848Z-bf34b5662f01fea1.jsonl`
+  - `20261229T051616533105Z-bb1ab9de2a13a265.jsonl`
+  - `20261229T051617627205Z-7589af6e2154afc4.jsonl`
+  - `20261229T051619232394Z-f150f0ede5b86ef6.jsonl`
+  - `20261229T051620800344Z-8bf148d9660b9db5.jsonl`
+  - `20261229T051622092161Z-beaee267b6c74164.jsonl`
+  - `20261229T051623029243Z-a2ae79d6fef872b9.jsonl`
+  - `20261229T051624177102Z-af92abf7512e51d3.jsonl`
+  - `20261229T051625000279Z-b1adfbbba9b59f6c.jsonl`
+- T037 at `e1c445e`:
+  - `20261229T055403990404Z-a198909e966472e2.jsonl`
+  - `20261229T055404658805Z-ceac63b0edc3e509.jsonl`
+  - `20261229T055812931983Z-9372d6c7284c5973.jsonl`
+  - `20261229T055853589810Z-1e78125e34ce9a54.jsonl`
+- T038 at `4c642f9`:
+  - `20261229T075244031073Z-0e1582f19bb7d802.jsonl`
+  - `20261229T075835454894Z-bf1cbbbf243e151f.jsonl`
+  - `20261229T075903857349Z-7d9bc822ae380443.jsonl`
+  - `20261229T075904676742Z-4a874e5cef1d3254.jsonl`
+  - `20261229T075905410722Z-72882585e8955a51.jsonl`
+
+Keep the [first](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8176126448)
+and [second](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8178799536)
+corrections separate, each with its own budget, trial and review.
+The [original CI entry point](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/e9cb2ac1478e6ea115f7901b1e00b00aace6bd6e/justfile#L14-L16)
+already called the shared check. T035 changes its enforcement level
+without consuming the selector. Keep the published order T034, T037,
+T038, T035, T011. T011 needs the corrected selector and CI behavior.
+Any holding finding on a required result still prevents its use.
+
+The [release decision](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8218453318)
+distinguishes a held input from a published dependent. T006 must check
+the actual held results from leaves 089 T005 and cas-dsl 001 T169.
+T033 must check the held result from cas-dsl 001 T183. Requiring
+publication first would make those callers wait for the release they
+exercise. Keep their [receipt and release checks](records/v1.18.md).
+This amendment grants no approval to publish a contract.
+
 ## Development feedback
 
 The [feedback specification](../000-feedback-loop/spec.md) governs the local
@@ -497,10 +574,11 @@ recorded URL in a separate checkout and compare the fetched object ID
 with the lock and the matching `dependencies` entry. Use the same
 `lean_categories` object for `mathematicsRevision`. Local dependency
 sources must be clean and at those revisions. The two exports of this
-repository omit a self entry. For a sibling workspace, first publish the
-contract. The sibling's `cas_leaf_contracts` entry must then match the
-fetched producer revision and HEAD of the clean exporter checkout.
-The selected workspace itself can contain edits.
+repository omit a self entry. For a sibling workspace, the
+`cas_leaf_contracts` entry must name the revision that `git rev-parse HEAD`
+gives for the exporter checkout. The export reads the working tree of the
+selected workspace, committed or not. No commit or publication has to come
+before it.
 
 The author can reproduce every recorded revision or digest from a pushed
 dependency or a committed input. Including the containing commit's own
