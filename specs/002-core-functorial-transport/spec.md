@@ -363,7 +363,7 @@ The milestones have the same numbers in all repositories of the project. A lette
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.2 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, local scenario and export checks, and the current formal toolchain. |
+| v1.1 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, local scenario and export checks, and the current formal toolchain. |
 | v1.3 | T021, T001, T007, T002, T010 | Finite and pointed-set requests through the public reference leaf. |
 | v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
 | v1.17 | T031, T005, T039 | New constructions and ranked rationals use the public interface without a private protocol. T039 carries the original 003 T004 obligation. |
@@ -393,6 +393,57 @@ The mathematical owner must complete the actual definitions and laws, and the
 native/contract owners must implement their interfaces. This specification
 does not assume their completion or treat generated declarations as evidence
 of native correctness. Existing full-version requirements are preserved.
+
+## Checking a returned selector
+
+An author who fixes selection can ask for the same case again. A
+reviewer must be able to tell which source the author selected and
+which change each result supports. Under the [selector restriction](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300)
+the file must stay under `tests/`. Preserve the [ordinary pytest
+selection](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run)
+for an exact case in that file. An alternate relative spelling can
+name that file. A path leaving the directory cannot. Preserve the
+assertion and status. Neither a timeout nor an empty selection proves
+the edit correct.
+
+On review, distinguish the author's input from the workflow's output.
+For [T034](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8175292397)
+keep both original comparisons of the working and staged changes. They
+allow exactly 24 added lines outside the specification, seven in
+`README.md` and seventeen in `justfile`. Do not exclude the timing
+directory from either check. Retain the nine probes, selection without
+the package manager, JUnit result and recipe listing.
+
+Under [RC18](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/5919f2b33b17de61a072c444cf7649268f5b6ba4/.specify/memory/constitution.md#L373-L381)
+the workflow [publishes the observations](../000-feedback-loop/spec.md)
+after acceptance. Recording begins with the first invocation. Inspect each
+published commit against its own parent. Account for every file.
+Only the exact workflow outputs identified by the corresponding
+[record](records/v1.1.md) are additional paths. Extra or missing
+files and different bytes fail the comparison.
+
+| Selector change | Authored change outside the specification | Published timing files |
+| --- | --- | ---: |
+| [T034](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/4519afb30875a2ab378cb91a72248ecbdb2b239b) | The original 24 lines | 10 |
+| [T037](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/e1c445e4036104ecf5d81142cc95965c4411b1d5) | Reject two escapes in `justfile` | 4 |
+| [T038](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/4c642f92140bf8ba86a961e9cd9b9513a255bbe2) | Preserve three spellings in `justfile` | 5 |
+
+Keep the [first](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8176126448)
+and [second](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8178799536)
+corrections separate, each with its own budget, trial and review.
+The [original CI entry point](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/e9cb2ac1478e6ea115f7901b1e00b00aace6bd6e/justfile#L14-L16)
+already called the shared check. T035 changes its enforcement level
+without consuming the selector. Keep the published order T034, T037,
+T038, T035, T011. T011 needs the corrected selector and CI behavior.
+Any holding finding on a required result still prevents its use.
+
+The [release decision](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8218453318)
+distinguishes a held input from a published dependent. T006 must check
+the actual held results from leaves 089 T005 and cas-dsl 001 T169.
+T033 must check the held result from cas-dsl 001 T183. Requiring
+publication first would make those callers wait for the release they
+exercise. Keep their [receipt and release checks](records/v1.18.md).
+This amendment grants no approval to publish a contract.
 
 ## Development feedback
 
