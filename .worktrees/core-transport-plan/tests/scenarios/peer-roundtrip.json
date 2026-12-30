@@ -1,0 +1,59 @@
+{
+  "negotiation": null,
+  "literal_utf8": true,
+  "ready": {
+    "op": "ready",
+    "protocol": 2,
+    "contract": "cas-computation/2",
+    "features": [
+      "scoped-values/2",
+      "deferred/2",
+      "suspend-resume/2",
+      "export-capture-frames/2"
+    ],
+    "backend": "scenario peer ℤ😀",
+    "backend_version": "0"
+  },
+  "steps": [
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 0,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "ℤ😀"
+        },
+        "scope_id": "scope-0-ℤ😀"
+      },
+      "reply": {
+        "request_id": 0,
+        "status": "ok",
+        "value": {
+          "text": "ℤ😀"
+        },
+        "exports": []
+      }
+    },
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 7,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "later request — café"
+        },
+        "scope_id": "scope-7-ℤ😀"
+      },
+      "reply": {
+        "request_id": 7,
+        "status": "ok",
+        "value": {
+          "text": "later request — café"
+        },
+        "exports": []
+      }
+    }
+  ]
+}

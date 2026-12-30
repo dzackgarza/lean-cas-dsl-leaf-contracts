@@ -1,0 +1,20 @@
+{
+  "negotiation": {
+    "stratum": "unavailable",
+    "contains": "incompatible_protocol"
+  },
+  "ready": {
+    "op": "ready",
+    "protocol": 1,
+    "contract": "cas-computation/2",
+    "features": [
+      "scoped-values/2",
+      "deferred/2",
+      "suspend-resume/2",
+      "export-capture-frames/2"
+    ],
+    "backend": "scenario peer ℤ😀",
+    "backend_version": "0"
+  },
+  "steps": []
+}

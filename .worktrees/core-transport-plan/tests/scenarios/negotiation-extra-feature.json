@@ -1,0 +1,39 @@
+{
+  "negotiation": null,
+  "ready": {
+    "op": "ready",
+    "protocol": 2,
+    "contract": "cas-computation/2",
+    "features": [
+      "scoped-values/2",
+      "deferred/2",
+      "suspend-resume/2",
+      "export-capture-frames/2",
+      "future-feature/7"
+    ],
+    "backend": "scenario peer ℤ😀",
+    "backend_version": "0"
+  },
+  "steps": [
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 0,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "extra feature is diagnostic"
+        },
+        "scope_id": "scope-0-ℤ😀"
+      },
+      "reply": {
+        "request_id": 0,
+        "status": "ok",
+        "value": {
+          "text": "extra feature is diagnostic"
+        },
+        "exports": []
+      }
+    }
+  ]
+}

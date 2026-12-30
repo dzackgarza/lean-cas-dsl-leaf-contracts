@@ -1,0 +1,25 @@
+{
+  "backends": [
+    {"name": "first", "command": "python3", "args": ["peer/protocol_peer.py", "tests/scenarios/peer-roundtrip.json"]},
+    {"name": "second", "command": "python3", "args": ["peer/protocol_peer.py", "tests/scenarios/peer-roundtrip.json"]}
+  ],
+  "registrations": [
+    {
+      "operation": "fun.sets.cardinality",
+      "input": "obj.sets.fin",
+      "backend": "first",
+      "preferredRoutes": [],
+      "category": {"kind": "construct", "id": "ctor.core",
+                   "args": [{"kind": "category", "value": {"kind": "atom", "id": "cat.sets"}}]},
+      "version": 0
+    },
+    {
+      "operation": "fun.sets.cardinality",
+      "input": "obj.sets.fin",
+      "backend": "second",
+      "preferredRoutes": [],
+      "category": {"kind": "atom", "id": "cat.sets"},
+      "version": 0
+    }
+  ]
+}

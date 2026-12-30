@@ -1,0 +1,81 @@
+{
+  "negotiation": null,
+  "steps": [
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 4,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "initial request"
+        },
+        "scope_id": "scope-4-ℤ😀"
+      },
+      "reply": {
+        "request_id": 4,
+        "status": "ok",
+        "value": {
+          "text": "initial request"
+        },
+        "exports": []
+      }
+    },
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 4,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "rejected order"
+        },
+        "scope_id": "scope-4-ℤ😀"
+      },
+      "reply": {
+        "request_id": 4,
+        "status": "error",
+        "kind": "ValueError",
+        "message": "request IDs must increase on this connection"
+      }
+    },
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 3,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "rejected order"
+        },
+        "scope_id": "scope-3-ℤ😀"
+      },
+      "reply": {
+        "request_id": 3,
+        "status": "error",
+        "kind": "ValueError",
+        "message": "request IDs must increase on this connection"
+      }
+    },
+    {
+      "request": {
+        "protocol": 2,
+        "request_id": 5,
+        "op": "meth.cardinality",
+        "input": "obj.sets.fin",
+        "args": {
+          "text": "request after rejected IDs"
+        },
+        "scope_id": "scope-5-ℤ😀"
+      },
+      "reply": {
+        "request_id": 5,
+        "status": "ok",
+        "value": {
+          "text": "request after rejected IDs"
+        },
+        "exports": []
+      }
+    }
+  ]
+}

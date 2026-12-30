@@ -1,0 +1,25 @@
+{
+  "backends": [
+    {
+      "name": "scenario-peer",
+      "command": "python3",
+      "args": [
+        "protocol_peer.py",
+        "../tests/scenarios/peer-roundtrip.json"
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "operation": "meth.cardinality",
+      "input": "obj.sets.fin",
+      "backend": "scenario-peer",
+      "preferredRoutes": [],
+      "category": {
+        "kind": "atom",
+        "id": "cat.sets"
+      },
+      "version": 0
+    }
+  ]
+}
