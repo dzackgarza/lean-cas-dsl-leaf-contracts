@@ -86,9 +86,9 @@ Paths: justfile, specs/002-core-functorial-transport/tasks.md
 Budget: 0.5h
 Token budget: 967
 Agent: open-standard
-- [ ] T035 id = "T035"
+- [x] T035 id = "T035"
     order = 5
-    prerequisites = []
+    prerequisites = ["T034"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
