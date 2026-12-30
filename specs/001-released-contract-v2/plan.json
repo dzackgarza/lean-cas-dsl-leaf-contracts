@@ -136,6 +136,30 @@
       "acceptance": "Verified by tasks referencing SC-006"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T008",
+          "T603",
+          "T604",
+          "T601",
+          "T009",
+          "T010",
+          "T605",
+          "T011",
+          "T014"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v2.13",

@@ -21,6 +21,67 @@
       "acceptance": "Verified by tasks referencing FR-003"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T40001",
+          "T49014",
+          "T40004",
+          "T49015",
+          "T40008",
+          "T49016",
+          "T49017",
+          "T40011",
+          "T48001",
+          "T40014",
+          "T40016",
+          "T49018",
+          "T40020",
+          "T40024",
+          "T49019",
+          "T40027",
+          "T40029",
+          "T40032",
+          "T49020",
+          "T40035",
+          "T40038",
+          "T49021",
+          "T40041",
+          "T49022",
+          "T49023",
+          "T40044",
+          "T48003",
+          "T40049",
+          "T49024",
+          "T40053",
+          "T49025",
+          "T40057",
+          "T49026",
+          "T40076",
+          "T48002",
+          "T40060",
+          "T49027",
+          "T40063",
+          "T49028",
+          "T48004",
+          "T48005",
+          "T40069",
+          "T40074",
+          "T40080",
+          "T48006",
+          "T40084"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v4.2",
