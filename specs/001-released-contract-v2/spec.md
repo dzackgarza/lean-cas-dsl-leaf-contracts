@@ -402,9 +402,10 @@ both admitted; a manifest with both registrations is admitted and the selection 
   explicit setup step, and cover every frame kind of FR-002 to FR-013.
 - **SC-002**: Each run of the contract tests leaves one raw log under `tests/logs/` and one local
   line per test in `tests/timing/records.jsonl`, with run, revision, environment and input. These files
-  are not committed. From milestone v2.13 on the runs are also recorded with the shared recorder and
-  published in `records/timing/`, as the [feedback specification](../000-feedback-loop/spec.md) states.
-  Runs before v2.13 leave the local files only, and no mathematical task waits for the recorder.
+  remain local. From the first invocation the shared native stage publishes completed
+  records in `records/timing/` under [RC18](../../.specify/memory/constitution.md#rc18-timing).
+  Milestone v2.13 verifies the full coverage of the [feedback specification](../000-feedback-loop/spec.md).
+  No version-one task depends on that qualification.
 - **SC-003**: The quickstart category implementation of User Story 1 runs end to end from a
   checkout of the release commit with no lean-cas-dsl checkout on the host.
 - **SC-004**: `git grep -n -i "legacy"` over `api/` and `python/` returns no protocol form, and no

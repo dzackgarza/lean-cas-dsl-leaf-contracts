@@ -561,7 +561,7 @@
       "requirements": [
         "SC-002"
       ],
-      "acceptance": "`git ls-tree -r --name-only HEAD records/timing/ | wc -l` prints a positive number; `git check-ignore records/timing/x.jsonl` prints nothing; `git check-ignore tests/logs/x.log` prints the path; `just test-commit` exits 0.",
+      "acceptance": "`git ls-tree -r --name-only HEAD records/timing/ | wc -l` prints a positive number; `git check-ignore records/timing/x.jsonl` prints nothing; `git check-ignore tests/logs/x.log` prints the path; `just test-commit` exits 0. At publication compare the new files under `records/timing/` with the parent. Require the finished pre-checkpoint run ID, its source revision, inputs, duration and outcome in this addition. Reject an old record alone, missing evidence, an unrelated run or a mismatch. Keep raw logs local.",
       "expected_evidence": "the commit that implements T037 and the passing recipes of its acceptance"
     },
     {

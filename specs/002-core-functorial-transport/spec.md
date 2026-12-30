@@ -422,6 +422,13 @@ preserves two ways to check an edit.
   disabled against prepared imports.” Private setup builds the imports first. The shared runner enforces the 60 second limit and
   returns Lean's diagnostics and status. A case argument is invalid.
 
+Accept relative paths, including a leading `./`, and absolute paths.
+Check both the normalized supplied path and the resolved target. Both
+must stay under this checkout for Lean and under its `tests/` for
+Python. A path outside the allowed tree, a symlink that leaves it or
+a change of source language through a symlink is unsupported. Pass the
+original file argument and any valid case unchanged to the shared check.
+
 A missing or empty file or a directory produces
 `test-file: FILE is missing or empty`. An unsupported file produces
 `test-file: no check for FILE`. Both messages use the supplied path and
@@ -441,9 +448,13 @@ A fresh checkout with a change to the negotiation example has no peer.
 T011 verifies the missing peer, runs private `setup` in that clone, then
 requires the executable before the [shared push selection](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L236-L278).
 The push output must identify a fresh pass of that example with this peer.
-Preparation occurs outside the selection and outside the hooks. Neither
-branch installs dependencies, builds targets or downloads caches. Missing
-inputs stop the check. Under [R78](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/docs/owner-requirements.md#L211)
+Private setup runs outside the selectors and hooks. Neither branch of
+`test-file` installs dependencies, builds targets or downloads caches.
+Missing inputs stop the check. During a commit or push the workflow
+updates the peer and export modules affected by the submitted sources.
+This incremental build uses the prepared, locked dependencies. It cannot
+install a missing dependency or fetch a cache. It counts toward the
+time limit of the check that needs the result. Under [R78](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/docs/owner-requirements.md#L211)
 and the [global recipe rule](https://github.com/dzackgarza/ai/blob/ca142615b38ae05593fcaf46bd38aea40c0c3dc5/opencode/skills/justfile/SKILL.md#L98-L114),
 `setup`, `generate-domains` and `test` belong to their private triggers. Keeping
 builds outside the selector avoids a second wait on every edit, and the
@@ -454,7 +465,7 @@ until each applicable check completes successfully. Full
 protocol and export checks run before a push and in CI. A selected check
 cannot certify a mathematical answer. In feature 002, T035 passes the CI
 enforcement level to the private local CI check so that a blocking failure
-also fails locally. T011 depends on that check. The timing recorder belongs
+also fails locally. T011 depends on that check. The native Git stage retains timing from the first run. Full qualification belongs
 to [feature 001, milestone v2.13](../001-released-contract-v2/tasks.md).
 Its T037, T038, T036, T600, T606 and T035 belong to version 2. Feature 002
 has no dependency on those six tasks.

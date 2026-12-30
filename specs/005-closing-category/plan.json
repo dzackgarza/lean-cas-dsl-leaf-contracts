@@ -133,7 +133,7 @@
         "FR-005",
         "SC-001"
       ],
-      "acceptance": "- `ls api/obligations/087.*.md | wc -l` prints `9`.\n- `just check-export` exits 0.\n- `git diff --name-only HEAD~1 -- CasContract peer python tools | wc -l` prints `0`.\n- `cas-peer audit leaves.json`, with the manifest of the revision in `tests/leaves.pin`, exits 0. It has a block for each of `087.injection`, `087.k-subsets`, `087.k-subsets-inclusion` and `087.partial-inverse`, in which the finite and the infinite region are `open`.\n- `just test-commit` exits 0.",
+      "acceptance": "- `ls api/obligations/087.*.md | wc -l` prints `9`.\n- `just check-export` exits 0.\n- `git diff --cached --name-only -- CasContract peer python tools | wc -l` prints `0`.\n- `git diff --exit-code -- CasContract peer python tools` exits 0 and prints nothing. The tested files must match the index.\n- `cas-peer audit leaves.json`, with the manifest of the revision in `tests/leaves.pin`, exits 0. It has a block for each of `087.injection`, `087.k-subsets`, `087.k-subsets-inclusion` and `087.partial-inverse`, in which the finite and the infinite region are `open`.\n- `just test-commit` exits 0.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {
@@ -151,7 +151,7 @@
         "SC-001",
         "SC-002"
       ],
-      "acceptance": "- `ls tests/scenarios/laws/087.*/*.json | wc -l` prints `12`.\n- `git diff --name-only HEAD~1 -- api | wc -l` prints `0`.\n- `git diff --name-only <commit of 002 T009> -- CasContract peer python tools` prints nothing. This is a check of this task and no test, because later features change these directories.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_mono_sets.py` ends with `3 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "acceptance": "- `ls tests/scenarios/laws/087.*/*.json | wc -l` prints `12`.\n- `git diff --cached --name-only -- api | wc -l` prints `0`.\n- `git diff --exit-code -- api` exits 0 and prints nothing. The tested files must match the index.\n- `git diff --name-only <commit of 002 T009> -- CasContract peer python tools` prints nothing. This is a check of this task and no test, because later features change these directories.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_mono_sets.py` ends with `3 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     }
   ]

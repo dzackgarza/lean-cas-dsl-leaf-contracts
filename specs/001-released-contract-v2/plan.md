@@ -38,7 +38,7 @@ No task of this feature computes a mathematical value. The programs in `tests/le
 | RC10 | Source location and release follow the locked-state rule; SC-006 checks the pin exists; FR-026 keeps `main` on the toolchain and Mathlib of the pinned lean-categories revision. |
 | RC12, RC13 | Every scenario and every Lean test of `call` starts a real process and uses real pipes. |
 | RC14 | T013 and T016 write the present rules into the public documents. |
-| RC17–RC19 | The log on standard error is T012. The recorder is adopted in v2.13, as the [feedback specification](../000-feedback-loop/spec.md) states. |
+| RC17–RC19 | The log on standard error is T012. The native workflow retains timing from the first run. Feature 001 qualifies the recorder and reader in v2.13, as the [feedback specification](../000-feedback-loop/spec.md) states. |
 
 ## Requirements and their tasks
 
