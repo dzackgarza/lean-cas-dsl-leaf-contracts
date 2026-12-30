@@ -175,9 +175,10 @@ Reuse `CasContract/Interface.lean`, `CasContract/Port.lean`, `CasContract/Regist
 
 Tests exercise real framed peers and the actual generated binding. The core consumer establishes independent mathematical behavior in cas-dsl; no answer fixture or acceptance expectation is copied into the contract or leaf. Record the exact compatible revision tuple for the release. A reviewer who did not write the change reviews implementation and cross-repository coherence under the shared workflow.
 
-All six T005 cases remain mandatory for the milestone. The outgoing
-gate that [T031](records/v1.17.md) installs in `justfile` requires the evaluator's complete result for the exact candidate
-in addition to ordinary contract tests. An absent result stops the push.
+All six T005 cases remain mandatory. After the workflow pushes the
+milestone, the independent evaluator checks its exact T005 commit.
+The evaluator's result is required to accept T005. The candidate
+identity check in T006 must verify the full result before qualifying Q.
 
 ### Caller for the six T005 checks
 
@@ -213,7 +214,7 @@ inherit any environment change from the preparation process. The
 selection runs on the contract candidate, with its own peer and the
 locked Python environment, on the integration host. Keep the result
 with its input revisions and frame log in the independent task evidence
-for the T031 push check. No kernel files
+for T006. No kernel files
 or suite inputs enter the contract workspace. The workflow verifies
 the executable digest and input identities again before qualification.
 A mismatch or an absent binary fails the selection.
