@@ -78,7 +78,7 @@ Each row describes what a caller or author can do on the resulting revision. See
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.2 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, focused and local checks, stale export refusal, and toolchain migration form one authoring environment. |
+| v1.1 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, focused and local checks, stale export refusal, and toolchain migration form one authoring environment. |
 | v1.3 | T021, T001, T007, T002, T010 | Public requests for finite and pointed sets, the protocol, and the reference leaf work together. |
 | v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
 | v1.17 | T031, T005, T039 | The public interface admits the diagonal and arrow constructions and ranked rational numbers through its existing requests. T039 carries the original 003 T004 obligation. |

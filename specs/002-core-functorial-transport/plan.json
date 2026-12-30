@@ -78,7 +78,7 @@
   ],
   "milestones": [
     {
-      "id": "v1.2",
+      "id": "v1.1",
       "title": "Build and check a contract change on the pinned toolchain",
       "deliverable": "A contract author can regenerate the version domains, build `cas-peer` with the Lean and Mathlib versions of lean-categories at `bd18721e4bb472eea6586ab3360c2271fe678bdd`, run focused Python and Lean checks and detect a broken scenario or stale export locally.",
       "inspect": "Compare `lean-toolchain` and the Mathlib lock with the pinned revision. In a scratch checkout, separately stage a truncated `tests/scenarios/peer-roundtrip.json` and a stale export. Check each refusal with `just test-commit`. On the clean revision `just check-export` passes and `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` prints `\"status\":\"ok\"` after a cardinality request and reply.",
@@ -129,7 +129,7 @@
   "units": [
     {
       "id": "U01",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "lean-toolchain",
         "lakefile.lean",
@@ -148,7 +148,7 @@
     },
     {
       "id": "U02",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "tools/derive_domain.py",
         "CasContract/DomainVersions.lean",
@@ -163,7 +163,7 @@
     },
     {
       "id": "U03",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "justfile",
         "README.md",
@@ -178,7 +178,7 @@
     },
     {
       "id": "U23",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "justfile",
         "specs/002-core-functorial-transport/records/v1.1.md",
@@ -193,7 +193,7 @@
     },
     {
       "id": "U24",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "justfile",
         "specs/002-core-functorial-transport/records/v1.1.md",
@@ -208,7 +208,7 @@
     },
     {
       "id": "U04",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "justfile",
         "specs/002-core-functorial-transport/tasks.md"
@@ -221,7 +221,7 @@
     },
     {
       "id": "U05",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "justfile",
         "tools/export_api.py",
@@ -242,7 +242,7 @@
     },
     {
       "id": "U06",
-      "milestone_id": "v1.2",
+      "milestone_id": "v1.1",
       "paths": [
         "lean-toolchain",
         "lakefile.lean",

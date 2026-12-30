@@ -5,7 +5,7 @@
 - **Workflow:** `owner-sdd`
 
 <!-- itree-task-document:v1:start -->
-## Milestone v1.2: Build and check a contract change on the pinned toolchain
+## Milestone v1.1: Build and check a contract change on the pinned toolchain
 Deliverable: A contract author can regenerate the version domains, build `cas-peer` with the Lean and Mathlib versions of lean-categories at `bd18721e4bb472eea6586ab3360c2271fe678bdd`, run focused Python and Lean checks and detect a broken scenario or stale export locally.
 Inspect: Compare `lean-toolchain` and the Mathlib lock with the pinned revision. In a scratch checkout, separately stage a truncated `tests/scenarios/peer-roundtrip.json` and a stale export. Check each refusal with `just test-commit`. On the clean revision `just check-export` passes and `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` prints `"status":"ok"` after a cardinality request and reply.
 Acceptance: just test-push && just test-ci

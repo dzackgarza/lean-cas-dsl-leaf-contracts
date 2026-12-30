@@ -363,7 +363,7 @@ The milestones have the same numbers in all repositories of the project. A lette
 
 | Milestone | Tasks | Content |
 | --- | --- | --- |
-| v1.2 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, local scenario and export checks, and the current formal toolchain. |
+| v1.1 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, local scenario and export checks, and the current formal toolchain. |
 | v1.3 | T021, T001, T007, T002, T010 | Finite and pointed-set requests through the public reference leaf. |
 | v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
 | v1.17 | T031, T005, T039 | New constructions and ranked rationals use the public interface without a private protocol. T039 carries the original 003 T004 obligation. |
