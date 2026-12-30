@@ -76,6 +76,42 @@
       "acceptance": "Verified by tasks referencing SC-002"
     }
   ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T011",
+          "T021",
+          "T031",
+          "T032",
+          "T033"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      },
+      {
+        "tasks": [
+          "T023",
+          "T001",
+          "T007",
+          "T002",
+          "T010",
+          "T039"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      }
+    ]
+  },
   "milestones": [
     {
       "id": "v1.2",

@@ -86,7 +86,7 @@ Paths: justfile, specs/002-core-functorial-transport/tasks.md
 Budget: 0.5h
 Token budget: 967
 Agent: open-standard
-- [ ] T035 id = "T035"
+- [x] T035 id = "T035"
     order = 5
     prerequisites = []
     requirements = ["SC-003"]
