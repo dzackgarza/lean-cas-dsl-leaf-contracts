@@ -479,6 +479,29 @@ differs, the step stops with the regenerated files available for inspection.
 HEAD has not moved. The author stages those files and resumes the step.
 The workflow publishes one commit with the changed sources and both exports.
 
+The workflow alone runs `check-export`. Mark it `[private]` so that
+`just --list` omits it. Keep its exact name for both tiers and the
+workflow's fixed [publication trial](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c50acdd7bc64eb91558c191cfc67a1e471163088/specs/002-core-functorial-transport/records/v1.1.md#L479-L525).
+The Development section tells authors how to inspect and stage a change.
+It does not tell them to invoke this recipe.
+
+After regenerating both files the workflow compares the whole of
+`api/` with the Git index and also rejects untracked files there.
+With nothing staged, the index has HEAD's committed bytes. After the
+trial's single commit, compare the new regeneration with exactly that
+pair. A change to provenance alone must fail.
+
+Verify the dependency revisions in each export against the selected
+workspace's `lake-manifest.json`. Fetch each pushed revision from its
+recorded URL in a separate checkout and compare the fetched object ID
+with the lock and the matching `dependencies` entry. Use the same
+`lean_categories` object for `mathematicsRevision`. Local dependency
+sources must be clean and at those revisions. The two exports of this
+repository omit a self entry. For a sibling workspace, first publish the
+contract. The sibling's `cas_leaf_contracts` entry must then match the
+fetched producer revision and HEAD of the clean exporter checkout.
+The selected workspace itself can contain edits.
+
 The author can reproduce every recorded revision or digest from a pushed
 dependency or a committed input. Including the containing commit's own
 revision would change the result after publication. Compare both files
