@@ -442,8 +442,7 @@
       "agent_class": "frontier",
       "task_ids": [
         "T005"
-      ],
-      "focused_preparation": "just _prepare-extension"
+      ]
     },
     {
       "id": "U25",
@@ -791,7 +790,7 @@
         "CT-07",
         "CT-08"
       ],
-      "acceptance": "- `git diff --cached --exit-code -- api/ CasContract/` and `git diff --exit-code -- api/ CasContract/` both exit 0 without output before the commit.\n- `grep -l '^derived from ' api/obligations/001.diagonal.md` prints the name of the file, and `grep -lx 'no request' api/obligations/041.domain.md api/obligations/041.codomain.md` prints two names.\n- `jq -r '.primitives[].operation' api/declared-ports.json | grep -cE '^(obj|mor|fun)\\.(arrows_pointed_sets\\.|pointed_sets\\.(diagonal|arrow_))'` prints 0, and `diff <(git show <commit of T008>:api/declared-ports.json | jq .primitives) <(jq .primitives api/declared-ports.json)` prints nothing.\n- In the clean contract checkout `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_extension_is_additive` passes with no kernel installed.\n- In the separate evaluator run this mandatory selection with the executable from private preparation. Retain all six case names and the frame log with the task result. The evaluator rejects any skip, missing case, extra case or failure.\n\n```console\n$ uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py tests/qualification/test_extension_session.py -k extension\n...\n6 passed in ...\n```\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "acceptance": "- `git diff --cached --exit-code -- api/ CasContract/` and `git diff --exit-code -- api/ CasContract/` both exit 0 without output before the commit.\n- `grep -l '^derived from ' api/obligations/001.diagonal.md` prints the name of the file, and `grep -lx 'no request' api/obligations/041.domain.md api/obligations/041.codomain.md` prints two names.\n- `jq -r '.primitives[].operation' api/declared-ports.json | grep -cE '^(obj|mor|fun)\\.(arrows_pointed_sets\\.|pointed_sets\\.(diagonal|arrow_))'` prints 0, and `diff <(git show <commit of T008>:api/declared-ports.json | jq .primitives) <(jq .primitives api/declared-ports.json)` prints nothing.\n- Before committing, the workflow runs the additive check in the contract checkout without a kernel installation.\n\n```console\n$ uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_extension_is_additive\n...\n1 passed in ...\n```\n\n- Before accepting T005 the independent evaluator must run `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py tests/qualification/test_extension_session.py -k extension` in the [prepared integration workspace](../plan.md#caller-for-the-six-t005-checks) on the exact T005 commit. Require exit 0 and `6 passed`. Match all six names above, the five session results, the frame log, the input revisions and the executable digest. Any missing, repeated, extra, skipped or failed case fails qualification. A local additive pass alone cannot satisfy T005.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
       "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {

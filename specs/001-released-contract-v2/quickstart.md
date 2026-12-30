@@ -19,9 +19,10 @@ just test         # uv run --frozen --no-sync pytest tests/contract
 
 Every test passes. The run leaves one new file under `tests/logs/` and one new line per test in
 `tests/timing/records.jsonl`; these files are local and not committed. The tests that this
-feature adds are in the [table of contract tests](plan.md#contract-tests). From milestone v2.13 on
-the run is also recorded in the shared format, and `just timing-history test` lists it after its
-publication ([feedback specification](../000-feedback-loop/spec.md)).
+feature adds are in the [table of contract tests](plan.md#contract-tests). From the first invocation,
+the native workflow publishes completed runs in the shared format.
+Milestone v2.13 qualifies coverage and verifies that `just timing-history test`
+lists this run after publication ([feedback specification](../000-feedback-loop/spec.md)).
 
 ## User Story 1: a category implementation from this repository (after T015)
 

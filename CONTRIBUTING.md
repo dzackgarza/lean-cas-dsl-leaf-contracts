@@ -64,8 +64,9 @@ the leaf process and the protocol peer and exchanges length-framed JSON over the
 **TST002 — Measure actual work (RC17, RC18).** Defective: ignored parent timers
 are treated as durable history, or constituent measurements are deferred until
 a performance issue. Replacement: follow the sole
-[feedback specification](specs/000-feedback-loop/spec.md). From milestone v2.13 on the shared recorder
-records every run and the workflow publishes the records. Keep raw transport logs
+[feedback specification](specs/000-feedback-loop/spec.md). The shared recorder starts with
+the first invocation. The native workflow publishes finished records.
+Milestone v2.13 qualifies coverage and the reader. Keep raw transport logs
 separate, and use measured costs to repair slow feedback, without a new
 runtime target or a recorder of this repository.
 
