@@ -88,7 +88,7 @@ Token budget: 967
 Agent: open-standard
 - [x] T035 id = "T035"
     order = 5
-    prerequisites = []
+    prerequisites = ["T034"]
     requirements = ["SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

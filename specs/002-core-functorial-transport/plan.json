@@ -627,7 +627,9 @@
     {
       "id": "T035",
       "description": "Run the CI check locally with the level that CI has. Role: contract. Agent: open-standard. Proves: a failure that blocks in CI also fails the local command. Full text: [records/v1.1.md](records/v1.1.md), section T035. Budget: 0.5h. Token budget: 967.",
-      "prerequisites": [],
+      "prerequisites": [
+        "T034"
+      ],
       "requirements": [
         "SC-003"
       ],
