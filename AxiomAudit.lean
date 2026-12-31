@@ -29,10 +29,15 @@ run_cmd do
   let ours (name : Name) : Bool := match env.getModuleIdxFor? name with
     | some idx => (`CasContract).isPrefixOf env.header.moduleNames[idx.toNat]!
     | none => false
+  let names := (env.constants.toList.map Prod.fst |>.filter ours).toArray
+  -- The bodies of imported declarations are not in `env` under the module system. This request
+  -- imports the same modules with their private data and collects the axioms of all names at once.
+  let assumptionsOf ← CollectAxioms.handleRequest
+    { imports := env.header.imports, searchPath := (← searchPathRef.get).toArray
+      consts := names } {}
   let mut violations : Array (Name × Array Name) := #[]
-  for (name, _) in env.constants.toList do
-    if !ours name then continue
-    let unexpected := (← collectAxioms name).filter (!permitted.contains ·)
+  for name in names, assumptions in assumptionsOf do
+    let unexpected := assumptions.filter (!permitted.contains ·)
     if !unexpected.isEmpty then
       violations := violations.push (name, unexpected.qsort Name.lt)
   if !violations.isEmpty then
