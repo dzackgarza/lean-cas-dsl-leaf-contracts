@@ -1,279 +1,348 @@
-# Tasks for [core public-API composition](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
+# Tasks for core public-API composition [dzackgarza/lean-cas-dsl-leaf-contracts#16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
+<!-- GENERATED FROM plan.json — DO NOT EDIT -->
 
-This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the tasks of this repository that precede it: the tasks that its description names as inputs or as earlier work, and the tasks that precede it through a task of another repository in the [checked core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/a733e94c91436a0536306de3338f32952aab20d6/specs/001-categorical-research-language/core-dependencies.dot). Prerequisites at other repositories stay in the description and in that graph. Run `speckit-flow assign dzackgarza/lean-cas-dsl-leaf-contracts` in this checkout: it gives the first ready unit and its start command.
-
-**Implementation owner:** a separately commissioned implementer in
-lean-cas-dsl-leaf-contracts. These unchecked tasks require code, real boundary
-checks and committed integration; writing this plan does not complete them.
-Use the existing implementation owners in [plan.md](plan.md).
-
-Before any unit's first local preparation/import/export/build/check, complete
-[001 T036](../001-released-contract-v2/tasks.md) using the actual published
-AI000 T001/QC000 T009 selected-core tuple under the sole
-[feedback specification](../000-feedback-loop/spec.md). T036 integrates the
-recorder at the actual local callers and qualifies it on the already existing
-baseline fixtures. Its own preparation uses the released outer interface
-from its start. The external producer has no dependency on future contract
-code. Full001 T003/T035 acceptance is not this entry prerequisite. No first
-observation is deferred; all-profile followthrough remains at its later owner.
+- **Feature:** `002-core-functorial-transport`
+- **Workflow:** `owner-sdd`
 
 <!-- itree-task-document:v1:start -->
-### Unit 1: T001
+## Milestone v1.1: Build and check a contract change on the pinned toolchain
+Deliverable: A contract author can regenerate the version domains, build `cas-peer` with the Lean and Mathlib versions of lean-categories at `bd18721e4bb472eea6586ab3360c2271fe678bdd`, run focused Python and Lean checks and detect a broken scenario or stale export locally.
+Inspect: Compare `lean-toolchain` and the Mathlib lock with the pinned revision. In a scratch checkout, separately stage a truncated `tests/scenarios/peer-roundtrip.json` and a stale export. Check each refusal with `just test-commit`. On the clean revision `just check-export` passes and `.lake/build/bin/cas-peer run tests/scenarios/sdk-immediate.json -- .venv/bin/python tests/leaves/immediate.py` prints `"status":"ok"` after a cardinality request and reply.
+Acceptance: just test-push && just test-ci
 
-Paths: lake-manifest.json, lakefile.lean, lean-toolchain, CasContract/Interface.lean, CasContract/Registration.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_exact_object_reference_publication`.
-
-Generate and admit the exact ObjectId primitive family for Pointed.mk and the parameterized S/P constructors with dependent input/result types. Check that wrong owner, interface version, operation/input pairing and dependent endpoint reject. Preserve the distinct exact meth.cardinality and fun.sets.cardinality references despite their shared Lean declaration head; no reverse-name lookup or extra registry may determine their addresses.
-
-At the actual initial T011 dependency pin, assert the generated exact references and ordered dependent signatures for: finite extent/count (the extent's points belong to its actual public carrier and the count has the finite-cardinal result type); selected finite isomorphism (forward f:X→Y, inverse g:Y→X, both inverse-equation admission obligations, with neither endpoint replaceable by an unrelated equicardinal object); finite-cardinal construction and the isomorphism-cardinality action (the latter's source and target are the public counts of X and Y); and generic Arrow object-domain/codomain and square-component access (a square from a:A→B to a′:A′→B′ has left A→A′ and right B→B′ with the declared commuting-square admission). Check every actual generated reference against its authoritative tagged T011 publication, not a reverse declaration-name lookup. Reject an attempted isomorphism lacking either declared inverse-equation obligation, exchanged square endpoints, an unbound carrier and a cardinality action given an arbitrary non-isomorphism at typed admission. These are publication/admission checks in the existing Lean/export test owners; native numerical equations follow T002/T003 and are not asserted from inert peer replies.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_exact_object_reference_publication`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-**First-use prerequisite:** completed [001 T036](../001-released-contract-v2/tasks.md), including its real local recorder integration and published selected-core history route, before this unit's first preparation/import/export/build/check. The external QC release alone is insufficient; full001 T003/T035 is not an entry prerequisite.
-
-- [ ] T001 id = "T001"
+### Unit U01: T020
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, AxiomAudit.lean, .github/workflows/ci.yml, specs/002-core-functorial-transport/tasks.md
+Budget: 2h
+Agent: weaker
+- [x] T020 id = "T020"
     order = 0
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#1:T036"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = []
+    requirements = ["SC-003", "CT-10", "FR-026", "SC-007"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US1] Generate the finite-source, finite extent/count, selected finite isomorphism (both inverse conditions), finite-cardinal constructor and isomorphism-cardinality action signatures, together with singleton/coproduct, pointed constructor, underlying-object/map and parameterized product primitive signatures from lean-categories 010 T001–T008 and T011. Extend the checked publication and admission relation together in `CasContract/Interface.lean` and `tools/export_declared_ports.lean`. Consume formal T001's new `.object ObjectId` reference through its existing `ObjectEntry` owner and checked T011 export. Generate actual primitive addresses and dependent argument/result layouts for `Pointed.mk`, S(X,Y) and P(X,Y) there. Do not relabel object families as `OperationEntry` morphism families or `ConstructionEntry` functor families to fit an old exporter. The admission relation must recognize these same generated object-constructor signatures, not a parallel signature table. In particular Pointed.mk takes X:FinSet and the public global point x:1→X; its selected-point accessor returns that same typed arrow. Free pointing supplies inr(X,1), equivalently inr(X,1)∘star for star=id_1. The distinct singleton element unitElt is used only by public application. Any element-taking realization consumes the formally published global-element equivalence h↦app(h,unitElt), with its public inverse and both inverse laws; no private conversion changes the argument type. **Acceptance:** every public constructor argument has its actual dependent type and a public producer; wrong owner/version/operation-input pairs reject; no independent handwritten transport registry is introduced. **After:** the checked formal 010 T001–T008/T011 declarations and the compatible existing contract source (001 T001–T002 preserve/reconcile that source). This unit owns the initial `lake-manifest.json` transition to the exact published T011 dependency revision before importing the new ObjectId/public families or regenerating interfaces. Change `lakefile.lean` or `lean-toolchain` only when that same compatible checked tuple requires it. Record the actual initial dependency and generated-interface revisions for CAS T168's frozen baseline; later T006 is not the owner of this prerequisite transition. **Consumer:** cas-dsl T161–T163; leaves 089 T001–T003. The sum interface names S(X,Y), inl/inr(X,Y), copair(X,Y,Z,a,b) and the derived S.map at exact endpoints; the product interface names P(X,Y), fst/snd(X,Y), pair(Z,X,Y,a,b) and P.map. Obtain a map's source/target by public API before applying these parameterized constructions. Neither F(X) nor an arbitrary pointed carrier is treated as a saved sum/product cone. Include the fixed K↓FinSet public object-arrow, morphism and projection signatures of formal T007/T008 for cas-dsl C14. Its q and commuting map are actual mathematical arrows, not a saved constructor packet. The separating control uses K=S(1,1), its public points i0/i1, X=S(K,1), q=inl(K,1), z=inr(K,1), and e=[q,q∘i0] through the same singleton, sum and copairing APIs. It introduces no fixture-only address or hidden enumeration primitive. Initial closure also includes the already generic parameterized arrow category's domain and square-component accessors, or checked bodies grounded in initial primitives. The later FinPointed source instance is absent from the initial public pin; T010 must not introduce a hidden new native accessor after the baseline freezes. Consume the checked upstream `CheckedComputationDerivation` closure through the common kernel, with its ordered public prerequisites and complete object/map family types. Generate native ports only for genuine primitives; a named declaration alone does not supply an executable dependent call body. The common consumer derives closure from ordered prerequisite slots and registered public call heads after transparent helper expansion, rejecting remaining private/unregistered computational leaves before invocation. Preserve law-bearing functor/cone types and selected objects/maps; the prerequisite prefix is not assumed to enumerate every computational call. Preserve formal T001/T011's exact tagged `ComputationRef` identity through checked export and admission. A method and its attached functor may share one Lean declaration head; never collapse their distinct reference IDs or infer an address by reversing that head. Use the exact typed slot/publication identity or an upstream identity/comparison fixed by the existing typed publication, never a sole current Name match. Adding an alias cannot reinterpret an addressed call. An unresolved alias is rejected by the common consumer before invocation, without a second table. This task publishes the exact checked signatures and primitive reference layouts. The common evaluator's actual body-closure execution is tested at T005 after that evaluator exists, not as a prerequisite of its own inputs."
-    acceptance = "The complete requirement in the description."
+    description = "Move the contract to Lean 4.37.0 and a fixed lean-categories revision. Role: contract. Agent: weaker. Proves: formalization and contract compile with one toolchain and one Mathlib. Full text: [records/v1.1.md](records/v1.1.md), section T020."
+    acceptance = "```console\n$ cat lean-toolchain\nleanprover/lean4:v4.37.0\n$ grep -c 'BrauerGroup' lake-manifest.json\n0\n$ jq -r '.packages[] | select(.name==\"mathlib\").rev' lake-manifest.json\nd9b52be35d67acc443d5524b8c8766ce6c777716\n$ just setup && just test\n...\n64 passed in ...\n$ lake build CasContract AxiomAudit cas-peer; echo $?\n...\n0\n$ QC_ENFORCEMENT=correctness just test-ci; echo $?\n...\n0\n```"
 
-### Unit 2: T007
-
-Paths: CasContract/Port.lean, CasContract/Failure.lean, CasContract/Interface.lean, CasContract/Registration.lean, python/cas_port.py, python/cas_session.py, python/cas_interfaces.py, peer/Driver.lean, peer/protocol_peer.py, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/**, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_v3_generic_binding_contract`.
-
-Run the existing real peer processes over the generated exact v3 invocation, returned-callable/reference, result, discard and failure forms. Assert preservation of declared frame fields and scoped ownership, reject v1/v2 and canonical removed forms before dispatch, and check atomic failure, cancellation via discard/abandonment, stale-resource rejection and worker-loss retirement with a later fresh request (feature 001 FR-030). The peers may carry opaque payloads for these protocol assertions. This exact check establishes the generic binding; it does not assert a finite constructor, function value or mathematical equation from an echoed/scenario-fed reply.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_v3_generic_binding_contract`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-**First-use prerequisite:** completed [001 T036](../001-released-contract-v2/tasks.md), including its real local recorder integration and published selected-core history route, before this unit's first preparation/import/export/build/check. The external QC release alone is insufficient; full001 T003/T035 is not an entry prerequisite.
-
-- [ ] T007 id = "T007"
+### Unit U02: T022
+Paths: tools/derive_domain.py, CasContract/DomainVersions.lean, specs/002-core-functorial-transport/tasks.md, specs/002-core-functorial-transport/debt.md
+Budget: 1h
+Agent: weaker
+- [x] T022 id = "T022"
     order = 1
-    prerequisites = ["T001","dzackgarza/lean-cas-dsl-leaf-contracts#1:T036"]
-    requirements = ["FR-030"]
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "[US1] Implement the complete generic sole-v3 binding needed by the initial finite witness, using T001's genuine generated primitive signatures. Own the Lean/Python codec, negotiation, ordinary invocation, scoped reference, callable, result/export/discard and atomic-failure implementation specified in T002/T003 below, including the exact old-form removals, generated wire directions, cancellation/discard and worker-loss retirement of feature 001 FR-030. Preserve genuine public higher-order parameters and current deferred services at their actual signatures; no residual derivation program crosses the wire. **After:** T001 and cas-dsl T161's fixed independent source revision. The binding implementer receives no protected source contents or answers. **Acceptance:** the existing actual peer processes round-trip each required generated argument/result/reference form, reject incompatible versions and canonical obsolete requests, preserve declared frame/scope/failure behavior, publish managed state atomically on success/failure/cancellation and retire owned resources on close or worker loss without replay. Tests may use the peers' inert payloads to establish these protocol properties, but must make no native mathematical conformance claim from an echo or scenario-fed response. This task supplies a complete usable public binding; real constructor and returned-map correctness remain the full distinct T002/T003 obligations. **Consumer:** leaves089 T001–T003, then local T002/T003 and cas-dsl T162."
-    acceptance = "The complete requirement in the description."
-
-### Unit 3: T002
-
-Paths: CasContract/Port.lean, CasContract/Interface.lean, CasContract/Registration.lean, python/cas_port.py, python/cas_session.py, python/cas_interfaces.py, peer/Driver.lean, peer/protocol_peer.py, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/**, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_real_v3_constructor_admission`.
-
-Use the real initial native leaf to pass the public S(X,1) object and global point inr(X,1):1→S(X,1) to the generated Pointed.mk signature in a framed v3 request. Read its public result fields, reject the point with a wrong source or target and reject v1/v2 before computation. Canonical old raw-receiver, residual method/action/component/lift requests must reject before native dispatch even when their old fields and identities are otherwise valid.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_real_v3_constructor_admission`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-- [ ] T002 id = "T002"
-    order = 2
-    prerequisites = ["T001","T007"]
-    requirements = ["FR-017"]
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "[US1] Establish real native conformance of generated calls consuming only the actual declared public arguments. Reconcile 001 FR-017 and T015's method-call path in `python/cas_interfaces.py`, `python/cas_port.py`, `CasContract/Port.lean` and public examples: remove `ConstructionInvocation.decodeMethod`, `method_invocation` and the corresponding source-composite residual-route execution path; replace the method envelope with ordinary primitive `op`/`input`/`args` invocation at its generated dependent signature. Remove the recursive derived-action native surface as well: `ConstructionInvocation.decodeAction` and the native-dispatch uses of `checkActionIdentity`, `actionAddress`, `actionIdentity` and `descriptorActionIdentity` in `CasContract/Port.lean`; Python `action_address`, `action_identity`, `_action_identity`, `_descriptor_action_identity`, `action_invocation` and `action_map_invocation` must not construct or admit a residual transport call. Reconcile constructor-path `ConstructedCellComponent` encode/decode, `component_address(..., constructors)` and `constructed_cell_component` on the same basis: retain inert formal identities if used by their actual owner, but remove automatic recursive native address/admission and path execution. Preserve genuine independently declared primitive components and public category/functor parameters at their actual types. Regenerate `tools/export_declared_ports.lean`'s `cellConstructors` directions while preserving the mathematical comparison/action signatures. The audited exporter has no `edgeActions` producer; remove the documentation's promised automatic inventory rather than inventing an implementation to delete. Derived actions and components execute through checked upstream bodies into genuine primitive calls; new exact component families must be published at their mathematical owner, not inferred from a constructor path. Reconcile every operation/input inventory and whole-callable example, including cartesian actions, direct constructions and cells: descriptive formal metadata does not automatically admit a primitive port. Resolve structured projections and comparisons in the common consumer, then pass actual public maps/images to native calls. A cone's apex or leg comes from its public field API even when the object was constructed independently; the projected value does not carry creation history or unrelated leg owners. Preserve admitted ordinary symbolic mathematical values, genuine public higher-order arguments, leaf-to-kernel deferred requests and suspension. Current service references resolve at their actual dependent types before a native primitive consumes an argument; no unresolved plan supplies an image or a missing public source argument. Remove any placeholder object-constructor address: the Lean/Python generated binding must invoke the genuine `ObjectId` primitive addresses and layouts published by T001, with their dependent carrier/point/endpoint inputs. No checked derivation program crosses this wire. Remove the raw-receiver allowance instead of retaining an optional fallback. Migrate the existing Lean/Python negotiation owners, including `python/cas_session.py`, `peer/Driver.lean` and `peer/protocol_peer.py`, to sole `cas-computation/3`, using integer `3` in each existing protocol field and the new ready/hello/ack string. Reject v1/v2 before computation as `unavailable`/`incompatible_protocol`; preserve unchanged facility grammars and names. Remove the metadata-absent lift recipe fallback that reconstructs `functorAction(action, object)` and the omitted-parameter compatibility branches in `LiftImages.decode`, `LiftInput.decode`, `lift_images` and `lift_input`, including completed `LiftFactorInput` / `lift_factor_input` contexts whose actual source/comparison image fields are required alongside the seven ordered arguments. Reconcile `Backend.ConstructionField`/`construction_field` with a projection of an actual admitted construction object through its public API; an independently constructed cone must work without its creation arguments or construction history. Keep the complete actual arrow and its image endpoints where their declared type requires them. Repeated parameterized sum/product calls preserve the checked selected endpoints using the formal public comparisons; no handle identity or remembered injection supplies them. **Acceptance:** a real framed constructor call accepts public API outputs with correct dependencies; it rejects mismatched endpoints and needs no original constructor recipe or parent payload; actual mixed-v2/v3 negotiation rejects, and no residual-method or raw-receiver request is admitted. **After:** T001, the complete generic binding T007, and completed leaves089 T001–T003 at the tested candidate revision. T007 owns the generic implementation changes described above; this task must exercise and, where necessary, repair that implementation against the real native primitives. This child supplies the exact 001 T004 negotiation/request, T005 finite-port admission and T015 generated-call clauses listed in the plan; it does not wait for all unrelated category interfaces. **Consumer:** cas-dsl T162, T165. Invoke the exact generated primitive reference selected by the checked body; do not choose between method/functor aliases by declaration name, equal signature, registration priority or which native implementation is installed. Check that formal010 T008/T011's initial exact-slot reference retains its selected primitive address at this boundary. The common evaluator's actual unaddressed shared-head rejection is the later T005 integration control, after that evaluator exists; it is not a prerequisite to this binding. Direct constructor conformance here assembles inputs through ordinary public primitive calls. T005 retains the full checked composite-action and component execution acceptance after the public baseline. The actual source pair is `.method ⟨\"meth.cardinality\"⟩` and `.functor FunctorId.setsCardinality` (`fun.sets.cardinality`), whose common Lean head is `CasCatalogue.Foundation.Cardinality.setsCardinality`. Preserve the explicitly addressed whole lawful Functor slot; the same unaddressed constant cannot select a reference by name or type."
-    acceptance = "The complete requirement in the description."
-
-### Unit 4: T003
-
-Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_port.py, python/cas_session.py, :(glob)tests/contract/**, :(glob)tests/leaves/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_returned_maps_and_scope_atomicity`.
-
-With the real initial leaf, obtain sum injections and a copairing, then invoke them in a separate request and check both copair equations at their actual endpoints; do the dual product check. Distinct selected points remain distinct. A foreign or expired scoped reference must fail before native access; a failed request exports no partial handle/result and a later fresh valid request still succeeds.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_returned_maps_and_scope_atomicity`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-- [ ] T003 id = "T003"
-    order = 3
-    prerequisites = ["T002","T007"]
-    requirements = ["FR-030"]
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "[US1] Establish real returned-map, lifetime and atomic managed-state conformance of the reusable access, callable invocation and result/lifetime handling implemented by T007 for the finite witness. Return and later invoke actual injections, projections, copairings, pairings and underlying maps at their selected endpoints. **Acceptance:** real peers use a returned map in a later request; independent selected points on one carrier remain distinct; invalid foreign or expired scopes reject; failure, cancellation via `$cas.discard`/kernel abandonment and worker loss by closing/reaping the leaf publish no incomplete result, export or binding; earlier valid managed state survives; references owned by the closed connection become unavailable without native access or replay; reconnecting starts a fresh generation and never revives them; no external-engine side-effect rollback is claimed (feature 001 FR-030). No handle lookup infers a category or missing operation. **After:** T002, T007 and completed leaves089 T001–T003 at the same tested native revision. This child supplies the 001 T006 scope/reference, T007 result/export/discard and T008 failure clauses listed in the plan, plus FR-030's cancellation, stale-resource and worker-loss boundary; suspension is not required before the first ordinary call. **Consumer:** leaves 089 T004, cas-dsl T162/T164–T166 and T170."
-    acceptance = "The complete requirement in the description."
-
-### Unit 5: T004
-
-Paths: :(glob)api/**, python/cas_interfaces.py, :(glob)tests/leaves/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**Complete milestone case:** `tests/contract/test_core_transport.py::test_public_only_second_author`.
-
-**Exact focused case to implement:** `tests/contract/test_core_transport.py::test_cap_copair_swap_retained_map`. Preparation supplies the actual public finite object X={a,b}, its swap f:X→X, the singleton 1, the coproduct S(X,1), its injections inl:X→S(X,1) and inr:1→S(X,1), and the already composed map inl∘f:X→S(X,1) through the released API. On the prepared independent CAP binding, make one admitted primitive copairing request [inl∘f,inr]:S(X,1)→S(X,1). Apply that returned native map at the already supplied public point inl(a), and require inl(b) at the exact published codomain. This is the public copairing primitive; S.map remains a checked derived family and is never registered or forwarded as an extra CAP port. Preserve the returned map and its actual owner throughout the continuation. Fixture construction and the complete author/inverse/leg/point matrix remain separate milestone work. The fixed result follows from copairing's defining equation [g,h]∘inl=g and f(a)=b; it is independently stated from the public laws, not copied from protected CAS answers.
-
-Give a separate author only the accepted declarations, generated binding and public guide. The resulting independent CAP binding must pass the same actual Pointed.mk and returned sum/product-map calls without source/target adapters. Check both inverse equations and every required map/leg/point comparison using public selected maps, at the frozen consumer revision.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_cap_copair_swap_retained_map`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Complete milestone command:** `uv run --frozen pytest -q tests/contract/test_core_transport.py::test_public_only_second_author` retains the entire independent author/substitution/inverse/map/leg/point acceptance.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-- [ ] T004 id = "T004"
-    order = 4
-    prerequisites = ["T003","dzackgarza/lean-cas-dsl-leaf-contracts#1:T016","dzackgarza/lean-cas-dsl-leaf-contracts#1:T018"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "[US2] Complete the public-only author path for native-produced finite objects and a second representation. Extend `api/README.md`, the existing generated interface and SDK examples without kernel source or acceptance values. **Acceptance:** a separate leaf implementer completes leaves 089 T001–T004 using those public inputs; the same constructor signatures accept API outputs from both representations without a representation-specific source/target adapter or remembered initialization fields. Supply the public typed encodings/layouts and actual public comparison maps with both inverse equations for the declared sum/pointed/forgetful interfaces so output from either representation can be consumed through the existing public boundary; T008 exercises the full mixed-engine C10 continuation, and this task adds no provider-specific transport algorithm or extra native port. **After:** T003, completed leaves089 T004's independent native binding at its tested candidate, cas-dsl T168's frozen baseline and 001 T016/T018's common author path. **Consumer:** cas-dsl T169. The earlier baseline consumes T001–T003/T007; it does not wait for this frozen-core extension trial. Isolated author preparation may occur earlier; its implementation must stay outside the initial public pin and baseline until the unchanged-source trial."
-    acceptance = "The complete requirement in the description."
-
-### Unit 6: T005
-
-Paths: lake-manifest.json, lakefile.lean, lean-toolchain, CasContract/Interface.lean, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/*.json, :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**Exact focused case to implement:** `tests/contract/test_core_transport.py::test_free_pointing_nonidentity_action`.
-
-On the prepared checked tuple, construct X={a,b}, Y={c,d} and the public
-nonidentity map f:X→Y with f(a)=d=f(b). Invoke its checked free-pointing
-map F(f):F(X)→F(Y). At the three public injection points require
-F(f)(inl(a))=inl(d)=F(f)(inl(b)) and F(f)(inr(*))=inr(*), with the exact
-selected endpoints. This one derived-action control is the working check;
-it does not rebuild or execute the extension, alias or service matrix.
-
-**Complete extension/control milestone:** run
-`tests/contract/test_core_transport.py::test_checked_derived_action_and_component`
-on the qualified extension tuple outside focused hooks, including every
-scenario below. No component of this complete acceptance is omitted.
-
-Run F(f) for a nonidentity finite map and the exact arrowIdentityComparison FinPointed component through the checked evaluator into initial primitives. Check the point-preservation and identity-square component equations. The exact-reference alias slot succeeds, while its unaddressed shared-head control and canonical old recursive/component/lift forms reject before invocation. Also resolve a genuine current deferred service to actual public values and call the native primitive with those resolved values; rejection of every deferred value would fail this positive control.
-
-Invoke the actual newly published diagonal on the pointed object A=({0,a},0). Check its source A, target Ppt(A,A), selected point, both projection composites fst∘δ_A=id_A=snd∘δ_A, and their application at both public points. For the source extension use pointed B={0,b,c}, A′={0,d}, B′={0,e}, with h:A→B sending a↦b, h′:A′→B′ sending d↦e, u:A→A′ sending a↦d and v:B→B′ sending b,c↦e; every map sends 0↦0. These give a nonidentity commuting square v∘h=h′∘u. Invoke D through its exact checked body and assert D(h)=δ_A:A→Ppt(A,A), D(u,v)=(u,Ppt.map(u,u)) at the exact endpoints, and Ppt.map(u,u)∘δ_A=δ_A′∘u on both points. Invoke the independently published identity-comparison component at h and assert both actual identity legs. Compare the frozen initial consumer and old native source revisions and primitive-address set before/after exposing the extension pin: no source edit, new forwarding port, new native primitive or representation-specific accommodation may supply either extension. These public cases belong to this contract owner; no protected CAS fixture, expected answer or completed downstream T169 is an input.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_free_pointing_nonidentity_action`, selected by the existing `just test-commit` gate on the already prepared tuple. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-- [ ] T005 id = "T005"
-    order = 5
-    prerequisites = ["T004"]
-    requirements = ["FR-030"]
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "[US2] Exercise the existing contract across the formal owner's diagonal extension (010 T009), Arrow(FinPointed) source extension (010 T010), and loss/release/fresh-call controls, including FR-030 cancellation and worker retirement. **Acceptance:** regeneration exposes the accepted signatures; old leaf bindings need no forwarding port or accommodation; callable scopes, failures, cancellation and worker loss retain their declared meaning and no lost work is replayed; replacing a provider does not alter accepted mathematical signatures. **After:** T004, cas-dsl T168's frozen baseline, checked 010 T009/T010 extension declarations and their final T012 formal release. This extends the initial T011 publication; it is not a prerequisite for initial T001–T004 candidate execution. This unit owns the actual `lake-manifest.json` transition to the compatible published T012 extension revision before its imports, regeneration and invocations; include `lakefile.lean`/`lean-toolchain` only if that checked tuple requires them. Retain T001/CAS T168's exact initial dependency pin, generated interface and frozen consumer/native source revisions as the unchanged baseline. Record the extension pin separately and compare the permitted declaration exposure; do not rewrite the old baseline or defer this transition to T006. **Consumer:** cas-dsl T169–T170. The new operation supplies its existing checked Lean public-call derivation and ordered prerequisites, not merely a name or a handwritten wire recipe. Preserve formal010 T008/T011's actual method/functor alias controls: the exact-reference slot succeeds at its declared boundary; the unaddressed shared-head case rejects before any native call. The common consumer owns this rejection, while this task supplies distinct exact exported identities and real framed evidence that no provider/name heuristic bypasses it. Exercise the nontrivial free-pointing action and formal010 T010/T012's exact component family for `arrowIdentityComparison FinPointed` through the same checked evaluator. At f this is the actual identity square with identity maps on f's public endpoints; its newly registered MorphismId/body uses initial T001/T011 generic square/identity APIs and retains the owning comparison. No such new registration is claimed at the old source pin. Reject the old recursive `action:` and constructor-path `component:` native requests before invocation, including canonical, otherwise well-formed old requests with matching registered identities and parameters. Also reject the otherwise well-formed old lift forms that omit now-required images or evidence parameters, unresolved structural projection/comparison recipes, and unresolved service references delivered as native mathematical inputs. Malformed-only negative examples do not discharge these controls. Passing a renamed residual envelope does not satisfy this task. Prove the positive current-service path resolves actual public values before native consumption, and independently constructed cones expose the same actual projection maps. Preserve ordinary admitted symbolic callable values, leaf-to-kernel deferred replies, suspension and legitimate private implementation reuse. A genuine independently declared primitive with an actual public category/functor parameter remains admissible at its exact generated signature. The common evaluator boundary is verified here: a derived family executes its checked body into genuine primitive calls, while unsupported expression forms, unresolved aliases, cycles and unregistered private computational leaves reject before native invocation; no operation-specific kernel case or second expression language is introduced. Selection follows the first explicit bindings on structural paths and their surviving-family agreement or declared designation, with no provider order, priority or availability rule."
-    acceptance = "The complete requirement in the description."
-
-### Unit 7: T008
-
-Actual mixed-engine typed conformance before final publication.
-
-Paths: CasContract/Interface.lean, CasContract/Port.lean, python/cas_port.py, python/cas_session.py, python/cas_interfaces.py, tools/export_declared_ports.lean, tools/export_api.py, :(glob)api/**, :(glob)records/timing/**, tests/contract/test_core_transport.py, :(glob)tests/contract/**, :(glob)tests/leaves/**, :(glob)tests/scenarios/**
-
-**Exact semantic case to implement:** `tests/contract/test_core_transport.py::test_mixed_engine_c10_map_continuation`.
-
-On the prepared candidate tuple with the independently implemented CAP binding, execute the consumer's fixed C10 mixed-engine map continuation through actual framed requests: construct the public finite objects $X=\{a,b\}$, $Y=\{0,1,2\}$, map $f(a)=0,f(b)=1$, $S(X,1)$, $S(Y,1)$, marks $s_X,s_Y$ and $S(f,\operatorname{id}_1)$ through registered Sage finite-set primitives; deliver those actual typed outputs to registered CAP pointed-object and pointed-arrow primitive calls; obtain the returned $U(F(f))$ through the public forgetful interface and feed that actual typed map to Sage's finite-map evaluation. Where the realizations differ, carry the declared public comparisons $a_X:S(X,1)\to U(F(X))$ and $a_Y:S(Y,1)\to U(F(Y))$ with both inverse equations, check the mark and commuting-square equations from feature 002's specification, and apply the retained map at the three fixed public points. Record actual calls/results at both native owners. Reject wrong owners/endpoints, stale/foreign references, wrong operation/input pairs, malformed returns and incompatible versions without accepting a foreign handle, private layout, constructor-recipe replay, engine-specific conversion or fallback to parallel homogeneous runs. The peers' inert scenario payloads may check framing/rejection, but no echoed or scripted value is mixed-engine conformance evidence.
-
-**Focused working-step check:** `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_mixed_engine_c10_map_continuation` on the prepared candidate tuple, selected by the existing `just test-commit` gate. Complete owner acceptance below remains mandatory at its milestone; no setup/build or full matrix enters this focused command.
-**Milestone push check:** `just test-push`; T006 additionally runs its exact candidate and contract-publication checks below.
-
-- [ ] T008 id = "T008"
-    order = 6
-    prerequisites = ["T001","T002","T003","T004","T005","T007"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
-    goals = []
-    description = "[US3] Establish the complete mixed-engine public invocation and result continuation specified in the final-compatible-baseline section and CT-08. Exercise actual Sage and GAP/CAP producers and consumers on the fixed C10 mixed-engine map continuation, retaining the objects, maps, parameters, defining equations, comparisons, scopes and exact addresses on every call. Require both listed public comparisons with both inverse equations, the mark equations, the commuting square and the three fixed point images, and finish the returned-map continuation through the public API. Ensure the two native boundaries are crossed by the actual dependent values from both registered owners, not just two homogeneous runs or an echoed argument. Reject wrong owners/endpoints, stale references, malformed returns, private conversion and incompatible versions, including no fallback dialect. Use only the existing typed source operations, public comparisons and binding encodings: no foreign scoped handle, private memory/layout, saved constructor recipe, source-engine recomputation or provider-specific translation is permitted; the kernel does not become an engine translator. The contract evaluator owns the real boundary tests; the consumer owns C10's mathematical questions and verdict. **After:** T001–T005 and T007's actual candidate binding and both native producer interfaces (completed leaves089 T004 and its independent CAP binding). **Before:** T006 final publication and cas-dsl T182 final baseline freeze. Existing T006 release acceptance incorporates T008's actual evidence."
-    acceptance = "The complete requirement in the description."
-
-### Unit 8: T006
-
-Paths: lean-toolchain, lake-manifest.json, :(glob)api/**, README.md, specs/001-released-contract-v2/tasks.md, :(glob)specs/002-core-functorial-transport/**, :(glob)records/timing/**, tests/contract/test_core_transport.py
-
-**One release unit:** this task executes the existing001 T019 aggregate
-first-release obligation. Allocate both linked scopes together and close them
-from one complete candidate validation and one contract publication; neither
-requires the other's earlier completion.
-
-**Exact semantic cases to implement:**
-
-- `tests/contract/test_core_transport.py::test_core_contract_candidate_identity`:
-  the focused working-step check reads the actual candidate's locked formal
-  pin, generated interface identity, binding revision and existing completed
-  component qualifications from T001–T005/T007–T008 and CAS's candidate paths.
-  It checks that these identify this candidate and the declared
-  initial/extension tuple; changing one pin, interface digest or qualified
-  native manifest must reject. This narrow identity check does not re-execute
-  those components or the common-protocol matrix and does not assert aggregate
-  release acceptance.
-- `tests/contract/test_core_transport.py::test_core_contract_release_candidate`:
-  execute the named real constructor, returned-map, mixed-engine C10,
-  public-only second-author and extension controls against the actual checked
-  contract/native candidates. Require the completed cas-dsl
-  T162–T168/T169 candidate paths to identify their exact initial/extension
-  formal pins, candidate bindings and required frozen-source comparisons. Keep
-  those independent mathematical checks at the cas-dsl owner. Include every
-  advertised common-protocol facility in001 T003–T018/T022, the precise finite
-  constructor/point/map/endpoint clauses of T021, and generated public help
-  T017. Run the complete candidate checks before contract publication; do not
-  require a completed T019/T006 or a later native publication as their input.
-  Require the complete SC-003 quickstart at001 T018 on a fresh clean public-only
-  checkout of this final whole candidate commit Q, with every applicable
-  command and the compatible native binding passing without a cas-dsl checkout.
-  Its existing qualification record names Q and the complete runtime tuple. If
-  any tracked source changed after that check, fully qualify the new final Q
-  before publication. The advertised supported domains must match the actually
-  qualified finite interfaces.
-- `tests/contract/test_core_transport.py::test_core_contract_release_identity`:
-  after the ordinary contract publication, resolve its actual published
-  revision and require its exact immutable whole commit identity to equal Q
-  from the complete candidate and T018 public-only quickstart qualification.
-  Equality of only the generated interface, binding and dependency artifacts
-  is insufficient. Any other commit fails, even if those artifacts match.
-  This read-back verifies the entire qualified published checkout without
-  repeating its full acceptance in the focused loop.
-  Record the real contract revision and compatible upstream formal pins for
-  the native publisher. This is the contract's publication check; the native
-  release and full independent C01–C14 check follow at leaves089 T006 and
-  cas-dsl T172.
-
-**Commit check:** `just test-commit` and the focused
-`uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_core_contract_candidate_identity`.
-**Pre-publication milestone:** execute the complete unchanged
-`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_candidate`
-and every required component qualification outside focused checkpoint hooks.
-A single aggregate selector is still broad acceptance, not a focused check.
-**Milestone push check:** `just test-push`, then
-`uv run --frozen pytest tests/contract/test_core_transport.py::test_core_contract_release_identity`
-on the published revision.
-
-- [ ] T006 id = "T006"
-    order = 7
-    prerequisites = ["T001","T002","T003","T004","T005","T007","T008","dzackgarza/lean-cas-dsl-leaf-contracts#1:T003","dzackgarza/lean-cas-dsl-leaf-contracts#1:T004","dzackgarza/lean-cas-dsl-leaf-contracts#1:T005","dzackgarza/lean-cas-dsl-leaf-contracts#1:T006","dzackgarza/lean-cas-dsl-leaf-contracts#1:T007","dzackgarza/lean-cas-dsl-leaf-contracts#1:T008","dzackgarza/lean-cas-dsl-leaf-contracts#1:T009","dzackgarza/lean-cas-dsl-leaf-contracts#1:T010","dzackgarza/lean-cas-dsl-leaf-contracts#1:T011","dzackgarza/lean-cas-dsl-leaf-contracts#1:T012","dzackgarza/lean-cas-dsl-leaf-contracts#1:T013","dzackgarza/lean-cas-dsl-leaf-contracts#1:T014","dzackgarza/lean-cas-dsl-leaf-contracts#1:T015","dzackgarza/lean-cas-dsl-leaf-contracts#1:T016","dzackgarza/lean-cas-dsl-leaf-contracts#1:T017","dzackgarza/lean-cas-dsl-leaf-contracts#1:T018","dzackgarza/lean-cas-dsl-leaf-contracts#1:T022"]
+    prerequisites = ["T020"]
     requirements = ["SC-003"]
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US3] After T008's actual mixed-engine conformance, complete the001 T019/T006 release unit and publish the tested compatible contract once. Integrate the actual leaves089 T001–T005 candidates, completed cas-dsl T162–T168/T169 candidate computations/trials and formal010 T012. Complete all advertised common protocol and exact finite-domain obligations. T017 supplies the actual public language interface/help after cas-dsl T168 and before this publication. **Acceptance:** the focused identity check, complete pre-publication candidate acceptance and post-publication identity check pass at their stated boundaries. The published sole `cas-computation/3` revision is exactly the whole commit Q qualified by the full candidate and SC-003 public-only fresh-checkout runs, including its generated interfaces, working bindings and locked dependencies. Record001 T019's aggregate completion from this same execution/publication. **After:** local T001–T005/T007/T008;001 T003–T018/T022 for the advertised common protocol; the exact finite constructor/point/map/endpoint clauses of T021; formal010 T012; leaves089 T005 and T008's mixed-engine evidence; and the completed cas-dsl T162–T168/T169 candidate paths. The broader001 T020/T021 obligations remain after T172. **Subsequent mandatory owners:** leaves089 T006 pins this contract and publishes the native witness; cas-dsl T172 then pins both published revisions and runs all C01–C14 independently, including actual constructor, returned-map and C10 mixed-engine continuations. Contract conformance does not close that mathematical gate."
-    acceptance = "The complete requirement in the description."
+    description = "Generate the version domains in the form that the linter accepts. Role: contract. Agent: weaker. Proves: a generated file of the contract is the output of its generator. Full text: [records/v1.1.md](records/v1.1.md), section T022."
+    acceptance = "```console\n$ just generate-domains && git diff --exit-code CasContract/DomainVersions.lean; echo $?\n...\n0\n$ awk 'length>100' CasContract/DomainVersions.lean tools/derive_domain.py | wc -l\n0\n```"
 
-### Unit 9: T009
+### Unit U03: T034
+Paths: justfile, README.md, specs/002-core-functorial-transport/tasks.md
+Budget: 0.5h
+Token budget: 2057
+Focused preparation: just _prepare-python
+Agent: open-standard
+- [x] T034 id = "T034"
+    order = 2
+    prerequisites = ["T020"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Run the tests of one Python file with a time limit. Role: contract. Agent: open-standard. Proves: an author checks one Python file with the command that AGENTS.md names. Full text: [records/v1.1.md](records/v1.1.md), section T034."
+    acceptance = "At the root of the repository:\n```console\n$ python3 - <<'PY'\nimport subprocess\nfrom pathlib import Path\n\nprobe = Path(\"tests/contract/test_focus_probe.py\")\nempty = Path(\"tests/contract/test_empty_probe.py\")\nprobe.write_text(\"def test_true():\\n    assert True\\n\\n\\ndef test_false():\\n    assert False\\n\")\nempty.write_text(\"\")\ndomains = \"tests/contract/test_manifest.py\", \"test_published_domains_come_from_the_pinned_source\"\nexpected = [\n    (domains, 0, \"\"),\n    ((str(probe), \"test_true\"), 0, \"\"),\n    ((str(probe), \"test_false\"), 1, \"\"),\n    ((str(probe),), 1, \"\"),\n    ((\"tests/none.py\",), 2, \"test-file: tests/none.py is missing or empty\"),\n    ((str(empty),), 2, f\"test-file: {empty} is missing or empty\"),\n    ((\"tests\",), 2, \"test-file: tests is missing or empty\"),\n    ((\"README.md\",), 2, \"test-file: no check for README.md\"),\n    ((\"python/cas_port.py\",), 2, \"test-file: no check for python/cas_port.py\"),\n]\ntry:\n    for arguments, status, message in expected:\n        run = subprocess.run([\"just\", \"test-file\", *arguments], capture_output=True, text=True)\n        assert run.returncode == status, (arguments, run.returncode, run.stdout, run.stderr)\n        assert not message or message in run.stderr.splitlines(), (arguments, run.stderr)\n    import os\n    import tempfile\n    with tempfile.TemporaryDirectory() as directory:\n        blocker = Path(directory, \"uv\")\n        blocker.write_text(\"#!/bin/sh\\nexit 99\\n\")\n        blocker.chmod(0o755)\n        import xml.etree.ElementTree as ET\n        report = Path(directory, \"selected.xml\")\n        env = os.environ | {\"PATH\": directory + os.pathsep + os.environ[\"PATH\"],\n                            \"AI_REVIEW_CI_TEST_PYTHON\": str(blocker),\n                            \"AI_REVIEW_CI_JUNIT_REPORT\": str(report)}\n        subprocess.run([\"just\", \"test-file\", *domains], check=True, env=env)\n        results = ET.parse(report).findall(\".//testcase\")\n        assert [case.attrib[\"name\"] for case in results] == [domains[1]]\n        assert not any(results[0].find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\"))\n        for invalid in [(\"test_missing\",), (\"test_*\",), (str(empty),)]:\n            result = subprocess.run([\"just\", \"test-file\", str(probe), *invalid], env=env)\n            assert result.returncode != 0, invalid\n        recipes = subprocess.check_output([\"just\", \"--summary\"], text=True)\n        assert recipes.split() == [\"test-file\"], recipes\nfinally:\n    probe.unlink()\n    empty.unlink()\nprint(\"accepted\")\nPY\naccepted\n$ grep -c '^## Development$' README.md\n1\n$ base=$(jq -ser 'map(select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T034\"])) | select(length == 1) | .[0].base_sha | select(test(\"^[0-9a-f]{40}$\"))' .specify/workflows/runs/*/binding.json) || exit 1\n$ git diff --quiet \"$base\" -- . ':!specs' ':!justfile' ':!README.md' || exit 1\n$ git diff \"$base\" --stat -- justfile README.md | tail -n 1\n 2 files changed, 24 insertions(+)\n$ git diff --cached --quiet -- . ':!specs' ':!justfile' ':!README.md' || exit 1\n$ git diff --cached --stat -- justfile README.md | tail -n 1\n 2 files changed, 24 insertions(+)\n$ just test-commit; echo $?\n...\n0\n```\nThe workflow runs the nine probes on staged files, repeats the real domain check with an unavailable dependency manager, rejects zero tests, a pattern and a second file, and checks the public surface. The 24 insertions comprise 3 privacy attributes, 14 lines for both recipes including the separator and 7 lines in the README. Run it and the count of lines before the commit. Stage `justfile` and `README.md` for `just test-commit`. The workflow also records the task completion in `specs/002-core-functorial-transport/tasks.md`. Both counts exclude the entire `specs` directory. For T034 and T035, stage the named files before the native checkpoint. The first count compares all tracked changes outside `specs`, including unstaged edits, with the [revision recorded at binding](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1836-L1891). The second checks the staged changes. Both counts must match. A missing or ambiguous binding stops the check.\n\nNot in this unit: files that end in `.lean` (the recipe exits 2 with `no check for` until T011 adds them) and the other recipes of T011."
 
-Frozen interface extension conformance.
+### Unit U23: T037
+Paths: justfile, specs/002-core-functorial-transport/records/v1.1.md, specs/002-core-functorial-transport/tasks.md
+Budget: 0.5h
+Token budget: 2057
+Focused preparation: just _prepare-python
+Agent: open-standard
+- [x] T037 id = "T037"
+    order = 3
+    prerequisites = ["T034"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Native checks of the two refused paths, the real domain and the T034 scope."}
+    goals = []
+    description = "Keep the contract selector inside the test tree. Role: contract. Agent: open-standard. Proves: a file outside tests cannot enter pytest through a relative path or a link. Full text: [records/v1.1.md](records/v1.1.md), section T037."
+    acceptance = "At the repository root, after focused preparation:\n```console\n$ python3 - <<'PY'\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport subprocess\n\ndef select(file, status, *case):\n    result = subprocess.run([\"just\", \"test-file\", str(file), *case], capture_output=True, text=True)\n    assert result.returncode == status, (file, result.returncode, result.stdout, result.stderr)\n    if status == 2:\n        assert f\"test-file: no check for {file}\" in result.stderr.splitlines()\n\nsource = Path(\"python/cas_port.py\")\nassert source.is_file()\nselect(\"tests/../python/cas_port.py\", 2)\nwith TemporaryDirectory(dir=\"tests\") as directory:\n    link = Path(directory).resolve().relative_to(Path.cwd()) / \"test_link.py\"\n    link.symlink_to(source.resolve())\n    select(link, 2)\nselect(\"tests/contract/test_manifest.py\", 0, \"test_published_domains_come_from_the_pinned_source\")\nprint(\"two paths refused, pinned domain passed\")\nPY\ntwo paths refused, pinned domain passed\n$ git diff --numstat e9cb2ac1478e6ea115f7901b1e00b00aace6bd6e 4519afb30875a2ab378cb91a72248ecbdb2b239b -- README.md justfile\n7\t0\tREADME.md\n17\t0\tjustfile\n$ just test-commit; echo $?\n...\n0\n```\nPreserve the original T034 checks. The last comparison identifies the two authored files, not the timing records that the workflow appends after acceptance."
 
-Paths: :(glob)tests/contract/**, :(glob)tests/scenarios/**, :(glob)specs/002-core-functorial-transport/**, :(glob)records/timing/**
+### Unit U24: T038
+Paths: justfile, specs/002-core-functorial-transport/records/v1.1.md, specs/002-core-functorial-transport/tasks.md
+Budget: 0.5h
+Token budget: 2057
+Focused preparation: just _prepare-python
+Agent: open-standard
+- [x] T038 id = "T038"
+    order = 4
+    prerequisites = ["T037"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Pinned-domain selection by three spellings and both refusals."}
+    goals = []
+    description = "Select the same test through its explicit relative path. Role: contract. Agent: open-standard. Proves: the same in-tree test runs with or without a leading dot. Full text: [records/v1.1.md](records/v1.1.md), section T038."
+    acceptance = "```console\n$ python3 - <<'PY'\nfrom pathlib import Path\nimport subprocess\n\nfile = \"tests/contract/test_manifest.py\"\ncase = \"test_published_domains_come_from_the_pinned_source\"\nfor path in (file, \"./\" + file, str(Path(file).resolve())):\n    subprocess.run([\"just\", \"test-file\", path, case], check=True, stdout=subprocess.PIPE)\nfor path in (\"tests/../python/cas_port.py\", \"./tests/../python/cas_port.py\"):\n    result = subprocess.run([\"just\", \"test-file\", path], text=True, capture_output=True)\n    assert result.returncode == 2 and f\"test-file: no check for {path}\" in result.stderr.splitlines()\nprint(\"one pinned case through three paths, two escapes refused\")\nPY\none pinned case through three paths, two escapes refused\n$ just test-commit; echo $?\n...\n0\n```"
 
-- [ ] T009 id = "T009"
+### Unit U04: T035
+Paths: justfile, specs/002-core-functorial-transport/tasks.md
+Budget: 0.5h
+Token budget: 967
+Agent: open-standard
+- [x] T035 id = "T035"
+    order = 5
+    prerequisites = ["T034"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Run the CI check locally with the level that CI has. Role: contract. Agent: open-standard. Proves: a failure that blocks in CI also fails the local command. Full text: [records/v1.1.md](records/v1.1.md), section T035. Budget: 0.5h. Token budget: 967."
+    acceptance = "At the root of the repository:\n```console\n$ python3 - <<'PY'\nimport os, subprocess, tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as home:\n    shared = Path(home, \"ai-review-ci/justfiles/lean.just\")\n    shared.parent.mkdir(parents=True)\n    shared.write_text('test-ci:\\n    @echo \"level $QC_ENFORCEMENT\"\\n    @exit \"$SHARED_STATUS\"\\n')\n    for given, level, status in [(None, \"correctness\", 0), (None, \"correctness\", 3), (\"all\", \"all\", 0)]:\n        env = {k: v for k, v in os.environ.items() if k != \"QC_ENFORCEMENT\"}\n        env |= {\"HOME\": home, \"SHARED_STATUS\": str(status)}\n        if given:\n            env[\"QC_ENFORCEMENT\"] = given\n        run = subprocess.run([\"just\", \"test-ci\"], env=env, capture_output=True, text=True)\n        assert run.stdout == f\"level {level}\\n\", (given, run.stdout, run.stderr)\n        assert run.returncode == status, (given, run.returncode)\nprint(\"accepted\")\nPY\naccepted\n$ base=$(jq -ser 'map(select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T035\"])) | select(length == 1) | .[0].base_sha | select(test(\"^[0-9a-f]{40}$\"))' .specify/workflows/runs/*/binding.json) || exit 1\n$ git diff --quiet \"$base\" -- . ':!specs' ':!justfile' || exit 1\n$ git diff \"$base\" --stat -- justfile | tail -n 1\n 1 file changed, 1 insertion(+), 1 deletion(-)\n$ git diff --cached --quiet -- . ':!specs' ':!justfile' || exit 1\n$ git diff --cached --stat -- justfile | tail -n 1\n 1 file changed, 1 insertion(+), 1 deletion(-)\n$ just test-commit; echo $?\n...\n0\n```\nThe command runs the recipe with a directory in place of the home directory, whose shared recipe prints the level and exits with a given status. So it tests the level, a level of the caller, and that the exit status is passed on. Run it before the commit. Stage only `justfile` outside `specs` for `just test-commit`. The workflow also stages the task state in `specs/002-core-functorial-transport/tasks.md`, which both counts exclude.\n\nNot in this unit: that the shared check itself exits non-zero for a wrong proof; the acceptance of T011 tests it with a Lean build."
+
+### Unit U05: T011
+Paths: justfile, tools/export_api.py, tools/export_declared_ports.lean, api/declared-ports.json, api/extension-ports.json, api/README.md, README.md, specs/002-core-functorial-transport/tasks.md, specs/002-core-functorial-transport/debt.md
+Budget: 1.5h
+Focused preparation: just setup
+Agent: frontier
+- [ ] T011 id = "T011"
+    order = 6
+    prerequisites = ["T020", "T022", "T034", "T038", "T035"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Run the contract tests and the export check in the local tiers. Role: integration. Agent: frontier. Proves: a contract author sees a protocol error at the commit. Full text: [records/v1.1.md](records/v1.1.md), section T011. Budget: 1.5h."
+    acceptance = "The workflow first prepares the submitted tree and verifies that both selectors use the prepared inputs. The [native step](https://github.com/dzackgarza/ai/blob/64e9fbd0cc815df7b41b62d66e5e7f41788fea40/spec-kit/workflows/formal/Stage.lean#L1285-L1317) copies `tasks` from the binding, here exactly `[\"T011\"]`, and appends the result of `[\"just\",\"setup\"]` to this run's `focused-preparation.jsonl` before either check. The guard below reads the latest attempt in this run. For each selected Lean file verify that the logged invocation is `python3 \"$HOME/ai-review-ci/scripts/test-focus.py\" --runner lean --file FILE` with FILE set to that path. The selector runs Lake with builds and cache downloads disabled. The workflow prepares the library and peer before first use and repeats preparation when the library gains a module or import. Keep row 50c79a73 D1 in `debt.md` until T011 passes this acceptance and demonstrates that private setup prepared the peer before the first selection, including shared push selection. Writing the recipe leaves the row open. Private `setup` must build the library and peer together with `lake build CasContract cas-peer`. The clone checks both compiled imports of `RegistrationTests` before any selection. The [existing interface tests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/6939a18c821e9b4fefc7ba67dec76b755b08ce73/CasContract/InterfaceTests.lean#L1-L6) also use `Supplier`. T001 must repeat preparation after changing those sources. The first two commands require a successful preparation record from the bound run. The [native step](https://github.com/dzackgarza/ai/blob/fe095379/spec-kit/workflows/formal/Stage.lean#L1182-L1227) writes that record before the checks. A timed-out private check supplies no passing evidence. The full push check must succeed. The following acceptance works only in a disposable clone of the staged candidate. Keep the commands in a single console block so every trial stays inside that clone. The initial guard must succeed before any mutation. Keep the same environment for all checks. Require `just test-file CasContract/RegistrationTests.lean; echo $?` and `just test-file tests/contract/test_peer.py; echo $?` each to print `0` last. The workflow captures the [selector's printed command and absolute log path](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L54-L62) for each call. Read `Command:` from that output and follow `Full log:` to the [native output for that call](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L168-L187) under the clone’s Git common directory in `ai-review-ci/test-focus/run-*/output.log`. Only the evaluator reads this evidence. Require one elaboration per Lean selection with builds and cache fetches disabled and one pytest run with the real prepared peer. The second source imports `CasContract.Interface` and `CasContract.Supplier` in addition to the registration dependencies. Only this workflow step invokes private setup in each cold clone, outside the selectors and hooks. A broken proof must fail CI.\n\nThe second clone has one outgoing change to the negotiation case relative to its [tracked upstream](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_check.py#L84-L104). The fresh clone already has the source branch `peer-base` as `origin/peer-base`. The explicit upstream makes `@{upstream}` resolve to that common parent for the local push check. The workflow verifies the peer is absent, prepares it and checks its presence before running the shared push selection as the first consumer. The [actual pass line](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L246-L278) distinguishes a fresh pass from reuse or omission. Keep that output with the acceptance. Both clones stay local. The last check looks for instructions to create or rewrite a commit. It groups the alternatives after each verb so the pattern does not supply its own example. Only the workflow creates the fixture commits below. The stale fixture exercises push refusal. The trial starts on the named fixture branch `source-trial` at `peer-base`, the parent of the stale fixture. Check both the staged paths and the single commit on that branch. Neither reference denotes the task commit.\n\n```console\n$ binding=$(jq -ner '[inputs | select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T011\"]) | input_filename] | select(length == 1) | .[0]' .specify/workflows/runs/*/binding.json) || exit 1\n$ jq -es 'last | .tasks == [\"T011\"] and .command == [\"just\",\"setup\"] and .exit_code == 0' \"${binding%/*}/focused-preparation.jsonl\" || exit 1\ntrue\n$ trial=$(mktemp -d) && git diff --cached --binary > \"$trial/changes\" && git clone -q --no-hardlinks . \"$trial/repo\" && cd \"$trial/repo\" || exit 1\n$ git apply --index \"$trial/changes\" && git commit -qm candidate && just setup || exit 1\n$ test -s .lake/build/lib/lean/CasContract/Registration.olean && test -s .lake/build/lib/lean/CasContract/CategoryIdentity.olean && test -s .lake/build/lib/lean/CasContract/Supplier.olean && test -x .lake/build/bin/cas-peer || exit 1\n$ just test-file CasContract/CategoryIdentity.lean; echo $?\n...\n0\n$ just test-file CasContract/RegistrationTests.lean; echo $?\n...\n0\n$ just test-file CasContract/InterfaceTests.lean; echo $?\n...\n0\n$ just test-file tests/contract/test_peer.py; echo $?\n...\n0\n$ python3 - <<'PATHS' || exit 1\nfrom pathlib import Path\nimport subprocess, tempfile\n\ndef check(file, status, *args):\n    result = subprocess.run(['just', 'test-file', str(file), *args],\n                            text=True, capture_output=True)\n    assert result.returncode == status, (file, result.stdout, result.stderr)\n    if status == 2:\n        assert f'test-file: no check for {file}' in result.stderr\n\nwith tempfile.TemporaryDirectory(dir=Path.cwd().parent) as outside:\n    for source in ('CasContract/RegistrationTests.lean', 'tests/contract/test_peer.py'):\n        path = Path(source)\n        check('./' + source, 0)\n        check(path.absolute(), 0)\n        other = Path(outside) / path.name\n        other.write_bytes(path.read_bytes())\n        check(other, 2)\n        link = path.with_name('escape' + path.suffix)\n        link.symlink_to(other)\n        try:\n            check(link, 2)\n        finally:\n            link.unlink()\n        other.unlink()\n        other.symlink_to(path.absolute())\n        check(other, 2)\ncheck('tests/../tools/export_api.py', 2)\nprint('selector boundaries verified')\nPATHS\nselector boundaries verified\n$ git branch peer-base && git switch -qc peer-check || exit 1\n$ sed -i '/scenario = .*sdk-immediate.json/a\\    assert scenario.is_file()' tests/contract/test_peer.py && git commit -qm \"Check the negotiation input\" -- tests/contract/test_peer.py || exit 1\n$ git clone -q --no-hardlinks . \"$trial/fresh\" && git switch -q - && cd \"$trial/fresh\" || exit 1\n$ git branch --set-upstream-to=origin/peer-base peer-check && unset CAS_PEER_BIN && test ! -e .lake/build/bin/cas-peer || exit 1\n$ just setup && test -x .lake/build/bin/cas-peer || exit 1\n$ just test-push > \"$trial/push.log\" 2>&1 || { cat \"$trial/push.log\"; exit 1; }\n$ grep -Fx 'Test passed: tests/contract/test_peer.py: test_sdk_leaf_immediate' \"$trial/push.log\" || exit 1\nTest passed: tests/contract/test_peer.py: test_sdk_leaf_immediate\n$ cd \"$trial/repo\" || exit 1\n$ printf 'example : False := rfl\\n' >> CasContract/Interface.lean && ! just test-ci\n$ git restore CasContract/Interface.lean\n$ python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"tests/scenarios/peer-roundtrip.json\")\nd = json.loads(p.read_text())\nd[\"steps\"] = d[\"steps\"][:1]\np.write_text(json.dumps(d))\nPY\n$ git add -A && just test-commit; echo $?\n...\nFAILED tests/contract/test_peer.py::test_scenario_leaf - ...\n1\n$ git restore --staged --worktree . && just test-push\n$ jq 'del(.functors)' api/declared-ports.json > \"$trial/stale\" && cp \"$trial/stale\" api/declared-ports.json && git commit -qm stale -- api/declared-ports.json\n$ just _contract-push; echo $?\n...\napi/ is not the export of these sources; stage the files that just export-api wrote\n1\n$ git restore --staged --worktree -- api && git switch -qc source-trial peer-base || exit 1\n$ just check-export; echo $?\n...\n0\n$ jq -r '.provenance | keys[]' api/declared-ports.json\ndependencies\nexporterSha256\nmathematicsRevision\npublicationKind\ntoolchain\n$ original=$(git rev-parse refs/heads/peer-base) || exit 1\n$ printf -- '-- trial\\n' >> tools/export_declared_ports.lean && just check-export; echo $?\n...\n1\n$ git add tools api && just check-export; echo $?\n...\n0\n$ test \"$(git rev-parse refs/heads/source-trial)\" = \"$original\" && git diff --quiet || exit 1\n$ git diff --cached --name-only \"$original\" > \"$trial/staged\" && printf '%s\\n' api/declared-ports.json api/extension-ports.json tools/export_declared_ports.lean | cmp - \"$trial/staged\" || exit 1\n$ submitted=$(git write-tree) || exit 1\n$ git commit -qm trial && just check-export; echo $?\n...\n0\n$ result=$(git rev-parse refs/heads/source-trial) || exit 1\n$ test \"$(git rev-parse \"$result^\")\" = \"$original\" && test \"$(git rev-list --count \"$original..$result\")\" = 1 && test \"$(git rev-parse \"$result^{tree}\")\" = \"$submitted\" || exit 1\n$ git diff --name-only \"$original\" \"$result\" > \"$trial/changed\" && printf '%s\\n' api/declared-ports.json api/extension-ports.json tools/export_declared_ports.lean | cmp - \"$trial/changed\" && cat \"$trial/changed\" || exit 1\napi/declared-ports.json\napi/extension-ports.json\ntools/export_declared_ports.lean\n$ printf -- '-- second trial\\n' >> tools/export_declared_ports.lean && git add tools && just _contract-commit; echo $?\n...\napi/ is not the export of these sources; stage the files that just export-api wrote\n1\n$ git add api && just _contract-commit; echo $?\n...\n0\n$ test \"$(git rev-parse refs/heads/source-trial)\" = \"$result\" && test \"$(git rev-parse \"$result^\")\" = \"$original\" || exit 1\n$ if grep -niE 'commit (again|and build|(the |your )?sources)|git (reset|commit --amend)|amend (the |your )?commit' api/README.md specs/002-core-functorial-transport/records/v1.1.md specs/002-core-functorial-transport/tasks.md; then exit 1; else test \"$?\" = 1 || exit 1; fi\n```\nA timeout in either private commit check must report no result and return 124. The workflow stops without committing. After the required preparation retry the same check. Only a completed check supplies its result. `just --list` does not list `check-export`.\n\n`git restore --staged --worktree .` undoes the second trial. `git show --stat --format= \"$result\"` then lists `tools/export_declared_ports.lean`, `api/declared-ports.json` and `api/extension-ports.json`, and `grep -nE 'reset --soft|amend|protocolRevision|workspaceRevision' api/README.md` prints nothing."
+
+### Unit U06: T023
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, CasContract/**, peer/**, tools/**, AxiomAudit.lean, api/declared-ports.json, api/extension-ports.json, specs/002-core-functorial-transport/tasks.md
+Budget: 1h
+Agent: weaker
+- [ ] T023 id = "T023"
+    order = 7
+    prerequisites = ["T020", "T022", "T011"]
+    requirements = ["SC-003", "CT-10"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Move the contract to the present toolchain of lean-categories. Role: contract. Agent: weaker. Proves: a change of the common toolchain is one commit in this repository. Full text: [records/v1.2.md](records/v1.2.md), section T023."
+    acceptance = "- The workflow requires exactly one `lean_categories` lock at `bd18721e4bb472eea6586ab3360c2271fe678bdd`. Alongside the retained ancestry check, check the pin and both dependency versions.\n\n```console\n$ jq -e '[.packages[] | select(.name == \"lean_categories\") | .rev] == [\"bd18721e4bb472eea6586ab3360c2271fe678bdd\"] and [.packages[] | select(.name == \"mathlib\") | .rev] == [\"61e98f632101feebd747533ec2eaa116c1c7bd25\"]' lake-manifest.json\ntrue\n$ cat lean-toolchain\nleanprover/lean4:v4.38.0-rc2\n```\n\n- With the locked lean-categories checkout prepared by Lake, `rev=$(jq -r '.packages[] | select(.name == \"lean_categories\").rev' lake-manifest.json)` and `git -C .lake/packages/lean_categories merge-base --is-ancestor 34d4f87fdf366a124e34d8a47cecada9380013b6 \"$rev\"; echo $?` prints `0`.\n- `git -C .lake/packages/lean_categories show \"$rev:lean-toolchain\" | diff - lean-toolchain` prints nothing, and `diff <(git -C .lake/packages/lean_categories show \"$rev:lake-manifest.json\" | jq -r '.packages[] | select(.name == \"mathlib\").rev') <(jq -r '.packages[] | select(.name == \"mathlib\").rev' lake-manifest.json)` prints nothing.\n- `grep -c \"$rev\" lakefile.lean` prints `1`.\n- `just setup && just test` passes, `lake build CasContract AxiomAudit cas-peer` exits 0, and `just check-export` exits 0.\n- `QC_ENFORCEMENT=correctness just test-ci` exits 0."
+
+## Milestone v1.3: Use finite and pointed sets through the public contract
+Deliverable: A caller can construct finite sets, sums, products and pointed sets over `cas-computation/3` in both bindings. A backend author can replay an exported scenario with the reference leaf and see where an invalid request fails.
+Inspect: `.lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json` prints a JSON object with `"status":"ok"` and `"steps":1`; the lines `send` and `receive` above it show the request for the cardinality of `Fin 3` and the answer 3.
+Acceptance: just test-push
+
+### Unit U07: T021
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/declared-ports.json, api/extension-ports.json, specs/002-core-functorial-transport/tasks.md
+Budget: 1h
+Agent: weaker
+- [ ] T021 id = "T021"
     order = 8
-    prerequisites = ["T006","T008"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T023", "T011", "dzackgarza/lean-categories#264:T011"]
+    requirements = ["SC-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US3] After cas-dsl T182 freezes the exact final compatible baseline, consume the independently chosen C16 and C17 formal inputs through the unchanged published contract generation and invocation mechanism. Check both complete dependent projections, including actual structural actions and result continuations. The new choice and independent mathematical acceptance are supplied by their separate authorities; the contract implementer cannot select them or inspect their protected acceptance. No accommodation change to the frozen contract or codec is permitted. A discovered incompatibility must invalidate the freeze and lead to corrected qualification and fresh independent choices. **After:** T006/T008 and cas-dsl T182. **Consumer:** cas-dsl T183/T184. This is not a prerequisite of the earlier fixed C11/C12 witnesses and does not replace their acceptance."
-    acceptance = "The complete requirement in the description."
+    description = "Build the contract against the published pointed sets and finite sets. Role: integration. Agent: weaker. Proves: the requests are read from one published revision of the mathematics. Full text: [records/v1.3.md](records/v1.3.md), section T021."
+    acceptance = "- `just test-push` exits 0, which builds the library and compares the export.\n- `git diff --cached -- api/declared-ports.json | grep -c '^-  *\"id\"'` prints `0`."
+
+### Unit U08: T001
+Paths: CasContract/Interface.lean, CasContract/Supplier.lean, CasContract/InterfaceTests.lean, CasContract/RegistrationTests.lean, peer/Driver.lean, tools/export_declared_ports.lean, tools/export_api.py, api/declared-ports.json, api/extension-ports.json, api/manifest.md, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
+Budget: 3h
+Focused preparation: just setup
+Agent: frontier
+- [ ] T001 id = "T001"
+    order = 9
+    prerequisites = ["T021"]
+    requirements = ["CT-01", "CT-07"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Export the primitive requests for finite, pointed and arrow objects. Role: contract. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.terminal`, `001.product`, `001.coproduct`, `002.iso`, `002.cardinality`, `005.cardinality`, `041.arrow`, `041.square`, `062.point`, `062.pointed-set`, `062.forget`. Agent: frontier. Proves: the arguments of a request are read from the mathematical declaration and are written down nowhere else. Full text: [records/v1.3.md](records/v1.3.md), section T001."
+    acceptance = "```console\n$ lake build CasContract cas-peer >/dev/null && echo \"peer built\"\npeer built\n```\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_exact_object_reference_publication` exits 0.\n- `lake build CasContract` exits 0, which includes the tests of item 7.\n- `jq '[.primitives[] | select(.operation == \"obj.pointed_sets.make\")] | length' api/declared-ports.json` prints `1`.\n- `git diff --cached --exit-code -- tests/scenarios tests/contract/test_manifest.py tests/contract/test_peer.py tests/contract/test_negotiation.py` and `git diff --exit-code -- tests/scenarios tests/contract/test_manifest.py tests/contract/test_peer.py tests/contract/test_negotiation.py` both exit 0 without output before the commit.\n- `just test-commit` exits 0 on the staged files."
+
+### Unit U09: T007
+Paths: CasContract/Port.lean, CasContract/Failure.lean, python/cas_control.py, python/cas_port.py, python/cas_session.py, api/deferred.schema.json, peer/Driver.lean, peer/protocol_peer.py, peer/README.md, api/wire-examples.md, tests/leaves/immediate.py, tests/scenarios/*.json, tests/contract/test_peer.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
+Budget: 2h
+Focused preparation: just setup
+Agent: frontier
+- [ ] T007 id = "T007"
+    order = 10
+    prerequisites = ["T001"]
+    requirements = ["CT-02", "CT-03", "CT-05"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Speak cas-computation/3 and manage kept values in both bindings. Role: contract. Items: `001.map`, `001.evaluate`. Agent: frontier. Proves: one protocol is spoken, and a failed or lost request leaves no partial result. Full text: [records/v1.3.md](records/v1.3.md), section T007."
+    acceptance = "```console\n$ lake build CasContract cas-peer >/dev/null && echo \"peer built\"\npeer built\n```\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_v3_generic_binding_contract` exits 0.\n- The real-peer and SDK controls of items 5 and 6 pass on the approved tuple. Inspect the import graph and call sites. Require exactly one reference grammar, ordered decoder, template walker and ordinary/project/apply validator, with no session import in the codec or validation back-edge. Keep the generated-signature, scoped invocation, cancellation and retirement checks and every independent mathematical acceptance.\n\n```console\n$ uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_v3_control_codec\n```\n\n- `grep -rn 'cas-computation/2' CasContract python peer tests/leaves` prints nothing.\n- `grep -rlE '\"protocol\": *2|cas-computation/2' tests/scenarios` prints only `tests/scenarios/negotiation-incompatible-major.json`.\n- `just test` exits 0.\n- `just test-commit` exits 0 on the staged files."
+
+### Unit U10: T002
+Paths: CasContract/Port.lean, CasContract/Interface.lean, python/cas_port.py, python/cas_interfaces.py, tools/export_declared_ports.lean, api/declared-ports.json, api/extension-ports.json, api/wire-examples.md, api/README.md, tests/leaves/finite_sets.py, tests/contract/test_core_transport.py, specs/002-core-functorial-transport/tasks.md
+Budget: 3h
+Focused preparation: just setup
+Agent: frontier
+- [ ] T002 id = "T002"
+    order = 11
+    prerequisites = ["T007"]
+    requirements = ["CT-01", "CT-02", "CT-03", "CT-04", "CT-07"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Check typed calls against a leaf that computes finite sets. Role: contract. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.product`, `001.coproduct`, `002.iso`, `005.cardinality`, `062.point`, `062.pointed-set`, `062.add-point`, `062.forget`. Agent: frontier. Proves: a target constructor gets all its arguments from public results, without any record of how they were made. Full text: [records/v1.3.md](records/v1.3.md), section T002."
+    acceptance = "```console\n$ lake build CasContract cas-peer >/dev/null && echo \"peer built\"\npeer built\n```\n\n- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_real_v3_constructor_admission` exits 0.\n- `grep -nE 'def (method_invocation|action_invocation|action_map_invocation|action_address|action_identity|constructed_cell_component)' python/cas_port.py` prints nothing.\n- `grep -nE 'decodeMethod|decodeActionMap|decodeAction' CasContract/Port.lean` prints nothing.\n- `just test` exits 0.\n- `just test-commit` exits 0 on the staged files."
+
+### Unit U11: T010
+Paths: peer/Driver.lean, peer/README.md, tests/scenarios/core/cardinality.json, tests/scenarios/core/maps.json, tests/scenarios/core/release.json, tests/scenarios/core/refusal.json, tests/contract/test_reference_leaf.py, specs/002-core-functorial-transport/tasks.md
+Budget: 3h
+Agent: frontier
+- [ ] T010 id = "T010"
+    order = 12
+    prerequisites = ["T002"]
+    requirements = ["CT-02", "CT-03", "CT-05", "CT-09"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Add a reference leaf that checks its caller. Role: contract. Items: `001.finite-set`, `001.map`, `001.compose`, `001.evaluate`, `001.coproduct`, `005.cardinality`. Agent: frontier. Proves: a caller of the contract can be tested without a computer algebra system. Full text: [records/v1.3.md](records/v1.3.md), section T010."
+    acceptance = "```console\n$ lake build cas-peer && uv run --frozen --no-sync pytest -q tests/contract/test_reference_leaf.py; echo $?\n...\n0\n$ .lake/build/bin/cas-peer run tests/scenarios/core/cardinality.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json 2>/dev/null | jq -c '[.status, .steps]'\n[\"ok\",1]\n$ sed 's/meth.cardinality/mor.sets.product_map/' tests/scenarios/core/cardinality.json > /tmp/edited.json\n$ .lake/build/bin/cas-peer run /tmp/edited.json -- .lake/build/bin/cas-peer serve tests/scenarios/core/cardinality.json 2>&1 >/dev/null | grep '^request'\nrequest 0: operation mor.sets.product_map is not in the scenario\n```\n\n`just test-push` exits 0."
+
+## Milestone v1.16: Continue one computation across two independently written backends
+Deliverable: An author can implement a second finite-set backend from public files alone. A client can continue a computation in that backend using the map returned by the first.
+Inspect: `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'second_author or mixed'` prints only passed tests, among them the map 0 ↦ 0, 1 ↦ 1 with an added point, built in one engine, returned through the pointed sets of the other and read there as 0, 1, 3; `api/README.md` has the section "Writing a second backend".
+Acceptance: just test-ci
+
+### Unit U13: T030
+Paths: tests/leaves.pin, justfile
+Budget: 0.5h
+Agent: weaker
+- [ ] T030 id = "T030"
+    order = 13
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#11:T011"]
+    requirements = ["CT-08"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Pin the leaves with two engines. Role: integration. Agent: weaker. Proves: the tests of two engines run against one published revision of the leaves. Full text: [records/v1.16.md](records/v1.16.md), section T030. Budget: 0.5h."
+    acceptance = "- `just setup` exits 0, and `git -C .leaves rev-parse HEAD | diff - tests/leaves.pin` prints nothing.\n- `just test-commit` exits 0."
+
+### Unit U14: T004
+Paths: api/README.md, api/wire-examples.md, python/cas_interfaces.py, tests/contract/test_core_transport.py, tests/scenarios/core/**
+Budget: 3h
+Agent: frontier
+- [ ] T004 id = "T004"
+    order = 14
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#17:T021", "T030"]
+    requirements = ["CT-03", "CT-04", "CT-05", "CT-06"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Complete the public guide for a second backend. Role: contract. Items: `001.finite-set`, `001.map`, `001.compose`, `001.product`, `001.coproduct`, `062.pointed-set`. Agent: frontier. Proves: a backend is written from the published interface, without knowledge of another backend. Full text: [records/v1.16.md](records/v1.16.md), section T004."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_cap_copair_swap_retained_map tests/contract/test_core_transport.py::test_public_only_second_author` exits 0.\n- `git diff --cached --exit-code -- CasContract/` and `git diff --exit-code -- CasContract/` both exit 0 without output before the commit.\n- `just test-commit` exits 0 on the staged files."
+
+### Unit U15: T008
+Paths: tests/contract/test_core_transport.py, docs/releases/v1.16.md
+Budget: 2h
+Agent: frontier
+- [ ] T008 id = "T008"
+    order = 15
+    prerequisites = ["T004"]
+    requirements = ["CT-03", "CT-05", "CT-07", "CT-08"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Run one computation across both engines. Role: contract. Items: `001.map`, `001.compose`, `001.coproduct`, `001.product`, `062.add-point`, `062.forget`. Agent: frontier. Proves: actual results of two engines are combined through public descriptions only. Full text: [records/v1.16.md](records/v1.16.md), section T008."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k mixed` exits 0 with at least 3 passed tests.\n- Compare the staged transfer law and the rest of the library with the last revision of the law before this unit. The working files must match the index.\n\n```console\n$ base=$(jq -ser 'map(select(.feature == \"specs/002-core-functorial-transport\" and .tasks == [\"T008\"])) | select(length == 1) | .[0].base_sha' .specify/workflows/runs/*/binding.json) || exit 1\n$ transfer=$(git log --format=%H -1 \"$base\" -- CasContract/Transfer.lean) && test -n \"$transfer\" || exit 1\n$ git diff --cached --exit-code \"$transfer\" -- CasContract/ && git diff --exit-code -- CasContract/\n```\n\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
+## Milestone v1.17: Use new mathematics through the existing requests
+Deliverable: A client can form diagonals and arrows of pointed sets and rank rational numbers and vectors with the existing primitive signatures and value forms. Earlier requests still work.
+Inspect: At position 24, `api/wire-examples.md` gives 3/2. In `api/routes/cat.arrows_pointed_sets.txt`, compare `Domain()` and `Codomain()` on an arrow and a square. Check the additions against T008 in `git diff --stat <commit of T008> -- api/` and the unchanged primitive list in T005. In the integration workspace run `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py tests/qualification/test_extension_session.py -k extension`. In the contract workspace run `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py -k rationals`.
+Acceptance: just test-ci
+
+### Unit U16: T031
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**, justfile
+Budget: 0.5h
+Agent: weaker
+- [ ] T031 id = "T031"
+    order = 16
+    prerequisites = ["T008", "dzackgarza/lean-cas-dsl-leaf-contracts#17:T011", "dzackgarza/lean-categories#275:T019"]
+    requirements = ["CT-08"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Pin the published diagonal, arrows and rationals. Role: integration. Items: `001.diagonal`, `041.arrow`, `046.rationals-traversal`. Agent: weaker. Proves: the interface of a new revision of the mathematics is generated and not written. Full text: [records/v1.17.md](records/v1.17.md), section T031. Budget: 0.5h."
+    acceptance = "- `just check-export` exits 0.\n- `ls api/routes/cat.arrows_pointed_sets.txt` exits 0.\n- `just test-commit` exits 0."
+
+### Unit U17: T005
+Paths: tests/contract/test_core_transport.py, tests/qualification/test_extension_session.py, docs/releases/v1.17.md
+Budget: 1.5h
+Agent: frontier
+- [ ] T005 id = "T005"
+    order = 17
+    prerequisites = ["T031", "dzackgarza/cas-dsl#2:T168"]
+    requirements = ["CT-01", "CT-06", "CT-07", "CT-08"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Export the diagonal and the arrow category without a new request. The contract checkout exercises the public export and the peer. The independent evaluator prepares a separate session for the five checked-body cases using T168 and the T031 pin. Role: contract. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: derived mathematics reaches a backend as requests that the backend already serves, or as none. Full text: [records/v1.17.md](records/v1.17.md), section T005. Budget: 1.5h."
+    acceptance = "- `git diff --cached --exit-code -- api/ CasContract/` and `git diff --exit-code -- api/ CasContract/` both exit 0 without output before the commit.\n- `grep -l '^derived from ' api/obligations/001.diagonal.md` prints the name of the file, and `grep -lx 'no request' api/obligations/041.domain.md api/obligations/041.codomain.md` prints two names.\n- `jq -r '.primitives[].operation' api/declared-ports.json | grep -cE '^(obj|mor|fun)\\.(arrows_pointed_sets\\.|pointed_sets\\.(diagonal|arrow_))'` prints 0, and `diff <(git show <commit of T008>:api/declared-ports.json | jq .primitives) <(jq .primitives api/declared-ports.json)` prints nothing.\n- Before committing, the workflow runs the additive check in the contract checkout without a kernel installation.\n\n```console\n$ uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py::test_extension_is_additive\n...\n1 passed in ...\n```\n\n- Before accepting T005 the independent evaluator must run `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py tests/qualification/test_extension_session.py -k extension` in the [prepared integration workspace](../plan.md#caller-for-the-six-t005-checks) on the exact T005 commit. Require exit 0 and `6 passed`. Match all six names above, the five session results, the frame log, the input revisions and the executable digest. Any missing, repeated, extra, skipped or failed case fails qualification. A local additive pass alone cannot satisfy T005.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
+### Unit U25: T039
+Paths: CasContract/Ports/Rankings.lean, api/**, tests/leaves/enumerated_sets.py, tests/scenarios/laws/**, tests/contract/test_rankings.py, docs/releases/v1.17-rationals.md
+Budget: 2h
+Agent: weaker
+- [ ] T039 id = "T039"
+    order = 18
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#17:T011", "T005"]
+    requirements = []
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Admit rationals in the ranking and coordinate requests. Role: contract. Items: `046.rationals-traversal`, `046.nth`, `046.rank`, `054.coordinates`. Agent: weaker. Proves: a new enumerated object uses the existing requests and the existing value forms. Full text: [the original record](../003-slice-ports/records/v1.17.md), section T004. This is the original issue #17 T004 obligation, moved here as T039."
+    acceptance = "- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py -k rationals` exits 0 with at least 3 passed tests.\n- `just check-export` exits 0.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -c '^failed'` prints `0`.\n- `git diff --cached --name-only -- CasContract/` prints only `CasContract/Ports/Rankings.lean`.\n- `git diff --exit-code -- CasContract/` exits 0 and prints nothing. The tested files must match the index.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
+## Milestone v1.18a: Install and use the core contract from a clean checkout
+Deliverable: A leaf author can install one qualified revision of `cas-computation/3` and run the core scenarios with its public files, generated interface, library and peer. The kernel can pin that same revision.
+Inspect: From the public files at Q, run `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` and read the operations by category and the formal pin in `docs/releases/v1.18.md`. Match Q to the fresh-clone result and the hosted `Verify the core candidate` step on [issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16).
+Acceptance: just test-ci
+
+### Unit U18: T032
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
+Budget: 0.5h
+Agent: weaker
+- [ ] T032 id = "T032"
+    order = 19
+    prerequisites = ["T005", "T008", "T039", "dzackgarza/lean-categories#264:T012"]
+    requirements = ["CT-08"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Pin the complete transport mathematics. Role: integration. Agent: weaker. Proves: the contract that is frozen reads the formal revision that is frozen. Full text: [records/v1.18.md](records/v1.18.md), section T032. Budget: 0.5h."
+    acceptance = "- `just check-export` exits 0.\n- `just test-commit` exits 0."
+
+### Unit U19: T006
+Paths: docs/releases/v1.18.md, README.md, tests/qualification/test_core_release.py, justfile, .github/workflows/ci.yml
+Budget: 2h
+Agent: frontier
+- [ ] T006 id = "T006"
+    order = 20
+    prerequisites = ["T032"]
+    requirements = ["CT-06", "CT-07", "SC-003"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Publish the contract revision of the core. Role: contract. Agent: frontier. Proves: a leaf author and cas-dsl use the same tested interface. Before qualification, the integrator verifies the held commits for lean-cas-dsl-leaves 089 T005 and cas-dsl 001 T169. Full text: [records/v1.18.md](records/v1.18.md), section T006."
+    acceptance = "**1. Local controls before committing.** Check the staged release inventory\nand resolve every README link. The private commit tier must pass. The\nidentity test below must accept matching local refs and reject a distinct\ncommit with identical generated files and locks. These are controls of\nthe comparison only. They cannot establish a remote result.\n\n```console\n$ uv run --frozen --no-sync pytest -q tests/qualification/test_core_release.py::test_core_contract_release_identity || exit 1\n...1 passed...\n```\n\n**2. Commit once and qualify before pushing.** The native T006 commit is\nQ. There is no later release or evidence commit. Take Q from the outgoing\nmain ref in the native push, never from a working directory or an earlier\nT032 revision. In private `test-push`, clone the local repository into a\nnew empty directory, check out Q, require a clean tree at that SHA and\nrun workflow-owned `just setup`. Run all of the following on Q. Retain\nthe exact SHA, commands and results in the native push evidence. Failure\nstops the push. Any change to the outgoing commit restarts qualification.\n\n- The T017 successor check in `test_core_contract_candidate_identity` compares the regenerated `api/obligations/`, `api/regions/` and `api/routes/` at Q, resolves each published link and exercises the missing, stale and forbidden-content controls above. No language name or help table is generated here.\n\n- `uv run --frozen --no-sync pytest -q tests/qualification/test_core_release.py::test_core_contract_candidate_identity tests/qualification/test_core_release.py::test_core_contract_release_candidate` exits 0 with both tests passed. The qualification evidence names Q, the compatible native 089 T005 and CAS T169 inputs and every version-one 001 FR-022 quickstart command and result. Repeat the whole qualification after any change to Q.\n- `just test-ci` exits 0. It includes the tests of returned maps, lifetimes and transfer and the mixed computation with two engines.\n- `just check-export` exits 0.\n- With only `api/`, `docs/claims.md`, `python/`, `tests/scenarios/`, `README.md` and the program `cas-peer` copied to another empty directory, `cas-peer run --manifest <leaves checkout>/leaves.json tests/scenarios/core` exits 0. The leaves checkout is the revision in `tests/leaves.pin`.\n\n**3. Push that same Q and check remote identity.** Only a successful\nqualification permits the native push. Its main push event starts the\nrequired CI step `Verify the core candidate`. Use the event's outgoing\nrevision and require the checkout, hosted revision and actual remote\nmain to agree. In this step the identity test must exercise the remote.\nNeither a local fixture nor an absent result can satisfy this check.\nThe publisher independently matches the event to the qualified outgoing\nSHA in step 4.\n\n- `uv run --frozen --no-sync pytest -q tests/qualification/test_core_release.py::test_core_contract_release_identity` passes against the remote and the qualified Q.\n\n- `test -n \"$Q\" && test \"$GITHUB_SHA\" = \"$Q\" && test \"$(git ls-remote origin refs/heads/main | cut -f1)\" = \"$Q\" && echo same` prints `same`.\n\n\n**4. Compare the two independent records at T006 convergence.** With no\nfurther commit, link the native pre-push result and the hosted job on\nissue 16. Verify the complete native qualification linked on\n[issue 16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)\nand the hosted check below. Export `Q` from that independent qualification\nand `RUN_ID` from the main push run. This check requires a published\ncommit and a completed run. It must print `qualified`. Keep its result,\nthe exact revision, the run link and the job link on issue 16. Reject\na wrong SHA, an absent or skipped identity step, and any missing, pending,\ncancelled or failed result. A different candidate requires the whole trial\nagain. Never infer qualification from a task state.\n\n```bash\npython3 - <<'VERIFY'\nimport json\nimport os\nimport re\nimport subprocess\n\n\ndef read(*args):\n    return subprocess.check_output(args, text=True).strip()\n\n\nsha, run = os.environ[\"Q\"], os.environ[\"RUN_ID\"]\nassert re.fullmatch(\"[0-9a-f]{40}\", sha) and re.fullmatch(\"[1-9][0-9]*\", run)\nassert read(\"git\", \"ls-remote\", \"origin\", \"refs/heads/main\").split()[0] == sha\napi = f\"repos/dzackgarza/lean-cas-dsl-leaf-contracts/actions/runs/{run}\"\nresult = json.loads(read(\"gh\", \"api\", api))\nassert result[\"path\"] == \".github/workflows/ci.yml\"\nassert result[\"event\"] == \"push\" and result[\"head_branch\"] == \"main\"\nassert result[\"head_sha\"] == sha and result[\"conclusion\"] == \"success\"\njobs = json.loads(read(\"gh\", \"api\", f\"{api}/attempts/{result['run_attempt']}/jobs?per_page=100\"))\nassert len(jobs[\"jobs\"]) == jobs[\"total_count\"]\nsteps = [step for job in jobs[\"jobs\"] if job[\"head_sha\"] == sha and job[\"conclusion\"] == \"success\"\n         for step in job[\"steps\"] if step[\"name\"] == \"Verify the core candidate\"]\nassert len(steps) == 1 and steps[0][\"conclusion\"] == \"success\"\nprint(\"qualified\")\nVERIFY\n```\n\nOnly the passing result authorizes consumers to pin that same Q. T033 and T009 compare against Q. Leaves 089 T030\ncopies Q to `contract.pin` before auditing the three manifests. For each\nof `leaves.json`, `leaves.gap.json` and `leaves.mixed.json`, its\n`cas-peer audit` must exit 0 with the v1.17 summary. Leaves 089 T006\npublishes only after T030 passes. CAS T182 uses Q in the Lake dependency\nand freeze record and requires agreement with the leaves pin."
+
+## Milestone v1.18b: Use independently chosen mathematics with the frozen contract
+Deliverable: After `core-B` fixes the baseline, a client can run C16 through the existing requests and exchange the arguments and results of C17 with the same protocol. The contract exports both independently chosen constructions with an unchanged library and peer.
+Inspect: `api/independent.md` states both constructions in ordinary notation with one finite example each and lists their exported entries; `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.
+Acceptance: just test-ci
+
+### Unit U20: T033
+Paths: lean-toolchain, lakefile.lean, lake-manifest.json, api/**
+Budget: 0.5h
+Agent: weaker
+- [ ] T033 id = "T033"
+    order = 21
+    prerequisites = ["T006", "dzackgarza/lean-categories#264:T017"]
+    requirements = ["CT-08"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Pin the mathematics chosen after the freeze. Role: integration. Agent: weaker. Proves: the export of new mathematics is generated by the unchanged program. Before changing the export, the integrator verifies CAS 001 T183 on the held suite-1.11 tag for v1.18d. Record the verified commit in the evidence. Full text: [records/v1.18.md](records/v1.18.md), section T033. Budget: 0.5h."
+    acceptance = "- The verified T183 commit matches the held suite-1.11 tag.\n- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `just check-export` exits 0.\n- `just test-commit` exits 0."
+
+### Unit U21: T009
+Paths: api/independent.md, tests/scenarios/core/independent-*.json, tests/contract/test_independent.py, docs/releases/v1.18.md
+Budget: 2h
+Agent: weaker
+- [ ] T009 id = "T009"
+    order = 22
+    prerequisites = ["T033"]
+    requirements = ["CT-01", "CT-07", "SC-002"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Export the independent constructions with the unchanged contract. Role: contract. Agent: weaker. Proves: new mathematics passes the contract without a change of its library. Full text: [records/v1.18.md](records/v1.18.md), section T009."
+    acceptance = "- `git diff --stat <commit of T006> -- CasContract peer python tools` prints nothing.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_independent.py` ends with `4 passed`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
 <!-- itree-task-document:v1:end -->
-
-## External task locations
-
-- [Formal feature 010 tasks](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/tasks.md).
-- [Native witness feature 089 tasks](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/089-core-transport-witnesses/tasks.md).
-- [Cas-dsl core tasks T160–T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
-
-After the core gate, 001 T020/T021 continue their complete original domains.
-Neither skeleton coverage nor a generated signature marks those tasks done.

@@ -3,7 +3,7 @@
 **Status:** required implementation, not an implementation-completion claim.
 **Priority:** the core milestone precedes substantive category expansion.
 **Owners:** this repository supplies bindings and invocation; [lean-categories](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/spec.md)
-supplies the mathematical APIs and derivations; [cas-dsl](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate)
+supplies the mathematical APIs and derivations; [cas-dsl](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core)
 supplies generic interpretation and independent acceptance; [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/089-core-transport-witnesses/spec.md)
 supplies native computations.
 Authority: [#16](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
@@ -154,14 +154,15 @@ by X and Y. A pointed product calls them on the public underlying objects;
 an arbitrary pointed carrier is not presumed to expose a product cone.
 
 The contract must also support formal feature 010 T009's new derived diagonal and
-T010's Arrow(FinPointed) source extension by regeneration and ordinary calls. Neither
+the Arrow(FinPointed) source extension of T010 and T608 by regeneration and ordinary calls. Neither
 extension adds a forwarding method, transport-specific schema, new primitive
 port for the derived operation, or accommodation in an old leaf.
-The initial primitive closure already supplies the generic parameterized arrow
-domain/square-component APIs, or checked bodies grounded in its existing
-primitives. Only the FinPointed-specific source instance and new derived
-operation stay outside the initial public pin; neither later declaration may
-hide a new native accessor.
+The initial primitives for arrows are those of arrows of sets. An arrow of pointed
+sets needs none: its two constructors and the five operations that return a part
+are derived, and their bodies only put maps together or return one of them. The
+consumer keeps these maps, so no request carries an arrow of pointed sets or a
+square. The FinPointed-specific source instance and the new derived operation stay
+outside the initial public pin; neither may hide a new native accessor.
 
 The initial route-comparison control also admits the fixed coslice K↓FinSet
 for K={0,1}, using actual public arrows q:K→X and commuting maps. Its
@@ -244,6 +245,18 @@ acceptance remains the consumer's authority.
   to sole `cas-computation/3`: integer `3` in every existing `protocol` field,
   the new ready/hello/ack contract string, no v1/v2 acceptance or downgrade.
   Other frame fields and unchanged facility-version strings retain their grammar.
+  The [control payload requirement](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16)
+  applies to existing public helpers and live peers. Use one strict grammar
+  for ordinary, project and apply calls, one decoder for ordered programs
+  and one recursive walk of templates. Reserved result, input and scope
+  references have context-specific meanings. Preserve native strings,
+  integer indices, paths, typed data and explicit capture order. Only
+  earlier results can be referenced by a call. Syntax grants no resource
+  access. The live gateway admits the actual occurrences against the
+  current frame, leases and exports. Mathematical admission stays with
+  the independent consumer. Keep the transport decision of
+  [#15](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/15)
+  independent of this payload grammar.
   This is planned implementation, not a statement about the current executable.
 - **CT-03:** Public results from independently implemented categories compose
   through the same binding. Reject wrong dependent endpoints, invalid scopes,
@@ -286,21 +299,78 @@ acceptance remains the consumer's authority.
   continuation in the final-baseline section is the required acceptance
   control.
 
+- **CT-09 — Reference leaf.** `cas-peer serve SCENARIO` is the leaf side of a
+  recorded dialogue. It answers a caller that follows the contract and stops with
+  a stated reason at a wrong negotiation, an undeclared operation or input, a
+  released value and a repeated refused request. It needs no computer algebra
+  system, and its answers are not evidence for the mathematics of an engine.
+
+- **CT-10 — One toolchain and one Mathlib.** The contract library `CasContract`,
+  the executable `cas-peer` and `AxiomAudit` build with the Lean toolchain and
+  the Mathlib revision of the lean-categories revision that `lakefile.lean`
+  names. `lakefile.lean` requires `lean_categories` at a full 40-hex commit, never
+  at a branch, so the manifest cannot move to another Mathlib at the next
+  `lake update`; the revision changes only by a task that names the new one. A
+  revision change runs `lake update lean_categories`, which re-resolves only that
+  dependency and what it brings in, and then `lake exe cache get` before the
+  build, because Lake changes a resolved dependency only through `lake update`
+  and Mathlib otherwise builds from source (Lake README, section "Adding
+  Dependencies", lean4 a51ccb8d23b0a62ac85e171f60ac65e896a2f9db
+  `src/lake/README.md`; `reuseManifest` in `src/lake/Lake/Load/Resolve.lean` of
+  lean4 v4.37.0, which keeps a manifest entry only when it is neither inherited
+  nor named in the update; Mathlib README lines 58 and 106-107, mathlib4
+  b9095a9f31018f31a400966fcb15703a24e3623b). A source file changes with the
+  revision only where the build reports an error, a deprecated name or a linter
+  warning; no present wire form, public declaration name or scenario changes. At
+  the completed T020 build (formerly v1.1a) the revision is lean-categories
+  9411e36fc12f88821f7fba2804f69616d6590661, whose toolchain is
+  `leanprover/lean4:v4.37.0` and whose Mathlib is
+  d9b52be35d67acc443d5524b8c8766ce6c777716, and the manifest holds no
+  `BrauerGroup` or `checkdecls` package. T023 uses lean-categories at
+  `bd18721e4bb472eea6586ab3360c2271fe678bdd`, a descendant of
+  `34d4f87fdf366a124e34d8a47cecada9380013b6`. It uses `leanprover/lean4:v4.38.0-rc2`
+  and Mathlib `61e98f632101feebd747533ec2eaa116c1c7bd25`.
+  The CI step of T020 serves two requirements of feature 001: FR-026, the build of
+  `main` in the research image on the pinned tuple, and its check SC-007.
+  A branch require was rejected because it lets the manifest drift from the
+  formalization's Mathlib; vendoring was rejected because the pin solves the
+  problem without it.
+
 ## Relation to released-contract feature 001
 
-[Feature 001](../001-released-contract-v2/spec.md) owns the existing protocol,
-codecs, release obligations and all existing tasks, including the downstream
-value-form children T023–T034. This feature adds the constructor-composition
-requirement and its cross-repository witness; it does not duplicate or waive
-those tasks. Its [plan](plan.md) assigns each existing obligation once. In
-particular all advertised protocol facilities remain due, while the remaining
-specialized mathematical value domains do not delay the first core
-computation.
+Task numbers are local to a feature. [002 T034, T037, T038 and T035](records/v1.1.md)
+supply the focused Python selector and the local CI enforcement level.
+[001 T023–T034](../001-released-contract-v2/replaced-tasks.md#value-forms)
+are the original value-form records. The contract task of the first
+category that needs each form now supplies its decoder and cases.
+[001 T035](../001-released-contract-v2/tasks.md#unit-u07-t035) belongs to
+the timing recorder in v2.13 with 001 T037, T038, T036, T600 and T606.
+That milestone precedes no task here.
+
+[Feature 001](../001-released-contract-v2/spec.md) retains its protocol,
+codec and release obligations. This feature adds constructor composition
+and its cross-repository witness. The [plan](plan.md) assigns each
+existing obligation once. Specialized value domains remain due at their
+first use and do not delay the first core computation.
 
 Complete cas-dsl T172 before prioritizing broad algebra, modules, symbolic
 calculus, lattices or geometry. The finite witness is not completion of the
 full existing Sets or PointedSets category version.
 
+## Order
+
+The milestones have the same numbers in all repositories of the project. A letter after the number marks the parts that this repository pushes separately. The record of each task is in `records/<milestone>.md`.
+
+| Milestone | Tasks | Content |
+| --- | --- | --- |
+| v1.1 | T020, T022, T034, T037, T038, T035, T011, T023 | Generated domains, local scenario and export checks, and the current formal toolchain. |
+| v1.3 | T021, T001, T007, T002, T010 | Finite and pointed-set requests through the public reference leaf. |
+| v1.16 | T030, T004, T008 | A second backend from the public files, and one computation on two engines. |
+| v1.17 | T031, T005, T039 | New constructions and ranked rationals use the public interface without a private protocol. T039 carries the original 003 T004 obligation. |
+| v1.18a | T032, T006 | Install the qualified core from its public files. |
+| v1.18b | T033, T009 | Export C16 and C17 chosen after the freeze with that same contract. |
+
+[003 T021](../003-slice-ports/tasks.md) supplies the returned-map, lifetime and transfer cases of CT-02, CT-05 and CT-08 before v1.16. T039 in v1.17 checks the rational traversal using the existing value and coordinate forms of [003 FR-001 to FR-008](../003-slice-ports/spec.md#requirements).
 
 ## Success Criteria
 
@@ -324,14 +394,209 @@ native/contract owners must implement their interfaces. This specification
 does not assume their completion or treat generated declarations as evidence
 of native correctness. Existing full-version requirements are preserved.
 
-## Development feedback dependency
+## Checking a returned selector
 
-The sole [feedback specification](../000-feedback-loop/spec.md) governs the
-actual first runs, their existing bounds and their shared durable history.
-Existing T036 integrates QC feature000 T009's complete selected-core
-recorder/publication tuple at the actual local callers before executing core
-feedback; T003 reuses that integration; no ignored parent timer or later
-all-profile task substitutes for that capability. The separate mathematical
-acceptance still belongs to cas-dsl. T035 supplies full-profile followthrough
-using the same owner and does not add a product-runtime threshold or a second
-recorder.
+An author who fixes selection can ask for the same case again. A
+reviewer must be able to tell which source the author selected and
+which change each result supports. Under the [selector restriction](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300)
+the file must stay under `tests/`. Preserve the [ordinary pytest
+selection](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run)
+for an exact case in that file. An alternate relative spelling can
+name that file. A path leaving the directory cannot. Preserve the
+assertion and status. Neither a timeout nor an empty selection proves
+the edit correct.
+
+On review, distinguish the author's input from the workflow's output.
+For [T034](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8175292397)
+keep both original comparisons of the working and staged changes. They
+allow exactly 24 added lines outside the specification, seven in
+`README.md` and seventeen in `justfile`. Do not exclude the timing
+directory from either check. Retain the nine probes, selection without
+the package manager, JUnit result and recipe listing.
+
+Under [RC18](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/5919f2b33b17de61a072c444cf7649268f5b6ba4/.specify/memory/constitution.md#L373-L381)
+the workflow [publishes the observations](../000-feedback-loop/spec.md)
+after acceptance. Recording begins with the first invocation. Inspect each
+published commit against its own parent. Account for every file.
+Only the workflow outputs listed below the table are additional paths.
+Extra or missing files and bytes that differ from that commit fail the
+comparison. Any other path under `records/timing/` in an authored change
+also fails it.
+
+| Selector change | Authored change outside the specification | Published timing files |
+| --- | --- | ---: |
+| [T034](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/4519afb30875a2ab378cb91a72248ecbdb2b239b) | The original 24 lines | 10 |
+| [T037](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/e1c445e4036104ecf5d81142cc95965c4411b1d5) | Reject two escapes in `justfile` | 4 |
+| [T038](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/commit/4c642f92140bf8ba86a961e9cd9b9513a255bbe2) | Preserve three spellings in `justfile` | 5 |
+
+The published timing files, all in `records/timing/`:
+
+- T034 at `4519afb`:
+  - `20261229T051533360783Z-1fcd0aebca952e85.jsonl`
+  - `20261229T051534840848Z-bf34b5662f01fea1.jsonl`
+  - `20261229T051616533105Z-bb1ab9de2a13a265.jsonl`
+  - `20261229T051617627205Z-7589af6e2154afc4.jsonl`
+  - `20261229T051619232394Z-f150f0ede5b86ef6.jsonl`
+  - `20261229T051620800344Z-8bf148d9660b9db5.jsonl`
+  - `20261229T051622092161Z-beaee267b6c74164.jsonl`
+  - `20261229T051623029243Z-a2ae79d6fef872b9.jsonl`
+  - `20261229T051624177102Z-af92abf7512e51d3.jsonl`
+  - `20261229T051625000279Z-b1adfbbba9b59f6c.jsonl`
+- T037 at `e1c445e`:
+  - `20261229T055403990404Z-a198909e966472e2.jsonl`
+  - `20261229T055404658805Z-ceac63b0edc3e509.jsonl`
+  - `20261229T055812931983Z-9372d6c7284c5973.jsonl`
+  - `20261229T055853589810Z-1e78125e34ce9a54.jsonl`
+- T038 at `4c642f9`:
+  - `20261229T075244031073Z-0e1582f19bb7d802.jsonl`
+  - `20261229T075835454894Z-bf1cbbbf243e151f.jsonl`
+  - `20261229T075903857349Z-7d9bc822ae380443.jsonl`
+  - `20261229T075904676742Z-4a874e5cef1d3254.jsonl`
+  - `20261229T075905410722Z-72882585e8955a51.jsonl`
+
+Keep the [first](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8176126448)
+and [second](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8178799536)
+corrections separate, each with its own budget, trial and review.
+The [original CI entry point](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/e9cb2ac1478e6ea115f7901b1e00b00aace6bd6e/justfile#L14-L16)
+already called the shared check. T035 changes its enforcement level
+without consuming the selector. Keep the published order T034, T037,
+T038, T035, T011. T011 needs the corrected selector and CI behavior.
+Any holding finding on a required result still prevents its use.
+
+The [release decision](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/16#issuecomment-8218453318)
+distinguishes a held input from a published dependent. T006 must check
+the actual held results from leaves 089 T005 and cas-dsl 001 T169.
+T033 must check the held result from cas-dsl 001 T183. Requiring
+publication first would make those callers wait for the release they
+exercise. Keep their [receipt and release checks](records/v1.18.md).
+This amendment grants no approval to publish a contract.
+
+## Development feedback
+
+The [feedback specification](../000-feedback-loop/spec.md) governs the local
+checks. A contract author uses `just --list` to find `test-file FILE [CASE]`.
+The [correction in #25](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25)
+preserves two ways to check an edit.
+
+- After changing negotiation, run
+  `just test-file tests/contract/test_peer.py test_sdk_leaf_immediate`.
+  The selected test checks the step count and negotiated stratum with the
+  real peer. Omit the case to run both examples in the file, including
+  the [hello exchange](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/9fed23f58e71abc82f15f65e26c83808f152dc4f/tests/contract/test_peer.py#L4-L27).
+  For a Python test under `tests/`, preserve the native pytest assertions,
+  output and exit status. The [shared selector](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/README.md#L188-L212)
+  accepts one literal file and an optional exact case. A pattern, a second
+  file or a selection with no tests fails.
+- After changing a registration, run
+  `just test-file CasContract/RegistrationTests.lean`. The [shared Lean check](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_lean.py#L276-L302)
+  elaborates one source with its package options and prepared imports.
+  The [Lean recipe](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/justfiles/lean.just#L6-L8)
+  runs `python3 "$HOME/ai-review-ci/scripts/test-focus.py" --runner lean --file FILE`.
+  The [dispatcher](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/focused_test.py#L133-L188)
+  calls `local_lean.focused_command` to select `lake --no-build --no-cache lean FILE`.
+  T011 Write 7 follows the [28 December clarification of correction 1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300).
+  “The shared Lean selector runs Lake with builds and cache downloads
+  disabled against prepared imports.” Private setup builds the imports first. The shared runner enforces the 60 second limit and
+  returns Lean's diagnostics and status. A case argument is invalid.
+
+Accept relative paths, including a leading `./`, and absolute paths.
+Check both the normalized supplied path and the resolved target. Both
+must stay under this checkout for Lean and under its `tests/` for
+Python. A path outside the allowed tree, a symlink that leaves it or
+a change of source language through a symlink is unsupported. Pass the
+original file argument and any valid case unchanged to the shared check.
+
+A missing or empty file or a directory produces
+`test-file: FILE is missing or empty`. An unsupported file produces
+`test-file: no check for FILE`. Both messages use the supplied path and
+exit status 2. Correct the selection or the reported error and repeat the
+same check. Its one 60 second limit covers the selected run. A timeout
+returns 124 and reports no result. For Lean the message is
+`No result: FILE (60 s of 60 s)`. A timeout establishes neither success
+nor a defect in the file.
+
+The [clarification of correction 1](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/25#issuecomment-8141284300)
+applies to Python tests that start the real peer as well as to Lean.
+The workflow prepares the locked interpreter for T034. For T011 its
+private [setup](records/v1.1.md#t011-run-the-contract-tests-and-the-export-check-in-the-local-tiers) builds
+the library and peer together with `lake build CasContract cas-peer`.
+Every check that needs either runs after this preparation.
+A fresh checkout with a change to the negotiation example has no peer.
+T011 verifies the missing peer, runs private `setup` in that clone, then
+requires the executable before the [shared push selection](https://github.com/dzackgarza/ai-review-ci/blob/e806356a4c2594aa8b28101983a5b739648203dd/src/ai_review_ci/local_feedback.py#L236-L278).
+The push output must identify a fresh pass of that example with this peer.
+Private setup runs outside the selectors and hooks. Neither branch of
+`test-file` installs dependencies, builds targets or downloads caches.
+Missing inputs stop the check. During a commit or push the workflow
+updates the peer and export modules affected by the submitted sources.
+This incremental build uses the prepared, locked dependencies. It cannot
+install a missing dependency or fetch a cache. It counts toward the
+time limit of the check that needs the result. Under [R78](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/docs/owner-requirements.md#L211)
+and the [global recipe rule](https://github.com/dzackgarza/ai/blob/ca142615b38ae05593fcaf46bd38aea40c0c3dc5/opencode/skills/justfile/SKILL.md#L98-L114),
+`setup`, `generate-domains` and `test` belong to their private triggers. Keeping
+builds outside the selector avoids a second wait on every edit, and the
+author can rerun the same assertion after preparation. The private
+`test-commit` reports no result and exits 124 if either the contract
+tests or the export reaches its own 60 second limit. The commit stops
+until each applicable check completes successfully. Full
+protocol and export checks run before a push and in CI. A selected check
+cannot certify a mathematical answer. In feature 002, T035 passes the CI
+enforcement level to the private local CI check so that a blocking failure
+also fails locally. T011 depends on that check. The native Git stage retains timing from the first run. Full qualification belongs
+to [feature 001, milestone v2.13](../001-released-contract-v2/tasks.md).
+Its T037, T038, T036, T600, T606 and T035 belong to version 2. Feature 002
+has no dependency on those six tasks.
+
+## Publishing a contract change
+
+Under [issue 26](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/issues/26),
+the author stages a source change and advances the task. T011's private
+workflow regenerates both API exports from that working tree. When either
+differs, the step stops with the regenerated files available for inspection.
+HEAD has not moved. The author stages those files and resumes the step.
+The workflow publishes one commit with the changed sources and both exports.
+
+The workflow alone runs `check-export`. Mark it `[private]` so that
+`just --list` omits it. Keep its exact name for both tiers and the
+workflow's fixed [publication trial](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c50acdd7bc64eb91558c191cfc67a1e471163088/specs/002-core-functorial-transport/records/v1.1.md#L479-L525).
+The Development section tells authors how to inspect and stage a change.
+It does not tell them to invoke this recipe.
+
+After regenerating both files the workflow compares the whole of
+`api/` with the Git index and also rejects untracked files there.
+With nothing staged, the index has HEAD's committed bytes. After the
+trial's single commit, compare the new regeneration with exactly that
+pair. A change to provenance alone must fail.
+
+Verify the dependency revisions in each export against the selected
+workspace's `lake-manifest.json`. Fetch each pushed revision from its
+recorded URL in a separate checkout and compare the fetched object ID
+with the lock and the matching `dependencies` entry. Use the same
+`lean_categories` object for `mathematicsRevision`. Local dependency
+sources must be clean and at those revisions. The two exports of this
+repository omit a self entry. For a sibling workspace, the
+`cas_leaf_contracts` entry must name the revision that `git rev-parse HEAD`
+gives for the exporter checkout. The export reads the working tree of the
+selected workspace, committed or not. No commit or publication has to come
+before it.
+
+The author can reproduce every recorded revision or digest from a pushed
+dependency or a committed input. Including the containing commit's own
+revision would change the result after publication. Compare both files
+in full, including provenance, with the same regeneration before and
+after the commit. The [publication trial](records/v1.1.md#t011-run-the-contract-tests-and-the-export-check-in-the-local-tiers)
+checks both the refusal of a stale export and the single resulting commit.
+
+The value of `toolchain` in each export is the single line of the selected
+workspace's `lean-toolchain`, without its newline. T011 must replace the
+compiler banner in the [exporter](../../tools/export_api.py) and explain
+this comparison in the public guide.
+
+For the [core release](records/v1.18.md#t006-publish-the-contract-revision-of-the-core),
+T006 owns the entire qualification and publication of one commit Q.
+A leaf author installs Q only after the fresh-clone results, the main
+push and the successful hosted identity check on issue 16 all identify
+that commit. A checked box or a second commit with the same generated
+files cannot substitute for those results.
+Leaves 089 T030 pins Q and audits all three manifests against it before
+Leaves 089 T006 publishes their claims.

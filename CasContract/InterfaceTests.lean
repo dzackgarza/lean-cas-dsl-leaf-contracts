@@ -47,7 +47,8 @@ run_cmd do
   unless reversed.map (·.1.backend) == #["two", "one"] do
     throwError "admission ranked the backends"
   let badRows : Array (String × Registration) := #[
-    ("category", { registration with category := .construct ⟨"ctor.core"⟩ #[.category (.atom ⟨"cat.sets"⟩)] }),
+    ("category", { registration with
+      category := .construct ⟨"ctor.core"⟩ #[.category (.atom ⟨"cat.sets"⟩)] }),
     ("version", { registration with version := 5 }),
     ("input", { registration with input := "obj.sets.integers" }),
     ("operation", { registration with operation := "fun.sets.cardinality" }),
@@ -133,7 +134,8 @@ run_cmd do
     | throwError "missing versions"
   unless versions.size == 2 do throwError "distinct versions lost"
   for port in ports do
-    let some version := versions.find? (fun row => row.getObjValAs? Nat "version" == .ok port.version)
+    let some version :=
+        versions.find? (fun row => row.getObjValAs? Nat "version" == .ok port.version)
       | throwError "missing selected version"
     let .ok entries := version.getObjValAs? (Array Json) "ports"
       | throwError "export lost the version's ports"

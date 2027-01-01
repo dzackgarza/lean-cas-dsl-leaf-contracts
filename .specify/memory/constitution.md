@@ -293,13 +293,15 @@ shared implementation; do not create local telemetry or archival machinery.
 
 ### RC18. Timing
 
-From the first actual feedback run, record every exercised test, setup, build,
+Record every exercised test, setup, build,
 fixture, construction and nested computation with its run, source/input,
 environment, duration and outcome. Consume the shared recorder and publication
 route required by the sole feedback specification. That specification owns the
 current receiving tasks, publication locations and evidence-cut procedure.
 Ignored raw captures alone do not satisfy this requirement, and the recorder
-never commits or pushes.
+never commits or pushes. The native workflow publishes finished records from the
+first invocation. Record missing coverage as missing. Never reconstruct an event.
+Milestone v2.13 qualifies the full reader and the repository-specific coverage.
 
 ### RC19. Timing triage
 
@@ -366,6 +368,26 @@ together; subsequent work follows actual categorical and contract dependencies,
 with substantive category expansion gated by the active core qualification
 specified in cas-dsl's feature, plan and acceptance artifacts.
 
+### Amendment of 2026-12-30
+
+RC18 previously permitted only local logs before v2.13.
+[The governing programme constitution](https://github.com/dzackgarza/cas-dsl/blob/caff10c1b89148fb2c05336d495b9bf94e4db954/.specify/memory/constitution.md#L725-L741)
+requires durable, comparable records from the first invocation. Under
+Governance this requirement takes precedence. The [native Git stage](https://github.com/dzackgarza/ai/blob/8b202f0578f9531bb3bbec05ebcfa91ac96fe940/spec-kit/workflows/README.md#L406-L419)
+already publishes finished records. Retain those records and the original
+acceptance of each earlier commit. Feature 001 still owns the v2.13
+qualification. The change to the start of recording is incompatible with
+version 6, so the major version advances to 7.
+
+### Amendment of 2026-12-24
+
+RC18 formerly required the shared recorder from the first feedback run. The
+recorder is adopted by milestone v2.13 of the roadmap of cas-dsl, after version
+1, and no mathematical task waits for it. RC18 now names this milestone. What a
+record contains and how it is published are unchanged. Runs before that
+milestone are no longer recorded, which RC18 formerly required, so the major
+version advances to 6.
+
 ### Amendment of 2026-12-15
 
 RC8 formerly fixed the sole protocol two wire contract. It now states the
@@ -393,6 +415,6 @@ in that specification and the owning AI/QC artifacts, not in this
 constitution. Raw transport captures remain outside Git. Neither requirement
 creates a second recorder or a new runtime threshold.
 
-**Version**: 5.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-15
+**Version**: 7.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-30
 
 [K]: https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md

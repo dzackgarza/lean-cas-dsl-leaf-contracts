@@ -30,7 +30,8 @@ partial def encodeParameter : ParameterExpr → Json
   | .apply2 op a b =>
       node "apply2" op.raw [("args", .arr #[encodeParameter a, encodeParameter b])]
   | .apply3 op a b c =>
-      node "apply3" op.raw [("args", .arr #[encodeParameter a, encodeParameter b, encodeParameter c])]
+      node "apply3" op.raw
+        [("args", .arr #[encodeParameter a, encodeParameter b, encodeParameter c])]
 
 partial def decodeParameter (json : Json) : Except String ParameterExpr := do
   let kind ← json.getObjValAs? String "kind"

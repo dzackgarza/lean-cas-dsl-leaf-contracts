@@ -8,8 +8,8 @@ Use the domain research-contract for mathematical contracts and their actual con
 
 > **Planning migration — Spec Kit and itree**
 >
-> Select the next eligible unchecked task in the owning Spec Kit feature, respecting its prerequisites; locate the owning issue with itree. The separately authorized planner maintains the governing artifacts. The execution worker implements only the assigned task from the approved plan. In the released-contract feature, T002's constitution, public-specification and plan reconciliation belongs to planning after T001; any remaining implementation follows the approved reconciled plan. Keep T002 open until its full original acceptance is verified.
-> The issue body and comments hold the current plan, tasks, progress and evidence.
+> Select the next eligible unchecked task in the owning Spec Kit feature, respecting its prerequisites; locate the owning issue with itree. The separately authorized planner maintains the governing artifacts. The execution worker implements only the assigned task from the approved plan.
+> When a feature has `plan.json`, it defines the work and order. Render `tasks.md` from that plan with the workflow’s recorded task states and evidence. Otherwise use the feature’s task document directly. The issue body has the outcome, the requirements and the acceptance, and the comments have the reviews and the evidence.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
@@ -22,17 +22,23 @@ Read this repository's [constitution](.specify/memory/constitution.md) and the
 They govern every feature and implementation plan. INTENT.md is historical
 source material, not a competing specification.
 
+## Owner requirements
+
+The [register of owner requirements](https://github.com/dzackgarza/cas-dsl/blob/main/docs/owner-requirements.md) in cas-dsl states what the project owner requires of this repository and of the other three cas-dsl repositories. Read it before you plan, specify or review work here. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected.
+
 ## Purpose
 
 This repository publishes the language-neutral typed boundary between the
-one generic Lean kernel and computational category implementations. A leaf
-**is a category implementation**; a registration is one of its ports, not a
-leaf. An executable may implement multiple categories. lean-categories owns
-all mathematical declarations and their meanings. cas-dsl owns generic
+one generic Lean kernel and the implementations of computations. A **leaf** is a
+backend program together with a manifest of **claims**. A claim names one
+obligation and the region of its category on which the program answers: a
+published condition on objects and a published class of maps between them. A leaf
+may cover a small part of a category, and one program may serve many categories.
+lean-categories owns all mathematical declarations and their meanings. cas-dsl owns generic
 selection, checked execution and independent acceptance. This repository
 owns the concrete invocation, data, failure and lifetime protocol. The
-published interface must suffice to implement a category without reading
-kernel source or its independent acceptance corpus.
+published interface must suffice to write a leaf without reading the kernel, the
+formal library or the test suite.
 
 Cross-repository specification ownership is explicit. The common cas-dsl
 constitution establishes programme-wide architecture, mathematical purity,
@@ -51,9 +57,9 @@ and approved plan, not constitutional law.
 
 ## Build the interface a leaf author uses
 
-- Generate the actual category-version interfaces from accepted typed
-  mathematical declarations, with the complete inputs, results and registration
-  addresses needed to bind their native engine calls.
+- Generate the interface of every obligation from the registry rows of the pinned
+  revision of lean-categories: its complete inputs and results, its laws, its
+  regions and its wire forms, under the identifier of its catalogue item.
 - Supply reusable language bindings for the real engines being integrated.
   A binding decodes arguments, resolves live handles, dispatches registered
   handlers, encodes complete results, and manages invocation and release.
@@ -73,32 +79,57 @@ and approved plan, not constitutional law.
 
 Use the [shared research container](https://github.com/dzackgarza/ai-review-ci/blob/main/SAGE-CONTAINER.md#use-the-image),
 compatible published dependencies, the active Spec Kit work order and
-[CONTRIBUTING.md](CONTRIBUTING.md). Follow the actual categorical and contract
-dependencies, not a kernel-first waterfall. Publish a tested compatible
+[CONTRIBUTING.md](CONTRIBUTING.md). Publish a tested compatible
 contract revision; consumers pin it. No new orchestration or approval
 machinery is required.
 
-## Core-first work order
+## Role, inputs and order of work
 
-[Core transport feature 002](specs/002-core-functorial-transport/spec.md) and its
-[tasks](specs/002-core-functorial-transport/tasks.md) supply the first mandatory
-boundary milestone. Establish constructor-bearing public-API composition with
-the native finite witnesses and generic kernel before substantive category
-expansion. Cas-dsl [T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) is the release gate
-for that expansion. The original released-contract feature
-(`001-released-contract-v2`) retains task ownership;
-feature 002 identifies its exact finite clauses and the coordinated migration
-to sole `cas-computation/3`. This is required implementation, not a claim that
-the current binding already negotiates that protocol.
+**Roles.** The contract role works here. The integration role updates the pin of lean-categories, before the tasks that use each new mathematical declaration, and it may change tooling and documents outside `CasContract/`. A task that moves the Lean toolchain has the contract role, because the sources of `CasContract/` change with it; that task also changes the pin, the generators of `tools/` and the CI steps that its record names. No other role writes here.
 
-A functor uses only the public operations guaranteed on its declared source
-domain to produce the inputs of public target constructors. The contract
-carries those actual typed arguments and results. It supplies no inheritance,
-ancestral payload, retained initialization recipe or residual transport packet.
-Scoped handles manage native resources; they are not mathematical transport.
+**What you may read.** This repository, the registry rows of the pinned lean-categories revision, which arrive as a Lake dependency, and the item files of the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). Of lean-categories you also read the documents that explain the rows: [obligations.md](https://github.com/dzackgarza/lean-categories/blob/main/specs/013-obligations-and-routes/obligations.md) and the interface documents that a record links. Of cas-dsl you read the owner requirements, the constitution, the roadmap, the published protocol documents and [residual.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/architecture/residual.md), which defines the residual that `cas-peer audit` computes. You do not read the kernel, the tests, or a leaf. The contract is not adapted to what a kernel function or an engine happens to do.
 
-The cas-dsl coordinator assigns a separate contract implementer in this repo,
-a mathematical implementer in lean-categories, and a native implementer in
-lean-cas-dsl-leaves. Use their linked owner-local tasks and exact revisions.
-A cross-repository dependency is not complete merely because it was described
-here or because a producer's documentation was updated.
+**What you hand over.** A pushed revision with
+
+- `api/obligations/<item id>.md`: one file for each obligation. It begins with the statement of the catalogue in plain words. Then follow its source category, the class of maps on which it is natural, its laws, its regions with an example inside and outside, and its wire forms. The Lean name is in the last line, for reference;
+- `api/regions/<category>.txt`: the regions of a category, its classes of maps, and the conditions under which a constructor lies in a region;
+- `api/routes/<category>.txt`: every pair of parallel routes from a category, with the published answer or with the three possible answers and what each needs;
+- [docs/claims.md](docs/claims.md) and `api/manifest-3.schema.json`: the meaning and the schema of `leaves.json`;
+- the program `cas-peer`: `cas-peer audit leaves.json` checks a manifest and prints for every obligation what is covered, `cas-peer run` executes conformance scenarios against a backend;
+- the scenarios in `tests/scenarios/`: one for each law and each example.
+
+In `api/` the files `declared-ports.json` and `extension-ports.json` and the directories `obligations/`, `regions/` and `routes/` are generated by `just export-api` and are never edited by hand. The other files of `api/`, which describe the protocol, the manifest and the Python helpers, are written by the tasks that name them in `Paths:`. A leaf author must be able to write a leaf from `api/` and `docs/claims.md` alone. If this is not possible, the defect is here. The kernel uses the Lean library `CasContract` of the same revision, so that both sides read one definition of the manifest, the protocol and the residual.
+
+**Partial implementations.** A manifest of format 3 has the eight fields `version`, `backends`, `claims`, `inProgress`, `extensions`, `routes`, `answers` and `registrations`; [docs/claims.md](docs/claims.md) defines them. A manifest of format 2 is still admitted and makes no claims. A manifest is admitted when it is well formed: obligations, regions and maps exist, and there is a way to decide whether an object lies in the claimed region. A claim is admitted without any test of the implementation. What no claim covers is computed from the manifest and the registry rows. It is printed as residual, and it is not an error.
+
+**Parallel routes.** A leaf that offers a category answers in `answers` every pair of parallel routes from it that has no published answer. The contract shows the pair and refuses a manifest without the answer (E13). It never chooses an answer itself.
+
+**Trust.** Conformance means that messages have the right form and that the examples of the contract behave as stated. It does not mean that a leaf computes correct mathematics. Trust in a leaf comes only from the sealed test suite of cas-dsl. Nobody inspects the code of a leaf to establish it, and no field of the manifest can express it.
+
+**Functors.** A functor uses only the public operations of its source category to produce the inputs of the constructors of its target category. The contract carries these typed arguments and results. It carries no inheritance, no history of construction and no packet of transport data. Handles manage native resources; they are not mathematical transport.
+
+**Order of work.** The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) coordinates the repositories. For each milestone, first name what a caller, leaf author or maintainer can do and give a concrete example that distinguishes correct behaviour. Derive the work from that example and the feature requirements. Keep the pins, declarations, scenarios and checks for the same result together. Follow the task links to their full records, including those carried by another feature.
+
+| Version | Feature directories in this repository | Milestones |
+| --- | --- | --- |
+| 1 | [002-core-functorial-transport](specs/002-core-functorial-transport/) covers the pinned authoring environment, finite and pointed sets, two backends, new constructions and ranked rationals, the core release and its independent extension | v1.2, v1.3, v1.16, v1.17, v1.18a, v1.18b |
+| 1 | [003-slice-ports](specs/003-slice-ports/) covers enumeration, coordinates and scalar actions, finite support and reuse of returned values across requests | v1.6, v1.8, v1.14 |
+| 1 | [004-claims](specs/004-claims/): manifest format 3, the residual, the audit command, the exported obligations, regions and routes, the answers of a leaf for parallel routes | v1.11, v1.12 |
+| 1 | [005-closing-category](specs/005-closing-category/): the export of sets with injective maps | v1.19 |
+| 2 | [001-released-contract-v2](specs/001-released-contract-v2/) covers reproducible builds and timing history (T022, T037, T038, T036, T600, T606, T035), request execution and diagnostics (T008, T603, T604, T601, T009, T010, T605, T011, T012), and implementing a category from the release (T013, T602, T014 to T016, T020) | v2.13, v2.14, v2.15 |
+| 2 to 5 | one directory for each version, with generated tasks: the value forms, exports and scenarios of each category | v2.16 and later |
+
+Feature [000-feedback-loop](specs/000-feedback-loop/) states the requirements for the timing records; its tasks are those of v2.13 in [001-released-contract-v2](specs/001-released-contract-v2/). No mathematical task depends on them.
+
+**Size of the work.** A task is one commit and at most 4 hours. Its record states a budget. If the work does not fit, hand the task back as too large; it is split, and its budget does not grow. A milestone has at most 48 hours. For three or fewer tasks, check whether the result stands on its own or completes a neighbouring capability. Count only work the result requires. Run the local acceptance checks on the whole outcome and push its commits together. Verify any required hosted results on that same revision before qualifying it for consumers. The commands are `just test-file FILE` while you work, `just test-commit` before a commit and `just test-push` before a push. A run that ends with `No result` reached its time limit and is not evidence.
+
+## Reporting a defect
+
+If you cannot finish a task with what you were given, because a statement is false, a row is missing, or a value has no form in the contract, do not work around it and do not read the other repositories to find out what was meant. Open one issue in the repository that owns the defect. Its title is `contract-defect: <item id>: <one line>`. Its body has four fields:
+
+- `Observed`: what happened, with the command and its output;
+- `Expected by`: the sentence of the specification, the catalogue item or the published interface that is violated;
+- `Smallest example`: one statement, one manifest line or one declaration;
+- `Proposed row or text`: the correction that you propose.
+
+The integration role turns the issue into a task in the owning repository, before the task that reported it. The time of the reporting task does not run while the issue is open. Continue with another task that is ready.

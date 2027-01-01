@@ -44,7 +44,7 @@ unsafe def runtimeState : IO SemanticState := do
   return state
 
 /-- The checked restriction of a base input form, if the registry registers a refined object. -/
-def refinement (base : String) (row : Option ObjectEntry) : Option InputRestriction :=
+def refinement (_base : String) (row : Option ObjectEntry) : Option InputRestriction :=
   match row with
   | none => none
   | some entry =>

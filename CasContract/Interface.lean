@@ -43,7 +43,8 @@ def resolve (ports : Array (InterfacePort Payload)) (registration : Registration
     Except String (InterfacePort Payload) := do
   match ports.filter (·.accepts registration) with
   | #[port] => return port
-  | #[] => throw s!"no published port {registration.operation}/{registration.input} at category {repr registration.category}, version {registration.version}"
+  | #[] => throw <| s!"no published port {registration.operation}/{registration.input} " ++
+      s!"at category {repr registration.category}, version {registration.version}"
   | _ => throw s!"ambiguous published interface for {registration.operation}/{registration.input}"
 
 /-- Export precisely the same checked port data used for admission. The

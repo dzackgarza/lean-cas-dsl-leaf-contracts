@@ -1,24 +1,14 @@
 # Research: Released contract, protocol 2
 
-**Historical source decisions.** This file preserves the original protocol-2
-research and source locators. The accepted [core transport design](../002-core-functorial-transport/research.md)
-supersedes R2's version choice and any residual-method or construction-history
-interpretation: the planned sole release is `cas-computation/3`, with genuine
-generated public primitive constructor addresses and actual dependent API
-arguments. The [current specification](spec.md) and [core specification](../002-core-functorial-transport/spec.md)
-state the required future behavior; no implementation completion is asserted.
-R12's local raw captures remain historical inputs. The sole
-[feedback specification](../000-feedback-loop/spec.md) applies the stronger
-shared day-one/durable-history rule to current SC-002: existing T036 adopts
-the complete selected-core producer at actual local callers before first
-checks; T003 reuses it for the full harness; T035 retains full-profile
-followthrough. No ignored local log is a publication claim.
-All ten original R17 value-form obligations remain due. T021 and proposed
-contract children T023–T034 must receive their exact formal/native dependencies
-and complete owner-local decomposition in [tasks.md](tasks.md) at the following
-planning gate. This specification does not claim those new task rows already
-exist. The old task references below
-remain source history rather than current whole-feature prerequisites.
+**Record of investigations.** This file keeps the investigations of November and
+December 2026 with their sources. It assigns no work, and a task number in it
+is that of a former plan. Where an entry differs from [spec.md](spec.md),
+[plan.md](plan.md) or [tasks.md](tasks.md), these files hold. In particular the
+protocol is `cas-computation/3` and not version 2 (R2), a manifest has format 2
+or format 3 (R4), the names and the help of the language belong to cas-dsl
+(R10), the recorder is adopted by milestone v2.13 (R12, R14), the releases are
+those of FR-022 (R13), and the value forms belong to the categories that need
+them (R17, [replaced-tasks.md](replaced-tasks.md#value-forms)).
 
 Each entry states a decision, its source and its reason. Source state read on 2026-11-25:
 this repository `main` `ef3771d`, integration branch head `dcb9a15` and local commit `a0417b0`;
@@ -309,17 +299,21 @@ of an issue. All ten forms remain due; only their actual dependencies precede a 
 **Source**: issue #14 (evidence with the lean-categories rows at `3bc32d03`); constitution RC1,
 RC3, RC8; kernel spec FR-125; lean-cas-dsl-leaves `DEFECTS.md`, last three sections.
 
-## R18. `main` on the Mathlib of the research image
+## R18. `main` on the Mathlib of the pinned lean-categories revision
 
-**Decision**: `main` follows the research image (FR-026, task T022). `lean-toolchain` names the
-toolchain that the image records. Mathlib reaches the workspace through `require lean_categories
-... @ "main"`, whose lakefile requires `mathlib` at `master`; `lake update lean_categories` moves
-`lake-manifest.json` to the Mathlib revision that lean-categories `main` locks, which follows the
-image (lean-categories #142, closed 2026-11-13). The lakefile gets no direct `require mathlib`:
-the typed category codec imports the formal catalogue syntax (R15), and
-the declaration exporter imports the actual catalogue through lean-categories.
-**Source**: issue #12 and its comment of 2026-11-12 (`import Mathlib` elaborates in the image;
-the manifest of `521bc14` names `5d0d3c0c77`, not the head); commits `521bc14` and `ef3771d` (the
-manifest follows the lean-categories lock); kernel issue #90 (the Lean repositories of the
-programme follow the one Mathlib of the image; a checkout whose pin disagrees fails the image's
-check).
+**Decision**: `main` builds in the research image on the toolchain and the Mathlib of the
+lean-categories revision that `lakefile.lean` names at a full commit (FR-026; feature 002 CT-10,
+task T020). Mathlib reaches the workspace through `require lean_categories ... @ "<commit>"`;
+`lake update lean_categories` moves `lake-manifest.json` to the Mathlib revision that this
+lean-categories revision locks, and `lake exe cache get` fetches its build. The revision changes
+only by a task that names the new one. The lakefile gets no direct `require mathlib`: the typed
+category codec imports the formal catalogue syntax (R15), and the declaration exporter imports the
+actual catalogue through lean-categories. CI runs `just test-ci` in the image on that pinned tuple,
+without linking the image's Mathlib; lean-categories 9411e36fc12f88821f7fba2804f69616d6590661
+`.github/workflows/ci.yml` also runs `just test-ci` in the image. Feature 002 T023 moves the tuple
+to the one that lean-categories has from 34d4f87fdf366a124e34d8a47cecada9380013b6 on.
+**Source**: issue #12; cas-dsl roadmap v1.3 (one Lean toolchain in all repositories); feature 002
+records/v1.1.md section T020; lean-categories 9411e36 `lean-toolchain` and `lake-manifest.json`.
+**Rejected**: following the image's toolchain and Mathlib through `@ "main"`, because the manifest
+then moves with every image and with lean-categories `main`, and the formalization and the contract
+no longer share one Mathlib.

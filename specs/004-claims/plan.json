@@ -1,0 +1,449 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "004-claims",
+  "title": "Tasks for claims, regions and coverage",
+  "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#18",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-008",
+      "statement": "Requirement FR-008 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-008"
+    },
+    {
+      "id": "FR-011",
+      "statement": "Requirement FR-011 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-011"
+    },
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "FR-007",
+      "statement": "Requirement FR-007 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-009",
+      "statement": "Requirement FR-009 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-009"
+    },
+    {
+      "id": "FR-010",
+      "statement": "Requirement FR-010 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-010"
+    },
+    {
+      "id": "FR-012",
+      "statement": "Requirement FR-012 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-012"
+    },
+    {
+      "id": "FR-013",
+      "statement": "Requirement FR-013 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-013"
+    },
+    {
+      "id": "FR-014",
+      "statement": "Requirement FR-014 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-014"
+    }
+  ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T007",
+          "T008"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      },
+      {
+        "tasks": [
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T009"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "v1.11",
+      "title": "Read a backend claim and identify uncovered inputs",
+      "deliverable": "A program that reads what a leaf claims, refuses an imprecise claim, prints which part of each operation is not covered, and exports for leaf authors the operations, regions and laws.",
+      "inspect": "`api/obligations/046.nth.md` states in plain words what the element at a position is, for which sets and maps it is defined, its four laws and the value `RankedFin(9)[8] = 8`; `.lake/build/bin/cas-peer audit --claimed tests/claims/finite.json` shows that the same operation is covered on finite sets, in progress on infinite ones, and that 3 of 22 operations are partly covered.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 19.0
+    },
+    {
+      "id": "v1.12",
+      "title": "Distinguish parallel functors in a request and resolve unanswered routes",
+      "deliverable": "One page for each category that shows every pair of parallel functors with its meaning and its answer, a manifest field in which the author of a leaf answers the open pairs, and two requests that name the functor by which an object is regarded as an object of another category.",
+      "inspect": "`api/routes/cat.associative_algebras.txt` shows the two modules of an algebra A over R, the module over R and the module over A, with what each does to an algebra and to a homomorphism, and the three possible answers; `.lake/build/bin/cas-peer manifest tests/claims/refused/E13.json` prints `E13 answers: pair pair.associative_algebras.modules_total of cat.associative_algebras has no answer`; in `tests/scenarios/laws/010.op/ring-additive.json` and `ring-multiplicative.json` the operation of 2 and 3 in ℤ/6 is 5 for one functor and 0 for the other.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 8.0
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.11",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/declared-ports.json",
+        "api/extension-ports.json"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.11",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Vocabulary.lean",
+        "CasContract/Claim.lean",
+        "CasContract/ClaimTests.lean",
+        "peer/Driver.lean",
+        "api/manifest.md",
+        "api/manifest-3.schema.json",
+        "tests/claims/**",
+        "tests/contract/test_claims.py",
+        "docs/claims.md"
+      ],
+      "budget_hours": 3.5,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.11",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Placement.lean",
+        "CasContract/PlacementTests.lean",
+        "CasContract/DomainVersions.lean",
+        "tools/derive_domain.py",
+        "justfile"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.11",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Coverage.lean",
+        "CasContract/CoverageTests.lean",
+        "peer/Audit.lean",
+        "peer/Driver.lean",
+        "peer/README.md",
+        "tests/claims/audit/**",
+        "tests/contract/test_coverage.py"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.11",
+      "paths": [
+        "peer/Export.lean",
+        "peer/Driver.lean",
+        "tools/export_api.py",
+        "justfile",
+        "api/declared-ports.json",
+        "api/extension-ports.json",
+        "api/obligations/**",
+        "api/regions/**",
+        "api/README.md",
+        "tests/contract/test_export.py"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.11",
+      "paths": [
+        "CasContract/Ports/Rankings.lean",
+        "CasContract/Ports/RankingsTests.lean",
+        "CasContract/Ports/Frames.lean",
+        "CasContract/Ports/ModuleActionTests.lean",
+        "CasContract/Ports/RingOps.lean",
+        "peer/Conform.lean",
+        "peer/Driver.lean",
+        "peer/README.md",
+        "tests/leaves/enumerated_sets.py",
+        "tests/claims/reference.json",
+        "tests/scenarios/laws/**",
+        "tests/contract/test_laws.py",
+        "api/**",
+        "docs/releases/v1.11.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.12",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/**"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.12",
+      "paths": [
+        "CasContract/Ports/RingOps.lean",
+        "CasContract/Ports/RingOpsTests.lean",
+        "CasContract/Ports/AlgebraOps.lean",
+        "CasContract/Ports/AlgebraOpsTests.lean",
+        "CasContract.lean",
+        "CasContract/Placement.lean",
+        "python/cas_port.py",
+        "tests/leaves/rings.py",
+        "tests/claims/reference.json",
+        "tests/scenarios/laws/010.op/**",
+        "tests/scenarios/laws/075.forget-to-modules/**",
+        "tests/contract/test_route_requests.py",
+        "api/**",
+        "docs/claims.md"
+      ],
+      "budget_hours": 3.5,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.12",
+      "paths": [
+        "CasContract/Vocabulary.lean",
+        "CasContract/Claim.lean",
+        "CasContract/ClaimTests.lean",
+        "peer/Export.lean",
+        "peer/Audit.lean",
+        "tools/export_api.py",
+        "api/**",
+        "docs/claims.md",
+        "tests/claims/**",
+        "tests/contract/test_claims.py",
+        "tests/contract/test_answers.py",
+        "tests/contract/test_export.py",
+        "docs/releases/v1.12.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T009"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T007",
+      "description": "Pin the published obligations and regions. Role: integration. Agent: weaker. Proves: the contract reads one published revision of the mathematics. Full text: [records/v1.11.md](records/v1.11.md), section T007.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-categories#276",
+          "task": "T010"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
+          "task": "T014"
+        }
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "- `just test`, with all earlier contract tests, exits 0 without a change of a test.\n- `just check-export` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T001",
+      "description": "Read a manifest of claims and refuse an imprecise one. Role: contract. Agent: frontier. Proves: a claim can speak only about published operations and published regions. Full text: [records/v1.11.md](records/v1.11.md), section T001.",
+      "prerequisites": [
+        "T007"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-008",
+        "FR-011"
+      ],
+      "acceptance": "- `just test-file CasContract/ClaimTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_claims.py` exits 0 with at least 18 passed tests.\n- `just test`, with all earlier contract tests, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T002",
+      "description": "Place an object in a region and select the claim that contains it. Role: contract. Items: `046.product-traversal`, `001.product`. Agent: frontier. Proves: a backend receives only objects of the region that it claims. Full text: [records/v1.11.md](records/v1.11.md), section T002.",
+      "prerequisites": [
+        "T001"
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-007",
+        "FR-008"
+      ],
+      "acceptance": "- `just test-file CasContract/PlacementTests.lean` exits 0.\n- `#print axioms CasCatalogue.select_claim_contains` and `#print axioms CasCatalogue.selectCells_claim` in a scratch file print only names among `propext`, `Classical.choice`, `Quot.sound`.\n- `just test` and `just test-commit` exit 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T003",
+      "description": "Compute the residual and print the audit. Role: contract. Items: `046.nth`, `002.cardinality`. Agent: frontier. Proves: what is missing is computed from the claims and not from a run. Full text: [records/v1.11.md](records/v1.11.md), section T003.",
+      "prerequisites": [
+        "T002"
+      ],
+      "requirements": [
+        "FR-004",
+        "FR-005",
+        "FR-006"
+      ],
+      "acceptance": "- `just test-file CasContract/CoverageTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_coverage.py` exits 0.\n- `.lake/build/bin/cas-peer audit tests/claims/finite.json | grep -c 'residual: infinite'` prints `3`.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T004",
+      "description": "Export obligations and regions for leaf authors. Role: contract. Agent: frontier. Proves: a leaf author needs no source of lean-categories. Full text: [records/v1.11.md](records/v1.11.md), section T004.",
+      "prerequisites": [
+        "T003"
+      ],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "- `just check-export` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_export.py` exits 0.\n- `ls api/obligations | wc -l` prints `31`: 22 obligations with a request, 4 derived ones and 5 constructions without a request.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T005",
+      "description": "Test claims by scenarios of the laws and publish the claim language. Role: contract. Items: `046.nth`, `046.rank`, `046.initial-segment`, `046.product-traversal`, `054.coordinates`, `025.from-action`, `002.cardinality`. Agent: frontier. Proves: a leaf is checked exactly on the part that it claims. Full text: [records/v1.11.md](records/v1.11.md), section T005.",
+      "prerequisites": [
+        "T004"
+      ],
+      "requirements": [
+        "FR-009",
+        "FR-010"
+      ],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_laws.py` exits 0.\n- `.lake/build/bin/cas-peer run --manifest tests/claims/reference.json tests/scenarios/laws | grep -vcE '^(ok|skipped \\(unclaimed\\)) '` prints `0`.\n- `just check-export` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T008",
+      "description": "Pin the published answers for parallel functors. Role: integration. Agent: weaker. Proves: the pages and the refusals are made from one published revision. Full text: [records/v1.12.md](records/v1.12.md), section T008.",
+      "prerequisites": [
+        "T005",
+        {
+          "issue": "dzackgarza/lean-categories#276",
+          "task": "T011"
+        }
+      ],
+      "requirements": [
+        "FR-001"
+      ],
+      "acceptance": "- `just test`, with all earlier contract tests, exits 0. The numbers of the audit that `tests/contract/test_coverage.py` counts are now 24 obligations and 68 cells.\n- `grep -c 'cat.associative_algebras' api/obligations/075.forget-to-modules.md` prints a number that is at least 1.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T006",
+      "description": "Name the functor in a request. Role: contract. Items: `010.op`, `020.additive-group`, `020.multiplicative-monoid`, `075.forget-to-modules`. Agent: frontier. Proves: a request that depends on one of two functors says which one is meant. Full text: [records/v1.12.md](records/v1.12.md), section T006.",
+      "prerequisites": [
+        "T008"
+      ],
+      "requirements": [
+        "FR-009",
+        "FR-012"
+      ],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_route_requests.py tests/contract/test_laws.py` exits 0.\n- `just test-file CasContract/Ports/RingOpsTests.lean` and `just test-file CasContract/Ports/AlgebraOpsTests.lean` exit 0.\n- `just check-export` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T009",
+      "description": "Show every pair of routes and admit the answers of a leaf. Role: contract. Items: `075.forget-to-modules`, `026.regular-section`, `075.additive-group-cell`. Agent: frontier. Proves: an author who offers a category has seen every pair of routes from it and has answered each open one. Full text: [records/v1.12.md](records/v1.12.md), section T009.",
+      "prerequisites": [
+        "T006"
+      ],
+      "requirements": [
+        "FR-009",
+        "FR-013",
+        "FR-014"
+      ],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_answers.py tests/contract/test_claims.py tests/contract/test_export.py` exits 0.\n- `just test-file CasContract/ClaimTests.lean` exits 0.\n- `tail -1 api/routes/cat.associative_algebras.txt | grep -c 'open 1$'` prints `1`, and `grep -c 'rc.rings.monoids#' api/routes/cat.rings.txt` prints a number that is at least 2.\n- `just check-export` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "003-slice-ports",
+  "title": "Tasks for ports of the enumeration slice",
+  "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-008",
+      "statement": "Requirement FR-008 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-008"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-007",
+      "statement": "Requirement FR-007 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "FR-010",
+      "statement": "Requirement FR-010 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-010"
+    },
+    {
+      "id": "FR-101",
+      "statement": "Requirement FR-101 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-101"
+    },
+    {
+      "id": "FR-102",
+      "statement": "Requirement FR-102 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-102"
+    },
+    {
+      "id": "FR-103",
+      "statement": "Requirement FR-103 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-103"
+    }
+  ],
+  "formalization_search": {
+    "sources": [],
+    "records": [
+      {
+        "tasks": [
+          "T012",
+          "T013",
+          "T020"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      },
+      {
+        "tasks": [
+          "T001",
+          "T002",
+          "T003",
+          "T014",
+          "T011",
+          "T021"
+        ],
+        "searched_on": "2026-12-30",
+        "sources": [],
+        "queries": [],
+        "result": "internal",
+        "matches": [],
+        "note": "Types, messages and revision pins of this project's own contract between the kernel and the leaves. The mathematics behind an operation is proved in lean-categories, whose tasks have their own search records."
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "v1.6",
+      "title": "Find an element by position and recover its position",
+      "deliverable": "A backend author can implement the enumeration of ℤ, of the standard finite sets and of their finite powers from the exported requests and scenarios alone.",
+      "inspect": "the section \"Positions in enumerated sets\" of `api/wire-examples.md` states the order of the pairs of integers, with (0, 0), (0, −1), (−1, 0), (0, 1), (−1, −1) at the positions 0 to 4; `.lake/build/bin/cas-peer run tests/scenarios/rankings/infinite-powers.json -- .lake/build/bin/cas-peer serve tests/scenarios/rankings/infinite-powers.json` prints the same requests and answers. A reader can judge whether this is the order that was asked for.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 7
+    },
+    {
+      "id": "v1.8",
+      "title": "Compute with vectors in a chosen basis and scalar action",
+      "deliverable": "A backend author can use the exported ports to recover vectors from coordinates in a chosen basis of Rⁿ, perform the ring operations on ℤ and power rings, and apply the specified scalar action on the module.",
+      "inspect": "the section \"Coordinates and ring operations\" of `api/wire-examples.md` shows for the basis b_i = e_{σ(i)} of ℤ³ with σ = (1, 2, 0) that the coordinates (5, 6, 7) give the vector (7, 5, 6), and for two actions of ℤ² on the group ℤ² the products (2, 3) • (5, 7) = (3, 21) and (10, 21); the scenarios with these values pass between `cas-peer run` and `cas-peer serve`.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 8
+    },
+    {
+      "id": "v1.14",
+      "title": "Reuse returned values in later requests and across backends",
+      "deliverable": "A caller can pass a polynomial or a function of finite support by its canonical coefficients and reuse a returned map by reference while its owner is live. Another backend receives the public graph of a finite map. Failure or loss cannot revive an expired reference.",
+      "inspect": "In `api/wire-examples.md`, position 5 gives −1 − x over ℤ and 1 + x² over ℤ/2. Compare the two formulas and the one-element exception in `api/regions/cat.enumeration_preserving_sets.txt`. Follow the map 0 ↦ 0, 1 ↦ 2 from Fin 2 to Fin 3 in `api/README.md`. Run `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py -k 'returned_maps or transfer'` and check that the receiving backend sees the values only.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 8
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.6",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/declared-ports.json",
+        "api/extension-ports.json"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.6",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Value.lean",
+        "CasContract/ValueTests.lean",
+        "CasContract/Port.lean",
+        "python/cas_value.py",
+        "python/cas_session.py",
+        "python/cas_port.py",
+        "peer/Driver.lean",
+        "peer/README.md",
+        "api/wire-examples.md",
+        "tests/scenarios/values/**",
+        "tests/contract/test_values.py"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.6",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Ports/Rankings.lean",
+        "CasContract/Ports/RankingsTests.lean",
+        "api/**",
+        "tests/scenarios/rankings/**",
+        "tests/contract/test_rankings.py",
+        "docs/releases/v1.6.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.8",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/declared-ports.json",
+        "api/extension-ports.json"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.8",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Ports/Frames.lean",
+        "CasContract/Ports/RingOps.lean",
+        "api/**",
+        "tests/scenarios/frames/**",
+        "tests/contract/test_frames.py",
+        "docs/releases/v1.8.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.8",
+      "paths": [
+        "CasContract.lean",
+        "CasContract/Ports/ModuleAction.lean",
+        "CasContract/Ports/ModuleActionTests.lean",
+        "api/**",
+        "tests/scenarios/frames/module-action.json",
+        "tests/contract/test_frames.py",
+        "docs/releases/v1.8.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T014"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.14",
+      "paths": [
+        "lean-toolchain",
+        "lakefile.lean",
+        "lake-manifest.json",
+        "api/**",
+        "tests/claims/**",
+        "tests/contract/test_answers.py",
+        "tests/contract/test_export.py",
+        "docs/claims.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T020"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.14",
+      "paths": [
+        "CasContract/Value.lean",
+        "CasContract/Ports/Frames.lean",
+        "CasContract/Ports/Rankings.lean",
+        "CasContract/Placement.lean",
+        "CasContract/PlacementTests.lean",
+        "tests/leaves/enumerated_sets.py",
+        "tests/claims/reference.json",
+        "api/**",
+        "tests/contract/test_values.py",
+        "tests/contract/test_frames.py",
+        "tests/contract/test_rankings.py",
+        "tests/scenarios/frames/**",
+        "tests/scenarios/laws/046.nth/**",
+        "tests/scenarios/laws/046.rank/**",
+        "tests/scenarios/laws/046.initial-segment/**",
+        "docs/releases/v1.14.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.14",
+      "paths": [
+        "CasContract/Managed.lean",
+        "CasContract/Transfer.lean",
+        "CasContract.lean",
+        "python/cas_session.py",
+        "tests/contract/test_core_transport.py",
+        "tests/scenarios/core/**",
+        "api/README.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T021"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T012",
+      "description": "Pin the published enumerated sets. Role: integration. Agent: weaker. Proves: both tasks of this milestone read one published revision of the mathematics. Full text: [records/v1.6.md](records/v1.6.md), section T012.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T010"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#275",
+          "task": "T008"
+        }
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "- `just test-push` exits 0.\n- `lake env lean --version` prints a line with the version number of `lean-toolchain`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T001",
+      "description": "Fix one wire form for each exact value and describe inputs. Role: contract. Agent: frontier. Proves: equal values have equal wire forms, whichever engine produced them. Full text: [records/v1.6.md](records/v1.6.md), section T001.",
+      "prerequisites": [
+        "T012"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-005",
+        "FR-008"
+      ],
+      "acceptance": "- `just test-file CasContract/ValueTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_values.py` prints `5 passed`.\n- `just test`, with all earlier contract tests, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T002",
+      "description": "Declare the two requests of enumerated sets with proved scenario values. Role: contract. Items: `046.enumeration`, `046.nth`, `046.rank`, `046.integers-traversal`, `046.product-traversal`, `046.initial-segment`. Agent: frontier. Proves: the traversal of a finite power is reached through two requests that belong to enumerated sets. Full text: [records/v1.6.md](records/v1.6.md), section T002.",
+      "prerequisites": [
+        "T001"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-007"
+      ],
+      "acceptance": "- `just test-file CasContract/Ports/RankingsTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py` prints `6 passed`.\n- `just check-export` exits 0.\n- The acceptance recipe of the milestone, `just test-ci`, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T013",
+      "description": "Pin the published frames, power rings and actions. Role: integration. Agent: weaker. Proves: the tasks of this milestone read one published revision of the mathematics. Full text: [records/v1.8.md](records/v1.8.md), section T013.",
+      "prerequisites": [
+        "T002",
+        {
+          "issue": "dzackgarza/lean-categories#275",
+          "task": "T017"
+        }
+      ],
+      "requirements": [
+        "FR-004"
+      ],
+      "acceptance": "- `just test-push` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_rankings.py` exits 0; the scenarios of v1.6 are unchanged.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T003",
+      "description": "Declare the ports of the frame comparison and of ring operations. Role: contract. Items: `054.coordinates`, `056.coordinates`, `022.function-ring`, `022.limit`. Agent: frontier. Proves: the module interface has two coordinate maps and no request about positions. Full text: [records/v1.8.md](records/v1.8.md), section T003.",
+      "prerequisites": [
+        "T013"
+      ],
+      "requirements": [],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py` exits 0 with at least 6 passed tests.\n- `just check-export` exits 0.\n- `grep -ciE 'position|rank|enumerat|index_of' CasContract/Ports/RingOps.lean` prints `0`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T014",
+      "description": "Declare the scalar multiplication of a module that is given by an action. Role: contract. Items: `025.from-action`. Agent: frontier. Proves: a module over a ring is determined by the group and the action, and both are sent. Full text: [records/v1.8.md](records/v1.8.md), section T014.",
+      "prerequisites": [
+        "T003"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-005",
+        "FR-010"
+      ],
+      "acceptance": "- `just test-file CasContract/Ports/ModuleActionTests.lean` exits 0.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py` exits 0 with at least 7 passed tests.\n- `just check-export` exits 0.\n- The acceptance recipe of the milestone, `just test-ci`, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T020",
+      "description": "Pin the published enumeration of functions and the answered pair of routes. Role: integration. Items: `046.finite-support-traversal`, `075.forget-to-modules`. Agent: weaker. Proves: an answer that was given in a manifest is now read from the publication. Full text: [records/v1.14.md](records/v1.14.md), section T020.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#18",
+          "task": "T009"
+        },
+        {
+          "issue": "dzackgarza/lean-categories#276",
+          "task": "T016"
+        }
+      ],
+      "requirements": [],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract` exits 0.\n- `cat api/routes/*.txt | grep -c 'open [1-9]'` prints `0`.\n- `.lake/build/bin/cas-peer manifest tests/claims/refused/E14-distinct.json` prints the message of the table and exits 1.\n- `.lake/build/bin/cas-peer audit tests/claims/finite.json | tail -1 | grep -c 'obligations 24 '` prints `1`: the milestone publishes no new obligation.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T011",
+      "description": "Add the value form for finite support and the polynomial ports. Role: contract. Items: `001.finitely-supported-functions`, `046.finite-support-traversal`, `053.from-basis`, `053.coordinates`. Agent: frontier. Proves: an infinite basis needs one new value form and no new kind of request. Full text: [records/v1.14.md](records/v1.14.md), section T011.",
+      "prerequisites": [
+        "T020"
+      ],
+      "requirements": [],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_values.py -k finsupp` prints a last line that begins with `4 passed`.\n- `uv run --frozen --no-sync pytest -q tests/contract/test_frames.py tests/contract/test_rankings.py tests/contract/test_laws.py` exits 0.\n- `just test-file CasContract/PlacementTests.lean` exits 0.\n- `just check-export` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and the acceptance recipe of the milestone, `just test-ci`, exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T021",
+      "description": "Fix lifetime, atomic failure and transfer of returned values. Role: contract. Items: `001.map`, `001.evaluate`, `001.product`, `001.coproduct`. Agent: frontier. Proves: a returned value can be used later, is never revived after a loss, and crosses backends only by its public description. Full text: [the original record](../002-core-functorial-transport/records/v1.15.md), section T003. This is the original issue #16 T003 obligation, moved here as T021.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T002"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T007"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T010"
+        },
+        "T011"
+      ],
+      "requirements": [
+        "FR-101",
+        "FR-102",
+        "FR-103"
+      ],
+      "acceptance": "- `uv run --frozen --no-sync pytest -q tests/contract/test_core_transport.py` exits 0.\n- `grep -nEi 'sage|gap' CasContract/Managed.lean CasContract/Transfer.lean` prints nothing.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    }
+  ]
+}

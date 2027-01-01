@@ -1,3 +1,4 @@
+// Historical record of the demand for value forms before the plan of 24 December 2026. No task reads it.
 strict digraph InitialFormDemand {
   graph [rankdir="TB", ordering="out", edge_semantics="prerequisite -> dependent", completion_state="task checkboxes and real evidence only; this graph declares no result", selected_consumer="release_t019_ct006", external_core_source="https://github.com/dzackgarza/cas-dsl/blob/3330c8ff58dbdf2e736c4fc6a6d47bdd254c6ba2/specs/001-categorical-research-language/core-dependencies.dot"];
   node [shape="box", style="rounded"];

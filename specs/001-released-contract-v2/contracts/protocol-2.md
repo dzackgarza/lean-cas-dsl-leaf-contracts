@@ -1,10 +1,9 @@
 # Contract: `cas-computation/3` frames
 
-This stable file path records the original feature's ownership. Its operative
-requirements now target the planned sole `cas-computation/3` release under
-[feature 002](../../002-core-functorial-transport/spec.md). It is not a v2
-compatibility specification. Every existing `protocol` field is integer `3`;
-frames without that field retain their grammar. Ready/hello/ack use the new
+The file keeps its first name. It describes the only protocol, `cas-computation/3`
+(implemented by T007 of [feature 002](../../002-core-functorial-transport/spec.md) and the
+milestone v2.14 of this feature), and no compatibility with protocol 2. Every frame after the opening exchange has the
+field `protocol` with the value 3, and a frame without it is malformed. Ready/hello/ack use the new
 contract string; v1/v2 negotiation rejects as `unavailable` with
 `incompatible_protocol`. The unchanged facility strings retain their `/2`
 versions. Residual method-envelope execution and raw-receiver fallback are absent.
@@ -16,7 +15,7 @@ state, owning-connection loss retires opaque values/exports/continuations, stale
 or foreign references fail unavailable before native access, and no lost work
 is replayed. External engine side effects are not assumed undone.
 
-This file indexes the frames and the value constructors that tasks T003–T013 bring into
+This file indexes the frames and the value constructors of
 `api/python-sdk.md`, `api/kernel-service.md` and `CasContract/Port.lean`. The requirement in the
 last column states the exact fields of each frame and each rule; a field that it does not list is
 malformed (constitution RC8). The kernel's [runtime contract][KR] governs.
@@ -25,7 +24,7 @@ malformed (constitution RC8). The kernel's [runtime contract][KR] governs.
 | --- | --- | --- |
 | ready | leaf → kernel | FR-002 |
 | hello | kernel → leaf | FR-002, FR-013 |
-| hello ack | leaf → kernel | FR-002 |
+| hello ack | leaf → kernel | FR-002, FR-013 |
 | request | kernel → leaf | FR-003 |
 | invoke export | kernel → leaf | FR-007 |
 | resume | kernel → leaf | FR-010 |
@@ -45,7 +44,7 @@ malformed (constitution RC8). The kernel's [runtime contract][KR] governs.
 | `scopeRef(slot)` | kernel and leaf | FR-005, FR-010 |
 | `opaqueData(token)` | leaf | FR-006, FR-007 |
 | `deferredData(calls, template)` | leaf | FR-009 |
-| `noImplementation(op, input)` | kernel only | FR-010 |
+| `noImplementation(op, input)` | caller of a backend (the kernel or `cas-peer call`) | FR-010 |
 | `some(true)`, `some(false)`, `none` | leaf | FR-012 |
 | value forms of issue #14 | leaf and kernel | FR-025 |
 
